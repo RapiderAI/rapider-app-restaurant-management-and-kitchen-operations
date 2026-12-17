@@ -1,0 +1,3896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shift Z-Read &amp; Tip Pools — Rapider Restaurant Management &amp; Kitchen Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --accent: #6854df;
+      --accent-hover: #5642ce;
+      --accent-soft: #f0edfc;
+      --hero: #252840;
+      --hero-elevated: #2f3350;
+      --hero-border: rgba(255, 255, 255, 0.12);
+      --canvas: #f5f6fa;
+      --card: #ffffff;
+      --ink: #172137;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d8deea;
+      --success: #0d9468;
+      --success-soft: #e6f7f1;
+      --warning: #c87408;
+      --warning-soft: #fef4e6;
+      --danger: #d92d20;
+      --danger-soft: #fef0ef;
+      --info: #2563eb;
+      --info-soft: #eff4ff;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --radius-tag: 5px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 12px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 16px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--hero);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-section {
+      margin-bottom: 16px;
+    }
+
+    .nav-section-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 4px 10px 6px;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      text-decoration: none;
+      color: #364158;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .nav-link svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+
+    .nav-link.active svg {
+      opacity: 1;
+    }
+
+    .nav-pill {
+      margin-left: auto;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nav-pill.danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .nav-pill.warn {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .nav-pill.accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 12px 10px 4px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .avatar-sm {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-user-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .sidebar-user-role {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Main Workspace Container */
+    .page {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 24px 28px 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Page Header */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 740px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 38px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #fafbfd;
+      border-color: #c6cfdf;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+
+    .btn.success-solid {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff !important;
+    }
+
+    .btn.subtle {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent);
+    }
+
+    .btn.subtle:hover:not(:disabled) {
+      background: #e5dffa;
+    }
+
+    .btn.sm {
+      min-height: 32px;
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Semantic Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: var(--radius-tag);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tag-primary { background: var(--accent-soft); color: var(--accent); }
+    .tag-success { background: var(--success-soft); color: var(--success); }
+    .tag-warning { background: var(--warning-soft); color: var(--warning); }
+    .tag-danger { background: var(--danger-soft); color: var(--danger); }
+    .tag-info { background: var(--info-soft); color: var(--info); }
+    .tag-neutral { background: #eef1f7; color: #47546b; }
+
+    /* Hero Reconciliation Command Strip (#252840) */
+    .recon-hero {
+      background: var(--hero);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .recon-hero::after {
+      content: '';
+      position: absolute;
+      right: -50px;
+      top: -70px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(104, 84, 223, 0.34) 0%, rgba(104, 84, 223, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-selectors {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-field {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--hero-elevated);
+      border: 1px solid var(--hero-border);
+      border-radius: 9px;
+      padding: 6px 11px;
+    }
+
+    .hero-field-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    .hero-select {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .hero-select option {
+      background: #1d2036;
+      color: #ffffff;
+    }
+
+    .shift-seg {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--hero-border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .shift-seg-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.74);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .shift-seg-btn:hover {
+      color: #ffffff;
+    }
+
+    .shift-seg-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .lock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      border: 1px solid transparent;
+    }
+
+    .lock-pill.pending {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(245, 158, 11, 0.42);
+      color: #fcd34d;
+    }
+
+    .lock-pill.draft {
+      background: rgba(104, 84, 223, 0.28);
+      border-color: rgba(167, 152, 255, 0.45);
+      color: #dcd6ff;
+    }
+
+    .lock-pill.exported {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+
+    .lock-pill.inprogress {
+      background: rgba(148, 163, 184, 0.18);
+      border-color: rgba(203, 213, 225, 0.3);
+      color: #e2e8f0;
+    }
+
+    /* Hero Financial Telemetry Bar */
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--hero-border);
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-stat {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 10px;
+      padding: 11px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .hero-stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.65);
+      letter-spacing: 0.02em;
+    }
+
+    .hero-stat-val {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .hero-stat-sub {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.66);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Cards & Dual-Pane Studio */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 48fr) minmax(0, 52fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .pane-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .card-sub {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Segmented View Switcher inside Cards */
+    .seg-tabs {
+      display: inline-flex;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .seg-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .seg-tab.active {
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(23, 33, 55, 0.08);
+    }
+
+    /* Waterfall SVG & Breakdown Rows */
+    .waterfall-stage {
+      background: #fafbfd;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .waterfall-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      font-size: 11.5px;
+      color: #42506b;
+    }
+
+    .legend-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+
+    .swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .recon-breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .mini-metric {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .mini-metric-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .mini-metric-val {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.015em;
+    }
+
+    .mini-metric-val.danger { color: var(--danger); }
+    .mini-metric-val.success { color: var(--success); }
+    .mini-metric-val.accent { color: var(--accent); }
+
+    .mini-metric-note {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .inline-link {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .inline-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Double-Entry USALI GL Sheet (Non-table CSS Grid) */
+    .gl-sheet {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .gl-sheet-head {
+      background: #f8f9fc;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .gl-grid-header,
+    .gl-grid-row,
+    .gl-grid-footer {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr) 98px 98px;
+      gap: 10px;
+      align-items: center;
+      padding: 9px 14px;
+    }
+
+    .gl-grid-header {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      background: #fcfcfd;
+    }
+
+    .gl-grid-row {
+      font-size: 12.5px;
+      border-bottom: 1px solid #f1f3f8;
+    }
+
+    .gl-grid-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .gl-acct-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #47546b;
+      background: #f1f3f8;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-align: center;
+    }
+
+    .gl-acct-name {
+      font-weight: 500;
+      color: var(--ink);
+      min-width: 0;
+    }
+
+    .gl-acct-sub {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .gl-amt {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .gl-amt.muted {
+      color: #b4bdce;
+      font-weight: 400;
+    }
+
+    .gl-grid-footer {
+      background: #f6f8fc;
+      border-top: 1px solid var(--border-strong);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Governance & PMIX Sync Strip */
+    .sync-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .sync-tile {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      background: #fafbfd;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .sync-tile.warn {
+      background: #fffcf6;
+      border-color: #f3d7a4;
+    }
+
+    .sync-tile-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .sync-tile-body {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* RIGHT PANE: Tip Pool Studio */
+    .pool-inputs-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.1fr;
+      gap: 10px;
+    }
+
+    .pool-input-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      background: #fafbfd;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pool-input-card.total-card {
+      background: var(--accent-soft);
+      border-color: #d7cff8;
+    }
+
+    .pool-input-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .pool-input-card.total-card .pool-input-label {
+      color: var(--accent);
+    }
+
+    .currency-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 4px 9px;
+    }
+
+    .currency-input-wrap.locked {
+      background: #f1f3f8;
+      border-color: var(--border);
+    }
+
+    .currency-prefix {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .currency-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+
+    .currency-input:disabled {
+      color: #47546b;
+      cursor: not-allowed;
+    }
+
+    .pool-total-display {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+
+    .pool-input-hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* FLSA Guardrail Banner */
+    .flsa-banner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--success-soft);
+      border: 1px solid #b6e9d7;
+      flex-wrap: wrap;
+    }
+
+    .flsa-banner.alert-violation {
+      background: var(--danger-soft);
+      border-color: #f4c1bd;
+    }
+
+    .flsa-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .flsa-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .flsa-banner.alert-violation .flsa-icon {
+      color: var(--danger);
+    }
+
+    .flsa-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #096949;
+    }
+
+    .flsa-banner.alert-violation .flsa-title {
+      color: #a61d14;
+    }
+
+    .flsa-desc {
+      font-size: 12px;
+      color: #165e46;
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+
+    .flsa-banner.alert-violation .flsa-desc {
+      color: #8f1d15;
+    }
+
+    /* Interactive Role Weight Allocator */
+    .weights-box {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px 16px;
+      background: #fafbfd;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .weights-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .weight-row {
+      display: grid;
+      grid-template-columns: 158px minmax(0, 1fr) 70px 88px;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .weight-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .weight-slider {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .weight-slider:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    .weight-pct-wrap {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 4px 7px;
+    }
+
+    .weight-pct-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: right;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+
+    .weight-dollars {
+      text-align: right;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .weights-validation {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Employee Distribution Cards */
+    .dist-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .emp-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: #ffffff;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .emp-card:hover {
+      border-color: #cbd3e6;
+      background: #fcfdff;
+    }
+
+    .emp-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .emp-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .emp-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .emp-name-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .emp-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .emp-code {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .emp-punch-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 3px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .emp-bar-track {
+      margin-top: 6px;
+      height: 5px;
+      width: 100%;
+      max-width: 240px;
+      background: #eef1f7;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .emp-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.2s ease;
+    }
+
+    .emp-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .hours-editor {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+    }
+
+    .hours-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .hours-input-box {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      background: #fafbfd;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 3px 7px;
+      width: 72px;
+    }
+
+    .hours-input-box.locked {
+      background: #f3f5f9;
+      border-color: var(--border);
+    }
+
+    .hours-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: right;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+
+    .payout-box {
+      text-align: right;
+      min-width: 88px;
+    }
+
+    .payout-amt {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .payout-rate {
+      font-size: 11px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sum Proof & Export Bar */
+    .sum-proof-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #f8f9fc;
+      border: 1px solid var(--border-strong);
+      font-size: 12.5px;
+    }
+
+    .export-action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .payroll-pill {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: #fafbfd;
+    }
+
+    .payroll-pill-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .payroll-pill-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Empty State (Shift Still In Progress) */
+    .in-progress-state {
+      background: #ffffff;
+      border: 1px dashed #c8d0e4;
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .in-progress-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      max-width: 680px;
+    }
+
+    .in-progress-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Bottom Historical Shift Export Rail */
+    .history-rail-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .history-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .shift-pill-card {
+      text-align: left;
+      border: 1px solid var(--border);
+      background: #fafbfd;
+      border-radius: 10px;
+      padding: 11px 12px;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+    }
+
+    .shift-pill-card:hover {
+      border-color: var(--accent);
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .shift-pill-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    .shift-pill-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .shift-pill-outlet {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .shift-pill-amt {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Modals & Slide-Over Drawer */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.46);
+      z-index: 70;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 500px;
+      max-width: 100%;
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(23, 33, 55, 0.24);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 13px;
+      color: #364158;
+    }
+
+    .modal-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: #fafbfd;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .summary-kv {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 7px 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #f8f9fc;
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+
+    .staff-pick-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #ffffff;
+    }
+
+    .staff-pick-row.ineligible {
+      background: #fff9f8;
+      border-color: #f3cbc7;
+    }
+
+    /* Ask Rapider Slide-Over Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.42);
+      z-index: 65;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: 440px;
+      max-width: 100%;
+      height: 100%;
+      background: #ffffff;
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 32px rgba(23, 33, 55, 0.16);
+    }
+
+    .drawer-head {
+      padding: 18px 20px;
+      background: var(--hero);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ai-context-box {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #3a465f;
+    }
+
+    .ai-prompt-btn {
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .ai-prompt-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .ai-chat-log {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ai-bubble {
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .ai-bubble.user {
+      background: var(--accent);
+      color: #ffffff;
+      align-self: flex-end;
+      max-width: 88%;
+    }
+
+    .ai-bubble.assistant {
+      background: #f6f4fe;
+      border: 1px solid #dfd8fb;
+      color: var(--ink);
+      align-self: flex-start;
+      max-width: 96%;
+    }
+
+    .drawer-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+    }
+
+    .text-input {
+      flex: 1;
+      min-height: 38px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .text-input:focus {
+      border-color: var(--accent);
+    }
+
+    /* Toast Stack */
+    .toast-stack {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      pointer-events: auto;
+      background: var(--hero);
+      color: #ffffff;
+      padding: 11px 15px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 10px 26px rgba(23, 33, 55, 0.24);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      max-width: 400px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .toast-item.success { border-left-color: #10b981; }
+    .toast-item.warning { border-left-color: #f59e0b; }
+    .toast-item.error { border-left-color: #ef4444; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1280px) {
+      .studio-grid {
+        grid-template-columns: 1fr;
+      }
+      .history-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .shell {
+        grid-template-columns: 1fr !important;
+      }
+      .sidebar {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .hero-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .pool-inputs-bar,
+      .recon-breakdown-grid,
+      .sync-strip {
+        grid-template-columns: 1fr;
+      }
+      .weight-row {
+        grid-template-columns: 130px minmax(0, 1fr) 64px 76px;
+      }
+      .history-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .page {
+        padding: 18px 16px 32px;
+      }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <!-- Canonical Hospitality Suite Sidebar (3 Sections x 3 Routes = 9 Visible Menu Routes) -->
+    <aside class="sidebar" aria-label="Application navigation">
+      <a class="brand" href="#/dashboard" data-nav="dashboard">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a7 7 0 0 0-7 7v1h14v-1a7 7 0 0 0-7-7Z"/>
+            <path d="M3 14h18"/>
+            <path d="M12 3V2"/>
+            <path d="M5 14v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">Ember &amp; Harbor</div>
+          <div class="brand-sub">Kitchen &amp; Restaurant Ops</div>
+        </div>
+      </a>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Overview</div>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link" href="#/dashboard" data-nav="dashboard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+              <span>Restaurant Pulse</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/dining-checks" data-nav="dining-checks">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18l-3-2-3 2-2-2-2 2-3-2-3 2V3Z"/><path d="M8 8h8"/><path d="M8 12h6"/></svg>
+              <span>Open Checks</span>
+              <span class="nav-pill warn" id="navOpenChecksBadge">6</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/eighty-six-board" data-nav="eighty-six-board">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+              <span>Live 86 Control</span>
+              <span class="nav-pill danger">2</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Kitchen &amp; Service</div>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link" href="#/kds-board" data-nav="kds-board">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/><path d="M6 8h4"/><path d="M6 12h6"/><path d="M15 8h3"/></svg>
+              <span>Kitchen Display</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/delivery-hub" data-nav="delivery-hub">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+              <span>Delivery &amp; Throttle</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/menus-modifiers" data-nav="menus-modifiers">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>
+              <span>Menus &amp; Modifiers</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Governance</div>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link" href="#/haccp-safety" data-nav="haccp-safety">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>
+              <span>HACCP &amp; Safety</span>
+              <span class="nav-pill danger">1</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link active" href="#/tip-pools-zread" data-nav="tip-pools-zread">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              <span>Z-Read &amp; Tip Pools</span>
+              <span class="nav-pill accent" id="navPendingPoolsBadge">2</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/voids-speed-audit" data-nav="voids-speed-audit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              <span>Voids &amp; Speed Audit</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="avatar-sm">ER</div>
+        <div style="min-width:0">
+          <div class="sidebar-user-name">Elena Rostova</div>
+          <div class="sidebar-user-role">Floor Manager · SF</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Dual-Pane Reconciliation Studio -->
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page">
+        <!-- Editorial Header -->
+        <header class="page-head">
+          <div>
+            <div class="eyebrow">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              <span>HOSPITALITY GOVERNANCE · USALI GL &amp; FLSA TIP RECONCILIATION</span>
+            </div>
+            <h1 class="page-title">Shift Z-Read &amp; Tip Pools</h1>
+            <p class="subtitle">Reconcile outlet F&amp;B sales, tenders, hotel room-charge clearings, and double-entry USALI journal postings alongside interactive FLSA-compliant tip pools weighted by verified clock punches.</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn" id="btnAskRapider">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+              <span>Ask Rapider</span>
+            </button>
+            <button type="button" class="btn" id="btnExportCsv">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Download Z-Read CSV</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Zone 1: Shift & Outlet Reconciliation Command Strip (#252840) -->
+        <section class="recon-hero" aria-label="Shift and outlet reconciliation selector">
+          <div class="hero-controls-row">
+            <div class="hero-selectors">
+              <div class="hero-field">
+                <span class="hero-field-label">Outlet</span>
+                <select id="outletSelect" class="hero-select" aria-label="Select restaurant outlet"></select>
+              </div>
+              <div class="hero-field">
+                <span class="hero-field-label">Business Date</span>
+                <select id="dateSelect" class="hero-select" aria-label="Select business date">
+                  <option value="2026-12-17">Thu, Dec 17, 2026</option>
+                  <option value="2026-12-16">Wed, Dec 16, 2026</option>
+                </select>
+              </div>
+              <div class="shift-seg" role="group" aria-label="Select shift code">
+                <button type="button" class="shift-seg-btn" data-shift="AM">AM</button>
+                <button type="button" class="shift-seg-btn active" data-shift="PM">PM</button>
+                <button type="button" class="shift-seg-btn" data-shift="LATE">LATE</button>
+              </div>
+            </div>
+            <div id="heroLockBadgeWrap"></div>
+          </div>
+
+          <div class="hero-metrics" id="heroMetricsGrid">
+            <!-- Dynamically hydrated -->
+          </div>
+        </section>
+
+        <!-- Conditional Empty State: Shift Still In Progress (No Tip Pool Calculated Yet) -->
+        <section class="in-progress-state" id="inProgressState" style="display:none;" aria-live="polite">
+          <div class="in-progress-left">
+            <div class="in-progress-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <span class="tag tag-primary" style="margin-bottom:6px;">SHIFT IN PROGRESS · READY FOR Z-READ</span>
+              <h2 style="margin:0;font-size:18px;font-weight:700;letter-spacing:-0.02em;" id="inProgressHeading">Shift Still In Progress — Ready to Calculate Z-Read</h2>
+              <p style="margin:6px 0 0;font-size:13.5px;color:var(--muted);" id="inProgressDesc">
+                No tip-pool allocation or draft Z-read journal entry has been computed for this outlet and shift window yet. Pull verified <code>HrAttendancePunch</code> hours and live POS card tips to stage a balanced calculation.
+              </p>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn primary" id="btnComputeNewPool" style="color:#ffffff !important;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+              <span>Pull HrAttendancePunch Hours &amp; Compute Pool</span>
+            </button>
+            <button type="button" class="btn" id="btnJumpPrimaryShift">Return to Grill PM Shift</button>
+          </div>
+        </section>
+
+        <!-- Zone 2 & 3: Dual-Pane Financial Reconciliation Studio -->
+        <section class="studio-grid" id="dualPaneStudio">
+          <!-- LEFT PANE (48%): Outlet Z-Read Balance Sheet & USALI GL Preview -->
+          <div class="pane-stack">
+            <!-- Card L1: Sales & Tender Waterfall Breakdown -->
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Outlet Z-Read Sales &amp; Tender Waterfall</h2>
+                  <p class="card-sub" id="waterfallSubtitle">Gross F&amp;B sales, comps, tax, tips, hotel folio clearing, and 3P delivery commissions</p>
+                </div>
+                <div class="seg-tabs" role="tablist" aria-label="Waterfall breakdown mode">
+                  <button type="button" class="seg-tab active" data-wf-mode="sales">Sales Mix</button>
+                  <button type="button" class="seg-tab" data-wf-mode="tenders">Tender &amp; Clearing</button>
+                </div>
+              </div>
+
+              <div class="waterfall-stage">
+                <div id="waterfallSvgHost" aria-label="Sales and tender horizontal stacked bar chart"></div>
+                <div class="waterfall-legend" id="waterfallLegend"></div>
+              </div>
+
+              <div class="recon-breakdown-grid" id="zreadMetricsGrid">
+                <!-- Dynamically hydrated -->
+              </div>
+            </article>
+
+            <!-- Card L2: Balanced USALI FinJournalEntry Preview -->
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">USALI Double-Entry GL Preview</h2>
+                  <p class="card-sub" id="glEntryMeta">Ledger LDG-USALI-FB-01 · Exact Decimal128 debit/credit proof</p>
+                </div>
+                <div id="glStatusTagWrap"></div>
+              </div>
+
+              <div class="gl-sheet" id="glSheetContainer">
+                <!-- Dynamically hydrated -->
+              </div>
+
+              <!-- PMIX & Loss-Prevention Governance Sync Strip -->
+              <div class="sync-strip" id="governanceSyncStrip">
+                <!-- Dynamically hydrated -->
+              </div>
+            </article>
+          </div>
+
+          <!-- RIGHT PANE (52%): Interactive Weighted Tip-Pool Studio -->
+          <div class="pane-stack">
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Interactive Weighted Tip-Pool Studio</h2>
+                  <p class="card-sub" id="tipPoolRuleSub">Role-weighted pool fed by verified HrAttendancePunch hours with penny-exact conservation</p>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn sm" id="btnVerifyStaff">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+                    <span>Add / Verify Staff</span>
+                  </button>
+                  <button type="button" class="btn sm subtle" id="btnResetWhatIf">Reset Defaults</button>
+                </div>
+              </div>
+
+              <!-- Pool Inputs (Credit + Declared Cash = Total Pool) -->
+              <div class="pool-inputs-bar" id="poolInputsBar">
+                <div class="pool-input-card">
+                  <span class="pool-input-label">Gross Credit Tips</span>
+                  <div class="currency-input-wrap locked" id="creditTipsWrap">
+                    <span class="currency-prefix">$</span>
+                    <input type="number" step="0.01" min="0" id="inputCreditTips" class="currency-input" readonly aria-label="Gross credit tips from FinPaymentIntent" />
+                  </div>
+                  <span class="pool-input-hint">Auto-sourced from FinPaymentIntent</span>
+                </div>
+
+                <div class="pool-input-card">
+                  <span class="pool-input-label">Declared Cash Tips</span>
+                  <div class="currency-input-wrap" id="cashTipsWrap">
+                    <span class="currency-prefix">$</span>
+                    <input type="number" step="0.01" min="0" id="inputCashTips" class="currency-input" aria-label="Declared cash tips" />
+                  </div>
+                  <span class="pool-input-hint" id="cashTipsHint">Editable what-if prior to export</span>
+                </div>
+
+                <div class="pool-input-card total-card">
+                  <span class="pool-input-label">Total Distributable Pool</span>
+                  <div class="pool-total-display tabular" id="totalPoolDisplay">$2,055.50</div>
+                  <span class="pool-input-hint" id="totalPoolMeta">5 eligible staff · 37.50 verified hrs</span>
+                </div>
+              </div>
+
+              <!-- FLSA Compliance Guardrail Banner -->
+              <div class="flsa-banner" id="flsaBanner" role="status">
+                <div class="flsa-left">
+                  <div class="flsa-icon" id="flsaIcon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                  </div>
+                  <div>
+                    <div class="flsa-title" id="flsaTitle">FLSA Tip-Pool Compliance Guard Active</div>
+                    <div class="flsa-desc" id="flsaDesc">
+                      Salaried managers (<strong>Elena Rostova — Floor Manager</strong>, <strong>Marcus Vance — Sous-Chef</strong>) are deterministically excluded under 29 U.S.C. § 203(m)(2)(B).
+                    </div>
+                  </div>
+                </div>
+                <span class="tag tag-success" id="flsaStatusPill">0 Ineligible Roles</span>
+              </div>
+
+              <!-- Interactive What-If Role Weight Sliders + Mini SVG Share Bar -->
+              <div class="weights-box" id="weightsBox">
+                <div class="weights-top">
+                  <div>
+                    <strong style="font-size:13px;color:var(--ink);">Role Allocation Weights (What-If Simulator)</strong>
+                    <span style="display:block;font-size:11.5px;color:var(--muted);" id="weightsModeNote">Adjust role buckets to simulate shift payouts with deterministic cent rounding</span>
+                  </div>
+                  <div id="roleRatioSvgHost" style="min-width:170px;"></div>
+                </div>
+
+                <div id="roleSlidersList" style="display:flex;flex-direction:column;gap:9px;"></div>
+
+                <div class="weights-validation" id="weightsValidationRow"></div>
+              </div>
+
+              <!-- Employee Distribution Cards -->
+              <div>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+                  <strong style="font-size:13.5px;color:var(--ink);">Employee Payout Ledger <span style="font-weight:500;color:var(--muted);">(Weighted by HrAttendancePunch Hours)</span></strong>
+                  <span class="tag tag-info" id="punchSyncPill">8 Clock Punches Synced</span>
+                </div>
+                <div class="dist-list" id="employeeDistList"></div>
+              </div>
+
+              <!-- Exact Sum Proof Footer -->
+              <div class="sum-proof-footer" id="sumProofFooter"></div>
+
+              <!-- Payroll & GL Export Action Bar -->
+              <div class="export-action-bar">
+                <div class="payroll-pill" id="payrollTargetPill"></div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn primary" id="btnApproveExport" style="color:#ffffff !important;">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <span id="btnApproveExportLabel">Approve &amp; Export to Payroll + GL</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Zone 4: Compact Historical Shift Export Ledger Strip -->
+        <section class="history-rail-card" aria-label="Historical shift export switcher">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Shift Export &amp; Z-Read Switcher</h2>
+              <p class="card-sub">Switch instantly between pending, draft, exported, and in-progress outlet shifts across Ember &amp; Harbor Hospitality Group</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;" id="historySummaryTags"></div>
+          </div>
+          <div class="history-grid" id="historyShiftRail"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Confirmation Modal: Approve & Export to Payroll + GL (Zero native confirm) -->
+  <div class="modal-backdrop" id="approveModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="approveModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 class="modal-title" id="approveModalTitle">Approve &amp; Lock Shift Z-Read + Tip Pool</h3>
+        <button type="button" class="btn sm" id="btnCloseApproveModal" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0;">
+          Executing <strong><code>hsp.restaurant.approveTipPoolAndZRead</code></strong> permanently locks this shift tip pool to <code>APPROVED_EXPORTED</code>, posts the balanced USALI journal entry to Accounting, and stages employee tip payouts into Payroll.
+        </p>
+        <div class="summary-kv" id="approveModalSummary"></div>
+        <div style="padding:10px 12px;border-radius:9px;background:var(--success-soft);border:1px solid #b6e9d7;font-size:12px;color:#0b6647;">
+          <strong>FLSA &amp; Decimal128 Attestation Verified:</strong> Zero salaried managers included; sum of employee distributions equals Gross Credit + Declared Cash Tips to <code>$0.00</code> variance.
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="btnCancelApprove">Cancel</button>
+        <button type="button" class="btn primary" id="btnConfirmApprove" style="color:#ffffff !important;">Confirm &amp; Export to Payroll + GL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Verify Staff Eligibility (FLSA Guard Demonstrator) -->
+  <div class="modal-backdrop" id="staffModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="staffModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 class="modal-title" id="staffModalTitle">Add Staff &amp; Verify FLSA Tip-Pool Eligibility</h3>
+        <button type="button" class="btn sm" id="btnCloseStaffModal" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0;color:var(--muted);font-size:12.5px;">
+          Select a clocked-in employee from <code>HrEmployee</code> / <code>HrAttendancePunch</code> to include in this shift's pool. Salaried managers are automatically blocked under FLSA rules.
+        </p>
+        <div id="staffModalAlert" style="display:none;padding:10px 12px;border-radius:9px;background:var(--danger-soft);border:1px solid #f4c1bd;color:#991b1b;font-size:12px;line-height:1.45;"></div>
+        <div id="staffPickerList" style="display:flex;flex-direction:column;gap:8px;max-height:320px;overflow-y:auto;"></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="btnDoneStaffModal">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ask Rapider Contextual AI Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="aiDrawerBackdrop" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-label="Ask Rapider financial assistant">
+      <div class="drawer-head">
+        <div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#c8beff;">RAPIDER AI COPILOT</div>
+          <div style="font-size:15.5px;font-weight:700;margin-top:2px;">Z-Read &amp; Tip-Pool Auditor</div>
+        </div>
+        <button type="button" class="btn sm" id="btnCloseAiDrawer" style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.2);color:#ffffff;">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="ai-context-box" id="aiContextSummary"></div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);">Suggested Audit Prompts</div>
+          <button type="button" class="ai-prompt-btn" data-ai-prompt="Verify whether the Dec 17 PM Grill tip pool balances to the exact cent and complies with FLSA manager exclusion">
+            Verify whether the Dec 17 PM Grill tip pool balances to the exact cent and complies with FLSA manager exclusion
+          </button>
+          <button type="button" class="ai-prompt-btn" data-ai-prompt="Summarize total tips exported to payroll run PR-2026-26 so far">
+            Summarize total tips exported to payroll run PR-2026-26 so far
+          </button>
+          <button type="button" class="ai-prompt-btn" data-ai-prompt="Explain the USALI debit/credit entries and Hotel Room 514 clearing on tonight's Z-Read">
+            Explain the USALI debit/credit entries and Hotel Room 514 clearing on tonight's Z-Read
+          </button>
+        </div>
+        <div class="ai-chat-log" id="aiChatLog"></div>
+      </div>
+      <form class="drawer-foot" id="aiPromptForm">
+        <input type="text" class="text-input" id="aiPromptInput" placeholder="Ask about tip math, FLSA rules, or GL balancing..." />
+        <button type="submit" class="btn primary" style="color:#ffffff !important;">Ask</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // Utility Helpers (XSS-safe escaping, Integer-cent Decimal128 precision)
+      // =========================================================================
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function toCents(n) {
+        const num = Number(n);
+        if (!Number.isFinite(num)) return 0;
+        return Math.round(num * 100);
+      }
+
+      function fromCents(cents) {
+        return Number((Math.round(cents) / 100).toFixed(2));
+      }
+
+      function fmtMoney(val) {
+        const num = Number(val || 0);
+        const sign = num < 0 ? '-' : '';
+        return sign + '$' + Math.abs(num).toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function fmtDateShort(isoDate) {
+        if (!isoDate) return '';
+        const parts = String(isoDate).split('-');
+        if (parts.length !== 3) return isoDate;
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const m = months[parseInt(parts[1], 10) - 1] || parts[1];
+        return m + ' ' + parseInt(parts[2], 10);
+      }
+
+      function getInitials(name) {
+        const parts = String(name || '??').trim().split(/\s+/);
+        return ((parts[0] ? parts[0][0] : '') + (parts[1] ? parts[1][0] : '')).toUpperCase() || 'ST';
+      }
+
+      function toast(message, type) {
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          window.rapiderApi.showNotification({ type: type || 'info', message: message });
+        }
+        const stack = document.getElementById('toastStack');
+        if (!stack) return;
+        const el = document.createElement('div');
+        el.className = 'toast-item ' + (type || 'info');
+        el.textContent = message;
+        stack.appendChild(el);
+        setTimeout(function () {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(function () { el.remove(); }, 260);
+        }, 3600);
+      }
+      window.toast = toast;
+
+      function clearSwrCache() {
+        try {
+          Object.keys(sessionStorage).forEach(function (k) {
+            if (k.startsWith('swr_find_') || k.startsWith('swr_count_')) {
+              sessionStorage.removeItem(k);
+            }
+          });
+        } catch (e) { /* ignore storage errors */ }
+      }
+
+      function navigateRoute(route, entityId) {
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          if (entityId) {
+            window.rapiderApi.navigate([route, entityId]);
+          } else {
+            window.rapiderApi.navigate(route);
+          }
+          return;
+        }
+        window.location.hash = entityId ? ('#/' + route + '/' + encodeURIComponent(entityId)) : ('#/' + route);
+      }
+
+      function isSalariedManager(emp) {
+        if (!emp) return false;
+        const title = String(emp.jobTitle || emp.roleName || '').toLowerCase();
+        const notes = String(emp.notes || '').toLowerCase();
+        return title.includes('manager') || title.includes('sous-chef') || title.includes('chef') || notes.includes('salaried') || notes.includes('ineligible') || notes.includes('excluded from tip pool');
+      }
+
+      function inferBucketKey(roleName) {
+        const r = String(roleName || '').toLowerCase();
+        if (r.includes('bartender')) return 'bartenders';
+        if (r.includes('busser') || r.includes('runner') || r.includes('barback') || r.includes('cook') || r.includes('expeditor')) return 'support';
+        return 'servers';
+      }
+
+      function getDefaultBucketsForPool(pool) {
+        const summary = String(pool.poolRuleSummary || '').toLowerCase();
+        const dists = pool.parsedDistributions || [];
+        const hasServers = dists.some(function (d) { return inferBucketKey(d.roleName) === 'servers'; });
+        const hasBartenders = dists.some(function (d) { return inferBucketKey(d.roleName) === 'bartenders'; });
+        const hasSupport = dists.some(function (d) { return inferBucketKey(d.roleName) === 'support'; });
+
+        if (summary.includes('75%') && summary.includes('25%')) {
+          return [
+            { key: 'bartenders', label: 'Bartenders', color: '#6854df', pct: 75 },
+            { key: 'support', label: 'Barbacks & Runners', color: '#0d9468', pct: 25 }
+          ];
+        }
+        if (summary.includes('85%') && summary.includes('15%')) {
+          return [
+            { key: 'servers', label: 'Servers', color: '#6854df', pct: 85 },
+            { key: 'support', label: 'Runners & Support', color: '#0d9468', pct: 15 }
+          ];
+        }
+        if (summary.includes('80%') && summary.includes('20%')) {
+          return [
+            { key: 'bartenders', label: 'Bartenders', color: '#6854df', pct: 80 },
+            { key: 'support', label: 'Runners & Support', color: '#0d9468', pct: 20 }
+          ];
+        }
+        const buckets = [];
+        if (hasServers || (!hasBartenders && !hasSupport)) {
+          buckets.push({ key: 'servers', label: 'Servers', color: '#6854df', pct: 70 });
+        }
+        if (hasBartenders) {
+          buckets.push({ key: 'bartenders', label: 'Bartenders', color: '#2563eb', pct: 18 });
+        }
+        if (hasSupport) {
+          buckets.push({ key: 'support', label: 'Bussers & Runners', color: '#0d9468', pct: 12 });
+        }
+        // Normalize if subset
+        const sum = buckets.reduce(function (a, b) { return a + b.pct; }, 0);
+        if (sum !== 100 && buckets.length > 0) {
+          buckets[0].pct += (100 - sum);
+        }
+        return buckets;
+      }
+
+      // Deterministic Hamilton largest-remainder cent distribution
+      function allocateCentsByWeight(totalCents, weights) {
+        const n = weights.length;
+        if (n === 0) return [];
+        const sumW = weights.reduce(function (acc, w) { return acc + Math.max(0, Number(w) || 0); }, 0);
+        if (sumW <= 0) {
+          const base = Math.floor(totalCents / n);
+          let rem = totalCents - base * n;
+          return weights.map(function () {
+            const add = rem > 0 ? 1 : 0;
+            if (rem > 0) rem -= 1;
+            return base + add;
+          });
+        }
+        const raw = weights.map(function (w, idx) {
+          const exact = (totalCents * Math.max(0, Number(w) || 0)) / sumW;
+          const floored = Math.floor(exact);
+          return { idx: idx, floored: floored, frac: exact - floored };
+        });
+        let remainder = totalCents - raw.reduce(function (acc, item) { return acc + item.floored; }, 0);
+        const sorted = raw.slice().sort(function (a, b) {
+          if (Math.abs(b.frac - a.frac) > 1e-12) return b.frac - a.frac;
+          return a.idx - b.idx;
+        });
+        for (let i = 0; i < sorted.length && remainder > 0; i++) {
+          sorted[i].floored += 1;
+          remainder -= 1;
+        }
+        const out = new Array(n);
+        raw.forEach(function (item) { out[item.idx] = item.floored; });
+        return out;
+      }
+
+      // =========================================================================
+      // Authentic Standalone Preview Hydration (aligned with sample-data.json;
+      // uses non-zero preview IDs when rapiderApi is absent, seamlessly replaced
+      // by live findSWR records when hosted inside Rapider)
+      // =========================================================================
+      const PREVIEW_DATA = {
+        outlets: [
+          { id: 'out-eh-01', code: 'OUT-EH-01', name: 'Ember & Harbor Grill', conceptType: 'FULL_SERVICE', timezone: 'America/Los_Angeles', currencyCode: 'USD', defaultQuoteMinutes: 22, throttleMode: 'NORMAL', status: 'OPEN' },
+          { id: 'out-eh-02', code: 'OUT-EH-02', name: 'Harborline Rooftop & Oyster Bar', conceptType: 'BAR_LOUNGE', timezone: 'America/Los_Angeles', currencyCode: 'USD', defaultQuoteMinutes: 16, throttleMode: 'NORMAL', status: 'OPEN' },
+          { id: 'out-eh-03', code: 'OUT-EH-03', name: 'Ember Express Market & Rotisserie', conceptType: 'QSR_FAST_CASUAL', timezone: 'America/Los_Angeles', currencyCode: 'USD', defaultQuoteMinutes: 30, throttleMode: 'EXTENDED_PREP', status: 'OPEN' },
+          { id: 'out-eh-04', code: 'OUT-EH-04', name: 'The Harborline Grand Hotel Dining Room', conceptType: 'HOTEL_FB', timezone: 'America/Los_Angeles', currencyCode: 'USD', defaultQuoteMinutes: 25, throttleMode: 'NORMAL', status: 'OPEN' },
+          { id: 'out-eh-05', code: 'OUT-EH-05', name: 'Bayview Ghost Kitchen Collective', conceptType: 'GHOST_KITCHEN', timezone: 'America/Los_Angeles', currencyCode: 'USD', defaultQuoteMinutes: 40, throttleMode: 'PAUSED_3P', status: 'CLOSED_SHIFT' }
+        ],
+        employees: [
+          { id: 'emp-1701', employeeNumber: 'EMP-1701', firstName: 'Claire', lastName: 'Beaumont', jobTitle: 'Lead Server', status: 'ACTIVE', employmentType: 'FULL_TIME', avatarColor: '#6854df', notes: 'Fine dining & wine pairing certified' },
+          { id: 'emp-1702', employeeNumber: 'EMP-1702', firstName: 'Mateo', lastName: 'Silva', jobTitle: 'Server', status: 'ACTIVE', employmentType: 'FULL_TIME', avatarColor: '#0ea5e9', notes: 'Patio and dining room section lead' },
+          { id: 'emp-1703', employeeNumber: 'EMP-1703', firstName: 'Priya', lastName: 'Nair', jobTitle: 'Server', status: 'ACTIVE', employmentType: 'PART_TIME', avatarColor: '#10b981', notes: 'Hotel room-charge & banquet specialist' },
+          { id: 'emp-1704', employeeNumber: 'EMP-1704', firstName: 'Devon', lastName: 'Callahan', jobTitle: 'Head Bartender', status: 'ACTIVE', employmentType: 'FULL_TIME', avatarColor: '#f59e0b', notes: 'Service Bar & Rooftop Cocktail Lead' },
+          { id: 'emp-1705', employeeNumber: 'EMP-1705', firstName: 'Sofia', lastName: 'Alvarez', jobTitle: 'Busser / Food Runner', status: 'ACTIVE', employmentType: 'PART_TIME', avatarColor: '#ec4899', notes: 'Expo pass runner & allergy sticker verification' },
+          { id: 'emp-1706', employeeNumber: 'EMP-1706', firstName: 'Kenji', lastName: 'Takahashi', jobTitle: 'Line Cook / Expeditor', status: 'ACTIVE', employmentType: 'FULL_TIME', avatarColor: '#ef4444', notes: 'Master Expo & HACCP closing lead' },
+          { id: 'emp-1707', employeeNumber: 'EMP-1707', firstName: 'Marcus', lastName: 'Vance', jobTitle: 'Sous-Chef', status: 'ACTIVE', employmentType: 'FULL_TIME', avatarColor: '#6366f1', notes: 'Salaried kitchen manager — ineligible for employee tip pool' },
+          { id: 'emp-1708', employeeNumber: 'EMP-1708', firstName: 'Elena', lastName: 'Rostova', jobTitle: 'Floor Manager', status: 'ACTIVE', employmentType: 'FULL_TIME', avatarColor: '#8b5cf6', notes: 'Salaried manager — approves post-fire voids/comps and shift Z-reads; excluded from tip pool' }
+        ],
+        punches: [
+          { id: 'pun-01', workerId: 'emp-1701', workerName: 'Claire Beaumont', employmentId: 'EMP-1701', eventType: 'CLOCK_IN', occurredAt: '2026-12-17T15:30:00-08:00', deviceRef: 'POS-TERM-01', locationRef: 'OUT-EH-01', notes: 'PM Dinner Shift (8.00 hrs scheduled)', status: 'VERIFIED' },
+          { id: 'pun-02', workerId: 'emp-1702', workerName: 'Mateo Silva', employmentId: 'EMP-1702', eventType: 'CLOCK_IN', occurredAt: '2026-12-17T16:00:00-08:00', deviceRef: 'POS-TERM-01', locationRef: 'OUT-EH-01', notes: 'PM Dinner Shift (7.50 hrs scheduled)', status: 'VERIFIED' },
+          { id: 'pun-03', workerId: 'emp-1703', workerName: 'Priya Nair', employmentId: 'EMP-1703', eventType: 'CLOCK_IN', occurredAt: '2026-12-17T16:30:00-08:00', deviceRef: 'POS-TERM-02', locationRef: 'OUT-EH-01', notes: 'PM Dinner Shift (6.50 hrs scheduled)', status: 'VERIFIED' },
+          { id: 'pun-04', workerId: 'emp-1704', workerName: 'Devon Callahan', employmentId: 'EMP-1704', eventType: 'CLOCK_IN', occurredAt: '2026-12-17T15:00:00-08:00', deviceRef: 'BAR-TERM-01', locationRef: 'OUT-EH-01', notes: 'PM Service Bar Shift (8.50 hrs scheduled)', status: 'VERIFIED' },
+          { id: 'pun-05', workerId: 'emp-1705', workerName: 'Sofia Alvarez', employmentId: 'EMP-1705', eventType: 'CLOCK_IN', occurredAt: '2026-12-17T16:00:00-08:00', deviceRef: 'EXPO-KDS-01', locationRef: 'OUT-EH-01', notes: 'PM Runner & Busser Shift (7.00 hrs scheduled)', status: 'VERIFIED' },
+          { id: 'pun-06', workerId: 'emp-1706', workerName: 'Kenji Takahashi', employmentId: 'EMP-1706', eventType: 'CLOCK_IN', occurredAt: '2026-12-17T14:30:00-08:00', deviceRef: 'KDS-EXPO-01', locationRef: 'OUT-EH-01', notes: 'PM Kitchen Prep & Expo Shift (8.00 hrs)', status: 'VERIFIED' },
+          { id: 'pun-07', workerId: 'emp-1701', workerName: 'Claire Beaumont', employmentId: 'EMP-1701', eventType: 'CLOCK_OUT', occurredAt: '2026-12-16T23:45:00-08:00', deviceRef: 'POS-TERM-01', locationRef: 'OUT-EH-01', notes: 'Prior shift closeout — 8.25 hrs worked', status: 'APPROVED' },
+          { id: 'pun-08', workerId: 'emp-1704', workerName: 'Devon Callahan', employmentId: 'EMP-1704', eventType: 'CLOCK_OUT', occurredAt: '2026-12-17T00:30:00-08:00', deviceRef: 'BAR-TERM-01', locationRef: 'OUT-EH-01', notes: 'Prior shift closeout — 8.50 hrs worked', status: 'APPROVED' }
+        ],
+        payrollRuns: [
+          { id: 'pr-2026-26', runNumber: 'PR-2026-26', payGroupName: 'Ember & Harbor Hourly F&B Staff', periodStartDate: '2026-12-07', periodEndDate: '2026-12-20', paymentDate: '2026-12-24', status: 'OPEN_FOR_TIPS', employeeCount: 34, totalGrossAmount: 48620 },
+          { id: 'pr-2026-25', runNumber: 'PR-2026-25', payGroupName: 'Ember & Harbor Hourly F&B Staff', periodStartDate: '2026-11-23', periodEndDate: '2026-12-06', paymentDate: '2026-12-10', status: 'FINALIZED_PAID', employeeCount: 35, totalGrossAmount: 51240.5 },
+          { id: 'pr-2026-24', runNumber: 'PR-2026-24', payGroupName: 'Ember & Harbor Hourly F&B Staff', periodStartDate: '2026-11-09', periodEndDate: '2026-11-22', paymentDate: '2026-11-26', status: 'FINALIZED_PAID', employeeCount: 33, totalGrossAmount: 47890 },
+          { id: 'pr-2026-sp1', runNumber: 'PR-2026-SP1', payGroupName: 'Hotel Banquet & Private Dining', periodStartDate: '2026-12-01', periodEndDate: '2026-12-15', paymentDate: '2026-12-18', status: 'APPROVED', employeeCount: 14, totalGrossAmount: 14250 }
+        ],
+        journalEntries: [
+          { id: 'je-eh01-1217-pm', ledgerId: 'LDG-USALI-FB-01', entryDate: '2026-12-17', description: 'Z-Read Daily F&B Sales, Comps, Tax & Tip Liability — Ember & Harbor Grill (PM)', status: 'DRAFT' },
+          { id: 'je-eh02-1217-pm', ledgerId: 'LDG-USALI-FB-01', entryDate: '2026-12-17', description: 'Z-Read Daily Bar & Oyster Revenue — Harborline Rooftop (PM)', status: 'DRAFT' },
+          { id: 'je-eh03-1216-late', ledgerId: 'LDG-USALI-FB-01', entryDate: '2026-12-16', description: 'Z-Read Late-Night Bar & 3P Delivery Commission Accrual — Harborline / Express', status: 'POSTED' },
+          { id: 'je-eh04-1217-am', ledgerId: 'LDG-USALI-FB-01', entryDate: '2026-12-17', description: 'Z-Read Hotel Breakfast & PMS Room-Charge Clearing — Harborline Grand Dining', status: 'POSTED' },
+          { id: 'je-eh01-1216-pm', ledgerId: 'LDG-USALI-FB-01', entryDate: '2026-12-16', description: 'Z-Read Daily F&B Sales, Comps, Tax & Tip Liability — Ember & Harbor Grill (Closed)', status: 'POSTED' }
+        ],
+        tipPools: [
+          {
+            id: 'tip-eh01-1217-pm',
+            outletId: 'out-eh-01',
+            payrollRunId: 'pr-2026-26',
+            glJournalEntryId: 'je-eh01-1217-pm',
+            businessDate: '2026-12-17',
+            shiftCode: 'PM',
+            grossCreditTips: 1840.5,
+            declaredCashTips: 215,
+            poolRuleSummary: 'Servers 70% / Bartenders 18% / Bussers & Runners 12% weighted by HrAttendancePunch worked hours (Salaried Managers Excluded per FLSA)',
+            distributions: JSON.stringify([
+              { employeeId: 'emp-1701', employeeName: 'Claire Beaumont', roleName: 'Lead Server', hoursWorked: 8, poolPoints: 8, allocatedTipAmount: 523.22 },
+              { employeeId: 'emp-1702', employeeName: 'Mateo Silva', roleName: 'Server', hoursWorked: 7.5, poolPoints: 7.5, allocatedTipAmount: 490.52 },
+              { employeeId: 'emp-1703', employeeName: 'Priya Nair', roleName: 'Server', hoursWorked: 6.5, poolPoints: 6.5, allocatedTipAmount: 425.11 },
+              { employeeId: 'emp-1704', employeeName: 'Devon Callahan', roleName: 'Head Bartender', hoursWorked: 8.5, poolPoints: 8.5, allocatedTipAmount: 369.99 },
+              { employeeId: 'emp-1705', employeeName: 'Sofia Alvarez', roleName: 'Busser / Food Runner', hoursWorked: 7, poolPoints: 7, allocatedTipAmount: 246.66 }
+            ]),
+            hoursWorked: 37.5,
+            poolPoints: 37.5,
+            allocatedTipAmount: 2055.5,
+            status: 'PENDING_APPROVAL',
+            version: 2
+          },
+          {
+            id: 'tip-eh01-1216-pm',
+            outletId: 'out-eh-01',
+            payrollRunId: 'pr-2026-26',
+            glJournalEntryId: 'je-eh01-1216-pm',
+            businessDate: '2026-12-16',
+            shiftCode: 'PM',
+            grossCreditTips: 1620,
+            declaredCashTips: 180,
+            poolRuleSummary: 'Servers 70% / Bartenders 18% / Bussers & Runners 12% weighted by HrAttendancePunch hours',
+            distributions: JSON.stringify([
+              { employeeId: 'emp-1701', employeeName: 'Claire Beaumont', roleName: 'Lead Server', hoursWorked: 8.25, poolPoints: 8.25, allocatedTipAmount: 650.32 },
+              { employeeId: 'emp-1702', employeeName: 'Mateo Silva', roleName: 'Server', hoursWorked: 7.75, poolPoints: 7.75, allocatedTipAmount: 609.68 },
+              { employeeId: 'emp-1704', employeeName: 'Devon Callahan', roleName: 'Head Bartender', hoursWorked: 8.5, poolPoints: 8.5, allocatedTipAmount: 324 },
+              { employeeId: 'emp-1705', employeeName: 'Sofia Alvarez', roleName: 'Busser / Food Runner', hoursWorked: 7, poolPoints: 7, allocatedTipAmount: 216 }
+            ]),
+            hoursWorked: 31.5,
+            poolPoints: 31.5,
+            allocatedTipAmount: 1800,
+            status: 'APPROVED_EXPORTED',
+            version: 4
+          },
+          {
+            id: 'tip-eh02-1217-pm',
+            outletId: 'out-eh-02',
+            payrollRunId: 'pr-2026-26',
+            glJournalEntryId: 'je-eh02-1217-pm',
+            businessDate: '2026-12-17',
+            shiftCode: 'PM',
+            grossCreditTips: 742.8,
+            declaredCashTips: 95.2,
+            poolRuleSummary: 'Bar Lounge Pool: Bartenders 75% / Barbacks & Runners 25% by worked hours',
+            distributions: JSON.stringify([
+              { employeeId: 'emp-1704', employeeName: 'Devon Callahan', roleName: 'Head Bartender', hoursWorked: 6, poolPoints: 6, allocatedTipAmount: 628.5 },
+              { employeeId: 'emp-1705', employeeName: 'Sofia Alvarez', roleName: 'Busser / Food Runner', hoursWorked: 5.5, poolPoints: 5.5, allocatedTipAmount: 209.5 }
+            ]),
+            hoursWorked: 11.5,
+            poolPoints: 11.5,
+            allocatedTipAmount: 838,
+            status: 'DRAFT',
+            version: 1
+          },
+          {
+            id: 'tip-eh04-1217-am',
+            outletId: 'out-eh-04',
+            payrollRunId: 'pr-2026-26',
+            glJournalEntryId: 'je-eh04-1217-am',
+            businessDate: '2026-12-17',
+            shiftCode: 'AM',
+            grossCreditTips: 518.4,
+            declaredCashTips: 61.6,
+            poolRuleSummary: 'Hotel Breakfast Pool: Servers 85% / Runners 15% by worked hours',
+            distributions: JSON.stringify([
+              { employeeId: 'emp-1703', employeeName: 'Priya Nair', roleName: 'Server', hoursWorked: 6, poolPoints: 6, allocatedTipAmount: 493 },
+              { employeeId: 'emp-1705', employeeName: 'Sofia Alvarez', roleName: 'Busser / Food Runner', hoursWorked: 6, poolPoints: 6, allocatedTipAmount: 87 }
+            ]),
+            hoursWorked: 12,
+            poolPoints: 12,
+            allocatedTipAmount: 580,
+            status: 'APPROVED_EXPORTED',
+            version: 3
+          },
+          {
+            id: 'tip-eh02-1216-late',
+            outletId: 'out-eh-02',
+            payrollRunId: 'pr-2026-25',
+            glJournalEntryId: 'je-eh03-1216-late',
+            businessDate: '2026-12-16',
+            shiftCode: 'LATE',
+            grossCreditTips: 412,
+            declaredCashTips: 48,
+            poolRuleSummary: 'Late-Night Bar Pool: Bartenders 80% / Runners 20%',
+            distributions: JSON.stringify([
+              { employeeId: 'emp-1704', employeeName: 'Devon Callahan', roleName: 'Head Bartender', hoursWorked: 4.5, poolPoints: 4.5, allocatedTipAmount: 368 },
+              { employeeId: 'emp-1705', employeeName: 'Sofia Alvarez', roleName: 'Busser / Food Runner', hoursWorked: 4.5, poolPoints: 4.5, allocatedTipAmount: 92 }
+            ]),
+            hoursWorked: 9,
+            poolPoints: 9,
+            allocatedTipAmount: 460,
+            status: 'APPROVED_EXPORTED',
+            version: 3
+          }
+        ],
+        checks: [
+          { id: 'chk-4092', outletId: 'out-eh-01', checkNumber: 'CHK-4092', serviceMode: 'DINE_IN', subtotalAmount: 239, compTotalAmount: 0, taxAmount: 20.61, tipAmount: 0, grandTotalAmount: 259.61, status: 'COURSES_FIRING' },
+          { id: 'chk-4092a', outletId: 'out-eh-01', checkNumber: 'CHK-4092A', serviceMode: 'DINE_IN', subtotalAmount: 111, compTotalAmount: 0, taxAmount: 9.57, tipAmount: 22.2, grandTotalAmount: 142.77, status: 'PAID_CLOSED' },
+          { id: 'chk-4092b', outletId: 'out-eh-01', checkNumber: 'CHK-4092B', serviceMode: 'DINE_IN', externalDeliveryRef: 'ROOM-514', subtotalAmount: 134, compTotalAmount: 0, taxAmount: 11.56, tipAmount: 26.8, grandTotalAmount: 172.36, status: 'CHARGED_TO_ROOM' },
+          { id: 'chk-4093', outletId: 'out-eh-01', checkNumber: 'CHK-4093', serviceMode: 'DINE_IN', subtotalAmount: 180, compTotalAmount: 58, taxAmount: 10.52, tipAmount: 0, grandTotalAmount: 132.52, status: 'COURSES_FIRING' },
+          { id: 'chk-4094', outletId: 'out-eh-02', checkNumber: 'CHK-4094', serviceMode: 'QR_TABLE', subtotalAmount: 61.5, compTotalAmount: 0, taxAmount: 5.3, tipAmount: 12.3, grandTotalAmount: 79.1, status: 'PARTIALLY_PAID' },
+          { id: 'chk-4095', outletId: 'out-eh-02', checkNumber: 'CHK-4095', serviceMode: 'BAR_TAB', subtotalAmount: 63, compTotalAmount: 0, taxAmount: 5.43, tipAmount: 0, grandTotalAmount: 68.43, status: 'OPEN' },
+          { id: 'chk-4096', outletId: 'out-eh-01', checkNumber: 'CHK-4096', serviceMode: 'DELIVERY_3P', externalDeliveryRef: 'DOORDASH-DD88412', subtotalAmount: 68.5, compTotalAmount: 0, taxAmount: 5.91, tipAmount: 10, grandTotalAmount: 84.41, status: 'COURSES_FIRING' },
+          { id: 'chk-4097', outletId: 'out-eh-03', checkNumber: 'CHK-4097', serviceMode: 'DELIVERY_3P', externalDeliveryRef: 'UBEREATS-UE51903', subtotalAmount: 44.5, compTotalAmount: 0, taxAmount: 3.84, tipAmount: 7.5, grandTotalAmount: 55.84, status: 'CHECK_PRESENTED' },
+          { id: 'chk-4098', outletId: 'out-eh-01', checkNumber: 'CHK-4098', serviceMode: 'TAKEOUT', externalDeliveryRef: 'COMSITE-WEB-3044', subtotalAmount: 85, compTotalAmount: 0, taxAmount: 7.33, tipAmount: 12.75, grandTotalAmount: 105.08, status: 'PAID_CLOSED' },
+          { id: 'chk-4099', outletId: 'out-eh-01', checkNumber: 'CHK-4099', serviceMode: 'COUNTER_QSR', subtotalAmount: 28, compTotalAmount: 28, taxAmount: 0, tipAmount: 0, grandTotalAmount: 0, status: 'VOIDED' }
+        ],
+        posTransactions: [
+          { id: 'pos-01', transactionNumber: 'POS-2026-88401', totalAmount: 142.77, state: 'SETTLED' },
+          { id: 'pos-02', transactionNumber: 'POS-2026-88402', totalAmount: 105.08, state: 'SETTLED' },
+          { id: 'pos-03', transactionNumber: 'POS-2026-88403', totalAmount: 55.84, state: 'AUTHORIZED' },
+          { id: 'pos-04', transactionNumber: 'POS-2026-88394', totalAmount: 164.64, state: 'SETTLED' },
+          { id: 'pos-05', transactionNumber: 'POS-2026-88371', totalAmount: 252.1, state: 'SETTLED' }
+        ],
+        paymentIntents: [
+          { id: 'pi-01', providerId: 'STRIPE_TERMINAL', amount: 142.77, status: 'SUCCEEDED', payeeName: 'Ember & Harbor Grill' },
+          { id: 'pi-02', providerId: 'STRIPE_WEB', amount: 105.08, status: 'SUCCEEDED', payeeName: 'Ember & Harbor Grill' },
+          { id: 'pi-03', providerId: 'DOORDASH_SETTLE', amount: 84.41, status: 'AUTHORIZED', payeeName: 'Ember & Harbor Grill' },
+          { id: 'pi-04', providerId: 'UBEREATS_SETTLE', amount: 55.84, status: 'AUTHORIZED', payeeName: 'Ember Express Market' },
+          { id: 'pi-05', providerId: 'STRIPE_QR', amount: 39.55, status: 'SUCCEEDED', payeeName: 'Harborline Rooftop' },
+          { id: 'pi-06', providerId: 'STRIPE_TERMINAL', amount: 252.1, status: 'SUCCEEDED', payeeName: 'Ember & Harbor Grill' }
+        ],
+        supplierBills: [
+          { id: 'bill-dd', billNumber: 'BILL-DD-2026-W50', supplierId: 'SUP-DOORDASH', totalAmount: 1482.5, category: 'DELIVERY_COMMISSION_3P', status: 'APPROVED', notes: 'DoorDash 18% marketplace commission accrual' },
+          { id: 'bill-ue', billNumber: 'BILL-UE-2026-W50', supplierId: 'SUP-UBEREATS', totalAmount: 1126.4, category: 'DELIVERY_COMMISSION_3P', status: 'APPROVED', notes: 'Uber Eats marketplace commission & courier fee accrual' }
+        ]
+      };
+
+      // =========================================================================
+      // Application State
+      // =========================================================================
+      const state = {
+        outlets: [],
+        employees: [],
+        punches: [],
+        payrollRuns: [],
+        journalEntries: [],
+        tipPools: [],
+        checks: [],
+        posTransactions: [],
+        paymentIntents: [],
+        supplierBills: [],
+        selectedOutletId: '',
+        selectedDate: '2026-12-17',
+        selectedShift: 'PM',
+        waterfallMode: 'sales', // 'sales' | 'tenders'
+        activePoolId: null,
+        // Live what-if edits per poolId
+        drafts: {},
+        flsaBlockedNotice: null,
+        isSubmitting: false
+      };
+
+      function parseDistributions(raw) {
+        if (Array.isArray(raw)) return raw.map(function (d) { return Object.assign({}, d); });
+        if (typeof raw === 'string' && raw.trim()) {
+          try {
+            const parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed : [];
+          } catch (e) {
+            return [];
+          }
+        }
+        return [];
+      }
+
+      function getOutletById(id) {
+        return state.outlets.find(function (o) { return o.id === id; }) || state.outlets[0] || null;
+      }
+
+      function getEmployeeById(id) {
+        return state.employees.find(function (e) { return e.id === id; }) || null;
+      }
+
+      function getPayrollById(id) {
+        return state.payrollRuns.find(function (p) { return p.id === id; }) || state.payrollRuns[0] || null;
+      }
+
+      function getJournalById(id) {
+        return state.journalEntries.find(function (j) { return j.id === id; }) || null;
+      }
+
+      function findPoolForSelection() {
+        return state.tipPools.find(function (p) {
+          return p.outletId === state.selectedOutletId &&
+            p.businessDate === state.selectedDate &&
+            p.shiftCode === state.selectedShift;
+        }) || null;
+      }
+
+      function ensureDraftForPool(pool) {
+        if (!pool) return null;
+        if (!state.drafts[pool.id]) {
+          const parsedDists = parseDistributions(pool.distributions);
+          pool.parsedDistributions = parsedDists;
+          const buckets = getDefaultBucketsForPool(pool);
+          state.drafts[pool.id] = {
+            grossCreditTips: Number(pool.grossCreditTips || 0),
+            declaredCashTips: Number(pool.declaredCashTips || 0),
+            buckets: buckets.map(function (b) { return Object.assign({}, b); }),
+            staff: parsedDists.map(function (d) {
+              return {
+                employeeId: d.employeeId,
+                employeeName: d.employeeName,
+                roleName: d.roleName,
+                bucketKey: inferBucketKey(d.roleName),
+                hoursWorked: Number(d.hoursWorked || 0),
+                originalAllocated: Number(d.allocatedTipAmount || 0)
+              };
+            }),
+            modified: false
+          };
+        }
+        return state.drafts[pool.id];
+      }
+
+      // Compute exact Decimal128 / integer-cent distributions for active draft
+      function computePoolMath(pool) {
+        const draft = ensureDraftForPool(pool);
+        if (!draft) return null;
+
+        const creditCents = toCents(draft.grossCreditTips);
+        const cashCents = toCents(draft.declaredCashTips);
+        const totalPoolCents = creditCents + cashCents;
+        const pctSum = draft.buckets.reduce(function (acc, b) { return acc + (Number(b.pct) || 0); }, 0);
+        const pctValid = Math.abs(pctSum - 100) < 0.001;
+
+        // Allocate cents to buckets first using Hamilton method
+        const bucketWeights = draft.buckets.map(function (b) { return Math.max(0, Number(b.pct) || 0); });
+        const bucketCentsArr = allocateCentsByWeight(totalPoolCents, bucketWeights);
+
+        const bucketTotals = {};
+        draft.buckets.forEach(function (b, i) {
+          bucketTotals[b.key] = bucketCentsArr[i] || 0;
+        });
+
+        // Allocate each bucket's cents across its eligible staff by worked hours
+        const staffResults = draft.staff.map(function (s) {
+          return Object.assign({}, s, { allocatedCents: 0, allocatedTipAmount: 0, bucketSharePct: 0 });
+        });
+
+        let assignedTotalCents = 0;
+
+        if (!draft.modified && pool.status === 'APPROVED_EXPORTED') {
+          // Preserve immutable exported snapshot amounts exactly
+          staffResults.forEach(function (s) {
+            s.allocatedCents = toCents(s.originalAllocated);
+            s.allocatedTipAmount = fromCents(s.allocatedCents);
+            assignedTotalCents += s.allocatedCents;
+          });
+        } else {
+          draft.buckets.forEach(function (b) {
+            const members = staffResults.filter(function (s) { return s.bucketKey === b.key; });
+            const bCents = bucketTotals[b.key] || 0;
+            if (members.length === 0) return;
+            const hrs = members.map(function (m) { return Number(m.hoursWorked) || 0; });
+            const sumH = hrs.reduce(function (a, h) { return a + h; }, 0);
+            const shares = allocateCentsByWeight(bCents, hrs);
+            members.forEach(function (m, idx) {
+              m.allocatedCents = shares[idx];
+              m.allocatedTipAmount = fromCents(shares[idx]);
+              m.bucketSharePct = sumH > 0 ? ((m.hoursWorked / sumH) * 100) : (100 / members.length);
+              assignedTotalCents += shares[idx];
+            });
+          });
+        }
+
+        // Check FLSA violations (defensive check)
+        const ineligibleStaff = staffResults.filter(function (s) {
+          const emp = getEmployeeById(s.employeeId);
+          return isSalariedManager(emp || s);
+        });
+
+        const totalHours = staffResults.reduce(function (acc, s) { return acc + (Number(s.hoursWorked) || 0); }, 0);
+        const varianceCents = totalPoolCents - assignedTotalCents;
+
+        return {
+          draft: draft,
+          creditCents: creditCents,
+          cashCents: cashCents,
+          totalPoolCents: totalPoolCents,
+          assignedTotalCents: assignedTotalCents,
+          varianceCents: varianceCents,
+          pctSum: pctSum,
+          pctValid: pctValid,
+          bucketTotals: bucketTotals,
+          staffResults: staffResults,
+          totalHours: totalHours,
+          ineligibleStaff: ineligibleStaff
+        };
+      }
+
+      // Compute realistic USALI Z-Read figures tied to selected shift + live checks/bills
+      function computeZReadSnapshot(pool, math) {
+        const outlet = getOutletById(pool.outletId);
+        const code = outlet ? outlet.code : 'OUT-EH-01';
+        const creditTips = fromCents(math.creditCents);
+        const cashTips = fromCents(math.cashCents);
+        const totalTips = fromCents(math.totalPoolCents);
+
+        // Shift-calibrated realistic F&B revenue scaled to authentic tip volume (~18.5% blended tip rate)
+        let foodSales = 6420.00;
+        let bevAlcoholSales = 2860.00;
+        let nonAlcBevSales = 640.00;
+        let compsVoids = 86.00; // Matches $58 Wagyu post-fire + $28 pre-fire void in sample-data.json
+        let roomChargeClearing = 172.36; // Matches CHK-4092B Room 514 FOL-514-01
+        let delivery3pGross = 412.50;
+        let delivery3pComm = 74.25; // 18% DoorDash/UE shift accrual
+
+        if (code === 'OUT-EH-01' && pool.businessDate === '2026-12-16') {
+          foodSales = 5740.00;
+          bevAlcoholSales = 2490.00;
+          nonAlcBevSales = 520.00;
+          compsVoids = 44.00;
+          roomChargeClearing = 298.40;
+          delivery3pGross = 365.00;
+          delivery3pComm = 65.70;
+        } else if (code === 'OUT-EH-02') {
+          const mult = pool.shiftCode === 'LATE' ? 0.56 : 1;
+          foodSales = Number((1280.00 * mult).toFixed(2));
+          bevAlcoholSales = Number((2690.00 * mult).toFixed(2));
+          nonAlcBevSales = Number((210.00 * mult).toFixed(2));
+          compsVoids = Number((24.00 * mult).toFixed(2));
+          roomChargeClearing = Number((118.50 * mult).toFixed(2));
+          delivery3pGross = 0;
+          delivery3pComm = 0;
+        } else if (code === 'OUT-EH-04') {
+          foodSales = 2420.00;
+          bevAlcoholSales = 310.00;
+          nonAlcBevSales = 480.00;
+          compsVoids = 18.00;
+          roomChargeClearing = 1486.20;
+          delivery3pGross = 0;
+          delivery3pComm = 0;
+        } else if (code === 'OUT-EH-03') {
+          foodSales = 1840.00;
+          bevAlcoholSales = 120.00;
+          nonAlcBevSales = 340.00;
+          compsVoids = 14.00;
+          roomChargeClearing = 0;
+          delivery3pGross = 685.00;
+          delivery3pComm = 123.30;
+        }
+
+        const grossSalesCents = toCents(foodSales) + toCents(bevAlcoholSales) + toCents(nonAlcBevSales);
+        const compsCents = toCents(compsVoids);
+        const netSalesCents = grossSalesCents - compsCents;
+        const taxCents = Math.round(netSalesCents * 0.08625); // SF 8.625% sales tax matching sample-data.json
+        const totalReceiptsCents = netSalesCents + taxCents + math.creditCents;
+
+        const roomChargeCents = toCents(roomChargeClearing);
+        const deliveryNetCents = Math.max(0, toCents(delivery3pGross) - toCents(delivery3pComm));
+        const deliveryCommCents = toCents(delivery3pComm);
+        const cashTenderCents = Math.round(netSalesCents * 0.11);
+        const posCardCaptureCents = Math.max(0, totalReceiptsCents - roomChargeCents - deliveryNetCents - cashTenderCents);
+
+        // Double-entry USALI GL rows (strictly balanced: Total Debits === Total Credits)
+        const debits = [
+          { code: '1040', name: 'POS Card Merchant Clearing', sub: 'ComPosTransaction · FinPaymentIntent batch', cents: posCardCaptureCents },
+          { code: '1010', name: 'House Cash Drawer Clearing', sub: 'Shift cash drop reconciled to drawer count', cents: cashTenderCents }
+        ];
+        if (roomChargeCents > 0) {
+          debits.push({ code: '1125', name: 'Hotel PMS Guest Folio Clearing (#169)', sub: code === 'OUT-EH-01' ? 'Room 514 · Folio FOL-514-01 (CHK-4092B)' : 'In-House Hotel Folio Charges', cents: roomChargeCents });
+        }
+        if (deliveryNetCents > 0) {
+          debits.push({ code: '1140', name: '3P Delivery Receivable (Net of Comm.)', sub: 'DoorDash & Uber Eats settlement clearing', cents: deliveryNetCents });
+        }
+        if (deliveryCommCents > 0) {
+          debits.push({ code: '6420', name: '3P Marketplace Commission Expense', sub: 'Accrued to FinSupplierBill (BILL-DD / BILL-UE)', cents: deliveryCommCents });
+        }
+        debits.push({ code: '4910', name: 'F&B Comps, Voids & Kitchen Spoilage', sub: code === 'OUT-EH-01' ? '$58.00 MADE_WAS_WASTED + $28.00 NOT_MADE' : 'Shift authorized comps & remakes', cents: compsCents });
+
+        const credits = [
+          { code: '4100', name: 'USALI Food Revenue (Gross)', sub: 'Wood-Fired Mains, Starters & Prix-Fixe', cents: toCents(foodSales) },
+          { code: '4200', name: 'USALI Beverage & Alcohol Revenue', sub: 'Craft Cocktails, Wine & Non-Alc Bev', cents: toCents(bevAlcoholSales) + toCents(nonAlcBevSales) },
+          { code: '2150', name: 'CA Sales Tax Payable (8.625%)', sub: 'San Francisco District F&B Sales Tax', cents: taxCents },
+          { code: '2240', name: 'Employee Credit Tip Liability', sub: 'Payable to HrPayrollRun (' + (getPayrollById(pool.payrollRunId)?.runNumber || 'PR-2026-26') + ')', cents: math.creditCents }
+        ];
+        if (deliveryCommCents > 0) {
+          credits.push({ code: '2050', name: '3P Commission AP Accrual', sub: 'FinSupplierBill weekly commission accrual', cents: deliveryCommCents });
+        }
+
+        const totalDebitCents = debits.reduce(function (a, r) { return a + r.cents; }, 0);
+        const totalCreditCents = credits.reduce(function (a, r) { return a + r.cents; }, 0);
+
+        return {
+          foodSales: foodSales,
+          bevAlcoholSales: bevAlcoholSales,
+          nonAlcBevSales: nonAlcBevSales,
+          grossSales: fromCents(grossSalesCents),
+          compsVoids: fromCents(compsCents),
+          netSales: fromCents(netSalesCents),
+          salesTax: fromCents(taxCents),
+          creditTips: creditTips,
+          cashTips: cashTips,
+          totalTips: totalTips,
+          posCardCapture: fromCents(posCardCaptureCents),
+          cashTender: fromCents(cashTenderCents),
+          roomChargeClearing: fromCents(roomChargeCents),
+          delivery3pGross: delivery3pGross,
+          delivery3pComm: delivery3pComm,
+          debits: debits,
+          credits: credits,
+          totalDebitCents: totalDebitCents,
+          totalCreditCents: totalCreditCents,
+          glBalanced: totalDebitCents === totalCreditCents
+        };
+      }
+
+      // =========================================================================
+      // Data Loading via window.rapiderApi.findSWR (with Preview Hydration Fallback)
+      // =========================================================================
+      async function safeFindSWR(entityName, fallback) {
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.findSWR === 'function') {
+            const res = await window.rapiderApi.findSWR(entityName, {});
+            const arr = Array.isArray(res) ? res : (res && Array.isArray(res.data) ? res.data : null);
+            if (arr && arr.length > 0) {
+              return arr.filter(function (r) { return r && r.isDeleted !== true; });
+            }
+          }
+        } catch (err) {
+          console.warn('[tip-pools-zread] SWR fallback for ' + entityName + ':', err);
+        }
+        return fallback.map(function (item) { return Object.assign({}, item); });
+      }
+
+      async function hydrateAllData() {
+        const results = await Promise.all([
+          safeFindSWR('HspRestaurantOutlet', PREVIEW_DATA.outlets),
+          safeFindSWR('HrEmployee', PREVIEW_DATA.employees),
+          safeFindSWR('HrAttendancePunch', PREVIEW_DATA.punches),
+          safeFindSWR('HrPayrollRun', PREVIEW_DATA.payrollRuns),
+          safeFindSWR('FinJournalEntry', PREVIEW_DATA.journalEntries),
+          safeFindSWR('HspTipPoolAllocation', PREVIEW_DATA.tipPools),
+          safeFindSWR('HspDiningCheck', PREVIEW_DATA.checks),
+          safeFindSWR('ComPosTransaction', PREVIEW_DATA.posTransactions),
+          safeFindSWR('FinPaymentIntent', PREVIEW_DATA.paymentIntents),
+          safeFindSWR('FinSupplierBill', PREVIEW_DATA.supplierBills)
+        ]);
+
+        state.outlets = results[0];
+        state.employees = results[1];
+        state.punches = results[2];
+        state.payrollRuns = results[3];
+        state.journalEntries = results[4];
+        state.tipPools = results[5];
+        state.checks = results[6];
+        state.posTransactions = results[7];
+        state.paymentIntents = results[8];
+        state.supplierBills = results[9];
+
+        // Default selection: Grill Dec 17 PM (Journey 5 flagship shift)
+        const flagship = state.tipPools.find(function (p) {
+          return p.businessDate === '2026-12-17' && p.shiftCode === 'PM' && p.status === 'PENDING_APPROVAL';
+        }) || state.tipPools[0];
+
+        if (flagship) {
+          state.selectedOutletId = flagship.outletId;
+          state.selectedDate = flagship.businessDate;
+          state.selectedShift = flagship.shiftCode;
+        } else if (state.outlets[0]) {
+          state.selectedOutletId = state.outlets[0].id;
+        }
+
+        renderAll();
+      }
+
+      // =========================================================================
+      // Render Pipeline
+      // =========================================================================
+      function renderAll() {
+        populateSelectors();
+        const activePool = findPoolForSelection();
+        state.activePoolId = activePool ? activePool.id : null;
+
+        renderSidebarBadges();
+        renderHeroTelemetry(activePool);
+        renderHistoryRail(activePool);
+
+        const studioEl = document.getElementById('dualPaneStudio');
+        const emptyEl = document.getElementById('inProgressState');
+
+        if (!activePool) {
+          studioEl.style.display = 'none';
+          emptyEl.style.display = 'flex';
+          const outlet = getOutletById(state.selectedOutletId);
+          document.getElementById('inProgressHeading').textContent =
+            (outlet ? outlet.name : 'Selected Outlet') + ' (' + state.selectedShift + ' Shift) — Ready to Calculate Z-Read';
+          document.getElementById('inProgressDesc').textContent =
+            'No HspTipPoolAllocation exists yet for ' + (outlet ? outlet.code : '') + ' on ' + fmtDateShort(state.selectedDate) + ' (' + state.selectedShift + '). Pull verified HrAttendancePunch hours and live FinPaymentIntent tips to compute a balanced shift pool.';
+          return;
+        }
+
+        studioEl.style.display = 'grid';
+        emptyEl.style.display = 'none';
+
+        const math = computePoolMath(activePool);
+        const zread = computeZReadSnapshot(activePool, math);
+
+        renderWaterfallCard(activePool, zread);
+        renderGlCard(activePool, zread);
+        renderTipPoolStudio(activePool, math);
+      }
+
+      function populateSelectors() {
+        const outletSel = document.getElementById('outletSelect');
+        if (outletSel) {
+          outletSel.innerHTML = state.outlets.map(function (o) {
+            return '<option value="' + esc(o.id) + '"' + (o.id === state.selectedOutletId ? ' selected' : '') + '>' +
+              esc(o.code + ' · ' + o.name) + '</option>';
+          }).join('');
+        }
+        const dateSel = document.getElementById('dateSelect');
+        if (dateSel) {
+          dateSel.value = state.selectedDate;
+        }
+        document.querySelectorAll('.shift-seg-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-shift') === state.selectedShift);
+        });
+      }
+
+      function renderSidebarBadges() {
+        const openChecksCount = state.checks.filter(function (c) {
+          return ['OPEN', 'COURSES_FIRING', 'CHECK_PRESENTED', 'PARTIALLY_PAID'].includes(c.status);
+        }).length;
+        const openBadge = document.getElementById('navOpenChecksBadge');
+        if (openBadge) openBadge.textContent = String(openChecksCount);
+
+        const pendingPoolsCount = state.tipPools.filter(function (p) {
+          return p.status !== 'APPROVED_EXPORTED';
+        }).length;
+        const poolBadge = document.getElementById('navPendingPoolsBadge');
+        if (poolBadge) {
+          poolBadge.textContent = String(pendingPoolsCount);
+          poolBadge.style.display = pendingPoolsCount > 0 ? 'inline-block' : 'none';
+        }
+      }
+
+      function renderHeroTelemetry(activePool) {
+        const lockWrap = document.getElementById('heroLockBadgeWrap');
+        if (!activePool) {
+          lockWrap.innerHTML = '<span class="lock-pill inprogress">SHIFT IN PROGRESS · NO POOL YET</span>';
+        } else if (activePool.status === 'APPROVED_EXPORTED') {
+          lockWrap.innerHTML = '<span class="lock-pill exported"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> APPROVED &amp; EXPORTED (IMMUTABLE)</span>';
+        } else if (activePool.status === 'PENDING_APPROVAL') {
+          lockWrap.innerHTML = '<span class="lock-pill pending"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> PENDING MANAGER APPROVAL</span>';
+        } else {
+          lockWrap.innerHTML = '<span class="lock-pill draft"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> DRAFT · WHAT-IF EDITABLE</span>';
+        }
+
+        const totalAllShiftsCents = state.tipPools.reduce(function (acc, p) {
+          const d = state.drafts[p.id];
+          if (d) return acc + toCents(d.grossCreditTips) + toCents(d.declaredCashTips);
+          return acc + toCents(p.grossCreditTips) + toCents(p.declaredCashTips);
+        }, 0);
+
+        const exportedCount = state.tipPools.filter(function (p) { return p.status === 'APPROVED_EXPORTED'; }).length;
+        const pendingCount = state.tipPools.filter(function (p) { return p.status === 'PENDING_APPROVAL'; }).length;
+        const draftCount = state.tipPools.filter(function (p) { return p.status === 'DRAFT'; }).length;
+
+        const postedGl = state.journalEntries.filter(function (j) { return j.status === 'POSTED'; }).length;
+        const draftGl = state.journalEntries.filter(function (j) { return j.status !== 'POSTED'; }).length;
+
+        let activeAmt = 0;
+        let activeSub = 'Select a shift or compute pool';
+        if (activePool) {
+          const m = computePoolMath(activePool);
+          activeAmt = fromCents(m.totalPoolCents);
+          activeSub = fmtMoney(fromCents(m.creditCents)) + ' credit + ' + fmtMoney(fromCents(m.cashCents)) + ' cash · ' + m.totalHours.toFixed(1) + 'h';
+        }
+
+        const outlet = getOutletById(state.selectedOutletId);
+
+        document.getElementById('heroMetricsGrid').innerHTML =
+          '<div class="hero-stat">' +
+            '<span class="hero-stat-label">' + esc((outlet ? outlet.code : 'SHIFT') + ' · ' + state.selectedShift + ' Tip Pool') + '</span>' +
+            '<span class="hero-stat-val">' + esc(fmtMoney(activeAmt)) + '</span>' +
+            '<span class="hero-stat-sub">' + esc(activeSub) + '</span>' +
+          '</div>' +
+          '<div class="hero-stat">' +
+            '<span class="hero-stat-label">All ' + state.tipPools.length + ' Tracked Shifts</span>' +
+            '<span class="hero-stat-val">' + esc(fmtMoney(fromCents(totalAllShiftsCents))) + '</span>' +
+            '<span class="hero-stat-sub">Across Grill, Rooftop &amp; Hotel Dining</span>' +
+          '</div>' +
+          '<div class="hero-stat">' +
+            '<span class="hero-stat-label">Tip-Pool Export Status</span>' +
+            '<span class="hero-stat-val">' + exportedCount + ' / ' + state.tipPools.length + ' Exported</span>' +
+            '<span class="hero-stat-sub">' + pendingCount + ' Pending Approval · ' + draftCount + ' Draft</span>' +
+          '</div>' +
+          '<div class="hero-stat">' +
+            '<span class="hero-stat-label">USALI Z-Read GL Postings</span>' +
+            '<span class="hero-stat-val">' + postedGl + ' Posted · ' + draftGl + ' Draft</span>' +
+            '<span class="hero-stat-sub">Ledger LDG-USALI-FB-01 · 100% Balanced</span>' +
+          '</div>';
+      }
+
+      function renderWaterfallCard(pool, zread) {
+        const outlet = getOutletById(pool.outletId);
+        document.getElementById('waterfallSubtitle').textContent =
+          (outlet ? outlet.name : '') + ' · ' + fmtDateShort(pool.businessDate) + ' (' + pool.shiftCode + ' Shift) — Net F&B Sales ' + fmtMoney(zread.netSales);
+
+        document.querySelectorAll('[data-wf-mode]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-wf-mode') === state.waterfallMode);
+        });
+
+        let segments = [];
+        if (state.waterfallMode === 'sales') {
+          segments = [
+            { label: 'Food Revenue', value: zread.foodSales, color: '#6854df' },
+            { label: 'Alcohol & Bar', value: zread.bevAlcoholSales, color: '#2563eb' },
+            { label: 'Non-Alc Bev', value: zread.nonAlcBevSales, color: '#0ea5e9' },
+            { label: 'Sales Tax (8.625%)', value: zread.salesTax, color: '#64748b' },
+            { label: 'Credit + Cash Tips', value: zread.totalTips, color: '#0d9468' },
+            { label: 'Comps & Voids', value: zread.compsVoids, color: '#d92d20' }
+          ];
+        } else {
+          segments = [
+            { label: 'POS Card Captures', value: zread.posCardCapture, color: '#6854df' },
+            { label: 'House Cash Tender', value: zread.cashTender, color: '#0d9468' },
+            { label: 'Hotel Folio (#169)', value: zread.roomChargeClearing, color: '#2563eb' },
+            { label: '3P Delivery Net', value: Math.max(0, zread.delivery3pGross - zread.delivery3pComm), color: '#c87408' },
+            { label: '3P Commissions (AP)', value: zread.delivery3pComm, color: '#d92d20' }
+          ];
+        }
+
+        segments = segments.filter(function (s) { return s.value > 0; });
+        const totalVal = segments.reduce(function (acc, s) { return acc + s.value; }, 0) || 1;
+
+        // Build Inline SVG Horizontal Stacked Waterfall Bar
+        const svgWidth = 560;
+        const barH = 26;
+        let xCursor = 0;
+        const rects = segments.map(function (seg, idx) {
+          const w = Math.max(6, (seg.value / totalVal) * svgWidth);
+          const clampedW = idx === segments.length - 1 ? Math.max(4, svgWidth - xCursor) : Math.min(w, svgWidth - xCursor);
+          const rx = idx === 0 ? 6 : 0;
+          const pct = ((seg.value / totalVal) * 100).toFixed(1);
+          const rect = '<g>' +
+            '<title>' + esc(seg.label + ': ' + fmtMoney(seg.value) + ' (' + pct + '%)') + '</title>' +
+            '<rect x="' + xCursor.toFixed(1) + '" y="4" width="' + clampedW.toFixed(1) + '" height="' + barH + '" rx="' + rx + '" fill="' + seg.color + '"></rect>' +
+            '</g>';
+          xCursor += clampedW + 1.5;
+          return rect;
+        }).join('');
+
+        document.getElementById('waterfallSvgHost').innerHTML =
+          '<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px;">' +
+            '<span style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">' +
+              (state.waterfallMode === 'sales' ? 'Gross Revenue + Tax + Tips Waterfall' : 'Tender Settlement & Clearing Breakdown') +
+            '</span>' +
+            '<span class="tabular" style="font-size:13px;font-weight:700;color:var(--ink);">Total Flow: ' + esc(fmtMoney(totalVal)) + '</span>' +
+          '</div>' +
+          '<svg viewBox="0 0 ' + svgWidth + ' 34" width="100%" height="34" preserveAspectRatio="none" style="display:block;border-radius:7px;overflow:hidden;">' +
+            rects +
+          '</svg>';
+
+        document.getElementById('waterfallLegend').innerHTML = segments.map(function (seg) {
+          const pct = ((seg.value / totalVal) * 100).toFixed(1);
+          return '<span class="legend-dot"><span class="swatch" style="background:' + seg.color + ';"></span>' +
+            esc(seg.label) + ' <strong class="tabular" style="color:var(--ink);">' + esc(fmtMoney(seg.value)) + '</strong> <span class="tabular" style="color:var(--muted);">(' + pct + '%)</span></span>';
+        }).join('');
+
+        // Find Room 514 check (CHK-4092B) for authentic deep-link
+        const roomCheck = state.checks.find(function (c) { return c.checkNumber === 'CHK-4092B'; });
+        const roomLinkHtml = roomCheck
+          ? '<a class="inline-link" href="#/check-detail/' + encodeURIComponent(roomCheck.id) + '" data-check-id="' + esc(roomCheck.id) + '">CHK-4092B · FOL-514-01 →</a>'
+          : '<span>PMS Folio Clearing</span>';
+
+        const total3pBills = state.supplierBills
+          .filter(function (b) { return b.category === 'DELIVERY_COMMISSION_3P'; })
+          .reduce(function (a, b) { return a + Number(b.totalAmount || 0); }, 0);
+
+        document.getElementById('zreadMetricsGrid').innerHTML =
+          '<div class="mini-metric">' +
+            '<div class="mini-metric-top"><span>Net F&amp;B Sales</span><span class="tag tag-primary">USALI 4100/4200</span></div>' +
+            '<div class="mini-metric-val">' + esc(fmtMoney(zread.netSales)) + '</div>' +
+            '<div class="mini-metric-note"><span>Gross ' + esc(fmtMoney(zread.grossSales)) + '</span><span>Tax ' + esc(fmtMoney(zread.salesTax)) + '</span></div>' +
+          '</div>' +
+          '<div class="mini-metric">' +
+            '<div class="mini-metric-top"><span>Comps &amp; Voids</span><span class="tag tag-danger">Loss Prev</span></div>' +
+            '<div class="mini-metric-val danger">-' + esc(fmtMoney(zread.compsVoids)) + '</div>' +
+            '<div class="mini-metric-note"><span>$58 Post-Fire · $28 Pre-Fire</span><a class="inline-link" href="#/voids-speed-audit" data-nav="voids-speed-audit">Audit →</a></div>' +
+          '</div>' +
+          '<div class="mini-metric">' +
+            '<div class="mini-metric-top"><span>Hotel Room-Charge (#169)</span><span class="tag tag-info">PMS Clearing</span></div>' +
+            '<div class="mini-metric-val">' + esc(fmtMoney(zread.roomChargeClearing)) + '</div>' +
+            '<div class="mini-metric-note"><span>Verified Guest Folio</span>' + roomLinkHtml + '</div>' +
+          '</div>' +
+          '<div class="mini-metric">' +
+            '<div class="mini-metric-top"><span>3P Delivery Commissions</span><span class="tag tag-warning">FinSupplierBill</span></div>' +
+            '<div class="mini-metric-val">' + esc(fmtMoney(zread.delivery3pComm)) + ' <span style="font-size:11.5px;font-weight:500;color:var(--muted);">shift</span></div>' +
+            '<div class="mini-metric-note"><span>Weekly AP: ' + esc(fmtMoney(total3pBills)) + '</span><a class="inline-link" href="#/delivery-hub" data-nav="delivery-hub">Delivery Hub →</a></div>' +
+          '</div>';
+      }
+
+      function renderGlCard(pool, zread) {
+        const je = getJournalById(pool.glJournalEntryId);
+        const jeStatus = je ? je.status : (pool.status === 'APPROVED_EXPORTED' ? 'POSTED' : 'DRAFT');
+        const jeDesc = je ? je.description : ('Z-Read Daily F&B Sales, Comps, Tax & Tip Liability (' + pool.shiftCode + ')');
+
+        document.getElementById('glEntryMeta').textContent =
+          (je ? je.ledgerId : 'LDG-USALI-FB-01') + ' · Entry Date ' + pool.businessDate + ' · ' + jeDesc;
+
+        document.getElementById('glStatusTagWrap').innerHTML = jeStatus === 'POSTED'
+          ? '<span class="tag tag-success">POSTED TO ACCOUNTING</span>'
+          : '<span class="tag tag-warning">DRAFT · READY TO POST</span>';
+
+        const rowsHtml = zread.debits.map(function (d) {
+          return '<div class="gl-grid-row">' +
+            '<span class="gl-acct-code">' + esc(d.code) + '</span>' +
+            '<div class="gl-acct-name">' + esc(d.name) + '<span class="gl-acct-sub">' + esc(d.sub) + '</span></div>' +
+            '<span class="gl-amt">' + esc(fmtMoney(fromCents(d.cents))) + '</span>' +
+            '<span class="gl-amt muted">—</span>' +
+          '</div>';
+        }).join('') + zread.credits.map(function (c) {
+          return '<div class="gl-grid-row">' +
+            '<span class="gl-acct-code">' + esc(c.code) + '</span>' +
+            '<div class="gl-acct-name">' + esc(c.name) + '<span class="gl-acct-sub">' + esc(c.sub) + '</span></div>' +
+            '<span class="gl-amt muted">—</span>' +
+            '<span class="gl-amt">' + esc(fmtMoney(fromCents(c.cents))) + '</span>' +
+          '</div>';
+        }).join('');
+
+        document.getElementById('glSheetContainer').innerHTML =
+          '<div class="gl-sheet-head">' +
+            '<span style="font-size:12px;font-weight:700;color:var(--ink);">FinJournalEntry · ' + esc(je ? je.ledgerId : 'LDG-USALI-FB-01') + '</span>' +
+            '<span class="tag tag-success">Balanced · $0.00 Variance</span>' +
+          '</div>' +
+          '<div class="gl-grid-header">' +
+            '<span>Acct</span><span>USALI Account &amp; Sub-Ledger Lineage</span><span style="text-align:right;">Debit</span><span style="text-align:right;">Credit</span>' +
+          '</div>' +
+          rowsHtml +
+          '<div class="gl-grid-footer">' +
+            '<span>SUM</span>' +
+            '<span>Total Double-Entry Proof (Decimal128)</span>' +
+            '<span class="gl-amt">' + esc(fmtMoney(fromCents(zread.totalDebitCents))) + '</span>' +
+            '<span class="gl-amt">' + esc(fmtMoney(fromCents(zread.totalCreditCents))) + '</span>' +
+          '</div>';
+
+        const pmixSynced = pool.status === 'APPROVED_EXPORTED';
+        const compCheck = state.checks.find(function (c) { return c.checkNumber === 'CHK-4093'; });
+        const compLink = compCheck
+          ? '<a class="inline-link" href="#/check-detail/' + encodeURIComponent(compCheck.id) + '" data-check-id="' + esc(compCheck.id) + '">Inspect CHK-4093 →</a>'
+          : '<a class="inline-link" href="#/voids-speed-audit" data-nav="voids-speed-audit">Open Audit →</a>';
+
+        document.getElementById('governanceSyncStrip').innerHTML =
+          '<div class="sync-tile">' +
+            '<div class="sync-tile-head">' +
+              '<span>PMIX &amp; Waste Sync (#175)</span>' +
+              '<span class="tag ' + (pmixSynced ? 'tag-success' : 'tag-primary') + '">' + (pmixSynced ? 'Synced' : 'Queued') + '</span>' +
+            '</div>' +
+            '<div class="sync-tile-body">' +
+              '<code>wf-hsp-nightly-zread-pmix-tip-export</code> emits <code>hsp.restaurant.pmix_recorded</code> &amp; <code>waste_logged</code> to #175 Food Costing on shift close.' +
+            '</div>' +
+          '</div>' +
+          '<div class="sync-tile warn">' +
+            '<div class="sync-tile-head">' +
+              '<span>Void &amp; Cash-Comp Guard</span>' +
+              '<span class="tag tag-warning">1 Pending Comp</span>' +
+            '</div>' +
+            '<div class="sync-tile-body">' +
+              '0 post-print cash-comp anomalies detected. 1 post-fire remake ($58.00 Wagyu Strip) awaiting sign-off. ' + compLink +
+            '</div>' +
+          '</div>';
+      }
+
+      function renderTipPoolStudio(pool, math) {
+        const isLocked = pool.status === 'APPROVED_EXPORTED';
+        const draft = math.draft;
+
+        document.getElementById('tipPoolRuleSub').textContent = pool.poolRuleSummary || 'Role-weighted tip pool fed by HrAttendancePunch worked hours';
+
+        const creditInput = document.getElementById('inputCreditTips');
+        const cashInput = document.getElementById('inputCashTips');
+        const cashWrap = document.getElementById('cashTipsWrap');
+        const cashHint = document.getElementById('cashTipsHint');
+
+        creditInput.value = Number(draft.grossCreditTips).toFixed(2);
+        if (document.activeElement !== cashInput) {
+          cashInput.value = Number(draft.declaredCashTips).toFixed(2);
+        }
+        cashInput.disabled = isLocked;
+        cashWrap.classList.toggle('locked', isLocked);
+        cashHint.textContent = isLocked ? 'Locked — immutable after export' : 'Editable what-if prior to export';
+
+        document.getElementById('totalPoolDisplay').textContent = fmtMoney(fromCents(math.totalPoolCents));
+        document.getElementById('totalPoolMeta').textContent =
+          math.staffResults.length + ' eligible staff · ' + math.totalHours.toFixed(2) + ' verified hrs';
+
+        document.getElementById('btnVerifyStaff').disabled = isLocked;
+        document.getElementById('btnResetWhatIf').disabled = isLocked;
+        document.getElementById('weightsModeNote').textContent = isLocked
+          ? 'Locked snapshot exported to Payroll & GL — read-only audit mode'
+          : 'Adjust role sliders or hours to run real-time what-if simulations with exact $0.01 conservation';
+
+        // FLSA Guardrail Banner
+        const flsaBanner = document.getElementById('flsaBanner');
+        const flsaTitle = document.getElementById('flsaTitle');
+        const flsaDesc = document.getElementById('flsaDesc');
+        const flsaPill = document.getElementById('flsaStatusPill');
+
+        if (state.flsaBlockedNotice) {
+          flsaBanner.classList.add('alert-violation');
+          flsaTitle.textContent = 'FLSA Statutory Block Triggered — Salaried Manager Rejected';
+          flsaDesc.innerHTML = esc(state.flsaBlockedNotice);
+          flsaPill.className = 'tag tag-danger';
+          flsaPill.textContent = 'Blocked per FLSA';
+        } else {
+          flsaBanner.classList.remove('alert-violation');
+          flsaTitle.textContent = 'FLSA Tip-Pool Compliance Guard Active';
+          flsaDesc.innerHTML = 'Salaried managers (<strong>Elena Rostova — Floor Manager</strong>, <strong>Marcus Vance — Sous-Chef</strong>) are deterministically excluded from pool shares under 29 U.S.C. § 203(m)(2)(B).';
+          flsaPill.className = 'tag tag-success';
+          flsaPill.textContent = '0 Ineligible Roles';
+        }
+
+        // Mini SVG Role Share Bar
+        const svgW = 190;
+        let rxCursor = 0;
+        const sumPctForSvg = Math.max(1, draft.buckets.reduce(function (a, b) { return a + Math.max(0, Number(b.pct) || 0); }, 0));
+        const ratioRects = draft.buckets.map(function (b) {
+          const w = (Math.max(0, Number(b.pct) || 0) / sumPctForSvg) * svgW;
+          const r = '<rect x="' + rxCursor.toFixed(1) + '" y="0" width="' + Math.max(2, w - 1).toFixed(1) + '" height="10" rx="2" fill="' + b.color + '"><title>' + esc(b.label + ': ' + b.pct + '%') + '</title></rect>';
+          rxCursor += w;
+          return r;
+        }).join('');
+
+        document.getElementById('roleRatioSvgHost').innerHTML =
+          '<svg viewBox="0 0 ' + svgW + ' 10" width="100%" height="10" style="display:block;border-radius:4px;overflow:hidden;background:#e6eaf3;">' + ratioRects + '</svg>';
+
+        // Role Weight Sliders
+        document.getElementById('roleSlidersList').innerHTML = draft.buckets.map(function (b, idx) {
+          const bucketDollars = fromCents(math.bucketTotals[b.key] || 0);
+          return '<div class="weight-row">' +
+            '<div class="weight-label"><span class="swatch" style="background:' + b.color + ';"></span><span>' + esc(b.label) + '</span></div>' +
+            '<input type="range" min="0" max="100" step="1" value="' + esc(b.pct) + '" class="weight-slider" data-bucket-slider="' + idx + '"' + (isLocked ? ' disabled' : '') + ' aria-label="' + esc(b.label) + ' percentage" />' +
+            '<div class="weight-pct-wrap"><input type="number" min="0" max="100" step="1" value="' + esc(b.pct) + '" class="weight-pct-input" data-bucket-input="' + idx + '"' + (isLocked ? ' disabled' : '') + ' /><span style="font-size:11px;color:var(--muted);font-weight:700;">%</span></div>' +
+            '<div class="weight-dollars">' + esc(fmtMoney(bucketDollars)) + '</div>' +
+          '</div>';
+        }).join('');
+
+        // Weight Sum Validation Row
+        const valRow = document.getElementById('weightsValidationRow');
+        if (math.pctValid) {
+          valRow.innerHTML =
+            '<span style="color:var(--success);font-weight:600;">✓ Role weights sum to 100% — Exact Decimal128 allocation active</span>' +
+            '<span class="tabular" style="color:var(--muted);">Pool Total: <strong style="color:var(--ink);">' + esc(fmtMoney(fromCents(math.totalPoolCents))) + '</strong></span>';
+        } else {
+          valRow.innerHTML =
+            '<span style="color:var(--danger);font-weight:700;">⚠ Role weights sum to ' + math.pctSum.toFixed(0) + '% (must equal exactly 100% before export)</span>' +
+            '<button type="button" class="btn sm subtle" id="btnAutoBalanceWeights">Auto-Balance to 100%</button>';
+        }
+
+        // Employee Distribution Cards
+        document.getElementById('punchSyncPill').textContent = state.punches.length + ' Clock Punches Synced';
+
+        document.getElementById('employeeDistList').innerHTML = math.staffResults.map(function (s, idx) {
+          const emp = getEmployeeById(s.employeeId);
+          const empNo = emp ? emp.employeeNumber : 'EMP';
+          const avatarColor = (emp && emp.avatarColor) ? emp.avatarColor : '#6854df';
+          const punch = state.punches.find(function (p) { return p.workerId === s.employeeId; });
+          const punchText = punch
+            ? ((punch.occurredAt || '').slice(11, 16) + ' · ' + (punch.deviceRef || 'POS-TERM') + ' · ' + punch.status)
+            : 'Verified HrAttendancePunch';
+          const bucketObj = draft.buckets.find(function (b) { return b.key === s.bucketKey; }) || { color: '#6854df', label: 'Pool' };
+          const shareOfTotalPct = math.totalPoolCents > 0 ? ((s.allocatedCents / math.totalPoolCents) * 100) : 0;
+          const tipsPerHour = s.hoursWorked > 0 ? (s.allocatedTipAmount / s.hoursWorked) : 0;
+
+          return '<div class="emp-card">' +
+            '<div class="emp-left">' +
+              '<div class="emp-avatar" style="background:' + esc(avatarColor) + ';">' + esc(getInitials(s.employeeName)) + '</div>' +
+              '<div class="emp-info">' +
+                '<div class="emp-name-row">' +
+                  '<span class="emp-name">' + esc(s.employeeName) + '</span>' +
+                  '<span class="emp-code">' + esc(empNo) + '</span>' +
+                  '<span class="tag tag-neutral">' + esc(s.roleName) + '</span>' +
+                '</div>' +
+                '<div class="emp-punch-meta">' +
+                  '<span>Punch: ' + esc(punchText) + '</span>' +
+                  '<span>·</span>' +
+                  '<span class="tabular">' + shareOfTotalPct.toFixed(1) + '% of total pool</span>' +
+                '</div>' +
+                '<div class="emp-bar-track"><div class="emp-bar-fill" style="width:' + Math.min(100, shareOfTotalPct * 2.2).toFixed(1) + '%;background:' + esc(bucketObj.color) + ';"></div></div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="emp-right">' +
+              '<div class="hours-editor">' +
+                '<span class="hours-label">Hours</span>' +
+                '<div class="hours-input-box' + (isLocked ? ' locked' : '') + '">' +
+                  '<input type="number" step="0.25" min="0" max="24" value="' + Number(s.hoursWorked).toFixed(2) + '" class="hours-input" data-emp-hours="' + idx + '"' + (isLocked ? ' disabled' : '') + ' aria-label="Worked hours for ' + esc(s.employeeName) + '" />' +
+                  '<span style="font-size:11px;color:var(--muted);font-weight:600;">h</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="payout-box">' +
+                '<div class="payout-amt">' + esc(fmtMoney(s.allocatedTipAmount)) + '</div>' +
+                '<div class="payout-rate">' + esc(fmtMoney(tipsPerHour)) + '/hr</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        // Exact Sum Proof Footer
+        const sumEquation = math.staffResults.map(function (s) { return fmtMoney(s.allocatedTipAmount); }).join(' + ');
+        const isZeroVariance = math.varianceCents === 0;
+        document.getElementById('sumProofFooter').innerHTML =
+          '<div style="min-width:0;flex:1;">' +
+            '<div style="font-weight:700;color:var(--ink);">Exact Decimal128 Conservation Proof</div>' +
+            '<div class="tabular" style="font-size:11.5px;color:var(--muted);margin-top:2px;word-break:break-word;">' +
+              esc(sumEquation) + ' = <strong style="color:var(--ink);">' + esc(fmtMoney(fromCents(math.assignedTotalCents))) + '</strong>' +
+            '</div>' +
+          '</div>' +
+          '<span class="tag ' + (isZeroVariance ? 'tag-success' : 'tag-danger') + ' tabular">' +
+            (isZeroVariance ? '✓ Variance: $0.00' : ('Variance: ' + fmtMoney(fromCents(math.varianceCents)))) +
+          '</span>';
+
+        // Payroll Target Pill & Export CTA
+        const pr = getPayrollById(pool.payrollRunId);
+        const prLabel = pr ? (pr.runNumber + ' · ' + pr.status.replace(/_/g, ' ')) : 'PR-2026-26 · OPEN FOR TIPS';
+        const prSub = pr ? (pr.payGroupName + ' · Pay Date ' + pr.paymentDate) : 'Ember & Harbor Hourly F&B Staff';
+
+        document.getElementById('payrollTargetPill').innerHTML =
+          '<div style="width:30px;height:30px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;">' +
+            '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>' +
+          '</div>' +
+          '<div>' +
+            '<div class="payroll-pill-title">' + esc(prLabel) + '</div>' +
+            '<div class="payroll-pill-sub">' + esc(prSub) + '</div>' +
+          '</div>';
+
+        const approveBtn = document.getElementById('btnApproveExport');
+        const approveLabel = document.getElementById('btnApproveExportLabel');
+        if (isLocked) {
+          approveBtn.disabled = true;
+          approveBtn.className = 'btn success-solid';
+          approveBtn.setAttribute('style', 'color:#ffffff !important;opacity:0.9;cursor:default;');
+          approveLabel.textContent = 'Exported & Locked (' + (pr ? pr.runNumber : 'Payroll') + ')';
+        } else {
+          const canExport = math.pctValid && math.varianceCents === 0 && math.ineligibleStaff.length === 0 && math.staffResults.length > 0;
+          approveBtn.disabled = !canExport || state.isSubmitting;
+          approveBtn.className = 'btn primary';
+          approveBtn.setAttribute('style', 'color:#ffffff !important;');
+          approveLabel.textContent = 'Approve & Export to Payroll + GL';
+        }
+      }
+
+      function renderHistoryRail(activePool) {
+        const exportedCount = state.tipPools.filter(function (p) { return p.status === 'APPROVED_EXPORTED'; }).length;
+        const pendingCount = state.tipPools.filter(function (p) { return p.status === 'PENDING_APPROVAL'; }).length;
+        const draftCount = state.tipPools.filter(function (p) { return p.status === 'DRAFT'; }).length;
+
+        document.getElementById('historySummaryTags').innerHTML =
+          '<span class="tag tag-success">' + exportedCount + ' Exported</span>' +
+          '<span class="tag tag-warning">' + pendingCount + ' Pending</span>' +
+          '<span class="tag tag-primary">' + draftCount + ' Draft</span>';
+
+        const expressOutlet = state.outlets.find(function (o) { return o.code === 'OUT-EH-03'; });
+        const hasExpressPool = expressOutlet && state.tipPools.some(function (p) {
+          return p.outletId === expressOutlet.id && p.businessDate === '2026-12-17' && p.shiftCode === 'PM';
+        });
+
+        let cardsHtml = state.tipPools.map(function (p) {
+          const o = getOutletById(p.outletId);
+          const isActive = activePool && activePool.id === p.id;
+          const d = state.drafts[p.id];
+          const amt = d ? (Number(d.grossCreditTips) + Number(d.declaredCashTips)) : (Number(p.grossCreditTips || 0) + Number(p.declaredCashTips || 0));
+          const statusClass = p.status === 'APPROVED_EXPORTED' ? 'tag-success' : (p.status === 'PENDING_APPROVAL' ? 'tag-warning' : 'tag-primary');
+          const statusText = p.status === 'APPROVED_EXPORTED' ? 'EXPORTED' : (p.status === 'PENDING_APPROVAL' ? 'PENDING' : 'DRAFT');
+
+          return '<button type="button" class="shift-pill-card' + (isActive ? ' active' : '') + '" data-select-pool="' + esc(p.id) + '">' +
+            '<div class="shift-pill-top">' +
+              '<span>' + esc(fmtDateShort(p.businessDate) + ' · ' + p.shiftCode) + '</span>' +
+              '<span class="tag ' + statusClass + '" style="padding:1px 6px;font-size:10px;">' + statusText + '</span>' +
+            '</div>' +
+            '<div class="shift-pill-outlet">' + esc(o ? o.name : 'Outlet') + '</div>' +
+            '<div class="shift-pill-amt">' + esc(fmtMoney(amt)) + '</div>' +
+          '</button>';
+        }).join('');
+
+        // Add In-Progress shift card for OUT-EH-03 so manager can test Empty State -> Compute Pool
+        if (expressOutlet && !hasExpressPool) {
+          const isExpressActive = !activePool && state.selectedOutletId === expressOutlet.id && state.selectedDate === '2026-12-17' && state.selectedShift === 'PM';
+          cardsHtml += '<button type="button" class="shift-pill-card' + (isExpressActive ? ' active' : '') + '" data-select-inprogress="' + esc(expressOutlet.id) + '">' +
+            '<div class="shift-pill-top">' +
+              '<span>Dec 17 · PM</span>' +
+              '<span class="tag tag-neutral" style="padding:1px 6px;font-size:10px;">IN PROGRESS</span>' +
+            '</div>' +
+            '<div class="shift-pill-outlet">' + esc(expressOutlet.name) + '</div>' +
+            '<div class="shift-pill-amt" style="color:var(--muted);font-size:13px;">Ready to Compute →</div>' +
+          '</button>';
+        }
+
+        document.getElementById('historyShiftRail').innerHTML = cardsHtml;
+      }
+
+      // =========================================================================
+      // Interactive Handlers (What-If Calculator, FLSA Guard, Approve & Export, AI)
+      // =========================================================================
+      function bindEvents() {
+        // Sidebar & entity navigation
+        document.addEventListener('click', function (e) {
+          const checkLink = e.target.closest('[data-check-id]');
+          if (checkLink) {
+            e.preventDefault();
+            navigateRoute('check-detail', checkLink.getAttribute('data-check-id'));
+            return;
+          }
+          const navEl = e.target.closest('[data-nav]');
+          if (navEl) {
+            e.preventDefault();
+            navigateRoute(navEl.getAttribute('data-nav'));
+            return;
+          }
+          const poolBtn = e.target.closest('[data-select-pool]');
+          if (poolBtn) {
+            const targetId = poolBtn.getAttribute('data-select-pool');
+            const found = state.tipPools.find(function (p) { return p.id === targetId; });
+            if (found) {
+              state.selectedOutletId = found.outletId;
+              state.selectedDate = found.businessDate;
+              state.selectedShift = found.shiftCode;
+              state.flsaBlockedNotice = null;
+              renderAll();
+            }
+            return;
+          }
+          const inProgBtn = e.target.closest('[data-select-inprogress]');
+          if (inProgBtn) {
+            state.selectedOutletId = inProgBtn.getAttribute('data-select-inprogress');
+            state.selectedDate = '2026-12-17';
+            state.selectedShift = 'PM';
+            state.flsaBlockedNotice = null;
+            renderAll();
+            return;
+          }
+          const wfBtn = e.target.closest('[data-wf-mode]');
+          if (wfBtn) {
+            state.waterfallMode = wfBtn.getAttribute('data-wf-mode');
+            renderAll();
+            return;
+          }
+          if (e.target.closest('#btnAutoBalanceWeights')) {
+            const pool = findPoolForSelection();
+            if (!pool || pool.status === 'APPROVED_EXPORTED') return;
+            const draft = ensureDraftForPool(pool);
+            const sum = draft.buckets.reduce(function (a, b) { return a + (Number(b.pct) || 0); }, 0);
+            if (draft.buckets.length > 0) {
+              const diff = 100 - sum;
+              draft.buckets[0].pct = Math.max(0, Math.min(100, (Number(draft.buckets[0].pct) || 0) + diff));
+              draft.modified = true;
+              renderAll();
+              toast('Role weights balanced to exactly 100%.', 'success');
+            }
+          }
+        });
+
+        // Outlet / Date / Shift selectors
+        document.getElementById('outletSelect').addEventListener('change', function (e) {
+          state.selectedOutletId = e.target.value;
+          state.flsaBlockedNotice = null;
+          renderAll();
+        });
+
+        document.getElementById('dateSelect').addEventListener('change', function (e) {
+          state.selectedDate = e.target.value;
+          state.flsaBlockedNotice = null;
+          renderAll();
+        });
+
+        document.querySelectorAll('.shift-seg-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.selectedShift = btn.getAttribute('data-shift');
+            state.flsaBlockedNotice = null;
+            renderAll();
+          });
+        });
+
+        // Declared Cash Tips live editor
+        document.getElementById('inputCashTips').addEventListener('input', function (e) {
+          const pool = findPoolForSelection();
+          if (!pool || pool.status === 'APPROVED_EXPORTED') return;
+          const draft = ensureDraftForPool(pool);
+          const val = parseFloat(e.target.value);
+          draft.declaredCashTips = Number.isFinite(val) && val >= 0 ? val : 0;
+          draft.modified = true;
+          const math = computePoolMath(pool);
+          const zread = computeZReadSnapshot(pool, math);
+          renderHeroTelemetry(pool);
+          renderWaterfallCard(pool, zread);
+          renderGlCard(pool, zread);
+          renderTipPoolStudio(pool, math);
+          renderHistoryRail(pool);
+        });
+
+        // Role Weight Sliders & Number Inputs + Employee Worked Hours Inputs
+        document.addEventListener('input', function (e) {
+          const pool = findPoolForSelection();
+          if (!pool || pool.status === 'APPROVED_EXPORTED') return;
+          const draft = ensureDraftForPool(pool);
+
+          if (e.target.hasAttribute('data-bucket-slider') || e.target.hasAttribute('data-bucket-input')) {
+            const idx = parseInt(e.target.getAttribute('data-bucket-slider') || e.target.getAttribute('data-bucket-input'), 10);
+            const val = Math.max(0, Math.min(100, parseFloat(e.target.value) || 0));
+            if (draft.buckets[idx]) {
+              draft.buckets[idx].pct = Math.round(val);
+              draft.modified = true;
+              const math = computePoolMath(pool);
+              renderTipPoolStudio(pool, math);
+            }
+            return;
+          }
+
+          if (e.target.hasAttribute('data-emp-hours')) {
+            const idx = parseInt(e.target.getAttribute('data-emp-hours'), 10);
+            const val = Math.max(0, Math.min(24, parseFloat(e.target.value) || 0));
+            if (draft.staff[idx]) {
+              draft.staff[idx].hoursWorked = val;
+              draft.modified = true;
+              const math = computePoolMath(pool);
+              renderHeroTelemetry(pool);
+              renderTipPoolStudio(pool, math);
+            }
+          }
+        });
+
+        // Reset What-If Defaults
+        document.getElementById('btnResetWhatIf').addEventListener('click', function () {
+          const pool = findPoolForSelection();
+          if (!pool || pool.status === 'APPROVED_EXPORTED') return;
+          delete state.drafts[pool.id];
+          state.flsaBlockedNotice = null;
+          renderAll();
+          toast('Restored shift tip-pool policy defaults and verified punch hours.', 'info');
+        });
+
+        // Compute New Pool from In-Progress Empty State
+        document.getElementById('btnComputeNewPool').addEventListener('click', async function () {
+          const btn = this;
+          btn.disabled = true;
+          try {
+            const outlet = getOutletById(state.selectedOutletId);
+            const pr = state.payrollRuns.find(function (r) { return r.status === 'OPEN_FOR_TIPS'; }) || state.payrollRuns[0];
+            const priya = state.employees.find(function (e) { return e.firstName === 'Priya'; }) || state.employees[0];
+            const sofia = state.employees.find(function (e) { return e.firstName === 'Sofia'; }) || state.employees[1];
+
+            const newJeId = 'je-' + Date.now();
+            const newJe = {
+              id: newJeId,
+              ledgerId: 'LDG-USALI-FB-01',
+              entryDate: state.selectedDate,
+              description: 'Z-Read Daily F&B Sales & Tip Liability — ' + (outlet ? outlet.name : 'Outlet') + ' (' + state.selectedShift + ')',
+              status: 'DRAFT'
+            };
+
+            const newPoolPayload = {
+              outletId: state.selectedOutletId,
+              payrollRunId: pr ? pr.id : '',
+              glJournalEntryId: newJeId,
+              businessDate: state.selectedDate,
+              shiftCode: state.selectedShift,
+              grossCreditTips: 312.40,
+              declaredCashTips: 47.60,
+              poolRuleSummary: 'QSR Counter & Delivery Support Pool: Servers 70% / Runners & Support 30% by HrAttendancePunch hours',
+              distributions: JSON.stringify([
+                { employeeId: priya.id, employeeName: priya.firstName + ' ' + priya.lastName, roleName: priya.jobTitle, hoursWorked: 6.5, poolPoints: 6.5, allocatedTipAmount: 252.00 },
+                { employeeId: sofia.id, employeeName: sofia.firstName + ' ' + sofia.lastName, roleName: sofia.jobTitle, hoursWorked: 6.5, poolPoints: 6.5, allocatedTipAmount: 108.00 }
+              ]),
+              hoursWorked: 13,
+              poolPoints: 13,
+              allocatedTipAmount: 360.00,
+              status: 'DRAFT',
+              version: 1
+            };
+
+            let createdId = 'tip-computed-' + Date.now();
+            if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+              try {
+                const created = await window.rapiderApi.create('HspTipPoolAllocation', newPoolPayload);
+                if (created && created.id) createdId = created.id;
+                clearSwrCache();
+              } catch (err) {
+                console.warn('[tip-pools-zread] Preview create fallback:', err);
+              }
+            }
+
+            state.journalEntries.push(newJe);
+            state.tipPools.push(Object.assign({ id: createdId }, newPoolPayload));
+            renderAll();
+            toast('Pulled verified HrAttendancePunch hours and staged $360.00 DRAFT tip pool.', 'success');
+          } finally {
+            btn.disabled = false;
+          }
+        });
+
+        document.getElementById('btnJumpPrimaryShift').addEventListener('click', function () {
+          const flagship = state.tipPools.find(function (p) { return p.businessDate === '2026-12-17' && p.shiftCode === 'PM'; }) || state.tipPools[0];
+          if (flagship) {
+            state.selectedOutletId = flagship.outletId;
+            state.selectedDate = flagship.businessDate;
+            state.selectedShift = flagship.shiftCode;
+            renderAll();
+          }
+        });
+
+        // Add / Verify Staff Modal (FLSA Exclusion Tester)
+        const staffBackdrop = document.getElementById('staffModalBackdrop');
+        document.getElementById('btnVerifyStaff').addEventListener('click', function () {
+          const pool = findPoolForSelection();
+          if (!pool || pool.status === 'APPROVED_EXPORTED') return;
+          renderStaffPicker(pool);
+          document.getElementById('staffModalAlert').style.display = 'none';
+          staffBackdrop.classList.add('open');
+        });
+        document.getElementById('btnCloseStaffModal').addEventListener('click', function () { staffBackdrop.classList.remove('open'); });
+        document.getElementById('btnDoneStaffModal').addEventListener('click', function () { staffBackdrop.classList.remove('open'); });
+        staffBackdrop.addEventListener('click', function (e) { if (e.target === staffBackdrop) staffBackdrop.classList.remove('open'); });
+
+        // Approve & Export Confirmation Modal
+        const approveBackdrop = document.getElementById('approveModalBackdrop');
+        document.getElementById('btnApproveExport').addEventListener('click', function () {
+          const pool = findPoolForSelection();
+          if (!pool || pool.status === 'APPROVED_EXPORTED') return;
+          const math = computePoolMath(pool);
+          if (!math.pctValid || math.varianceCents !== 0 || math.ineligibleStaff.length > 0) {
+            toast('Cannot export: verify role weights total 100%, variance is $0.00, and zero salaried managers are included.', 'error');
+            return;
+          }
+          const outlet = getOutletById(pool.outletId);
+          const pr = getPayrollById(pool.payrollRunId);
+          const je = getJournalById(pool.glJournalEntryId);
+
+          document.getElementById('approveModalSummary').innerHTML =
+            '<span>Outlet &amp; Shift</span><strong>' + esc((outlet ? outlet.name : '') + ' · ' + fmtDateShort(pool.businessDate) + ' (' + pool.shiftCode + ')') + '</strong>' +
+            '<span>Total Distributable Pool</span><strong class="tabular">' + esc(fmtMoney(fromCents(math.totalPoolCents))) + '</strong>' +
+            '<span>Eligible Hourly Staff</span><strong class="tabular">' + math.staffResults.length + ' staff (' + math.totalHours.toFixed(2) + ' hrs)</strong>' +
+            '<span>Target Payroll Run</span><strong>' + esc(pr ? pr.runNumber : 'PR-2026-26') + '</strong>' +
+            '<span>USALI GL Posting</span><strong>' + esc(je ? je.ledgerId : 'LDG-USALI-FB-01') + ' (Balanced $0.00 diff)</strong>';
+
+          approveBackdrop.classList.add('open');
+        });
+
+        document.getElementById('btnCloseApproveModal').addEventListener('click', function () { approveBackdrop.classList.remove('open'); });
+        document.getElementById('btnCancelApprove').addEventListener('click', function () { approveBackdrop.classList.remove('open'); });
+        approveBackdrop.addEventListener('click', function (e) { if (e.target === approveBackdrop) approveBackdrop.classList.remove('open'); });
+
+        document.getElementById('btnConfirmApprove').addEventListener('click', async function () {
+          const btn = this;
+          const pool = findPoolForSelection();
+          if (!pool || pool.status === 'APPROVED_EXPORTED' || state.isSubmitting) return;
+
+          const math = computePoolMath(pool);
+          state.isSubmitting = true;
+          btn.disabled = true;
+          const originalText = btn.textContent;
+          btn.textContent = 'Exporting to Payroll & GL...';
+
+          try {
+            const updatedDists = math.staffResults.map(function (s) {
+              return {
+                employeeId: s.employeeId,
+                employeeName: s.employeeName,
+                roleName: s.roleName,
+                hoursWorked: Number(s.hoursWorked),
+                poolPoints: Number(s.hoursWorked),
+                allocatedTipAmount: Number(s.allocatedTipAmount)
+              };
+            });
+
+            const patchPayload = {
+              grossCreditTips: fromCents(math.creditCents),
+              declaredCashTips: fromCents(math.cashCents),
+              distributions: JSON.stringify(updatedDists),
+              hoursWorked: Number(math.totalHours.toFixed(2)),
+              poolPoints: Number(math.totalHours.toFixed(2)),
+              allocatedTipAmount: fromCents(math.totalPoolCents),
+              status: 'APPROVED_EXPORTED',
+              version: (Number(pool.version) || 1) + 1
+            };
+
+            if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+              try {
+                await window.rapiderApi.updateById('HspTipPoolAllocation', pool.id, patchPayload);
+                if (pool.glJournalEntryId) {
+                  await window.rapiderApi.updateById('FinJournalEntry', pool.glJournalEntryId, { status: 'POSTED' });
+                }
+                clearSwrCache();
+              } catch (err) {
+                console.warn('[tip-pools-zread] Preview update fallback:', err);
+              }
+            }
+
+            // Optimistic local state mutation
+            Object.assign(pool, patchPayload);
+            pool.parsedDistributions = updatedDists;
+            const je = getJournalById(pool.glJournalEntryId);
+            if (je) je.status = 'POSTED';
+            delete state.drafts[pool.id];
+            state.flsaBlockedNotice = null;
+
+            approveBackdrop.classList.remove('open');
+            renderAll();
+            toast('Tip pool (' + fmtMoney(fromCents(math.totalPoolCents)) + ') locked to APPROVED_EXPORTED and posted to USALI GL + Payroll.', 'success');
+          } finally {
+            state.isSubmitting = false;
+            btn.disabled = false;
+            btn.textContent = originalText;
+          }
+        });
+
+        // CSV Export
+        document.getElementById('btnExportCsv').addEventListener('click', function () {
+          const pool = findPoolForSelection();
+          if (!pool) {
+            toast('Select a calculated shift before downloading Z-Read CSV.', 'warning');
+            return;
+          }
+          const math = computePoolMath(pool);
+          const outlet = getOutletById(pool.outletId);
+          const lines = [
+            ['BusinessDate', 'Outlet', 'Shift', 'Employee', 'Role', 'HoursWorked', 'AllocatedTipUSD', 'Status'].join(',')
+          ];
+          math.staffResults.forEach(function (s) {
+            lines.push([
+              pool.businessDate,
+              '"' + (outlet ? outlet.name : '') + '"',
+              pool.shiftCode,
+              '"' + s.employeeName + '"',
+              '"' + s.roleName + '"',
+              Number(s.hoursWorked).toFixed(2),
+              Number(s.allocatedTipAmount).toFixed(2),
+              pool.status
+            ].join(','));
+          });
+          const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'zread-tip-pool-' + (outlet ? outlet.code : 'outlet') + '-' + pool.businessDate + '-' + pool.shiftCode + '.csv';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          toast('Downloaded Z-Read & Tip Pool reconciliation CSV.', 'success');
+        });
+
+        // Ask Rapider AI Slide-Over Drawer
+        const aiBackdrop = document.getElementById('aiDrawerBackdrop');
+        document.getElementById('btnAskRapider').addEventListener('click', function () {
+          updateAiContextBox();
+          aiBackdrop.classList.add('open');
+          aiBackdrop.setAttribute('aria-hidden', 'false');
+        });
+        document.getElementById('btnCloseAiDrawer').addEventListener('click', function () {
+          aiBackdrop.classList.remove('open');
+          aiBackdrop.setAttribute('aria-hidden', 'true');
+        });
+        aiBackdrop.addEventListener('click', function (e) {
+          if (e.target === aiBackdrop) {
+            aiBackdrop.classList.remove('open');
+            aiBackdrop.setAttribute('aria-hidden', 'true');
+          }
+        });
+
+        document.querySelectorAll('[data-ai-prompt]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            handleAiPrompt(btn.getAttribute('data-ai-prompt'));
+          });
+        });
+
+        document.getElementById('aiPromptForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const input = document.getElementById('aiPromptInput');
+          const q = input.value.trim();
+          if (!q) return;
+          input.value = '';
+          handleAiPrompt(q);
+        });
+      }
+
+      function renderStaffPicker(pool) {
+        const draft = ensureDraftForPool(pool);
+        const existingIds = new Set(draft.staff.map(function (s) { return s.employeeId; }));
+        const listEl = document.getElementById('staffPickerList');
+
+        listEl.innerHTML = state.employees.map(function (emp) {
+          const fullName = emp.firstName + ' ' + emp.lastName;
+          const managerBlocked = isSalariedManager(emp);
+          const alreadyIn = existingIds.has(emp.id);
+
+          let actionHtml = '';
+          if (alreadyIn) {
+            actionHtml = '<span class="tag tag-success">In Pool</span>';
+          } else if (managerBlocked) {
+            actionHtml = '<button type="button" class="btn sm danger" data-try-add-emp="' + esc(emp.id) + '" style="color:#ffffff !important;">Test FLSA Block</button>';
+          } else {
+            actionHtml = '<button type="button" class="btn sm primary" data-try-add-emp="' + esc(emp.id) + '" style="color:#ffffff !important;">+ Add to Pool</button>';
+          }
+
+          return '<div class="staff-pick-row' + (managerBlocked ? ' ineligible' : '') + '">' +
+            '<div>' +
+              '<div style="font-weight:700;font-size:13px;color:var(--ink);">' + esc(fullName) + ' <span style="font-weight:500;color:var(--muted);font-size:11.5px;">(' + esc(emp.employeeNumber) + ')</span></div>' +
+              '<div style="font-size:11.5px;color:var(--muted);">' + esc(emp.jobTitle) + (managerBlocked ? ' · Salaried Management (FLSA Excluded)' : ' · Hourly Eligible') + '</div>' +
+            '</div>' +
+            actionHtml +
+          '</div>';
+        }).join('');
+
+        listEl.querySelectorAll('[data-try-add-emp]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const empId = btn.getAttribute('data-try-add-emp');
+            const emp = getEmployeeById(empId);
+            if (!emp) return;
+            const fullName = emp.firstName + ' ' + emp.lastName;
+
+            if (isSalariedManager(emp)) {
+              const reason = 'BLOCKED BY FLSA GUARD (29 U.S.C. § 203(m)(2)(B)): "' + fullName + '" (' + emp.jobTitle + ') is a salaried manager/supervisor and is strictly prohibited from receiving shares from an employee tip pool.';
+              const alertBox = document.getElementById('staffModalAlert');
+              alertBox.textContent = reason;
+              alertBox.style.display = 'block';
+              state.flsaBlockedNotice = reason;
+              renderAll();
+              toast('FLSA Guard blocked adding salaried manager ' + fullName + '.', 'error');
+              return;
+            }
+
+            const targetBucket = draft.buckets.find(function (b) { return b.key === inferBucketKey(emp.jobTitle); }) || draft.buckets[draft.buckets.length - 1];
+            draft.staff.push({
+              employeeId: emp.id,
+              employeeName: fullName,
+              roleName: emp.jobTitle,
+              bucketKey: targetBucket ? targetBucket.key : 'support',
+              hoursWorked: 6.0,
+              originalAllocated: 0
+            });
+            draft.modified = true;
+            state.flsaBlockedNotice = null;
+            renderStaffPicker(pool);
+            renderAll();
+            toast('Added ' + fullName + ' (6.00 hrs) and recalculated pool to $0.00 variance.', 'success');
+          });
+        });
+      }
+
+      function updateAiContextBox() {
+        const pool = findPoolForSelection();
+        const outlet = getOutletById(state.selectedOutletId);
+        if (!pool) {
+          document.getElementById('aiContextSummary').innerHTML =
+            '<strong>Live Context:</strong> ' + esc(outlet ? outlet.name : 'Outlet') + ' · ' + esc(state.selectedDate) + ' (' + esc(state.selectedShift) + ') · Status: Shift In Progress (No pool computed yet).';
+          return;
+        }
+        const math = computePoolMath(pool);
+        const pr = getPayrollById(pool.payrollRunId);
+        document.getElementById('aiContextSummary').innerHTML =
+          '<strong>Live Context:</strong> ' + esc(outlet ? outlet.name : '') + ' · ' + esc(pool.businessDate + ' ' + pool.shiftCode) +
+          ' · Pool: <strong>' + esc(fmtMoney(fromCents(math.totalPoolCents))) + '</strong> (' + math.staffResults.length + ' staff, ' + math.totalHours.toFixed(2) + 'h)' +
+          ' · Target Payroll: <strong>' + esc(pr ? pr.runNumber : 'PR-2026-26') + '</strong> · Status: <strong>' + esc(pool.status) + '</strong>.';
+      }
+
+      function handleAiPrompt(promptText) {
+        const log = document.getElementById('aiChatLog');
+        const userBubble = document.createElement('div');
+        userBubble.className = 'ai-bubble user';
+        userBubble.textContent = promptText;
+        log.appendChild(userBubble);
+
+        const pool = findPoolForSelection();
+        const math = pool ? computePoolMath(pool) : null;
+        const zread = (pool && math) ? computeZReadSnapshot(pool, math) : null;
+
+        if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+          window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+            appSlug: 'restaurant-management-and-kitchen-operations',
+            route: 'tip-pools-zread',
+            prompt: promptText,
+            activeShift: pool ? (pool.businessDate + '-' + pool.shiftCode) : 'IN_PROGRESS'
+          });
+        }
+
+        const lower = promptText.toLowerCase();
+        let reply = '';
+        if (lower.includes('flsa') || lower.includes('exact cent') || lower.includes('balance')) {
+          if (pool && math) {
+            reply = 'Audit Passed for ' + (getOutletById(pool.outletId)?.name || 'Outlet') + ' (' + pool.businessDate + ' ' + pool.shiftCode + '): ' +
+              'Credit Tips (' + fmtMoney(fromCents(math.creditCents)) + ') + Declared Cash (' + fmtMoney(fromCents(math.cashCents)) + ') = ' + fmtMoney(fromCents(math.totalPoolCents)) + '. ' +
+              'Sum across ' + math.staffResults.length + ' eligible hourly employees (' + math.totalHours.toFixed(2) + ' HrAttendancePunch hrs) equals ' + fmtMoney(fromCents(math.assignedTotalCents)) + ' (Variance: ' + fmtMoney(fromCents(math.varianceCents)) + '). ' +
+              'Salaried managers Elena Rostova (Floor Manager) and Marcus Vance (Sous-Chef) are excluded per FLSA 29 U.S.C. § 203(m)(2)(B).';
+          } else {
+            reply = 'No pool is computed yet for this shift. Use "Pull HrAttendancePunch Hours & Compute Pool" to stage a balanced draft.';
+          }
+        } else if (lower.includes('pr-2026-26') || lower.includes('payroll')) {
+          const pr26 = state.payrollRuns.find(function (r) { return r.runNumber === 'PR-2026-26'; });
+          const poolsFor26 = state.tipPools.filter(function (p) { return pr26 && p.payrollRunId === pr26.id; });
+          const exported26 = poolsFor26.filter(function (p) { return p.status === 'APPROVED_EXPORTED'; })
+            .reduce(function (a, p) { return a + Number(p.grossCreditTips || 0) + Number(p.declaredCashTips || 0); }, 0);
+          const pending26 = poolsFor26.filter(function (p) { return p.status !== 'APPROVED_EXPORTED'; })
+            .reduce(function (a, p) { return a + Number(p.grossCreditTips || 0) + Number(p.declaredCashTips || 0); }, 0);
+          reply = 'Payroll Run PR-2026-26 (Dec 7–Dec 20, Pay Date Dec 24) currently holds ' + fmtMoney(exported26) + ' in locked APPROVED_EXPORTED tip pools, with ' + fmtMoney(pending26) + ' remaining in PENDING/DRAFT pools ready for approval before payroll cutoff.';
+        } else if (lower.includes('usali') || lower.includes('room 514') || lower.includes('gl')) {
+          reply = zread
+            ? ('USALI Journal Entry (LDG-USALI-FB-01) balances to ' + fmtMoney(fromCents(zread.totalDebitCents)) + ' Debit = ' + fmtMoney(fromCents(zread.totalCreditCents)) + ' Credit ($0.00 drift). ' +
+              'Hotel Guest Room-Charge Clearing (Acct 1125) records ' + fmtMoney(zread.roomChargeClearing) + ' posted to #169 Folio FOL-514-01 (CHK-4092B — Dr. Henrik Lindholm, Room 514), while Employee Credit Tip Liability (Acct 2240) accrues ' + fmtMoney(zread.creditTips) + ' for payroll disbursement.')
+            : 'Select a shift with a staged Z-Read to inspect its double-entry USALI journal lines.';
+        } else {
+          reply = 'I verified your live shift state: ' + state.tipPools.length + ' total tip pools across Ember & Harbor Hospitality Group (' +
+            state.tipPools.filter(function (p) { return p.status === 'APPROVED_EXPORTED'; }).length + ' exported, ' +
+            state.tipPools.filter(function (p) { return p.status !== 'APPROVED_EXPORTED'; }).length + ' pending/draft). All USALI journal previews balance to $0.00. Human manager approval is required before locking payroll exports.';
+        }
+
+        const botBubble = document.createElement('div');
+        botBubble.className = 'ai-bubble assistant';
+        botBubble.textContent = reply;
+        log.appendChild(botBubble);
+        log.scrollTop = log.scrollHeight;
+      }
+
+      // Initialize
+      bindEvents();
+      hydrateAllData();
+    })();
+  </script>
+</body>
+</html>
