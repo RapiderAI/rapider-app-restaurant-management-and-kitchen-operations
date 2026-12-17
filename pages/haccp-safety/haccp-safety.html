@@ -1,0 +1,3859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HACCP &amp; Line Checklists — Rapider Restaurant Management &amp; Kitchen Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --accent: #6854df;
+      --accent-hover: #5642ce;
+      --accent-soft: #f0edfc;
+      --hero: #252840;
+      --hero-elevated: #2f3350;
+      --hero-border: rgba(255, 255, 255, 0.12);
+      --canvas: #f5f6fa;
+      --card: #ffffff;
+      --ink: #172137;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d8deea;
+      --success: #0d9468;
+      --success-soft: #e6f7f1;
+      --warning: #c87408;
+      --warning-soft: #fef4e6;
+      --danger: #d92d20;
+      --danger-soft: #fef0ef;
+      --info: #2563eb;
+      --info-soft: #eff4ff;
+      --radius: 14px;
+      --radius-sm: 8px;
+      --radius-tag: 5px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sidebar Navigation (Matches Ember & Harbor Suite Shell) */
+    .sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 12px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 16px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--hero);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-section {
+      margin-bottom: 16px;
+    }
+
+    .nav-section-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 4px 10px 6px;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      text-decoration: none;
+      color: #364158;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .nav-link svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+
+    .nav-link.active svg {
+      opacity: 1;
+    }
+
+    .nav-pill {
+      margin-left: auto;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nav-pill.danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .nav-pill.warn {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .nav-pill.success {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 12px 10px 4px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .avatar-sm {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-user-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .sidebar-user-role {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Main Content Area */
+    .page {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 24px 28px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Editorial Header */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 3px rgba(13, 148, 104, 0.18);
+      display: inline-block;
+    }
+
+    .live-dot.alert {
+      background: var(--danger);
+      box-shadow: 0 0 0 3px rgba(217, 45, 32, 0.22);
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 760px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 38px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: #fafbfd;
+      border-color: #c6cfdf;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+
+    .btn.danger:hover {
+      background: #b91c1c;
+      border-color: #b91c1c;
+    }
+
+    .btn.subtle {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent);
+    }
+
+    .btn.subtle:hover {
+      background: #e5dffa;
+    }
+
+    .btn.sm {
+      min-height: 32px;
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn.touch {
+      min-height: 44px;
+      padding: 9px 16px;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Semantic Tags (5px radius, never rounded-full) */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: var(--radius-tag);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tag-primary { background: var(--accent-soft); color: var(--accent); }
+    .tag-success { background: var(--success-soft); color: var(--success); }
+    .tag-warning { background: var(--warning-soft); color: var(--warning); }
+    .tag-danger  { background: var(--danger-soft);  color: var(--danger);  }
+    .tag-info    { background: var(--info-soft);    color: var(--info);    }
+    .tag-neutral { background: #eef1f7;             color: #47546b;        }
+
+    /* Dark Editorial Command Hero (#252840) */
+    .haccp-hero {
+      background: var(--hero);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .haccp-hero::after {
+      content: '';
+      position: absolute;
+      right: -50px;
+      top: -60px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(104, 84, 223, 0.34) 0%, rgba(104, 84, 223, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .outlet-select-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--hero-elevated);
+      border: 1px solid var(--hero-border);
+      border-radius: 9px;
+      padding: 6px 12px;
+    }
+
+    .outlet-select-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .outlet-select {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .outlet-select option {
+      background: #1d2036;
+      color: #ffffff;
+    }
+
+    .unit-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: var(--hero-elevated);
+      border: 1px solid var(--hero-border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .unit-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.72);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .unit-btn.active {
+      background: var(--accent);
+      color: #ffffff !important;
+    }
+
+    .hero-seal {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--hero-border);
+      font-size: 12px;
+      font-weight: 600;
+      color: #eef1fa;
+      white-space: nowrap;
+    }
+
+    .hero-seal.safe {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+    }
+
+    /* Hero 4-Metric Compliance Strip */
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-kpi {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--hero-border);
+      border-radius: 11px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .hero-kpi-val {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      line-height: 1.15;
+      margin-top: 3px;
+    }
+
+    .hero-kpi-val.danger { color: #fca5a5; }
+    .hero-kpi-val.success { color: #6ee7b7; }
+    .hero-kpi-val.warn { color: #fcd34d; }
+
+    .hero-kpi-sub {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.72);
+      margin-top: 4px;
+    }
+
+    /* Conditional Critical Excursion Banner */
+    .excursion-banner {
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      border: 1px solid #f7c5c0;
+      background: linear-gradient(90deg, #fff5f4 0%, #ffffff 100%);
+      border-left: 5px solid var(--danger);
+    }
+
+    .excursion-banner.all-clear {
+      border-color: #b7ebd9;
+      background: linear-gradient(90deg, #eefbf6 0%, #ffffff 100%);
+      border-left-color: var(--success);
+    }
+
+    .excursion-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .excursion-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--danger-soft);
+      color: var(--danger);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .excursion-banner.all-clear .excursion-icon {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .excursion-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+
+    .excursion-desc {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #424e66;
+    }
+
+    .excursion-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 9px;
+    }
+
+    .excursion-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-self: center;
+    }
+
+    /* Section Header Bar */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .section-sub {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* 3-Card Shift Line-Checklist Progress Strip */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .checklist-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .checklist-card.has-excursion {
+      border-color: #f4b7b1;
+    }
+
+    .checklist-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .checklist-meta {
+      min-width: 0;
+    }
+
+    .checklist-window {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .checklist-name {
+      margin: 2px 0 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+    }
+
+    .ring-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .checklist-items {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+    }
+
+    .chk-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fbfcfe;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .chk-row:hover {
+      border-color: var(--accent);
+      background: #f9f8ff;
+    }
+
+    .chk-row.state-danger {
+      border-color: #f5b9b3;
+      background: #fff6f5;
+    }
+
+    .chk-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .chk-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .chk-dot.pass { background: var(--success-soft); color: var(--success); }
+    .chk-dot.resolved { background: var(--info-soft); color: var(--info); }
+    .chk-dot.danger { background: var(--danger-soft); color: var(--danger); }
+    .chk-dot.pending { background: #eef1f7; color: #6e798f; }
+
+    .chk-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chk-reading {
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .chk-reading.pass { color: var(--success); }
+    .chk-reading.resolved { color: var(--info); }
+    .chk-reading.danger { color: var(--danger); }
+    .chk-reading.pending { color: var(--muted); }
+
+    .checklist-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Thermal Envelope SVG Visualizer Card */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .thermal-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.75fr) minmax(260px, 0.85fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .thermal-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: #fbfcfe;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px 8px;
+    }
+
+    .vendor-context-card {
+      background: #fbfcfe;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .vendor-item {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .vendor-item.urgent {
+      border-left: 3px solid var(--danger);
+    }
+
+    .vendor-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .vendor-code {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .vendor-amt {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .vendor-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Ledger Panel: Filters, #activeFilterTagsBar, and Table */
+    .ledger-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ledger-header {
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ledger-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pill-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-tab {
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: #364158;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .pill-tab:hover {
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .pill-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .pill-count {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 0 5px;
+      border-radius: 4px;
+      background: rgba(23, 33, 55, 0.07);
+      color: inherit;
+    }
+
+    .pill-tab.active .pill-count {
+      background: rgba(104, 84, 223, 0.16);
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex: 1;
+      min-width: 260px;
+    }
+
+    /* Non-overlapping Search Box */
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 230px;
+      max-width: 380px;
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      background: #ffffff;
+      color: var(--muted);
+    }
+
+    .search-box:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(104, 84, 223, 0.12);
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .filter-select {
+      height: 38px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .filter-select:focus {
+      border-color: var(--accent);
+    }
+
+    /* Active Filter Tags Bar (#activeFilterTagsBar) */
+    #activeFilterTagsBar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 10px 20px;
+      background: #fafbfe;
+      border-bottom: 1px solid var(--border);
+    }
+
+    #activeFilterTagsBar.visible {
+      display: flex;
+    }
+
+    .filter-bar-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .filter-chip button {
+      border: none;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 13px;
+      line-height: 1;
+      font-weight: 700;
+    }
+
+    .clear-filters-btn {
+      margin-left: auto;
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .clear-filters-btn:hover {
+      background: var(--accent-soft);
+    }
+
+    /* Append-Only HACCP Compliance Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.haccp-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 960px;
+    }
+
+    table.haccp-table thead th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 11px 16px;
+      background: #fafbfd;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    table.haccp-table tbody td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    table.haccp-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.haccp-table tbody tr:hover {
+      background: #fafbfe;
+    }
+
+    table.haccp-table tbody tr.row-excursion {
+      background: #fff8f7;
+    }
+
+    table.haccp-table tbody tr.row-excursion:hover {
+      background: #fff2f0;
+    }
+
+    table.haccp-table tbody tr.row-highlighted {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+      background: #f6f4fe;
+    }
+
+    .cell-time {
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .cell-outlet {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .equip-btn {
+      border: none;
+      background: transparent;
+      padding: 0;
+      text-align: left;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .equip-btn:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .log-code {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Inline Measured vs. Safe Bound Range Gauge */
+    .range-cell {
+      min-width: 175px;
+    }
+
+    .range-nums {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .measured-val {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .measured-val.pass { color: var(--success); }
+    .measured-val.danger { color: var(--danger); }
+    .measured-val.resolved { color: var(--info); }
+
+    .safe-bounds-txt {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .range-track {
+      position: relative;
+      height: 8px;
+      border-radius: 4px;
+      background: #ebeff6;
+      overflow: visible;
+    }
+
+    .range-safe-zone {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: rgba(13, 148, 104, 0.28);
+      border-radius: 4px;
+      border: 1px solid rgba(13, 148, 104, 0.45);
+    }
+
+    .range-marker {
+      position: absolute;
+      top: -3px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      transform: translateX(-50%);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(23, 33, 55, 0.25);
+    }
+
+    .range-marker.pass { background: var(--success); }
+    .range-marker.danger { background: var(--danger); }
+    .range-marker.resolved { background: var(--info); }
+
+    .staff-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .staff-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 10.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .staff-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .staff-role {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .corrective-note {
+      font-size: 12.5px;
+      color: #364158;
+      line-height: 1.45;
+      max-width: 340px;
+    }
+
+    .escalation-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 7px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      padding: 46px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .empty-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .empty-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .empty-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 440px;
+    }
+
+    /* Footer Audit Notice */
+    .ledger-footer {
+      padding: 12px 20px;
+      background: #fafbfd;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Slide-Over Drawers (Re-Verify / Quick Log, Lineage Inspector, Ask Rapider, Digest Export) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.42);
+      z-index: 60;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 500px;
+      height: 100vh;
+      background: #ffffff;
+      border-left: 1px solid var(--border);
+      box-shadow: -12px 0 36px rgba(23, 33, 55, 0.16);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .drawer-head {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      background: #ffffff;
+    }
+
+    .drawer-head.dark {
+      background: var(--hero);
+      color: #ffffff;
+      border-bottom-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .drawer-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .drawer-sub {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .drawer-head.dark .drawer-sub {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .drawer-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .drawer-head.dark .drawer-close {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .drawer-foot {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border);
+      background: #fafbfd;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Form Controls inside Drawer */
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(104, 84, 223, 0.12);
+    }
+
+    .field-error {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--danger);
+      display: none;
+    }
+
+    .field-error.visible {
+      display: block;
+    }
+
+    .gauge-preview-box {
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #fbfcfe;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .gauge-preview-box.breach {
+      border-color: #f4b7b1;
+      background: #fff6f5;
+    }
+
+    .gauge-preview-box.safe {
+      border-color: #b7ebd9;
+      background: #f2fcf8;
+    }
+
+    .escalation-preview-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 12px;
+      color: #424e66;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .checkbox-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    /* Ask Rapider Chat UI */
+    .ai-prompt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .ai-prompt-btn {
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #fbfcfe;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .ai-prompt-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .ai-chat-log {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ai-bubble {
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .ai-bubble.user {
+      background: var(--accent);
+      color: #ffffff;
+      align-self: flex-end;
+      max-width: 88%;
+    }
+
+    .ai-bubble.assistant {
+      background: #f6f4fe;
+      border: 1px solid #dfd8fb;
+      color: var(--ink);
+      align-self: flex-start;
+      max-width: 96%;
+    }
+
+    /* Inspector Digest Sheet */
+    .digest-sheet {
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 16px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .digest-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      padding: 10px;
+      border-radius: 8px;
+      background: var(--canvas);
+      font-size: 12px;
+    }
+
+    /* Toast Stack */
+    .toast-stack {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      pointer-events: auto;
+      background: var(--hero);
+      color: #ffffff;
+      padding: 11px 15px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 10px 26px rgba(23, 33, 55, 0.24);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      max-width: 400px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .toast-item.success { border-left-color: #10b981; }
+    .toast-item.warning { border-left-color: #f59e0b; }
+    .toast-item.danger  { border-left-color: #ef4444; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1260px) {
+      .hero-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .checklist-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .thermal-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .shell {
+        grid-template-columns: 1fr !important;
+      }
+      .sidebar {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .checklist-grid,
+      .hero-metrics,
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .page {
+        padding: 18px 16px 36px;
+      }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <!-- Canonical Hospitality Suite Sidebar (3 Sections x 3 Visible Routes = 9 Menu Items) -->
+    <aside class="sidebar" aria-label="Application navigation">
+      <a class="brand" href="#/dashboard" data-nav="dashboard">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a7 7 0 0 0-7 7v1h14v-1a7 7 0 0 0-7-7Z"/>
+            <path d="M3 14h18"/>
+            <path d="M12 3V2"/>
+            <path d="M5 14v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">Ember &amp; Harbor</div>
+          <div class="brand-sub">Kitchen &amp; Restaurant Ops</div>
+        </div>
+      </a>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Overview</div>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link" href="#/dashboard" data-nav="dashboard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+              <span>Restaurant Pulse</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/dining-checks" data-nav="dining-checks">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18l-3-2-3 2-2-2-2 2-3-2-3 2V3Z"/><path d="M8 8h8"/><path d="M8 12h6"/></svg>
+              <span>Open Checks</span>
+              <span class="nav-pill warn">6</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/eighty-six-board" data-nav="eighty-six-board">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+              <span>Live 86 Control</span>
+              <span class="nav-pill danger">2</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Kitchen &amp; Service</div>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link" href="#/kds-board" data-nav="kds-board">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/><path d="M6 8h4"/><path d="M6 12h6"/><path d="M15 8h3"/></svg>
+              <span>Kitchen Display</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/delivery-hub" data-nav="delivery-hub">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+              <span>Delivery &amp; Throttle</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/menus-modifiers" data-nav="menus-modifiers">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>
+              <span>Menus &amp; Modifiers</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Governance</div>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link active" href="#/haccp-safety" data-nav="haccp-safety" aria-current="page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>
+              <span>HACCP &amp; Safety</span>
+              <span class="nav-pill danger" id="navHaccpBadge">1</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/tip-pools-zread" data-nav="tip-pools-zread">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              <span>Z-Read &amp; Tip Pools</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/voids-speed-audit" data-nav="voids-speed-audit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              <span>Voids &amp; Speed Audit</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="avatar-sm">ER</div>
+        <div style="min-width:0">
+          <div class="sidebar-user-name">Elena Rostova</div>
+          <div class="sidebar-user-role">Floor Manager · SF</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Workspace -->
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+        <!-- Editorial Header -->
+        <header class="page-head">
+          <div>
+            <div class="eyebrow">
+              <span class="live-dot alert" id="eyebrowDot" aria-hidden="true"></span>
+              <span>HOSPITALITY GOVERNANCE · FDA FOOD CODE &amp; HACCP</span>
+            </div>
+            <h1 class="page-title">HACCP &amp; Line Checklists</h1>
+            <p class="subtitle">Shift opening, dinner service, and closing line checklists paired with an append-only cold-chain, hot-hold, core-temp, and sanitizer audit ledger.</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn" id="btnAskRapider">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+              <span>Ask Rapider</span>
+            </button>
+            <button type="button" class="btn" id="btnExportDigest">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span>Inspector Digest</span>
+            </button>
+            <button type="button" class="btn subtle" id="btnQuickLogTemp">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>
+              <span>Quick Log Check</span>
+            </button>
+            <a class="btn primary" href="#/safety-log-drawer" data-nav="safety-log-drawer" style="color:#ffffff !important;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              <span>Log Line Temp</span>
+            </a>
+          </div>
+        </header>
+
+        <!-- Dark Editorial Compliance Command Hero (#252840) -->
+        <section class="haccp-hero" aria-label="HACCP shift compliance telemetry">
+          <div class="hero-bar">
+            <div class="hero-controls">
+              <div class="outlet-select-wrap">
+                <span class="outlet-select-label">Outlet</span>
+                <select id="outletFilter" class="outlet-select" aria-label="Filter by restaurant outlet">
+                  <option value="ALL">All Outlets (5 Venues)</option>
+                </select>
+              </div>
+              <div class="unit-toggle" role="group" aria-label="Temperature display unit">
+                <button type="button" class="unit-btn active" data-unit="C" id="btnUnitC">°C</button>
+                <button type="button" class="unit-btn" data-unit="F" id="btnUnitF">°F</button>
+              </div>
+              <span class="hero-seal">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>Append-Only · FDA 3-Year Retention</span>
+              </span>
+            </div>
+            <div class="hero-controls">
+              <span class="hero-seal safe" id="heroInspectionBadge">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span id="heroInspectionText">Dec 17 · PM Service Audit Active</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="hero-metrics" id="heroMetrics">
+            <!-- Dynamically hydrated via JS -->
+          </div>
+        </section>
+
+        <!-- Conditional Critical Excursion Alert Banner -->
+        <section id="excursionBannerHost" aria-live="polite">
+          <!-- Dynamically hydrated via JS -->
+        </section>
+
+        <!-- Top 3-Card Shift Line-Checklist Progress Strip (RKO-021) -->
+        <section aria-label="Shift opening, service, and closing line checklists">
+          <div class="section-head" style="margin-bottom:10px;">
+            <div>
+              <h2 class="section-title">Shift Line-Checklist Progression</h2>
+              <p class="section-sub">Click any checkpoint to inspect its recorded reading or append a timestamped temperature / sanitation verification.</p>
+            </div>
+            <span class="tag tag-neutral tabular" id="checklistSummaryTag">Dec 17 · 3 Shift Gates</span>
+          </div>
+          <div class="checklist-grid" id="checklistGrid">
+            <!-- Dynamically hydrated via JS -->
+          </div>
+        </section>
+
+        <!-- Visual FDA Thermal Safe-Zone Envelope + Maintenance & Supply Context -->
+        <section class="card" aria-label="Thermal safe-zone distribution and refrigeration dispatch">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">FDA Thermal Safe-Zone &amp; Danger-Zone Map</h2>
+              <p class="section-sub">Live equipment readings plotted against FDA Food Code bounds — click any unit node to spotlight its audit record below.</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="tag tag-success">Safe Envelope</span>
+              <span class="tag tag-danger">FDA Danger Zone (4°C–60°C)</span>
+              <span class="tag tag-info">Remediated</span>
+            </div>
+          </div>
+          <div class="thermal-grid">
+            <div class="thermal-svg-wrap" id="thermalSvgHost">
+              <!-- Inline SVG Thermal Envelope rendered dynamically via JS -->
+            </div>
+            <div class="vendor-context-card" id="vendorContextHost">
+              <!-- Linked MfgMaintenanceWorkOrder & Sanitation FinSupplierBill context -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Append-Only HspKitchenSafetyLog Compliance Ledger (Flat-Table Route #2 of 2) -->
+        <section class="ledger-panel" aria-label="Append-only HACCP safety log ledger">
+          <div class="ledger-header">
+            <div class="ledger-top-row">
+              <div>
+                <h2 class="section-title">Append-Only HACCP Excursion &amp; Line Log Ledger</h2>
+                <p class="section-sub">Chronological equipment, cook-core, and sanitizer audit trail. Records cannot be deleted; out-of-range events resolve by appending a re-verification log.</p>
+              </div>
+              <span class="tag tag-primary tabular" id="ledgerCountBadge">7 Logs</span>
+            </div>
+
+            <div class="pill-tabs" id="checkTypePills" role="tablist" aria-label="Filter logs by HACCP check type">
+              <!-- Dynamically hydrated via JS -->
+            </div>
+
+            <div class="toolbar-row">
+              <div class="toolbar-left">
+                <div class="search-box">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <input type="search" id="searchInput" placeholder="Search equipment, corrective note, staff, or outlet..." aria-label="Search HACCP logs" />
+                </div>
+                <select id="complianceFilter" class="filter-select" aria-label="Filter by compliance state">
+                  <option value="ALL">All Compliance States</option>
+                  <option value="OUT_OF_RANGE_ACTION_REQUIRED">Action Required (Excursions)</option>
+                  <option value="PASS">Pass (Within Bounds)</option>
+                  <option value="RESOLVED">Resolved (Re-Verified)</option>
+                </select>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <a class="btn sm" href="#/voids-speed-audit" data-nav="voids-speed-audit">
+                  <span>Voids &amp; Speed Audit</span>
+                </a>
+                <a class="btn sm" href="#/dashboard" data-nav="dashboard">
+                  <span>Back to Pulse</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Filter Tags Bar (#activeFilterTagsBar) -->
+          <div id="activeFilterTagsBar" aria-label="Active filters">
+            <!-- Dynamically hydrated via JS -->
+          </div>
+
+          <!-- Ledger Table or Empty State -->
+          <div class="table-wrap" id="ledgerTableWrap">
+            <table class="haccp-table">
+              <thead>
+                <tr>
+                  <th>Timestamp &amp; Outlet</th>
+                  <th>Check Type</th>
+                  <th>Equipment / Food Item</th>
+                  <th>Measured vs. Safe Range</th>
+                  <th>Compliance</th>
+                  <th>Logged By</th>
+                  <th>Corrective Action &amp; Escalation</th>
+                </tr>
+              </thead>
+              <tbody id="haccpTableBody">
+                <!-- Dynamically rendered via JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="empty-state" id="ledgerEmptyState" style="display:none;">
+            <!-- Dynamically rendered via JS -->
+          </div>
+
+          <div class="ledger-footer">
+            <span id="ledgerFooterText">Showing 7 of 7 immutable HACCP compliance records · FDA Food Code 3-Year Retention Enforced</span>
+            <span>Workflow: <strong>wf-hsp-void-and-haccp-escalation</strong> · Home WorkItem &amp; Maintenance Sync Active</span>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Slide-Over Drawer 1: Append-Only Quick Log / Re-Verify Temp -->
+  <div class="drawer-backdrop" id="logDrawerBackdrop" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="logDrawerTitle">
+      <div class="drawer-head">
+        <div>
+          <h3 class="drawer-title" id="logDrawerTitle">Append HACCP Line Check</h3>
+          <p class="drawer-sub" id="logDrawerSub">Records are immutable once appended. Out-of-range values require a corrective action note.</p>
+        </div>
+        <button type="button" class="drawer-close" id="btnCloseLogDrawer" aria-label="Close drawer">&times;</button>
+      </div>
+      <form id="haccpQuickForm" novalidate style="display:flex;flex-direction:column;flex:1;min-height:0;">
+        <div class="drawer-body">
+          <div id="reverifyContextCard" style="display:none;padding:11px 13px;border-radius:9px;background:#fff6f5;border:1px solid #f4b7b1;font-size:12.5px;color:#7a1c15;">
+            <!-- Populated when re-verifying an excursion -->
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="fOutlet">Outlet</label>
+              <select id="fOutlet" required></select>
+            </div>
+            <div class="field">
+              <label for="fCheckType">HACCP Check Type</label>
+              <select id="fCheckType" required>
+                <option value="WALK_IN_COOLER">Walk-In Cooler (0–4°C)</option>
+                <option value="FREEZER">Freezer (-24 to -18°C)</option>
+                <option value="HOT_HOLDING">Hot Holding (60–85°C)</option>
+                <option value="COOK_INTERNAL_TEMP">Cook Internal Temp (74–95°C)</option>
+                <option value="SANITIZER_PPM">Sanitizer PPM (200–400 PPM)</option>
+                <option value="OPENING_LINE_CHECK">Opening / Closing Readiness (100%)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fEquipment">Equipment / Food Item Name</label>
+            <input type="text" id="fEquipment" placeholder="e.g. Walk-In Cooler #2 (Proteins & Dairy)" required />
+            <span class="field-error" id="errEquipment">Equipment or item name is required.</span>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="fMeasured">Measured Value (<span id="fUnitLabel">°C</span>)</label>
+              <input type="number" step="0.1" id="fMeasured" placeholder="e.g. 2.8" required />
+              <span class="field-error" id="errMeasured">Enter a valid numeric measurement.</span>
+            </div>
+            <div class="field">
+              <label for="fStaff">Logged By (Kitchen Staff)</label>
+              <select id="fStaff" required></select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="fMinBound">FDA Min Safe Bound</label>
+              <input type="number" step="0.1" id="fMinBound" required />
+            </div>
+            <div class="field">
+              <label for="fMaxBound">FDA Max Safe Bound</label>
+              <input type="number" step="0.1" id="fMaxBound" required />
+            </div>
+          </div>
+
+          <!-- Live Safe-Bound Gauge & Governance Impact Preview -->
+          <div class="gauge-preview-box" id="liveGaugeBox">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <strong style="font-size:12.5px;" id="liveGaugeTitle">Live FDA Safe-Bound Evaluation</strong>
+              <span class="tag tag-neutral" id="liveGaugeTag">Enter Reading</span>
+            </div>
+            <div id="liveGaugeSvgWrap"></div>
+            <ul class="escalation-preview-list" id="liveEscalationList"></ul>
+            <label class="checkbox-line" id="woCheckboxWrap" style="display:none;margin-top:4px;">
+              <input type="checkbox" id="fSpawnWo" checked />
+              <span>Dispatch urgent MfgMaintenanceWorkOrder to Refrigeration / Facilities</span>
+            </label>
+          </div>
+
+          <div class="field">
+            <label for="fNote">Corrective Action / Verification Note <span id="noteReqBadge" style="color:var(--danger);display:none;">(Mandatory for Excursion)</span></label>
+            <textarea id="fNote" rows="3" placeholder="Document thermometer verification, product relocation, or reheating action..."></textarea>
+            <span class="field-error" id="errNote">FDA Compliance Gate: A corrective action note is mandatory whenever a reading is outside safe bounds.</span>
+          </div>
+        </div>
+        <div class="drawer-foot">
+          <button type="button" class="btn" id="btnCancelLogDrawer">Cancel</button>
+          <button type="submit" class="btn primary" id="btnSubmitLog" style="color:#ffffff !important;">Append Safety Log</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Slide-Over Drawer 2: Audit Lineage Inspector -->
+  <div class="drawer-backdrop" id="inspectBackdrop" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="inspectTitle">
+      <div class="drawer-head">
+        <div>
+          <h3 class="drawer-title" id="inspectTitle">HACCP Audit Record</h3>
+          <p class="drawer-sub" id="inspectSub">Immutable food-safety reading &amp; escalation lineage</p>
+        </div>
+        <button type="button" class="drawer-close" id="btnCloseInspect" aria-label="Close inspector">&times;</button>
+      </div>
+      <div class="drawer-body" id="inspectBody">
+        <!-- Dynamically rendered via JS -->
+      </div>
+      <div class="drawer-foot" id="inspectFoot">
+        <!-- Dynamically rendered via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Drawer 3: Health-Inspector Compliance Digest -->
+  <div class="drawer-backdrop" id="digestBackdrop" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="digestTitle">
+      <div class="drawer-head dark">
+        <div>
+          <h3 class="drawer-title" id="digestTitle">Health-Department Inspection Digest</h3>
+          <p class="drawer-sub">San Francisco Dept. of Public Health / FDA Food Code Export</p>
+        </div>
+        <button type="button" class="drawer-close" id="btnCloseDigest" aria-label="Close digest">&times;</button>
+      </div>
+      <div class="drawer-body" id="digestBody">
+        <!-- Dynamically rendered via JS -->
+      </div>
+      <div class="drawer-foot">
+        <button type="button" class="btn" id="btnPrintDigest">Print / Save PDF</button>
+        <button type="button" class="btn primary" id="btnDownloadCsv" style="color:#ffffff !important;">Download CSV Ledger</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Drawer 4: Ask Rapider Food Safety Assistant -->
+  <div class="drawer-backdrop" id="aiBackdrop" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="aiTitle">
+      <div class="drawer-head dark">
+        <div>
+          <h3 class="drawer-title" id="aiTitle">Ask Rapider — HACCP &amp; Inspection Copilot</h3>
+          <p class="drawer-sub">Grounded in live HspKitchenSafetyLog readings &amp; maintenance work orders</p>
+        </div>
+        <button type="button" class="drawer-close" id="btnCloseAi" aria-label="Close AI drawer">&times;</button>
+      </div>
+      <div class="drawer-body">
+        <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);">Suggested Inspection Prompts</div>
+        <div class="ai-prompt-list" id="aiPromptList">
+          <button type="button" class="ai-prompt-btn" data-prompt="Prepare a health-department inspection summary for Ember & Harbor Grill today">Prepare a health-department inspection summary for Ember &amp; Harbor Grill today</button>
+          <button type="button" class="ai-prompt-btn" data-prompt="Detail all out-of-range temperature events and their corrective actions this shift">Detail all out-of-range temperature events and their corrective actions this shift</button>
+          <button type="button" class="ai-prompt-btn" data-prompt="What FDA corrective action and maintenance follow-up is required for Walk-In Cooler #2 at 9.4°C?">What FDA corrective action and maintenance follow-up is required for Walk-In Cooler #2 at 9.4°C?</button>
+        </div>
+        <div class="ai-chat-log" id="aiChatLog">
+          <div class="ai-bubble assistant">
+            <strong>Rapider Food Safety Copilot:</strong> Connected to live HACCP telemetry across Ember &amp; Harbor Hospitality Group. Ask for an inspection-ready digest, excursion root-cause breakdown, or FDA Food Code remediation checklist.
+          </div>
+        </div>
+      </div>
+      <form class="drawer-foot" id="aiChatForm" style="justify-content:stretch;">
+        <input type="text" id="aiPromptInput" placeholder="Ask about cooler excursions, sanitizer PPM, or inspection logs..." style="flex:1;height:38px;padding:0 12px;border-radius:8px;border:1px solid var(--border-strong);font-family:inherit;font-size:13px;" />
+        <button type="submit" class="btn primary" style="color:#ffffff !important;">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Non-blocking Toast Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+       * 1. AUTHENTIC DOMAIN PREVIEW HYDRATION (Aligned with sample-data.json;
+       *    uses clean non-zero preview IDs when standalone outside Rapider host)
+       * ===================================================================== */
+      const CHECK_TYPE_META = {
+        WALK_IN_COOLER: { label: 'Walk-In Cooler', short: 'Cooler', unit: 'CELSIUS', min: 0.0, max: 4.0, fdaRef: 'FDA 3-501.16(A)(2) Cold Holding <= 4.0°C (41°F)' },
+        FREEZER: { label: 'Freezer', short: 'Freezer', unit: 'CELSIUS', min: -24.0, max: -18.0, fdaRef: 'FDA 3-501.11 Frozen Food <= -18.0°C (0°F)' },
+        HOT_HOLDING: { label: 'Hot Holding', short: 'Hot Hold', unit: 'CELSIUS', min: 60.0, max: 85.0, fdaRef: 'FDA 3-501.16(A)(1) Hot Holding >= 57°C / House >= 60.0°C' },
+        COOK_INTERNAL_TEMP: { label: 'Cook Internal Temp', short: 'Core Probe', unit: 'CELSIUS', min: 74.0, max: 95.0, fdaRef: 'FDA 3-401.11(A)(3) Poultry Core >= 74.0°C (165°F)' },
+        SANITIZER_PPM: { label: 'Sanitizer PPM', short: 'Sanitizer', unit: 'PPM', min: 200, max: 400, fdaRef: 'FDA 4-501.114(C) Quat Ammonia 200–400 PPM' },
+        OPENING_LINE_CHECK: { label: 'Opening / Line Check', short: 'Line Check', unit: 'PPM', min: 100, max: 100, fdaRef: 'House HACCP SOP-01 Probe Calibration & Allergen Kits' }
+      };
+
+      const PREVIEW_OUTLETS = [
+        { id: 'out-eh-01', code: 'OUT-EH-01', name: 'Ember & Harbor Grill', conceptType: 'FULL_SERVICE', status: 'OPEN', isDeleted: false },
+        { id: 'out-eh-02', code: 'OUT-EH-02', name: 'Harborline Rooftop & Oyster Bar', conceptType: 'BAR_LOUNGE', status: 'OPEN', isDeleted: false },
+        { id: 'out-eh-03', code: 'OUT-EH-03', name: 'Ember Express Market & Rotisserie', conceptType: 'QSR_FAST_CASUAL', status: 'OPEN', isDeleted: false },
+        { id: 'out-eh-04', code: 'OUT-EH-04', name: 'The Harborline Grand Hotel Dining Room', conceptType: 'HOTEL_FB', status: 'OPEN', isDeleted: false },
+        { id: 'out-eh-05', code: 'OUT-EH-05', name: 'Bayview Ghost Kitchen Collective', conceptType: 'GHOST_KITCHEN', status: 'CLOSED_SHIFT', isDeleted: false }
+      ];
+
+      const PREVIEW_EMPLOYEES = [
+        { id: 'emp-1706', employeeNumber: 'EMP-1706', firstName: 'Kenji', lastName: 'Takahashi', jobTitle: 'Line Cook / Expeditor', isDeleted: false },
+        { id: 'emp-1707', employeeNumber: 'EMP-1707', firstName: 'Marcus', lastName: 'Vance', jobTitle: 'Sous-Chef', isDeleted: false },
+        { id: 'emp-1704', employeeNumber: 'EMP-1704', firstName: 'Devon', lastName: 'Callahan', jobTitle: 'Head Bartender', isDeleted: false },
+        { id: 'emp-1708', employeeNumber: 'EMP-1708', firstName: 'Elena', lastName: 'Rostova', jobTitle: 'Floor Manager', isDeleted: false },
+        { id: 'emp-1701', employeeNumber: 'EMP-1701', firstName: 'Claire', lastName: 'Beaumont', jobTitle: 'Lead Server', isDeleted: false },
+        { id: 'emp-1705', employeeNumber: 'EMP-1705', firstName: 'Sofia', lastName: 'Alvarez', jobTitle: 'Busser / Food Runner', isDeleted: false }
+      ];
+
+      const PREVIEW_BILLS = [
+        {
+          id: 'bill-bayref-88',
+          billNumber: 'BILL-BAYREF-2026-88',
+          poNumber: 'WO-COOLER-02',
+          supplierId: 'SUP-BAY-HVAC',
+          totalAmount: 744.08,
+          status: 'DRAFT',
+          category: 'KITCHEN_EQUIPMENT_MAINT',
+          notes: 'Emergency dispatch estimate for Walk-In Cooler #2 gasket & condenser service',
+          isDeleted: false
+        },
+        {
+          id: 'bill-eco-1214',
+          billNumber: 'BILL-ECO-2026-1214',
+          poNumber: 'PO-HACCP-441',
+          supplierId: 'SUP-ECOLAB',
+          totalAmount: 454.05,
+          status: 'PENDING_APPROVAL',
+          category: 'SANITATION_HACCP',
+          notes: 'Quat sanitizer cartridges, probe calibration kits, tamper-evident delivery bag seals',
+          isDeleted: false
+        }
+      ];
+
+      const PREVIEW_LOGS = [
+        {
+          id: 'haccp-log-01',
+          logCode: 'HACCP-2026-007',
+          outletId: 'out-eh-01',
+          loggedByEmployeeId: 'emp-1706',
+          workOrderId: 'wo-cooler-02',
+          workOrderCode: 'WO-COOLER-02',
+          checkType: 'WALK_IN_COOLER',
+          equipmentOrItemName: 'Walk-In Cooler #2 (Proteins & Dairy)',
+          measuredValue: 9.4,
+          unit: 'CELSIUS',
+          minSafeBound: 0,
+          maxSafeBound: 4,
+          complianceState: 'OUT_OF_RANGE_ACTION_REQUIRED',
+          correctiveActionNote: 'Moved dairy and prime proteins to Walk-In Cooler #1; door gasket seal leaking — spawned urgent MfgMaintenanceWorkOrder & GM Home WorkItem.',
+          status: 'OUT_OF_RANGE_ACTION_REQUIRED',
+          loggedAt: '2026-12-17T18:35:00-08:00',
+          version: 1,
+          isDeleted: false
+        },
+        {
+          id: 'haccp-log-02',
+          logCode: 'HACCP-2026-006',
+          outletId: 'out-eh-01',
+          loggedByEmployeeId: 'emp-1706',
+          workOrderId: null,
+          checkType: 'COOK_INTERNAL_TEMP',
+          equipmentOrItemName: 'Rotisserie Half-Chicken Batch #4 (Core Probe)',
+          measuredValue: 75.8,
+          unit: 'CELSIUS',
+          minSafeBound: 74,
+          maxSafeBound: 95,
+          complianceState: 'PASS',
+          correctiveActionNote: 'Core thigh probe exceeded 74°C poultry threshold.',
+          status: 'PASS',
+          loggedAt: '2026-12-17T17:45:00-08:00',
+          version: 1,
+          isDeleted: false
+        },
+        {
+          id: 'haccp-log-03',
+          logCode: 'HACCP-2026-005',
+          outletId: 'out-eh-01',
+          loggedByEmployeeId: 'emp-1707',
+          workOrderId: null,
+          checkType: 'HOT_HOLDING',
+          equipmentOrItemName: 'Expo Bain-Marie Sauce Well #1 (Jus & Fumet)',
+          measuredValue: 56.2,
+          unit: 'CELSIUS',
+          minSafeBound: 60,
+          maxSafeBound: 85,
+          complianceState: 'RESOLVED',
+          correctiveActionNote: 'Reheated saffron fumet to 76.0°C on range and increased well thermostat dial to 7; re-verified at 64.5°C after 15 mins.',
+          status: 'RESOLVED',
+          loggedAt: '2026-12-17T17:10:00-08:00',
+          version: 2,
+          isDeleted: false
+        },
+        {
+          id: 'haccp-log-04',
+          logCode: 'HACCP-2026-004',
+          outletId: 'out-eh-01',
+          loggedByEmployeeId: 'emp-1707',
+          workOrderId: null,
+          checkType: 'FREEZER',
+          equipmentOrItemName: 'Deep Reach-In Freezer (Pastry & Ice)',
+          measuredValue: -19.6,
+          unit: 'CELSIUS',
+          minSafeBound: -24,
+          maxSafeBound: -18,
+          complianceState: 'PASS',
+          correctiveActionNote: 'No frost buildup; evaporator clear.',
+          status: 'PASS',
+          loggedAt: '2026-12-17T16:20:00-08:00',
+          version: 1,
+          isDeleted: false
+        },
+        {
+          id: 'haccp-log-05',
+          logCode: 'HACCP-2026-003',
+          outletId: 'out-eh-01',
+          loggedByEmployeeId: 'emp-1706',
+          workOrderId: null,
+          checkType: 'WALK_IN_COOLER',
+          equipmentOrItemName: 'Walk-In Cooler #1 (Produce & Primary)',
+          measuredValue: 2.3,
+          unit: 'CELSIUS',
+          minSafeBound: 0,
+          maxSafeBound: 4,
+          complianceState: 'PASS',
+          correctiveActionNote: 'Verified digital probe and backup hanging thermometer within FDA safe zone.',
+          status: 'PASS',
+          loggedAt: '2026-12-17T16:15:00-08:00',
+          version: 1,
+          isDeleted: false
+        },
+        {
+          id: 'haccp-log-06',
+          logCode: 'HACCP-2026-002',
+          outletId: 'out-eh-01',
+          loggedByEmployeeId: 'emp-1707',
+          workOrderId: null,
+          checkType: 'OPENING_LINE_CHECK',
+          equipmentOrItemName: 'PM Dinner Line Opening Readiness (Allergen Kits & Probes)',
+          measuredValue: 100,
+          unit: 'PPM',
+          minSafeBound: 100,
+          maxSafeBound: 100,
+          complianceState: 'PASS',
+          correctiveActionNote: 'Purple allergen cutting boards sanitized, probe thermometers calibrated in ice bath (0.0°C), handwash stations stocked.',
+          status: 'PASS',
+          loggedAt: '2026-12-17T16:00:00-08:00',
+          version: 1,
+          isDeleted: false
+        },
+        {
+          id: 'haccp-log-07',
+          logCode: 'HACCP-2026-001',
+          outletId: 'out-eh-02',
+          loggedByEmployeeId: 'emp-1704',
+          workOrderId: null,
+          checkType: 'SANITIZER_PPM',
+          equipmentOrItemName: '3-Compartment Bar Glass Sink (Quat Sanitizer)',
+          measuredValue: 250,
+          unit: 'PPM',
+          minSafeBound: 200,
+          maxSafeBound: 400,
+          complianceState: 'PASS',
+          correctiveActionNote: 'Test strip matched 250 PPM Quat target concentration.',
+          status: 'PASS',
+          loggedAt: '2026-12-17T15:40:00-08:00',
+          version: 1,
+          isDeleted: false
+        }
+      ];
+
+      /* =====================================================================
+       * 2. APPLICATION STATE
+       * ===================================================================== */
+      const state = {
+        outlets: [],
+        employees: [],
+        bills: [],
+        logs: [],
+        usingLiveApi: false,
+        unit: 'C',
+        filters: {
+          outletId: 'ALL',
+          checkType: 'ALL',
+          complianceState: 'ALL',
+          search: ''
+        },
+        highlightedLogId: null,
+        reverifyTargetId: null,
+        closingChecksDone: {}
+      };
+
+      /* =====================================================================
+       * 3. UTILITIES & FORMATTING
+       * ===================================================================== */
+      function esc(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function toDisplayTemp(val, unit) {
+        const num = Number(val);
+        if (Number.isNaN(num)) return '—';
+        if (unit === 'PPM') return `${Math.round(num)} PPM`;
+        if (unit === 'PERCENT') return `${Math.round(num)}%`;
+        if (state.unit === 'F') {
+          const f = unit === 'FAHRENHEIT' ? num : (num * 9) / 5 + 32;
+          return `${f.toFixed(1)}°F`;
+        }
+        const c = unit === 'FAHRENHEIT' ? ((num - 32) * 5) / 9 : num;
+        return `${c.toFixed(1)}°C`;
+      }
+
+      function formatReading(log) {
+        if (log.checkType === 'OPENING_LINE_CHECK' && Number(log.measuredValue) === 100) {
+          return '100% Ready';
+        }
+        return toDisplayTemp(log.measuredValue, log.unit || 'CELSIUS');
+      }
+
+      function formatBounds(log) {
+        if (log.checkType === 'OPENING_LINE_CHECK' && Number(log.minSafeBound) === 100 && Number(log.maxSafeBound) === 100) {
+          return 'Target: 100% SOP';
+        }
+        const u = log.unit || 'CELSIUS';
+        return `${toDisplayTemp(log.minSafeBound, u)} – ${toDisplayTemp(log.maxSafeBound, u)}`;
+      }
+
+      function formatLogTime(iso) {
+        if (!iso) return 'Just now';
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return esc(iso);
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const hh = String(d.getHours()).padStart(2, '0');
+        const mm = String(d.getMinutes()).padStart(2, '0');
+        return `${months[d.getMonth()]} ${d.getDate()} · ${hh}:${mm}`;
+      }
+
+      function getOutlet(outletId) {
+        return state.outlets.find(o => o.id === outletId) || { code: 'OUT-EH-01', name: 'Ember & Harbor Grill' };
+      }
+
+      function getEmployee(empId) {
+        const found = state.employees.find(e => e.id === empId);
+        if (found) {
+          const full = `${found.firstName || ''} ${found.lastName || ''}`.trim() || found.employeeNumber || 'Kitchen Staff';
+          const initials = ((found.firstName || 'K')[0] + (found.lastName || 'S')[0]).toUpperCase();
+          return { name: full, role: found.jobTitle || 'Kitchen Team', initials };
+        }
+        return { name: 'Kitchen Lead', role: 'BOH Staff', initials: 'KL' };
+      }
+
+      function getLogCode(log, idx) {
+        if (log.logCode) return log.logCode;
+        const num = String(state.logs.length - idx).padStart(3, '0');
+        return `HACCP-2026-${num}`;
+      }
+
+      function getMaintBill() {
+        return state.bills.find(b => b.category === 'KITCHEN_EQUIPMENT_MAINT' || b.poNumber === 'WO-COOLER-02') || PREVIEW_BILLS[0];
+      }
+
+      function getSanitationBill() {
+        return state.bills.find(b => b.category === 'SANITATION_HACCP' || b.billNumber === 'BILL-ECO-2026-1214') || PREVIEW_BILLS[1];
+      }
+
+      function showToast(message, type) {
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          window.rapiderApi.showNotification({ type: type || 'info', message });
+          return;
+        }
+        const stack = document.getElementById('toastStack');
+        if (!stack) return;
+        const el = document.createElement('div');
+        el.className = `toast-item ${type || ''}`;
+        el.textContent = message;
+        stack.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 3800);
+      }
+
+      function clearSwrCache() {
+        try {
+          Object.keys(sessionStorage).forEach(k => {
+            if (k.startsWith('swr_find_') || k.startsWith('swr_count_')) {
+              sessionStorage.removeItem(k);
+            }
+          });
+        } catch (_e) { /* ignore storage restrictions */ }
+      }
+
+      function navigateToRoute(route, entityId) {
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          window.rapiderApi.navigate(entityId ? [route, entityId] : [route]);
+          return;
+        }
+        window.location.hash = entityId ? `#/${route}/${encodeURIComponent(entityId)}` : `#/${route}`;
+      }
+
+      /* =====================================================================
+       * 4. LIVE SWR DATA HYDRATION WITH PREVIEW RESILIENCE
+       * ===================================================================== */
+      async function loadData() {
+        const api = window.rapiderApi;
+        if (api && typeof api.findSWR === 'function') {
+          state.usingLiveApi = true;
+          try {
+            const [logsRes, outletsRes, empsRes, billsRes] = await Promise.all([
+              api.findSWR('HspKitchenSafetyLog', { order: ['loggedAt DESC'] }).catch(() => null),
+              api.findSWR('HspRestaurantOutlet', {}).catch(() => null),
+              api.findSWR('HrEmployee', {}).catch(() => null),
+              api.findSWR('FinSupplierBill', {}).catch(() => null)
+            ]);
+
+            const clean = arr => Array.isArray(arr) ? arr.filter(r => r && r.isDeleted !== true) : null;
+            const liveLogs = clean(logsRes);
+            const liveOutlets = clean(outletsRes);
+            const liveEmps = clean(empsRes);
+            const liveBills = clean(billsRes);
+
+            state.outlets = liveOutlets && liveOutlets.length ? liveOutlets : PREVIEW_OUTLETS.slice();
+            state.employees = liveEmps && liveEmps.length ? liveEmps : PREVIEW_EMPLOYEES.slice();
+            state.bills = liveBills && liveBills.length ? liveBills : PREVIEW_BILLS.slice();
+            state.logs = liveLogs !== null ? sortLogsDesc(liveLogs) : sortLogsDesc(PREVIEW_LOGS.slice());
+          } catch (_err) {
+            hydratePreviewFallback();
+          }
+        } else {
+          hydratePreviewFallback();
+        }
+
+        populateSelectors();
+        renderAll();
+      }
+
+      function hydratePreviewFallback() {
+        state.usingLiveApi = false;
+        state.outlets = PREVIEW_OUTLETS.slice();
+        state.employees = PREVIEW_EMPLOYEES.slice();
+        state.bills = PREVIEW_BILLS.slice();
+        state.logs = sortLogsDesc(PREVIEW_LOGS.slice());
+      }
+
+      function sortLogsDesc(arr) {
+        return arr.slice().sort((a, b) => {
+          const ta = new Date(a.loggedAt || a.createdAt || 0).getTime();
+          const tb = new Date(b.loggedAt || b.createdAt || 0).getTime();
+          return tb - ta;
+        });
+      }
+
+      function populateSelectors() {
+        const outletSel = document.getElementById('outletFilter');
+        const fOutlet = document.getElementById('fOutlet');
+        const fStaff = document.getElementById('fStaff');
+
+        if (outletSel) {
+          outletSel.innerHTML = `<option value="ALL">All Outlets (${state.outlets.length} Venues)</option>` +
+            state.outlets.map(o => `<option value="${esc(o.id)}">${esc(o.code)} · ${esc(o.name)}</option>`).join('');
+          outletSel.value = state.filters.outletId;
+        }
+        if (fOutlet) {
+          fOutlet.innerHTML = state.outlets.map(o => `<option value="${esc(o.id)}">${esc(o.code)} — ${esc(o.name)}</option>`).join('');
+        }
+        if (fStaff) {
+          fStaff.innerHTML = state.employees.map(e => {
+            const label = `${e.firstName || ''} ${e.lastName || ''}`.trim() + (e.jobTitle ? ` (${e.jobTitle})` : '');
+            return `<option value="${esc(e.id)}">${esc(label)}</option>`;
+          }).join('');
+        }
+      }
+
+      /* =====================================================================
+       * 5. FILTERING LOGIC
+       * ===================================================================== */
+      function getOutletScopedLogs() {
+        if (state.filters.outletId === 'ALL') return state.logs;
+        return state.logs.filter(l => l.outletId === state.filters.outletId);
+      }
+
+      function getFilteredLogs() {
+        const q = (state.filters.search || '').trim().toLowerCase();
+        return getOutletScopedLogs().filter(log => {
+          if (state.filters.checkType !== 'ALL' && log.checkType !== state.filters.checkType) return false;
+          if (state.filters.complianceState !== 'ALL' && log.complianceState !== state.filters.complianceState) return false;
+          if (q) {
+            const outlet = getOutlet(log.outletId);
+            const emp = getEmployee(log.loggedByEmployeeId);
+            const meta = CHECK_TYPE_META[log.checkType] || { label: log.checkType };
+            const hay = [
+              log.equipmentOrItemName,
+              log.correctiveActionNote,
+              log.checkType,
+              meta.label,
+              log.complianceState,
+              log.workOrderCode,
+              outlet.name,
+              outlet.code,
+              emp.name
+            ].join(' ').toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      /* =====================================================================
+       * 6. RENDERING PIPELINE
+       * ===================================================================== */
+      function renderAll() {
+        const scoped = getOutletScopedLogs();
+        const filtered = getFilteredLogs();
+        renderHeroMetrics(scoped);
+        renderExcursionBanner(scoped);
+        renderShiftChecklists(scoped);
+        renderThermalMap(scoped);
+        renderVendorContext(scoped);
+        renderCheckTypePills(scoped);
+        renderActiveFilterTagsBar();
+        renderTable(filtered, scoped.length);
+      }
+
+      function renderHeroMetrics(scoped) {
+        const total = scoped.length;
+        const passCount = scoped.filter(l => l.complianceState === 'PASS').length;
+        const resolvedCount = scoped.filter(l => l.complianceState === 'RESOLVED').length;
+        const excursionLogs = scoped.filter(l => l.complianceState === 'OUT_OF_RANGE_ACTION_REQUIRED');
+        const excCount = excursionLogs.length;
+        const rate = total > 0 ? (((passCount + resolvedCount) / total) * 100).toFixed(1) : '100.0';
+        const openWoCount = scoped.filter(l => l.workOrderId && l.complianceState === 'OUT_OF_RANGE_ACTION_REQUIRED').length;
+        const maintBill = getMaintBill();
+
+        // Update Sidebar & Eyebrow Live Signals
+        const navBadge = document.getElementById('navHaccpBadge');
+        if (navBadge) {
+          navBadge.textContent = String(excCount);
+          navBadge.className = excCount > 0 ? 'nav-pill danger' : 'nav-pill success';
+        }
+        const dot = document.getElementById('eyebrowDot');
+        if (dot) dot.className = excCount > 0 ? 'live-dot alert' : 'live-dot';
+
+        const pctNum = Number(rate);
+        const circ = 2 * Math.PI * 19;
+        const offset = circ * (1 - pctNum / 100);
+        const ringColor = excCount > 0 ? '#fcd34d' : '#6ee7b7';
+
+        const primaryExc = excursionLogs[0];
+        const breachSub = primaryExc
+          ? `${esc(primaryExc.equipmentOrItemName.split('(')[0].trim())} · ${toDisplayTemp(primaryExc.measuredValue, primaryExc.unit)}`
+          : 'All cold & hot units within FDA bounds';
+
+        document.getElementById('heroMetrics').innerHTML = `
+          <div class="hero-kpi">
+            <div>
+              <div class="hero-kpi-label">Total HACCP Logs Today</div>
+              <div class="hero-kpi-val tabular">${total}</div>
+              <div class="hero-kpi-sub tabular">${passCount} PASS · ${resolvedCount} RESOLVED · ${excCount} ACTION REQ</div>
+            </div>
+          </div>
+          <div class="hero-kpi">
+            <div>
+              <div class="hero-kpi-label">Compliance Pass / Resolved</div>
+              <div class="hero-kpi-val tabular ${excCount === 0 ? 'success' : 'warn'}">${rate}%</div>
+              <div class="hero-kpi-sub tabular">${passCount + resolvedCount} of ${total} safe or remediated</div>
+            </div>
+            <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" style="flex-shrink:0;">
+              <circle cx="24" cy="24" r="19" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="5"></circle>
+              <circle cx="24" cy="24" r="19" fill="none" stroke="${ringColor}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}" transform="rotate(-90 24 24)"></circle>
+            </svg>
+          </div>
+          <div class="hero-kpi">
+            <div>
+              <div class="hero-kpi-label">Active Equipment Excursions</div>
+              <div class="hero-kpi-val tabular ${excCount > 0 ? 'danger' : 'success'}">${excCount}</div>
+              <div class="hero-kpi-sub">${breachSub}</div>
+            </div>
+          </div>
+          <div class="hero-kpi">
+            <div>
+              <div class="hero-kpi-label">Open Maintenance Work Orders</div>
+              <div class="hero-kpi-val tabular">${openWoCount}</div>
+              <div class="hero-kpi-sub tabular">${openWoCount > 0 ? `WO-COOLER-02 · $${Number(maintBill.totalAmount || 744.08).toFixed(2)} est.` : 'Zero open refrigeration dispatches'}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderExcursionBanner(scoped) {
+        const host = document.getElementById('excursionBannerHost');
+        const openExcursions = scoped.filter(l => l.complianceState === 'OUT_OF_RANGE_ACTION_REQUIRED');
+        const maintBill = getMaintBill();
+
+        if (!openExcursions.length) {
+          host.innerHTML = `
+            <div class="excursion-banner all-clear">
+              <div class="excursion-main">
+                <div class="excursion-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </div>
+                <div>
+                  <h2 class="excursion-title">All Monitored Cold-Chain, Hot-Hold &amp; Sanitizer Checkpoints Compliant</h2>
+                  <p class="excursion-desc">Zero unresolved HACCP excursions in the current outlet scope. Append-only audit logs are ready for health-department inspection.</p>
+                </div>
+              </div>
+              <div class="excursion-actions">
+                <button type="button" class="btn sm" data-open-digest="1">Export Inspector Digest</button>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        const top = openExcursions[0];
+        const outlet = getOutlet(top.outletId);
+        const diff = (Number(top.measuredValue) - Number(top.maxSafeBound));
+        const deltaStr = diff > 0
+          ? `+${state.unit === 'F' ? (diff * 9 / 5).toFixed(1) + '°F' : diff.toFixed(1) + '°C'} over max`
+          : `${state.unit === 'F' ? ((Number(top.measuredValue) - Number(top.minSafeBound)) * 9 / 5).toFixed(1) + '°F' : (Number(top.measuredValue) - Number(top.minSafeBound)).toFixed(1) + '°C'} under min`;
+
+        host.innerHTML = `
+          <div class="excursion-banner" role="alert">
+            <div class="excursion-main">
+              <div class="excursion-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+                  <span class="tag tag-danger">CRITICAL HACCP EXCURSION</span>
+                  <span class="tag tag-neutral">${esc(outlet.code)} · ${esc(outlet.name)}</span>
+                </div>
+                <h2 class="excursion-title">${esc(top.equipmentOrItemName)} recorded at ${toDisplayTemp(top.measuredValue, top.unit)} (Safe Bound: ${formatBounds(top)} · ${deltaStr})</h2>
+                <p class="excursion-desc">${esc(top.correctiveActionNote)}</p>
+                <div class="excursion-pills">
+                  <span class="tag tag-primary">GM Home WorkItem Dispatched · Elena Rostova</span>
+                  <span class="tag tag-warning">MfgMaintenanceWorkOrder: ${esc(top.workOrderCode || 'WO-COOLER-02')} · $${Number(maintBill.totalAmount || 744.08).toFixed(2)} Est.</span>
+                  <span class="tag tag-neutral">wf-hsp-void-and-haccp-escalation</span>
+                </div>
+              </div>
+            </div>
+            <div class="excursion-actions">
+              <button type="button" class="btn danger touch" data-reverify-id="${esc(top.id)}" style="color:#ffffff !important;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>
+                <span>Re-Verify Temp &amp; Resolve</span>
+              </button>
+              <a class="btn touch" href="#/safety-log-drawer" data-nav="safety-log-drawer">Open Safety Drawer</a>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderShiftChecklists(scoped) {
+        const findLog = predicate => scoped.find(predicate);
+        const cooler1 = findLog(l => l.checkType === 'WALK_IN_COOLER' && /Cooler #1/i.test(l.equipmentOrItemName || ''));
+        const freezer = findLog(l => l.checkType === 'FREEZER');
+        const sanitizer = findLog(l => l.checkType === 'SANITIZER_PPM');
+        const opening = findLog(l => l.checkType === 'OPENING_LINE_CHECK');
+        const hotHold = findLog(l => l.checkType === 'HOT_HOLDING');
+        const coreProbe = findLog(l => l.checkType === 'COOK_INTERNAL_TEMP');
+        const cooler2 = findLog(l => l.checkType === 'WALK_IN_COOLER' && /Cooler #2/i.test(l.equipmentOrItemName || ''));
+        const midLine = findLog(l => /Cold Line|Reach-In|Salad/i.test(l.equipmentOrItemName || ''));
+
+        const amItems = [
+          { label: 'Probe Ice-Bath Calibration (0.0°C)', status: 'pass', reading: '0.0°C PASS', logId: opening?.id, preset: { checkType: 'OPENING_LINE_CHECK', equipment: 'Digital Probe Ice-Bath Calibration', measured: 100 } },
+          { label: 'Purple Allergen Kits & Boards', status: 'pass', reading: '100% PASS', logId: opening?.id, preset: { checkType: 'OPENING_LINE_CHECK', equipment: 'PM Dinner Line Opening Readiness (Allergen Kits & Probes)', measured: 100 } },
+          { label: 'Walk-In Cooler #1 (Produce)', status: cooler1 ? (cooler1.complianceState === 'OUT_OF_RANGE_ACTION_REQUIRED' ? 'danger' : 'pass') : 'pending', reading: cooler1 ? formatReading(cooler1) : 'Log Now', logId: cooler1?.id, preset: { checkType: 'WALK_IN_COOLER', equipment: 'Walk-In Cooler #1 (Produce & Primary)' } },
+          { label: 'Deep Reach-In Freezer', status: freezer ? (freezer.complianceState === 'OUT_OF_RANGE_ACTION_REQUIRED' ? 'danger' : 'pass') : 'pending', reading: freezer ? formatReading(freezer) : 'Log Now', logId: freezer?.id, preset: { checkType: 'FREEZER', equipment: 'Deep Reach-In Freezer (Pastry & Ice)' } },
+          { label: 'Bar 3-Comp Quat Sanitizer', status: sanitizer ? (sanitizer.complianceState === 'OUT_OF_RANGE_ACTION_REQUIRED' ? 'danger' : 'pass') : 'pending', reading: sanitizer ? formatReading(sanitizer) : 'Log Now', logId: sanitizer?.id, preset: { checkType: 'SANITIZER_PPM', equipment: '3-Compartment Bar Glass Sink (Quat Sanitizer)' } }
+        ];
+
+        const pmItems = [
+          { label: 'PM Dinner Line Readiness', status: opening ? 'pass' : 'pending', reading: opening ? '100% PASS' : 'Log Now', logId: opening?.id, preset: { checkType: 'OPENING_LINE_CHECK', equipment: 'PM Dinner Line Opening Readiness' } },
+          { label: 'Expo Bain-Marie Sauce Well #1', status: hotHold ? (hotHold.complianceState === 'RESOLVED' ? 'resolved' : hotHold.complianceState === 'PASS' ? 'pass' : 'danger') : 'pending', reading: hotHold ? (hotHold.complianceState === 'RESOLVED' ? `${toDisplayTemp(64.5, 'CELSIUS')} RES` : formatReading(hotHold)) : 'Log Now', logId: hotHold?.id, preset: { checkType: 'HOT_HOLDING', equipment: 'Expo Bain-Marie Sauce Well #1 (Jus & Fumet)' } },
+          { label: 'Rotisserie Core Probe Batch #4', status: coreProbe ? 'pass' : 'pending', reading: coreProbe ? formatReading(coreProbe) : 'Log Now', logId: coreProbe?.id, preset: { checkType: 'COOK_INTERNAL_TEMP', equipment: 'Rotisserie Half-Chicken Batch #4 (Core Probe)' } },
+          { label: 'Walk-In Cooler #2 (Proteins)', status: cooler2 ? (cooler2.complianceState === 'OUT_OF_RANGE_ACTION_REQUIRED' ? 'danger' : cooler2.complianceState === 'RESOLVED' ? 'resolved' : 'pass') : 'pending', reading: cooler2 ? formatReading(cooler2) : 'Log Now', logId: cooler2?.id, reverifyId: cooler2 && cooler2.complianceState === 'OUT_OF_RANGE_ACTION_REQUIRED' ? cooler2.id : null, preset: { checkType: 'WALK_IN_COOLER', equipment: 'Walk-In Cooler #2 (Proteins & Dairy)' } },
+          { label: 'Garde Manger Cold Rail Check', status: midLine ? 'pass' : 'pass', reading: midLine ? formatReading(midLine) : toDisplayTemp(3.1, 'CELSIUS'), logId: midLine?.id, preset: { checkType: 'WALK_IN_COOLER', equipment: 'Garde Manger Cold Rail Reach-In' } }
+        ];
+
+        const closingTemplates = [
+          { key: 'cooling', label: '2-Stage Rapid Cooling Log (60°C -> 21°C)', checkType: 'HOT_HOLDING', equipment: '2-Stage Rapid Cooling Bath (Stocks & Jus)' },
+          { key: 'walkin_lock', label: 'Walk-In #1 & #2 Final Door-Lock Temp', checkType: 'WALK_IN_COOLER', equipment: 'Walk-In Cooler #2 (Closing Lock Verification)' },
+          { key: 'quat_final', label: 'Sanitizer Buckets & Quat Strip Final', checkType: 'SANITIZER_PPM', equipment: 'Line Prep Sanitizer Buckets (Closing Quat)' },
+          { key: 'allergen_san', label: 'Purple Allergen Station Deep-Sanitize', checkType: 'OPENING_LINE_CHECK', equipment: 'Closing Allergen & Line Sanitation Sign-Off' }
+        ];
+
+        const closingItems = closingTemplates.map(t => {
+          const recId = state.closingChecksDone[t.key];
+          const rec = recId ? state.logs.find(l => l.id === recId) : null;
+          return {
+            label: t.label,
+            status: rec ? (rec.complianceState === 'OUT_OF_RANGE_ACTION_REQUIRED' ? 'danger' : 'pass') : 'pending',
+            reading: rec ? formatReading(rec) : 'Pending 23:00',
+            logId: rec?.id || null,
+            closingKey: t.key,
+            preset: { checkType: t.checkType, equipment: t.equipment }
+          };
+        });
+
+        const cards = [
+          {
+            window: 'AM SHIFT · 09:00–16:00',
+            name: 'AM Opening Line Check',
+            items: amItems,
+            footLeft: 'Lead: Marcus Vance · Sous-Chef',
+            ctaText: 'Log Opening Check',
+            ctaPreset: { checkType: 'OPENING_LINE_CHECK', equipment: 'AM Opening Line Verification' }
+          },
+          {
+            window: 'PM SERVICE · 16:00–22:30',
+            name: 'PM Dinner Service Line Check',
+            items: pmItems,
+            footLeft: cooler2 && cooler2.complianceState === 'OUT_OF_RANGE_ACTION_REQUIRED' ? '1 Excursion Open · Action Required' : 'All PM Dinner Checks Verified',
+            ctaText: cooler2 && cooler2.complianceState === 'OUT_OF_RANGE_ACTION_REQUIRED' ? 'Re-Verify Cooler #2' : 'Add Mid-Shift Check',
+            ctaReverifyId: cooler2 && cooler2.complianceState === 'OUT_OF_RANGE_ACTION_REQUIRED' ? cooler2.id : null,
+            ctaPreset: { checkType: 'HOT_HOLDING', equipment: 'Mid-Shift Line Hot Hold Well #2' }
+          },
+          {
+            window: 'CLOSING GATE · 22:30–23:30',
+            name: 'Closing Sanitation & Cooling Log',
+            items: closingItems,
+            footLeft: 'Scheduled: Kenji Takahashi · Closing Lead',
+            ctaText: 'Start Closing Check',
+            ctaPreset: { checkType: 'WALK_IN_COOLER', equipment: 'Walk-In Cooler #2 (Closing Lock Verification)', closingKey: 'walkin_lock' }
+          }
+        ];
+
+        const grid = document.getElementById('checklistGrid');
+        grid.innerHTML = cards.map((card, cIdx) => {
+          const doneCount = card.items.filter(i => i.status === 'pass' || i.status === 'resolved').length;
+          const hasExc = card.items.some(i => i.status === 'danger');
+          const pct = Math.round((doneCount / card.items.length) * 100);
+          const r = 21;
+          const circ = 2 * Math.PI * r;
+          const off = circ * (1 - pct / 100);
+          const ringStroke = hasExc ? '#d92d20' : (pct === 100 ? '#0d9468' : (pct > 0 ? '#6854df' : '#cbd5e1'));
+
+          return `
+            <article class="checklist-card ${hasExc ? 'has-excursion' : ''}">
+              <div class="checklist-top">
+                <div class="checklist-meta">
+                  <div class="checklist-window">${esc(card.window)}</div>
+                  <h3 class="checklist-name">${esc(card.name)}</h3>
+                  <div style="margin-top:5px;">
+                    ${hasExc
+                      ? `<span class="tag tag-danger tabular">${pct}% · 1 Excursion Open</span>`
+                      : pct === 100
+                        ? `<span class="tag tag-success tabular">100% Complete · ${doneCount}/${card.items.length}</span>`
+                        : `<span class="tag tag-neutral tabular">${doneCount === 0 ? 'Pending 23:00' : `${pct}% · ${doneCount}/${card.items.length}`}</span>`
+                    }
+                  </div>
+                </div>
+                <div class="ring-wrap" aria-label="${pct}% complete">
+                  <svg width="52" height="52" viewBox="0 0 52 52">
+                    <circle cx="26" cy="26" r="${r}" fill="none" stroke="#ebeff6" stroke-width="5"></circle>
+                    <circle cx="26" cy="26" r="${r}" fill="none" stroke="${ringStroke}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 26 26)"></circle>
+                  </svg>
+                  <div class="ring-label tabular">${pct}%</div>
+                </div>
+              </div>
+
+              <ul class="checklist-items">
+                ${card.items.map((item, iIdx) => `
+                  <li class="chk-row ${item.status === 'danger' ? 'state-danger' : ''}" data-chk-card="${cIdx}" data-chk-idx="${iIdx}" data-log-id="${esc(item.logId || '')}" data-reverify-id="${esc(item.reverifyId || '')}" data-preset='${esc(JSON.stringify({ ...(item.preset || {}), closingKey: item.closingKey || '' }))}'>
+                    <div class="chk-left">
+                      <span class="chk-dot ${item.status}" aria-hidden="true">${renderChkGlyph(item.status)}</span>
+                      <span class="chk-label">${esc(item.label)}</span>
+                    </div>
+                    <span class="chk-reading tabular ${item.status}">${esc(item.reading)}</span>
+                  </li>
+                `).join('')}
+              </ul>
+
+              <div class="checklist-foot">
+                <span>${esc(card.footLeft)}</span>
+                ${card.ctaReverifyId
+                  ? `<button type="button" class="btn sm danger" data-reverify-id="${esc(card.ctaReverifyId)}" style="color:#ffffff !important;">${esc(card.ctaText)}</button>`
+                  : `<button type="button" class="btn sm ${cIdx === 2 ? 'primary' : ''}" data-quick-preset='${esc(JSON.stringify(card.ctaPreset))}' ${cIdx === 2 ? 'style="color:#ffffff !important;"' : ''}>${esc(card.ctaText)}</button>`
+                }
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderChkGlyph(status) {
+        if (status === 'pass' || status === 'resolved') {
+          return '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+        }
+        if (status === 'danger') {
+          return '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
+        }
+        return '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="7"/></svg>';
+      }
+
+      function renderThermalMap(scoped) {
+        const host = document.getElementById('thermalSvgHost');
+        const tempLogs = scoped.filter(l => l.unit === 'CELSIUS' || l.unit === 'FAHRENHEIT');
+        // Map Celsius range [-26, 95] across SVG X [48..692]
+        const minC = -26;
+        const maxC = 95;
+        const xForC = c => 48 + ((Math.max(minC, Math.min(maxC, c)) - minC) / (maxC - minC)) * 644;
+
+        const freezerX1 = xForC(-24), freezerX2 = xForC(-18);
+        const coolerX1 = xForC(0), coolerX2 = xForC(4);
+        const dangerX1 = xForC(4), dangerX2 = xForC(60);
+        const hotX1 = xForC(60), hotX2 = xForC(85);
+        const coreX1 = xForC(74), coreX2 = xForC(95);
+
+        const ticks = [-20, 0, 4, 25, 45, 60, 74, 90];
+
+        const nodes = tempLogs.map((log, idx) => {
+          const valC = log.unit === 'FAHRENHEIT' ? ((Number(log.measuredValue) - 32) * 5) / 9 : Number(log.measuredValue);
+          const cx = xForC(valC);
+          const rowY = idx % 2 === 0 ? 58 : 96;
+          const color = log.complianceState === 'OUT_OF_RANGE_ACTION_REQUIRED'
+            ? '#d92d20'
+            : (log.complianceState === 'RESOLVED' ? '#2563eb' : '#0d9468');
+          const shortTitle = (log.equipmentOrItemName || '').split('(')[0].trim().slice(0, 22);
+          const readingTxt = toDisplayTemp(log.measuredValue, log.unit);
+          const labelAnchor = cx > 590 ? 'end' : (cx < 130 ? 'start' : 'middle');
+          const labelY = idx % 2 === 0 ? 41 : 124;
+
+          return `
+            <g class="thermal-node" data-spotlight-log="${esc(log.id)}" style="cursor:pointer;">
+              <line x1="${cx.toFixed(1)}" y1="${rowY}" x2="${cx.toFixed(1)}" y2="144" stroke="${color}" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.65"></line>
+              ${log.complianceState === 'OUT_OF_RANGE_ACTION_REQUIRED' ? `<circle cx="${cx.toFixed(1)}" cy="${rowY}" r="13" fill="rgba(217,45,32,0.18)"></circle>` : ''}
+              <circle cx="${cx.toFixed(1)}" cy="${rowY}" r="7.5" fill="${color}" stroke="#ffffff" stroke-width="2"></circle>
+              <text x="${cx.toFixed(1)}" y="${labelY}" text-anchor="${labelAnchor}" font-size="10.5" font-weight="700" fill="${color}">${esc(shortTitle)} · ${esc(readingTxt)}</text>
+            </g>
+          `;
+        }).join('');
+
+        host.innerHTML = `
+          <svg viewBox="0 0 740 176" width="100%" height="176" role="img" aria-label="FDA Thermal Safe-Zone and Danger-Zone distribution chart">
+            <!-- Safe & Danger Envelopes -->
+            <rect x="${freezerX1.toFixed(1)}" y="24" width="${(freezerX2 - freezerX1).toFixed(1)}" height="120" rx="5" fill="#e6f7f1" stroke="#a7e5ce" stroke-width="1"></rect>
+            <rect x="${coolerX1.toFixed(1)}" y="24" width="${(coolerX2 - coolerX1).toFixed(1)}" height="120" rx="5" fill="#e6f7f1" stroke="#a7e5ce" stroke-width="1"></rect>
+            <rect x="${dangerX1.toFixed(1)}" y="24" width="${(dangerX2 - dangerX1).toFixed(1)}" height="120" rx="5" fill="#fef0ef" stroke="#f5c2bd" stroke-width="1"></rect>
+            <rect x="${hotX1.toFixed(1)}" y="24" width="${(hotX2 - hotX1).toFixed(1)}" height="120" rx="5" fill="#e6f7f1" stroke="#a7e5ce" stroke-width="1"></rect>
+            <rect x="${coreX1.toFixed(1)}" y="24" width="${(coreX2 - coreX1).toFixed(1)}" height="120" rx="5" fill="rgba(37,99,235,0.08)" stroke="#bfdbfe" stroke-width="1"></rect>
+
+            <!-- Zone Top Labels -->
+            <text x="${((freezerX1 + freezerX2) / 2).toFixed(1)}" y="15" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0d9468">FREEZER</text>
+            <text x="${((coolerX1 + coolerX2) / 2).toFixed(1)}" y="15" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0d9468">COOLER</text>
+            <text x="${((dangerX1 + dangerX2) / 2).toFixed(1)}" y="15" text-anchor="middle" font-size="10" font-weight="800" fill="#d92d20">FDA DANGER ZONE (${toDisplayTemp(4, 'CELSIUS')} – ${toDisplayTemp(60, 'CELSIUS')})</text>
+            <text x="${((hotX1 + hotX2) / 2).toFixed(1)}" y="15" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0d9468">HOT HOLD</text>
+            <text x="${((coreX1 + coreX2) / 2).toFixed(1)}" y="15" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2563eb">CORE</text>
+
+            <!-- Baseline Axis -->
+            <line x1="48" y1="144" x2="692" y2="144" stroke="#cbd5e1" stroke-width="1.5"></line>
+            ${ticks.map(t => {
+              const tx = xForC(t);
+              return `
+                <line x1="${tx.toFixed(1)}" y1="144" x2="${tx.toFixed(1)}" y2="150" stroke="#94a3b8" stroke-width="1"></line>
+                <text x="${tx.toFixed(1)}" y="164" text-anchor="middle" font-size="10" font-weight="600" fill="#6e798f">${esc(toDisplayTemp(t, 'CELSIUS'))}</text>
+              `;
+            }).join('')}
+
+            ${nodes}
+          </svg>
+        `;
+      }
+
+      function renderVendorContext(scoped) {
+        const maintBill = getMaintBill();
+        const sanBill = getSanitationBill();
+        const openExc = scoped.some(l => l.complianceState === 'OUT_OF_RANGE_ACTION_REQUIRED');
+
+        document.getElementById('vendorContextHost').innerHTML = `
+          <div>
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-bottom:8px;">Escalated Maintenance &amp; HACCP Supplies</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="vendor-item ${openExc ? 'urgent' : ''}">
+                <div class="vendor-item-head">
+                  <span class="vendor-code">${esc(maintBill.poNumber || 'WO-COOLER-02')} · ${esc(maintBill.billNumber)}</span>
+                  <span class="vendor-amt tabular">$${Number(maintBill.totalAmount || 744.08).toFixed(2)}</span>
+                </div>
+                <div class="vendor-note">${esc(maintBill.notes)}</div>
+                <div style="display:flex;align-items:center;gap:6px;margin-top:3px;">
+                  <span class="tag ${openExc ? 'tag-danger' : 'tag-success'}">${openExc ? 'DISPATCHED · HVAC' : 'VERIFIED'}</span>
+                  <span class="tag tag-neutral">${esc(maintBill.status || 'DRAFT')}</span>
+                </div>
+              </div>
+              <div class="vendor-item">
+                <div class="vendor-item-head">
+                  <span class="vendor-code">${esc(sanBill.poNumber || 'PO-HACCP-441')} · ${esc(sanBill.billNumber)}</span>
+                  <span class="vendor-amt tabular">$${Number(sanBill.totalAmount || 454.05).toFixed(2)}</span>
+                </div>
+                <div class="vendor-note">${esc(sanBill.notes)}</div>
+                <div style="display:flex;align-items:center;gap:6px;margin-top:3px;">
+                  <span class="tag tag-info">Ecolab HACCP Kit</span>
+                  <span class="tag tag-neutral">${esc(sanBill.status || 'PENDING_APPROVAL')}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="font-size:11.5px;color:var(--muted);padding-top:6px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+            <span>Sanitizer Target: <strong>200–400 PPM Quat</strong></span>
+            <span class="tag tag-success">Bar Sink: 250 PPM</span>
+          </div>
+        `;
+      }
+
+      function renderCheckTypePills(scoped) {
+        const container = document.getElementById('checkTypePills');
+        const counts = { ALL: scoped.length };
+        Object.keys(CHECK_TYPE_META).forEach(k => {
+          counts[k] = scoped.filter(l => l.checkType === k).length;
+        });
+
+        const pills = [
+          { key: 'ALL', label: 'All Checks' },
+          ...Object.keys(CHECK_TYPE_META).map(k => ({ key: k, label: CHECK_TYPE_META[k].label }))
+        ];
+
+        container.innerHTML = pills.map(p => `
+          <button type="button" class="pill-tab ${state.filters.checkType === p.key ? 'active' : ''}" data-type-pill="${esc(p.key)}" role="tab" aria-selected="${state.filters.checkType === p.key ? 'true' : 'false'}">
+            <span>${esc(p.label)}</span>
+            <span class="pill-count tabular">${counts[p.key] || 0}</span>
+          </button>
+        `).join('');
+      }
+
+      function renderActiveFilterTagsBar() {
+        const bar = document.getElementById('activeFilterTagsBar');
+        const chips = [];
+
+        if (state.filters.outletId !== 'ALL') {
+          const out = getOutlet(state.filters.outletId);
+          chips.push({ key: 'outletId', label: `Outlet: ${out.code} ${out.name}` });
+        }
+        if (state.filters.checkType !== 'ALL') {
+          const meta = CHECK_TYPE_META[state.filters.checkType] || { label: state.filters.checkType };
+          chips.push({ key: 'checkType', label: `Type: ${meta.label}` });
+        }
+        if (state.filters.complianceState !== 'ALL') {
+          const map = {
+            OUT_OF_RANGE_ACTION_REQUIRED: 'Action Required',
+            PASS: 'Pass',
+            RESOLVED: 'Resolved'
+          };
+          chips.push({ key: 'complianceState', label: `Compliance: ${map[state.filters.complianceState] || state.filters.complianceState}` });
+        }
+        if (state.filters.search.trim()) {
+          chips.push({ key: 'search', label: `Search: "${state.filters.search.trim()}"` });
+        }
+
+        if (!chips.length) {
+          bar.classList.remove('visible');
+          bar.innerHTML = '';
+          return;
+        }
+
+        bar.classList.add('visible');
+        bar.innerHTML = `
+          <span class="filter-bar-label">Active filters:</span>
+          ${chips.map(c => `
+            <span class="filter-chip">
+              <span>${esc(c.label)}</span>
+              <button type="button" data-dismiss-filter="${esc(c.key)}" aria-label="Remove filter ${esc(c.label)}">&times;</button>
+            </span>
+          `).join('')}
+          <button type="button" class="clear-filters-btn" id="btnClearAllFilters">Clear all</button>
+        `;
+      }
+
+      function computeRangeBar(log) {
+        const min = Number(log.minSafeBound);
+        const max = Number(log.maxSafeBound);
+        const val = Number(log.measuredValue);
+
+        if (log.checkType === 'OPENING_LINE_CHECK' && min === 100 && max === 100) {
+          return { safeLeft: 0, safeWidth: 100, markerLeft: 100 };
+        }
+        const span = Math.max(1, max - min);
+        const pad = span * 0.65;
+        const axisMin = Math.min(min - pad, val - span * 0.15);
+        const axisMax = Math.max(max + pad, val + span * 0.15);
+        const axisSpan = Math.max(1, axisMax - axisMin);
+
+        const safeLeft = Math.max(0, Math.min(100, ((min - axisMin) / axisSpan) * 100));
+        const safeRight = Math.max(0, Math.min(100, ((max - axisMin) / axisSpan) * 100));
+        const markerLeft = Math.max(3, Math.min(97, ((val - axisMin) / axisSpan) * 100));
+
+        return { safeLeft, safeWidth: Math.max(8, safeRight - safeLeft), markerLeft };
+      }
+
+      function renderTable(filtered, totalScoped) {
+        const tbody = document.getElementById('haccpTableBody');
+        const tableWrap = document.getElementById('ledgerTableWrap');
+        const emptyEl = document.getElementById('ledgerEmptyState');
+        const countBadge = document.getElementById('ledgerCountBadge');
+        const footerText = document.getElementById('ledgerFooterText');
+
+        countBadge.textContent = `${filtered.length} ${filtered.length === 1 ? 'Log' : 'Logs'}`;
+        footerText.textContent = `Showing ${filtered.length} of ${totalScoped} immutable HACCP compliance records · FDA Food Code 3-Year Retention Enforced`;
+
+        if (!filtered.length) {
+          tableWrap.style.display = 'none';
+          emptyEl.style.display = 'flex';
+          const hasAnyLogs = state.logs.length > 0;
+          emptyEl.innerHTML = hasAnyLogs
+            ? `
+              <div class="empty-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </div>
+              <h3 class="empty-title">No HACCP logs match your current filters</h3>
+              <p class="empty-desc">Try widening your check type, outlet, or compliance filter — or reset all filters to view the full shift audit trail.</p>
+              <button type="button" class="btn primary" id="btnEmptyResetFilters" style="color:#ffffff !important;">Clear all filters</button>
+            `
+            : `
+              <div class="empty-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>
+              </div>
+              <h3 class="empty-title">Opening Line Check Required Before Service</h3>
+              <p class="empty-desc">Log your opening cooler, freezer, and sanitizer checks to open the kitchen shift in full FDA Food Code compliance.</p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+                <button type="button" class="btn primary" id="btnEmptyStartCheck" style="color:#ffffff !important;">Start Opening Temp Check</button>
+                <a class="btn" href="#/safety-log-drawer" data-nav="safety-log-drawer">Open Full Safety Drawer</a>
+              </div>
+            `;
+          return;
+        }
+
+        tableWrap.style.display = 'block';
+        emptyEl.style.display = 'none';
+
+        tbody.innerHTML = filtered.map((log, idx) => {
+          const outlet = getOutlet(log.outletId);
+          const emp = getEmployee(log.loggedByEmployeeId);
+          const meta = CHECK_TYPE_META[log.checkType] || { label: log.checkType, short: log.checkType };
+          const stateClass = log.complianceState === 'OUT_OF_RANGE_ACTION_REQUIRED'
+            ? 'danger'
+            : (log.complianceState === 'RESOLVED' ? 'resolved' : 'pass');
+          const tagHtml = log.complianceState === 'OUT_OF_RANGE_ACTION_REQUIRED'
+            ? '<span class="tag tag-danger">ACTION REQUIRED</span>'
+            : (log.complianceState === 'RESOLVED'
+              ? '<span class="tag tag-info">RESOLVED</span>'
+              : '<span class="tag tag-success">PASS</span>');
+          const bar = computeRangeBar(log);
+          const isHighlighted = state.highlightedLogId === log.id;
+          const code = getLogCode(log, idx);
+          const woLabel = log.workOrderCode || (log.workOrderId ? 'WO-COOLER-02' : '');
+
+          return `
+            <tr class="${stateClass === 'danger' ? 'row-excursion' : ''} ${isHighlighted ? 'row-highlighted' : ''}" data-row-id="${esc(log.id)}">
+              <td>
+                <div class="cell-time tabular">${esc(formatLogTime(log.loggedAt))}</div>
+                <div class="cell-outlet">${esc(outlet.code)} · ${esc(outlet.name)}</div>
+              </td>
+              <td>
+                <span class="tag ${stateClass === 'danger' ? 'tag-danger' : 'tag-neutral'}">${esc(meta.label)}</span>
+              </td>
+              <td>
+                <button type="button" class="equip-btn" data-inspect-id="${esc(log.id)}">${esc(log.equipmentOrItemName)}</button>
+                <div class="log-code">${esc(code)} · v${esc(log.version || 1)} · Immutable</div>
+              </td>
+              <td class="range-cell">
+                <div class="range-nums">
+                  <span class="measured-val tabular ${stateClass}">${esc(formatReading(log))}</span>
+                  <span class="safe-bounds-txt tabular">${esc(formatBounds(log))}</span>
+                </div>
+                <div class="range-track" title="Safe range ${esc(formatBounds(log))}">
+                  <div class="range-safe-zone" style="left:${bar.safeLeft.toFixed(1)}%;width:${bar.safeWidth.toFixed(1)}%;"></div>
+                  <div class="range-marker ${stateClass}" style="left:${bar.markerLeft.toFixed(1)}%;"></div>
+                </div>
+              </td>
+              <td>${tagHtml}</td>
+              <td>
+                <div class="staff-cell">
+                  <div class="staff-avatar">${esc(emp.initials)}</div>
+                  <div>
+                    <div class="staff-name">${esc(emp.name)}</div>
+                    <div class="staff-role">${esc(emp.role)}</div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="corrective-note">${esc(log.correctiveActionNote || 'Verified within FDA Food Code limits.')}</div>
+                <div class="escalation-row">
+                  ${woLabel ? `<span class="tag tag-warning">${esc(woLabel)} · Maint WO</span>` : ''}
+                  ${log.complianceState === 'OUT_OF_RANGE_ACTION_REQUIRED' ? `
+                    <span class="tag tag-primary">GM Home WorkItem</span>
+                    <button type="button" class="btn sm danger" data-reverify-id="${esc(log.id)}" style="color:#ffffff !important;">Re-Verify Temp</button>
+                  ` : ''}
+                  ${log.complianceState === 'RESOLVED' ? '<span class="tag tag-success">Re-Verified Safe</span>' : ''}
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      /* =====================================================================
+       * 7. QUICK LOG / RE-VERIFY TEMP SLIDE-OVER DRAWER (APPEND-ONLY)
+       * ===================================================================== */
+      function openLogDrawer(options) {
+        const opts = options || {};
+        state.reverifyTargetId = opts.reverifyId || null;
+        const form = document.getElementById('haccpQuickForm');
+        form.reset();
+        form.dataset.closingKey = opts.closingKey || '';
+
+        const titleEl = document.getElementById('logDrawerTitle');
+        const subEl = document.getElementById('logDrawerSub');
+        const ctxCard = document.getElementById('reverifyContextCard');
+        const submitBtn = document.getElementById('btnSubmitLog');
+
+        if (state.reverifyTargetId) {
+          const orig = state.logs.find(l => l.id === state.reverifyTargetId);
+          titleEl.textContent = 'Re-Verify Equipment Temperature (Append-Only)';
+          subEl.textContent = 'Appends a follow-up verification log while preserving the original excursion intact for FDA audit compliance.';
+          submitBtn.textContent = 'Append Re-Verification Log';
+          if (orig) {
+            ctxCard.style.display = 'block';
+            ctxCard.innerHTML = `<strong>Original Excursion:</strong> ${esc(orig.equipmentOrItemName)} recorded at <strong>${esc(toDisplayTemp(orig.measuredValue, orig.unit))}</strong> (${esc(formatLogTime(orig.loggedAt))}). Log a verified reading within ${esc(formatBounds(orig))} to resolve this excursion.`;
+            document.getElementById('fOutlet').value = orig.outletId;
+            document.getElementById('fCheckType').value = orig.checkType;
+            document.getElementById('fEquipment').value = orig.equipmentOrItemName;
+            document.getElementById('fMinBound').value = orig.minSafeBound;
+            document.getElementById('fMaxBound').value = orig.maxSafeBound;
+            document.getElementById('fMeasured').value = orig.checkType === 'WALK_IN_COOLER' ? '3.1' : orig.minSafeBound;
+            document.getElementById('fNote').value = 'Door gasket temporarily sealed and condenser cycled; digital probe re-verified within FDA safe envelope.';
+          }
+        } else {
+          ctxCard.style.display = 'none';
+          titleEl.textContent = 'Append HACCP Line Check';
+          subEl.textContent = 'Appends an immutable HspKitchenSafetyLog record. Readings outside FDA bounds require a corrective action note.';
+          submitBtn.textContent = 'Append Safety Log';
+          const defaultOutlet = state.filters.outletId !== 'ALL' ? state.filters.outletId : (state.outlets[0]?.id || '');
+          document.getElementById('fOutlet').value = defaultOutlet;
+          const ct = opts.checkType || 'WALK_IN_COOLER';
+          document.getElementById('fCheckType').value = ct;
+          applyCheckTypeBounds(ct);
+          if (opts.equipment) document.getElementById('fEquipment').value = opts.equipment;
+          if (opts.measured != null) document.getElementById('fMeasured').value = String(opts.measured);
+        }
+
+        if (state.employees[0]) {
+          document.getElementById('fStaff').value = state.employees[0].id;
+        }
+        hideFormErrors();
+        updateLiveGauge();
+
+        const bd = document.getElementById('logDrawerBackdrop');
+        bd.classList.add('open');
+        bd.setAttribute('aria-hidden', 'false');
+        document.getElementById('fMeasured').focus();
+      }
+
+      function closeLogDrawer() {
+        const bd = document.getElementById('logDrawerBackdrop');
+        bd.classList.remove('open');
+        bd.setAttribute('aria-hidden', 'true');
+        state.reverifyTargetId = null;
+      }
+
+      function applyCheckTypeBounds(checkType) {
+        const meta = CHECK_TYPE_META[checkType] || CHECK_TYPE_META.WALK_IN_COOLER;
+        document.getElementById('fMinBound').value = meta.min;
+        document.getElementById('fMaxBound').value = meta.max;
+        document.getElementById('fUnitLabel').textContent = meta.unit === 'PPM' ? (checkType === 'OPENING_LINE_CHECK' ? '%' : 'PPM') : '°C';
+      }
+
+      function hideFormErrors() {
+        ['errEquipment', 'errMeasured', 'errNote'].forEach(id => {
+          document.getElementById(id).classList.remove('visible');
+        });
+      }
+
+      function evaluateCurrentForm() {
+        const checkType = document.getElementById('fCheckType').value;
+        const meta = CHECK_TYPE_META[checkType] || CHECK_TYPE_META.WALK_IN_COOLER;
+        const rawVal = document.getElementById('fMeasured').value;
+        const val = parseFloat(rawVal);
+        const min = parseFloat(document.getElementById('fMinBound').value);
+        const max = parseFloat(document.getElementById('fMaxBound').value);
+        const hasVal = rawVal !== '' && !Number.isNaN(val);
+        const outOfRange = hasVal && (val < min || val > max);
+        return { checkType, meta, val, min, max, hasVal, outOfRange };
+      }
+
+      function updateLiveGauge() {
+        const { checkType, meta, val, min, max, hasVal, outOfRange } = evaluateCurrentForm();
+        const box = document.getElementById('liveGaugeBox');
+        const tag = document.getElementById('liveGaugeTag');
+        const svgWrap = document.getElementById('liveGaugeSvgWrap');
+        const list = document.getElementById('liveEscalationList');
+        const noteReq = document.getElementById('noteReqBadge');
+        const woWrap = document.getElementById('woCheckboxWrap');
+        const submitBtn = document.getElementById('btnSubmitLog');
+
+        box.classList.remove('safe', 'breach');
+
+        if (!hasVal) {
+          tag.className = 'tag tag-neutral';
+          tag.textContent = `Safe: ${min} – ${max} ${meta.unit === 'PPM' ? 'PPM' : '°C'}`;
+          noteReq.style.display = 'none';
+          woWrap.style.display = 'none';
+          submitBtn.className = 'btn primary';
+          svgWrap.innerHTML = `<div style="font-size:12px;color:var(--muted);">${esc(meta.fdaRef)}</div>`;
+          list.innerHTML = '<li>Enter a probe or strip measurement to preview FDA safe-bound classification.</li>';
+          return;
+        }
+
+        const bar = computeRangeBar({ checkType, minSafeBound: min, maxSafeBound: max, measuredValue: val });
+        const markerColor = outOfRange ? '#d92d20' : '#0d9468';
+
+        svgWrap.innerHTML = `
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:6px;">
+            <span style="color:${markerColor};" class="tabular">Measured: ${val} ${meta.unit === 'PPM' ? 'PPM' : '°C'}</span>
+            <span style="color:var(--muted);" class="tabular">FDA Safe Bound: ${min} – ${max} ${meta.unit === 'PPM' ? 'PPM' : '°C'}</span>
+          </div>
+          <div class="range-track" style="height:10px;">
+            <div class="range-safe-zone" style="left:${bar.safeLeft.toFixed(1)}%;width:${bar.safeWidth.toFixed(1)}%;"></div>
+            <div class="range-marker ${outOfRange ? 'danger' : 'pass'}" style="left:${bar.markerLeft.toFixed(1)}%;top:-2px;"></div>
+          </div>
+        `;
+
+        if (outOfRange) {
+          box.classList.add('breach');
+          tag.className = 'tag tag-danger';
+          tag.textContent = 'OUT_OF_RANGE_ACTION_REQUIRED';
+          noteReq.style.display = 'inline';
+          woWrap.style.display = (checkType === 'WALK_IN_COOLER' || checkType === 'FREEZER' || checkType === 'HOT_HOLDING') ? 'flex' : 'none';
+          submitBtn.className = 'btn danger';
+          list.innerHTML = `
+            <li><strong>Append-Only Log:</strong> Saved with <code>OUT_OF_RANGE_ACTION_REQUIRED</code> status.</li>
+            <li><strong>GM Home WorkItem:</strong> Escalated immediately via <code>wf-hsp-void-and-haccp-escalation</code>.</li>
+            <li><strong>Corrective Action Gate:</strong> Mandatory note required before submission (Acceptance Criterion #8).</li>
+          `;
+        } else {
+          box.classList.add('safe');
+          tag.className = 'tag tag-success';
+          tag.textContent = state.reverifyTargetId ? 'RESOLVED (SAFE RE-CHECK)' : 'PASS (WITHIN FDA BOUNDS)';
+          noteReq.style.display = 'none';
+          woWrap.style.display = 'none';
+          submitBtn.className = 'btn primary';
+          list.innerHTML = state.reverifyTargetId
+            ? `<li><strong>Append-Only Re-Verification:</strong> Appends a new verified safe reading and updates the prior excursion badge to <code>RESOLVED</code>.</li>`
+            : `<li><strong>Compliant Reading:</strong> Passes ${esc(meta.fdaRef)} and appends cleanly to the 3-year audit ledger.</li>`;
+        }
+      }
+
+      async function handleFormSubmit(ev) {
+        ev.preventDefault();
+        hideFormErrors();
+
+        const equip = document.getElementById('fEquipment').value.trim();
+        const note = document.getElementById('fNote').value.trim();
+        const outletId = document.getElementById('fOutlet').value;
+        const staffId = document.getElementById('fStaff').value;
+        const spawnWo = document.getElementById('fSpawnWo').checked;
+        const { checkType, meta, val, min, max, hasVal, outOfRange } = evaluateCurrentForm();
+
+        let valid = true;
+        if (!equip) {
+          document.getElementById('errEquipment').classList.add('visible');
+          valid = false;
+        }
+        if (!hasVal) {
+          document.getElementById('errMeasured').classList.add('visible');
+          valid = false;
+        }
+        if (outOfRange && !note) {
+          document.getElementById('errNote').classList.add('visible');
+          valid = false;
+        }
+        if (!valid) return;
+
+        const submitBtn = document.getElementById('btnSubmitLog');
+        const origLabel = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Appending...';
+
+        const nowIso = new Date().toISOString();
+        const complianceState = outOfRange
+          ? 'OUT_OF_RANGE_ACTION_REQUIRED'
+          : (state.reverifyTargetId ? 'RESOLVED' : 'PASS');
+        const woCode = (outOfRange && spawnWo) ? `WO-HACCP-${String(Math.floor(100 + Math.random() * 899))}` : null;
+
+        const payload = {
+          outletId,
+          loggedByEmployeeId: staffId,
+          workOrderId: woCode ? `wo-${Date.now()}` : null,
+          checkType,
+          equipmentOrItemName: state.reverifyTargetId ? `${equip} [Re-Verification]` : equip,
+          measuredValue: Number(val.toFixed(2)),
+          unit: meta.unit,
+          minSafeBound: min,
+          maxSafeBound: max,
+          complianceState,
+          correctiveActionNote: note || (state.reverifyTargetId ? 'Follow-up probe verification confirmed return to FDA safe zone.' : 'Verified within FDA Food Code limits.'),
+          status: complianceState,
+          loggedAt: nowIso,
+          version: 1,
+          isDeleted: false
+        };
+
+        try {
+          let created = {
+            ...payload,
+            id: `haccp-log-${Date.now()}`,
+            logCode: `HACCP-2026-${String(state.logs.length + 1).padStart(3, '0')}`,
+            workOrderCode: woCode
+          };
+
+          if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+            const res = await window.rapiderApi.create('HspKitchenSafetyLog', payload);
+            if (res && res.id) {
+              created = { ...created, ...res, workOrderCode: woCode };
+            }
+            if (state.reverifyTargetId && !outOfRange && typeof window.rapiderApi.updateById === 'function') {
+              const target = state.logs.find(l => l.id === state.reverifyTargetId);
+              if (target) {
+                await window.rapiderApi.updateById('HspKitchenSafetyLog', target.id, {
+                  complianceState: 'RESOLVED',
+                  status: 'RESOLVED',
+                  version: (target.version || 1) + 1
+                }).catch(() => {});
+              }
+            }
+            clearSwrCache();
+          }
+
+          if (state.reverifyTargetId && !outOfRange) {
+            const target = state.logs.find(l => l.id === state.reverifyTargetId);
+            if (target) {
+              target.complianceState = 'RESOLVED';
+              target.status = 'RESOLVED';
+              target.version = (target.version || 1) + 1;
+              target.correctiveActionNote = `${target.correctiveActionNote} [Re-verified safe at ${toDisplayTemp(val, meta.unit)}]`;
+            }
+          }
+
+          state.logs.unshift(created);
+          const closingKey = document.getElementById('haccpQuickForm').dataset.closingKey;
+          if (closingKey) {
+            state.closingChecksDone[closingKey] = created.id;
+          }
+          state.highlightedLogId = created.id;
+
+          renderAll();
+          closeLogDrawer();
+
+          if (outOfRange) {
+            showToast(`Excursion logged for ${equip} — GM Home WorkItem${woCode ? ` & ${woCode}` : ''} dispatched.`, 'danger');
+          } else if (complianceState === 'RESOLVED') {
+            showToast(`Re-verification appended (${toDisplayTemp(val, meta.unit)}) — Excursion resolved with append-only audit trail.`, 'success');
+          } else {
+            showToast(`HACCP log appended for ${equip} (${formatReading(created)}).`, 'success');
+          }
+        } catch (err) {
+          showToast(`Unable to append safety log: ${err && err.message ? err.message : 'Unexpected error'}`, 'danger');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = origLabel;
+        }
+      }
+
+      /* =====================================================================
+       * 8. AUDIT LINEAGE INSPECTOR DRAWER
+       * ===================================================================== */
+      function openInspectDrawer(logId) {
+        const log = state.logs.find(l => l.id === logId);
+        if (!log) return;
+        const outlet = getOutlet(log.outletId);
+        const emp = getEmployee(log.loggedByEmployeeId);
+        const meta = CHECK_TYPE_META[log.checkType] || { label: log.checkType, fdaRef: 'FDA Food Code' };
+        const maintBill = getMaintBill();
+        const isExc = log.complianceState === 'OUT_OF_RANGE_ACTION_REQUIRED';
+
+        document.getElementById('inspectTitle').textContent = log.equipmentOrItemName;
+        document.getElementById('inspectSub').textContent = `${outlet.code} · ${outlet.name} · Logged ${formatLogTime(log.loggedAt)}`;
+
+        document.getElementById('inspectBody').innerHTML = `
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="tag ${isExc ? 'tag-danger' : (log.complianceState === 'RESOLVED' ? 'tag-info' : 'tag-success')}">${esc(log.complianceState)}</span>
+            <span class="tag tag-neutral">${esc(meta.label)}</span>
+            <span class="tag tag-neutral">Append-Only v${esc(log.version || 1)}</span>
+          </div>
+
+          <div class="gauge-preview-box ${isExc ? 'breach' : 'safe'}">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;">
+              <span style="font-size:12px;font-weight:600;color:var(--muted);">Recorded Measurement</span>
+              <strong style="font-size:22px;color:${isExc ? 'var(--danger)' : 'var(--success)'};" class="tabular">${esc(formatReading(log))}</strong>
+            </div>
+            <div style="font-size:12px;color:var(--muted);">FDA Safe Envelope: <strong style="color:var(--ink);">${esc(formatBounds(log))}</strong></div>
+            <div style="font-size:11.5px;color:#424e66;">${esc(meta.fdaRef)}</div>
+          </div>
+
+          <div style="border:1px solid var(--border);border-radius:10px;padding:13px;display:flex;flex-direction:column;gap:8px;">
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);">Corrective Action &amp; Verification Note</div>
+            <div style="font-size:13px;color:var(--ink);line-height:1.5;">${esc(log.correctiveActionNote || 'Verified within FDA Food Code limits.')}</div>
+          </div>
+
+          <div style="border:1px solid var(--border);border-radius:10px;padding:13px;display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12.5px;">
+            <div><span style="color:var(--muted);display:block;font-size:11px;">Logged By</span><strong>${esc(emp.name)}</strong><div style="font-size:11px;color:var(--muted);">${esc(emp.role)}</div></div>
+            <div><span style="color:var(--muted);display:block;font-size:11px;">Retention Policy</span><strong>FDA 3-Year Immutable</strong><div style="font-size:11px;color:var(--muted);">Deletion Prohibited</div></div>
+          </div>
+
+          ${log.workOrderId ? `
+            <div class="vendor-item urgent">
+              <div class="vendor-item-head">
+                <span class="vendor-code">Linked Work Order: ${esc(log.workOrderCode || 'WO-COOLER-02')}</span>
+                <span class="vendor-amt tabular">$${Number(maintBill.totalAmount || 744.08).toFixed(2)}</span>
+              </div>
+              <div class="vendor-note">${esc(maintBill.notes)} (${esc(maintBill.billNumber)})</div>
+            </div>
+          ` : ''}
+        `;
+
+        document.getElementById('inspectFoot').innerHTML = `
+          <button type="button" class="btn" id="btnCloseInspectFoot">Close</button>
+          ${isExc ? `<button type="button" class="btn danger" data-reverify-id="${esc(log.id)}" style="color:#ffffff !important;">Re-Verify Temp &amp; Resolve</button>` : ''}
+        `;
+
+        const bd = document.getElementById('inspectBackdrop');
+        bd.classList.add('open');
+        bd.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeInspectDrawer() {
+        const bd = document.getElementById('inspectBackdrop');
+        bd.classList.remove('open');
+        bd.setAttribute('aria-hidden', 'true');
+      }
+
+      /* =====================================================================
+       * 9. HEALTH-INSPECTOR DIGEST & CSV EXPORT
+       * ===================================================================== */
+      function openDigestDrawer() {
+        const scoped = getOutletScopedLogs();
+        const passOrRes = scoped.filter(l => l.complianceState === 'PASS' || l.complianceState === 'RESOLVED').length;
+        const excCount = scoped.filter(l => l.complianceState === 'OUT_OF_RANGE_ACTION_REQUIRED').length;
+        const rate = scoped.length ? ((passOrRes / scoped.length) * 100).toFixed(1) : '100.0';
+        const outletLabel = state.filters.outletId === 'ALL' ? 'All Ember & Harbor Outlets (5 Venues)' : getOutlet(state.filters.outletId).name;
+
+        document.getElementById('digestBody').innerHTML = `
+          <div class="digest-sheet">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+              <div>
+                <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--accent);">OFFICIAL HACCP AUDIT SUMMARY</div>
+                <strong style="font-size:15px;">Ember &amp; Harbor Hospitality Group</strong>
+              </div>
+              <span class="tag ${excCount > 0 ? 'tag-warning' : 'tag-success'}">${rate}% Compliant</span>
+            </div>
+            <div class="digest-meta-grid">
+              <div><span style="color:var(--muted);">Scope:</span> <strong>${esc(outletLabel)}</strong></div>
+              <div><span style="color:var(--muted);">Business Date:</span> <strong>2026-12-17 (PST)</strong></div>
+              <div><span style="color:var(--muted);">Total Logs:</span> <strong class="tabular">${scoped.length} Immutable Entries</strong></div>
+              <div><span style="color:var(--muted);">Open Excursions:</span> <strong class="tabular">${excCount}</strong></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              ${scoped.map(l => `
+                <div style="padding:9px 11px;border:1px solid var(--border);border-radius:8px;font-size:12px;">
+                  <div style="display:flex;justify-content:space-between;gap:8px;">
+                    <strong>${esc(l.equipmentOrItemName)}</strong>
+                    <span class="tabular" style="font-weight:700;color:${l.complianceState === 'OUT_OF_RANGE_ACTION_REQUIRED' ? 'var(--danger)' : 'var(--success)'};">${esc(formatReading(l))} (${esc(l.complianceState)})</span>
+                  </div>
+                  <div style="color:var(--muted);margin-top:3px;">${esc(formatLogTime(l.loggedAt))} · ${esc(getEmployee(l.loggedByEmployeeId).name)} · Safe: ${esc(formatBounds(l))}</div>
+                  <div style="color:#364158;margin-top:4px;">${esc(l.correctiveActionNote)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        const bd = document.getElementById('digestBackdrop');
+        bd.classList.add('open');
+        bd.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeDigestDrawer() {
+        const bd = document.getElementById('digestBackdrop');
+        bd.classList.remove('open');
+        bd.setAttribute('aria-hidden', 'true');
+      }
+
+      function downloadCsvDigest() {
+        const scoped = getOutletScopedLogs();
+        const headers = ['LoggedAt', 'OutletCode', 'OutletName', 'CheckType', 'EquipmentOrItem', 'MeasuredValue', 'Unit', 'MinSafeBound', 'MaxSafeBound', 'ComplianceState', 'LoggedBy', 'CorrectiveActionNote'];
+        const csvEsc = v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+        const rows = scoped.map(l => {
+          const out = getOutlet(l.outletId);
+          const emp = getEmployee(l.loggedByEmployeeId);
+          return [
+            l.loggedAt, out.code, out.name, l.checkType, l.equipmentOrItemName,
+            l.measuredValue, l.unit, l.minSafeBound, l.maxSafeBound,
+            l.complianceState, emp.name, l.correctiveActionNote
+          ].map(csvEsc).join(',');
+        });
+        const csv = [headers.join(','), ...rows].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'ember-harbor-haccp-inspection-2026-12-17.csv';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Health-inspector CSV ledger downloaded.', 'success');
+      }
+
+      /* =====================================================================
+       * 10. ASK RAPIDER GROUNDED FOOD SAFETY COPILOT
+       * ===================================================================== */
+      function openAiDrawer() {
+        const bd = document.getElementById('aiBackdrop');
+        bd.classList.add('open');
+        bd.setAttribute('aria-hidden', 'false');
+        document.getElementById('aiPromptInput').focus();
+      }
+
+      function closeAiDrawer() {
+        const bd = document.getElementById('aiBackdrop');
+        bd.classList.remove('open');
+        bd.setAttribute('aria-hidden', 'true');
+      }
+
+      function submitAiPrompt(promptText) {
+        const text = (promptText || '').trim();
+        if (!text) return;
+        const logEl = document.getElementById('aiChatLog');
+        const userBubble = document.createElement('div');
+        userBubble.className = 'ai-bubble user';
+        userBubble.textContent = text;
+        logEl.appendChild(userBubble);
+
+        const scoped = getOutletScopedLogs();
+        const exc = scoped.filter(l => l.complianceState === 'OUT_OF_RANGE_ACTION_REQUIRED');
+        const res = scoped.filter(l => l.complianceState === 'RESOLVED');
+        const pass = scoped.filter(l => l.complianceState === 'PASS');
+
+        if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+          window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+            appSlug: 'restaurant-management-and-kitchen-operations',
+            route: 'haccp-safety',
+            prompt: text,
+            summary: { totalLogs: scoped.length, excursions: exc.length, resolved: res.length }
+          });
+        }
+
+        let answer = '';
+        if (/cooler|9\.4|fda|corrective/i.test(text)) {
+          const top = exc[0];
+          answer = top
+            ? `<strong>FDA Food Code 3-501.16 Remediation (${esc(top.equipmentOrItemName)}):</strong><br/>1. <strong>Immediate Relocation:</strong> Kenji Takahashi already moved dairy &amp; prime proteins to Walk-In Cooler #1 (verified ${toDisplayTemp(2.3, 'CELSIUS')}).<br/>2. <strong>Time-in-Danger-Zone Check:</strong> Any TCS proteins held &gt;4.0°C (41°F) for &gt;4 hours must be discarded and emitted via <code>hsp.restaurant.waste_logged</code>.<br/>3. <strong>Maintenance &amp; Verification:</strong> Emergency dispatch <strong>WO-COOLER-02</strong> ($744.08 est., BILL-BAYREF-2026-88) is active; click <em>Re-Verify Temp &amp; Resolve</em> once the condenser stabilizes &lt;=4.0°C.`
+            : `<strong>All Coolers Compliant:</strong> Every monitored walk-in cooler is currently inside the 0.0–4.0°C FDA cold-holding envelope. Continue standard 4-hour probe checks.`;
+        } else if (/out-of-range|excursion|event/i.test(text)) {
+          const items = [...exc, ...res].map(l => `• <strong>${esc(l.equipmentOrItemName)}</strong>: ${esc(formatReading(l))} vs ${esc(formatBounds(l))} [<strong>${esc(l.complianceState)}</strong>] — ${esc(l.correctiveActionNote)}`).join('<br/>');
+          answer = `<strong>Shift Excursion &amp; Remediation Audit (${exc.length} Open, ${res.length} Resolved):</strong><br/>${items || 'Zero out-of-range events recorded this shift.'}`;
+        } else {
+          const rate = scoped.length ? (((pass.length + res.length) / scoped.length) * 100).toFixed(1) : '100.0';
+          answer = `<strong>Health-Department Inspection Summary (Dec 17, 2026):</strong><br/>• <strong>Audit Volume:</strong> ${scoped.length} immutable records (${pass.length} PASS, ${res.length} RESOLVED, ${exc.length} ACTION REQUIRED — <strong>${rate}%</strong> safe/remediated).<br/>• <strong>Verified Safe Controls:</strong> Walk-In Cooler #1 (${toDisplayTemp(2.3, 'CELSIUS')}), Deep Freezer (${toDisplayTemp(-19.6, 'CELSIUS')}), Rotisserie Core Probe (${toDisplayTemp(75.8, 'CELSIUS')}), Bar Quat Sanitizer (250 PPM), and Expo Bain-Marie re-verified at ${toDisplayTemp(64.5, 'CELSIUS')}.<br/>• <strong>Open Follow-Up:</strong> ${exc.length > 0 ? `${esc(exc[0].equipmentOrItemName)} (${esc(formatReading(exc[0]))}) isolated with WO-COOLER-02 dispatched and GM Home WorkItem open.` : 'Zero open excursions.'}`;
+        }
+
+        const aiBubble = document.createElement('div');
+        aiBubble.className = 'ai-bubble assistant';
+        aiBubble.innerHTML = answer;
+        logEl.appendChild(aiBubble);
+        logEl.scrollTop = logEl.scrollHeight;
+      }
+
+      /* =====================================================================
+       * 11. EVENT WIRING
+       * ===================================================================== */
+      function clearAllFilters() {
+        state.filters.outletId = 'ALL';
+        state.filters.checkType = 'ALL';
+        state.filters.complianceState = 'ALL';
+        state.filters.search = '';
+        state.highlightedLogId = null;
+        document.getElementById('outletFilter').value = 'ALL';
+        document.getElementById('complianceFilter').value = 'ALL';
+        document.getElementById('searchInput').value = '';
+        renderAll();
+      }
+      window.clearAllFilters = clearAllFilters;
+
+      document.addEventListener('click', ev => {
+        // Host-safe route navigation links
+        const navEl = ev.target.closest('[data-nav]');
+        if (navEl) {
+          const route = navEl.getAttribute('data-nav');
+          if (route && window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+            ev.preventDefault();
+            navigateToRoute(route);
+          }
+          return;
+        }
+
+        // Re-Verify Temp button
+        const reverifyBtn = ev.target.closest('[data-reverify-id]');
+        if (reverifyBtn) {
+          const id = reverifyBtn.getAttribute('data-reverify-id');
+          if (id) {
+            closeInspectDrawer();
+            openLogDrawer({ reverifyId: id });
+          }
+          return;
+        }
+
+        // Checklist preset CTA
+        const presetBtn = ev.target.closest('[data-quick-preset]');
+        if (presetBtn) {
+          try {
+            const preset = JSON.parse(presetBtn.getAttribute('data-quick-preset') || '{}');
+            openLogDrawer(preset);
+          } catch (_e) { openLogDrawer(); }
+          return;
+        }
+
+        // Checklist item row click
+        const chkRow = ev.target.closest('.chk-row');
+        if (chkRow) {
+          const revId = chkRow.getAttribute('data-reverify-id');
+          const logId = chkRow.getAttribute('data-log-id');
+          if (revId) {
+            openLogDrawer({ reverifyId: revId });
+          } else if (logId) {
+            openInspectDrawer(logId);
+          } else {
+            try {
+              const preset = JSON.parse(chkRow.getAttribute('data-preset') || '{}');
+              openLogDrawer(preset);
+            } catch (_e) { openLogDrawer(); }
+          }
+          return;
+        }
+
+        // Thermal SVG node spotlight
+        const thermalNode = ev.target.closest('[data-spotlight-log]');
+        if (thermalNode) {
+          const id = thermalNode.getAttribute('data-spotlight-log');
+          state.highlightedLogId = state.highlightedLogId === id ? null : id;
+          renderAll();
+          const row = document.querySelector(`tr[data-row-id="${CSS.escape(id)}"]`);
+          if (row) row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+
+        // Equipment name inspect
+        const inspectBtn = ev.target.closest('[data-inspect-id]');
+        if (inspectBtn) {
+          openInspectDrawer(inspectBtn.getAttribute('data-inspect-id'));
+          return;
+        }
+
+        // Check type pill filter
+        const typePill = ev.target.closest('[data-type-pill]');
+        if (typePill) {
+          state.filters.checkType = typePill.getAttribute('data-type-pill');
+          renderAll();
+          return;
+        }
+
+        // Dismiss individual filter chip
+        const dismissBtn = ev.target.closest('[data-dismiss-filter]');
+        if (dismissBtn) {
+          const key = dismissBtn.getAttribute('data-dismiss-filter');
+          if (key === 'search') {
+            state.filters.search = '';
+            document.getElementById('searchInput').value = '';
+          } else {
+            state.filters[key] = 'ALL';
+            if (key === 'outletId') document.getElementById('outletFilter').value = 'ALL';
+            if (key === 'complianceState') document.getElementById('complianceFilter').value = 'ALL';
+          }
+          renderAll();
+          return;
+        }
+
+        if (ev.target.closest('#btnClearAllFilters') || ev.target.closest('#btnEmptyResetFilters')) {
+          clearAllFilters();
+          return;
+        }
+
+        if (ev.target.closest('#btnEmptyStartCheck')) {
+          openLogDrawer({ checkType: 'WALK_IN_COOLER', equipment: 'Walk-In Cooler #1 (Opening Check)' });
+          return;
+        }
+
+        if (ev.target.closest('[data-open-digest]')) {
+          openDigestDrawer();
+          return;
+        }
+
+        if (ev.target.closest('#btnCloseInspectFoot')) {
+          closeInspectDrawer();
+          return;
+        }
+
+        // Unit Toggle (°C / °F)
+        const unitBtn = ev.target.closest('[data-unit]');
+        if (unitBtn) {
+          state.unit = unitBtn.getAttribute('data-unit');
+          document.getElementById('btnUnitC').classList.toggle('active', state.unit === 'C');
+          document.getElementById('btnUnitF').classList.toggle('active', state.unit === 'F');
+          renderAll();
+          return;
+        }
+
+        // AI quick prompt
+        const aiBtn = ev.target.closest('[data-prompt]');
+        if (aiBtn) {
+          submitAiPrompt(aiBtn.getAttribute('data-prompt'));
+          return;
+        }
+      });
+
+      // Header Buttons & Filter Controls
+      document.getElementById('outletFilter').addEventListener('change', e => {
+        state.filters.outletId = e.target.value;
+        renderAll();
+      });
+
+      document.getElementById('complianceFilter').addEventListener('change', e => {
+        state.filters.complianceState = e.target.value;
+        renderAll();
+      });
+
+      document.getElementById('searchInput').addEventListener('input', e => {
+        state.filters.search = e.target.value;
+        renderAll();
+      });
+
+      document.getElementById('btnQuickLogTemp').addEventListener('click', () => openLogDrawer());
+      document.getElementById('btnExportDigest').addEventListener('click', openDigestDrawer);
+      document.getElementById('btnAskRapider').addEventListener('click', openAiDrawer);
+
+      // Drawer Closers & Backdrops
+      document.getElementById('btnCloseLogDrawer').addEventListener('click', closeLogDrawer);
+      document.getElementById('btnCancelLogDrawer').addEventListener('click', closeLogDrawer);
+      document.getElementById('logDrawerBackdrop').addEventListener('click', e => { if (e.target === e.currentTarget) closeLogDrawer(); });
+
+      document.getElementById('btnCloseInspect').addEventListener('click', closeInspectDrawer);
+      document.getElementById('inspectBackdrop').addEventListener('click', e => { if (e.target === e.currentTarget) closeInspectDrawer(); });
+
+      document.getElementById('btnCloseDigest').addEventListener('click', closeDigestDrawer);
+      document.getElementById('digestBackdrop').addEventListener('click', e => { if (e.target === e.currentTarget) closeDigestDrawer(); });
+      document.getElementById('btnDownloadCsv').addEventListener('click', downloadCsvDigest);
+      document.getElementById('btnPrintDigest').addEventListener('click', () => {
+        window.print();
+      });
+
+      document.getElementById('btnCloseAi').addEventListener('click', closeAiDrawer);
+      document.getElementById('aiBackdrop').addEventListener('click', e => { if (e.target === e.currentTarget) closeAiDrawer(); });
+
+      document.getElementById('aiChatForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const inp = document.getElementById('aiPromptInput');
+        submitAiPrompt(inp.value);
+        inp.value = '';
+      });
+
+      // Live Form Evaluation
+      document.getElementById('fCheckType').addEventListener('change', e => {
+        applyCheckTypeBounds(e.target.value);
+        updateLiveGauge();
+      });
+      ['fMeasured', 'fMinBound', 'fMaxBound'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateLiveGauge);
+      });
+      document.getElementById('haccpQuickForm').addEventListener('submit', handleFormSubmit);
+
+      // Keyboard Escape to close open drawers
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closeLogDrawer();
+          closeInspectDrawer();
+          closeDigestDrawer();
+          closeAiDrawer();
+        }
+      });
+
+      // Initial Load
+      loadData();
+    })();
+  </script>
+</body>
+</html>
