@@ -1,0 +1,4042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kitchen Display (Prep &amp; Expo) — Rapider Restaurant Management &amp; Kitchen Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --accent: #6854df;
+      --accent-hover: #5642ce;
+      --accent-soft: #f0edfc;
+      --hero: #252840;
+      --hero-elevated: #2f3350;
+      --hero-border: rgba(255, 255, 255, 0.12);
+      --canvas: #f5f6fa;
+      --card: #ffffff;
+      --card-subtle: #fafbfe;
+      --lane-bg: #eef1f8;
+      --ink: #172137;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d8deea;
+      --success: #0d9468;
+      --success-hover: #0a7b56;
+      --success-soft: #e6f7f1;
+      --success-border: #a7e6cf;
+      --warning: #c87408;
+      --warning-hover: #a86005;
+      --warning-soft: #fef4e6;
+      --warning-border: #f8d49d;
+      --danger: #d92d20;
+      --danger-hover: #b82318;
+      --danger-soft: #fef0ef;
+      --danger-border: #f7c4bf;
+      --info: #2563eb;
+      --info-soft: #eff4ff;
+      --info-border: #bfdbfe;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --radius-tag: 5px;
+    }
+
+    /* High-Contrast Kitchen Line Dark Mode (KDS low-light / steamy line legibility) */
+    body.kds-dark {
+      --canvas: #0f1320;
+      --card: #191f31;
+      --card-subtle: #20273d;
+      --lane-bg: #141929;
+      --ink: #f4f6fc;
+      --muted: #9aa7c2;
+      --border: #2a334d;
+      --border-strong: #3a4668;
+      --accent-soft: rgba(104, 84, 223, 0.24);
+      --success-soft: rgba(13, 148, 104, 0.22);
+      --success-border: rgba(16, 185, 129, 0.45);
+      --warning-soft: rgba(200, 116, 8, 0.24);
+      --warning-border: rgba(245, 158, 11, 0.48);
+      --danger-soft: rgba(217, 45, 32, 0.26);
+      --danger-border: rgba(248, 113, 113, 0.52);
+      --info-soft: rgba(37, 99, 235, 0.24);
+      --info-border: rgba(96, 165, 250, 0.45);
+    }
+
+    body.kds-dark .nav-link { color: #c7d0e6; }
+    body.kds-dark .nav-link:hover { background: #232a42; color: #ffffff; }
+    body.kds-dark .nav-link.active { background: rgba(104, 84, 223, 0.3); color: #cfc6ff; }
+    body.kds-dark .btn { background: #222940; color: #f4f6fc; border-color: #3a4668; }
+    body.kds-dark .btn:hover { background: #2b3450; border-color: #4f5e88; }
+    body.kds-dark .tag-neutral { background: #28314a; color: #d6deef; }
+    body.kds-dark .ticket-card { background: #1d2438; border-color: #313c5c; }
+    body.kds-dark .ticket-card.rush-card { background: #261823; border-color: #f87171; }
+    body.kds-dark .ticket-item-row { border-color: #2c3654; }
+    body.kds-dark .modifier-chip { background: #27304a; color: #e2e8f8; border-color: #3b476b; }
+    body.kds-dark .modifier-chip.mod-critical { background: rgba(217, 45, 32, 0.28); color: #fecaca; border-color: rgba(248, 113, 113, 0.55); }
+    body.kds-dark .expo-checklist { background: #161c2e; border-color: #334061; }
+    body.kds-dark .search-box,
+    body.kds-dark .modal-sheet,
+    body.kds-dark .drawer-sheet,
+    body.kds-dark .field-input,
+    body.kds-dark .field-select { background: #191f31; color: #f4f6fc; border-color: #3a4668; }
+    body.kds-dark .allday-row:hover { background: #252e48; }
+    body.kds-dark .allday-row.focused { background: rgba(104, 84, 223, 0.28); border-color: #8b7af0; }
+    body.kds-dark .kds-lane.drag-over { background: rgba(104, 84, 223, 0.18); border-color: #8b7af0; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 12px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 16px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--hero);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text { min-width: 0; }
+    .brand-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-section { margin-bottom: 16px; }
+    .nav-section-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 4px 10px 6px;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      text-decoration: none;
+      color: #364158;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover { background: var(--canvas); color: var(--ink); }
+    .nav-link.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .nav-link svg { width: 16px; height: 16px; flex-shrink: 0; opacity: 0.85; }
+    .nav-link.active svg { opacity: 1; }
+
+    .nav-pill {
+      margin-left: auto;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .nav-pill.danger { background: var(--danger-soft); color: var(--danger); }
+    .nav-pill.warn { background: var(--warning-soft); color: var(--warning); }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 12px 10px 4px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .avatar-sm {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-user-name { font-size: 12px; font-weight: 600; color: var(--ink); line-height: 1.25; }
+    .sidebar-user-role { font-size: 11px; color: var(--muted); }
+
+    /* Main Content Container */
+    .page {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 20px 24px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Editorial Page Header */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 3px rgba(13, 148, 104, 0.2);
+      display: inline-block;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons (>= 44px touch-ready options for kitchen screens) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover { background: var(--card-subtle); border-color: #b8c2d6; }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.58; cursor: not-allowed; }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff !important;
+    }
+    .btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+    .btn.danger:hover { background: var(--danger-hover); border-color: var(--danger-hover); }
+
+    .btn.success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff !important;
+    }
+    .btn.success:hover { background: var(--success-hover); border-color: var(--success-hover); }
+
+    .btn.warning {
+      background: var(--warning);
+      border-color: var(--warning);
+      color: #ffffff !important;
+    }
+    .btn.warning:hover { background: var(--warning-hover); border-color: var(--warning-hover); }
+
+    .btn.touch-lg {
+      min-height: 44px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .btn.sm {
+      min-height: 32px;
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    /* Tags / Badges (5px sharp-modern radius) */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: var(--radius-tag);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tag-primary { background: var(--accent-soft); color: var(--accent); }
+    .tag-success { background: var(--success-soft); color: var(--success); }
+    .tag-warning { background: var(--warning-soft); color: var(--warning); }
+    .tag-danger { background: var(--danger-soft); color: var(--danger); }
+    .tag-info { background: var(--info-soft); color: var(--info); }
+    .tag-neutral { background: #eef1f7; color: #47546b; }
+
+    /* Dark Editorial Kitchen Command Bar (#252840) */
+    .kds-hero {
+      background: var(--hero);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kds-hero::after {
+      content: '';
+      position: absolute;
+      right: -50px;
+      top: -60px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(104, 84, 223, 0.34) 0%, rgba(104, 84, 223, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-left-group, .hero-right-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .outlet-select-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--hero-elevated);
+      border: 1px solid var(--hero-border);
+      border-radius: 9px;
+      padding: 6px 11px;
+    }
+
+    .outlet-select-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    .outlet-select {
+      background: transparent;
+      border: 0;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .outlet-select option { background: #1d2036; color: #ffffff; }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--hero-border);
+      font-size: 12px;
+      font-weight: 600;
+      color: #f3f5fc;
+      white-space: nowrap;
+    }
+
+    .hero-pill.sync-pill {
+      background: rgba(104, 84, 223, 0.24);
+      border-color: rgba(167, 139, 250, 0.42);
+      color: #e9e4ff;
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+    .hero-pill.sync-pill:hover { background: rgba(104, 84, 223, 0.38); }
+
+    .hero-pill.guard-on {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(52, 211, 153, 0.36);
+      color: #a7f3d0;
+      cursor: pointer;
+    }
+
+    .hero-pill.guard-off {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: rgba(251, 191, 36, 0.48);
+      color: #fde68a;
+      cursor: pointer;
+    }
+
+    .hero-pill.recalled-alert {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: rgba(251, 191, 36, 0.48);
+      color: #fef08a;
+      cursor: pointer;
+    }
+
+    .service-clock {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--hero-border);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Telemetry Metrics Row inside Hero */
+    .hero-telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-stat {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 10px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hero-stat-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .hero-stat-val {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .hero-stat-sub {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.72);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Station Selector Bar (Touch-Ready >=44px Pills) */
+    .station-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .station-pills-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .station-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.07);
+      color: #e8ecf7;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .station-pill:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    .station-pill.active {
+      background: var(--accent);
+      border-color: #8b7af0;
+      color: #ffffff !important;
+      box-shadow: 0 0 0 2px rgba(139, 122, 240, 0.35);
+    }
+
+    .station-pill.is-offline {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+    }
+
+    .station-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .station-dot.online { background: #10b981; }
+    .station-dot.warn { background: #f59e0b; }
+    .station-dot.overdue { background: #ef4444; box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.35); }
+    .station-dot.offline { background: #fbbf24; border: 1.5px dashed #fef08a; }
+
+    .station-count {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .station-pill.active .station-count {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    /* Failover Amber Routing Banner (Conditional — RKO-014) */
+    .failover-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--warning-soft);
+      border: 1.5px solid var(--warning-border);
+      color: var(--ink);
+      flex-wrap: wrap;
+    }
+
+    .failover-banner.visible { display: flex; }
+
+    .failover-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .failover-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--warning);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Filter Toolbar + #activeFilterTagsBar */
+    .kds-toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      min-width: 260px;
+      flex: 1;
+      max-width: 380px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card-subtle);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(104, 84, 223, 0.14);
+    }
+
+    .search-box svg { width: 15px; height: 15px; color: var(--muted); flex-shrink: 0; }
+    .search-box input {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      width: 100%;
+      outline: none;
+    }
+    .search-box input::placeholder { color: var(--muted); }
+
+    .facet-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .facet-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card-subtle);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .facet-btn:hover { border-color: var(--accent); }
+    .facet-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff !important;
+    }
+
+    #activeFilterTagsBar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 11px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(104, 84, 223, 0.24);
+    }
+
+    #activeFilterTagsBar.visible { display: flex; }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: var(--card);
+      border: 1px solid rgba(104, 84, 223, 0.28);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .filter-chip button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .filter-chip button:hover { color: var(--danger); }
+
+    /* Main KDS Workspace: 9-Col <rapider-kanban> + 3-Col Docked All-Day Sidebar */
+    .kds-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 304px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    /* <rapider-kanban> 4-Lane Multi-Station KDS Board */
+    rapider-kanban.kds-kanban-board {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .kds-lane {
+      background: var(--lane-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      min-height: 560px;
+      min-width: 0;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .kds-lane.drag-over {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: inset 0 0 0 2px rgba(104, 84, 223, 0.25);
+    }
+
+    .lane-head {
+      padding: 12px 13px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-radius: var(--radius) var(--radius) 0 0;
+      background: var(--card);
+    }
+
+    .lane-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .lane-indicator {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .lane-indicator.waiting { background: #6366f1; }
+    .lane-indicator.preparing { background: #f59e0b; }
+    .lane-indicator.expo { background: #6854df; }
+    .lane-indicator.ready { background: #0d9468; }
+
+    .lane-title {
+      margin: 0;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lane-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .lane-count-badge {
+      min-width: 24px;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 6px;
+      background: var(--canvas);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .lane-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+
+    .lane-empty {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 10px;
+      padding: 22px 12px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* KDS Ticket Card */
+    .ticket-card {
+      background: var(--card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.14s ease, border-color 0.14s ease, opacity 0.16s ease, box-shadow 0.16s ease;
+      cursor: grab;
+    }
+
+    .ticket-card:active { cursor: grabbing; }
+    .ticket-card.dragging { opacity: 0.5; transform: scale(0.98); }
+
+    .ticket-card.dish-highlighted {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(104, 84, 223, 0.28);
+    }
+
+    .ticket-card.dish-dimmed {
+      opacity: 0.34;
+    }
+
+    .ticket-card.rush-card {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 2px rgba(217, 45, 32, 0.22);
+    }
+
+    /* Pulsing Rush Refire Banner */
+    .rush-ribbon {
+      background: var(--danger);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      animation: rushPulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes rushPulse {
+      0%, 100% { background: #d92d20; }
+      50% { background: #b42318; }
+    }
+
+    /* SLA Color Ticket Header */
+    .ticket-sla-head {
+      padding: 9px 11px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ticket-sla-head.sla-on-time {
+      background: var(--success-soft);
+      border-bottom-color: var(--success-border);
+    }
+    .ticket-sla-head.sla-warning {
+      background: var(--warning-soft);
+      border-bottom-color: var(--warning-border);
+    }
+    .ticket-sla-head.sla-overdue {
+      background: var(--danger-soft);
+      border-bottom-color: var(--danger-border);
+    }
+    .ticket-sla-head.sla-waiting {
+      background: var(--info-soft);
+      border-bottom-color: var(--info-border);
+    }
+
+    .ticket-id-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .ticket-num-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ticket-code {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .check-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(104, 84, 223, 0.1);
+    }
+    .check-link:hover { text-decoration: underline; }
+    body.kds-dark .check-link { color: #c8beff; background: rgba(104, 84, 223, 0.28); }
+
+    .ticket-table-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sla-timer-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .sla-clock {
+      font-size: 15px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .sla-on-time .sla-clock { color: var(--success); }
+    .sla-warning .sla-clock { color: var(--warning); }
+    .sla-overdue .sla-clock { color: var(--danger); }
+    .sla-waiting .sla-clock { color: var(--info); }
+    body.kds-dark .sla-on-time .sla-clock { color: #34d399; }
+    body.kds-dark .sla-warning .sla-clock { color: #fbbf24; }
+    body.kds-dark .sla-overdue .sla-clock { color: #f87171; }
+    body.kds-dark .sla-waiting .sla-clock { color: #60a5fa; }
+
+    .sla-station-tag {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(23, 33, 55, 0.08);
+      color: var(--ink);
+    }
+    body.kds-dark .sla-station-tag { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
+
+    /* High-Visibility Crimson Allergy Alert Banner */
+    .allergy-banner {
+      background: #b42318;
+      color: #ffffff;
+      padding: 6px 11px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Failover Reroute Badge inside Card */
+    .reroute-strip {
+      background: var(--warning-soft);
+      border-bottom: 1px solid var(--warning-border);
+      color: var(--warning);
+      padding: 5px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    body.kds-dark .reroute-strip { color: #fde68a; }
+
+    /* Synchronized Delayed-Fire Countdown Strip (RKO-012) */
+    .sync-hold-strip {
+      background: var(--info-soft);
+      border-bottom: 1px solid var(--info-border);
+      padding: 8px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .sync-hold-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--info);
+    }
+    body.kds-dark .sync-hold-top { color: #93c5fd; }
+
+    .sync-progress-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.18);
+      overflow: hidden;
+    }
+
+    .sync-progress-fill {
+      height: 100%;
+      background: var(--info);
+      border-radius: 999px;
+      transition: width 0.5s linear;
+    }
+
+    /* Ticket Meta & Items Body */
+    .ticket-body {
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ticket-meta-pills {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .ticket-items {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .ticket-item-row {
+      padding-top: 7px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .ticket-item-row:first-child { padding-top: 0; border-top: 0; }
+
+    .item-line-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    .item-qty {
+      min-width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      background: var(--hero);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    body.kds-dark .item-qty { background: var(--accent); }
+
+    .item-name-col { min-width: 0; flex: 1; }
+    .item-short-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .item-seat-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .modifier-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding-left: 29px;
+    }
+
+    .modifier-chip {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: #f3f5fa;
+      border: 1px solid var(--border-strong);
+      color: #364158;
+    }
+
+    .modifier-chip.mod-critical {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    /* Parent-Child Readiness Pill on PLATING_EXPO */
+    .child-readiness-box {
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: var(--warning-soft);
+      border: 1px solid var(--warning-border);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    /* Expo Delivery Packaging & Tamper-Seal Checklist (RKO-018) */
+    .expo-checklist {
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--card-subtle);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .expo-checklist-title {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .expo-check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      min-height: 28px;
+      user-select: none;
+    }
+
+    .expo-check-item input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Ticket Footer Touch Action Bar (>=44px height) */
+    .ticket-foot {
+      padding: 9px 11px 11px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .ticket-foot .btn-bump {
+      flex: 1;
+      min-height: 44px;
+    }
+
+    /* Docked Right Rail: All-Day Production Counter & Station Failover Panel */
+    .allday-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: sticky;
+      top: 16px;
+    }
+
+    .rail-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .rail-head {
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .rail-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .rail-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .allday-list {
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 410px;
+      overflow-y: auto;
+    }
+
+    .allday-row {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--ink);
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .allday-row:hover { background: var(--canvas); border-color: var(--border-strong); }
+    .allday-row.focused {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .allday-info { min-width: 0; flex: 1; }
+    .allday-dish {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .allday-breakdown {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    .allday-qty-pill {
+      min-width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--hero);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .allday-qty-pill.rush { background: var(--danger); }
+
+    /* Station Online / Failover Control Rows inside Right Rail */
+    .station-ctrl-list {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .station-ctrl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .station-ctrl-info { min-width: 0; flex: 1; }
+    .station-ctrl-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .station-ctrl-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Tactile Switch for Station Failover */
+    .switch-btn {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--success);
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+      transition: background 0.16s ease;
+    }
+    .switch-btn.off { background: var(--warning); }
+    .switch-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .switch-btn::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 23px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: left 0.16s ease;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+    .switch-btn.off::after { left: 3px; }
+
+    /* Empty Station Clear State */
+    .station-clear-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 24px;
+      text-align: center;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .station-clear-card.visible { display: flex; }
+
+    .clear-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--success-soft);
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Modals & Slide-Over Drawers */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 20, 36, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 24px 60px rgba(15, 20, 36, 0.28);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-title { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+    .modal-sub { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); }
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    .field-input, .field-select {
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .field-input:focus, .field-select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(104, 84, 223, 0.14);
+    }
+
+    /* Slide-Over Drawer (Recall & Ask Rapider) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 20, 36, 0.48);
+      display: none;
+      justify-content: flex-end;
+      z-index: 110;
+    }
+    .drawer-backdrop.open { display: flex; }
+
+    .drawer-sheet {
+      width: 100%;
+      max-width: 460px;
+      height: 100vh;
+      background: var(--card);
+      border-left: 1px solid var(--border);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+      box-shadow: -16px 0 42px rgba(15, 20, 36, 0.22);
+    }
+
+    .recall-card {
+      padding: 12px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--card-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ai-prompt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card-subtle);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .ai-prompt-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+    .ai-thread {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .ai-msg {
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .ai-msg.user {
+      background: var(--accent);
+      color: #ffffff;
+      align-self: flex-end;
+      max-width: 88%;
+    }
+    .ai-msg.assistant {
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      align-self: flex-start;
+      width: 100%;
+    }
+
+    /* Non-blocking Toast Stack */
+    .toast-stack {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 140;
+      max-width: 380px;
+    }
+
+    .toast-item {
+      background: var(--hero);
+      color: #ffffff;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border-left: 4px solid var(--accent);
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 12px 28px rgba(15, 20, 36, 0.28);
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+    .toast-item.success { border-left-color: #10b981; }
+    .toast-item.warning { border-left-color: #f59e0b; }
+    .toast-item.danger { border-left-color: #ef4444; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1420px) {
+      rapider-kanban.kds-kanban-board {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 1120px) {
+      .kds-workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .allday-rail {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .hero-telemetry-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .shell { grid-template-columns: 1fr !important; }
+      .sidebar { display: none; }
+      .page { padding: 14px 14px 36px; }
+      rapider-kanban.kds-kanban-board { grid-template-columns: 1fr; }
+      .allday-rail { grid-template-columns: 1fr; }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <!-- Canonical Hospitality Suite Sidebar (3 Sections x 3 Visible Menu Routes) -->
+    <aside class="sidebar" aria-label="Application navigation">
+      <a class="brand" href="#/dashboard" data-nav="dashboard">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a7 7 0 0 0-7 7v1h14v-1a7 7 0 0 0-7-7Z"/>
+            <path d="M3 14h18"/>
+            <path d="M12 3V2"/>
+            <path d="M5 14v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">Ember &amp; Harbor</div>
+          <div class="brand-sub">Kitchen &amp; Restaurant Ops</div>
+        </div>
+      </a>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Overview</div>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link" href="#/dashboard" data-nav="dashboard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+              <span>Restaurant Pulse</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/dining-checks" data-nav="dining-checks">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18l-3-2-3 2-2-2-2 2-3-2-3 2V3Z"/><path d="M8 8h8"/><path d="M8 12h6"/></svg>
+              <span>Open Checks</span>
+              <span class="nav-pill warn" id="navOpenChecksBadge">6</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/eighty-six-board" data-nav="eighty-six-board">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+              <span>Live 86 Control</span>
+              <span class="nav-pill danger" id="navEightySixBadge">2</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Kitchen &amp; Service</div>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link active" href="#/kds-board" data-nav="kds-board" aria-current="page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/><path d="M6 8h4"/><path d="M6 12h6"/><path d="M15 8h3"/></svg>
+              <span>Kitchen Display</span>
+              <span class="nav-pill danger" id="navKdsOverdueBadge">1</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/delivery-hub" data-nav="delivery-hub">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+              <span>Delivery &amp; Throttle</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/menus-modifiers" data-nav="menus-modifiers">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>
+              <span>Menus &amp; Modifiers</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Governance</div>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link" href="#/haccp-safety" data-nav="haccp-safety">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>
+              <span>HACCP &amp; Safety</span>
+              <span class="nav-pill danger">1</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/tip-pools-zread" data-nav="tip-pools-zread">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              <span>Z-Read &amp; Tip Pools</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/voids-speed-audit" data-nav="voids-speed-audit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              <span>Voids &amp; Speed Audit</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="avatar-sm">KT</div>
+        <div style="min-width:0">
+          <div class="sidebar-user-name">Kenji Takahashi</div>
+          <div class="sidebar-user-role">Master Expo · Line Pass</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main KDS Workspace -->
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+        <!-- Editorial Header -->
+        <header class="page-head">
+          <div>
+            <div class="eyebrow">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>KITCHEN &amp; SERVICE · MULTI-STATION PREP &amp; EXPO KDS</span>
+            </div>
+            <h1 class="page-title">Kitchen Display (Prep &amp; Expo)</h1>
+            <p class="subtitle">Synchronized cook-time delayed firing, station failover routing, live SLA timers, Expo tamper-seal checks, and All-Day production counts.</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn" id="btnKdsThemeToggle" aria-pressed="false" title="Toggle high-contrast Kitchen Dark Mode">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+              <span id="kdsThemeLabel">Kitchen Dark Mode</span>
+            </button>
+            <button type="button" class="btn" id="btnRecallDrawer">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              <span>Recall Ticket</span>
+              <span class="tag tag-warning tabular" id="recallCountBadge">2</span>
+            </button>
+            <button type="button" class="btn" id="btnAskRapider">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+              <span>Ask Rapider</span>
+            </button>
+            <button type="button" class="btn primary" id="btnOpenFireCourse" style="color:#ffffff !important;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+              <span>Fire Sync Course</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Dark Editorial Kitchen Command Hero (#252840) -->
+        <section class="kds-hero" aria-label="Kitchen command bar and station selector">
+          <div class="hero-row-top">
+            <div class="hero-left-group">
+              <div class="outlet-select-wrap">
+                <span class="outlet-select-label">Outlet</span>
+                <select id="outletSelector" class="outlet-select" aria-label="Filter KDS by outlet">
+                  <option value="ALL">All Active Outlets</option>
+                </select>
+              </div>
+              <button type="button" class="hero-pill sync-pill" id="btnRunAwakener" title="Evaluates WAITING_TO_FIRE tickets every 10s (wf-hsp-kds-delayed-course-awakener)">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span id="awakenerStatusText">Sync Awakener · Sweep in 10s</span>
+              </button>
+              <button type="button" class="hero-pill guard-on" id="btnExpoGuardToggle" title="Blocks bumping PLATING_EXPO while child prep lines are still cooking unless Expo Override is confirmed">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span id="expoGuardText">Expo Readiness Guard: ON</span>
+              </button>
+              <button type="button" class="hero-pill recalled-alert" id="btnRecalledBanner" style="display:none;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                <span id="recalledBannerText">1 Recalled: TKT-9050-GM</span>
+              </button>
+            </div>
+            <div class="hero-right-group">
+              <a class="hero-pill" href="#/eighty-six-board" data-nav="eighty-six-board" style="text-decoration:none;">
+                <span style="width:7px;height:7px;border-radius:50%;background:#f87171;"></span>
+                <span id="hero86Summary">2 86'd · 3 Countdown</span>
+              </a>
+              <div class="service-clock" id="liveClockWrap" title="Live Kitchen Pass Clock (America/Los_Angeles)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                <span id="liveClockText">19:15:00 PST</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4-Card Live KDS Telemetry Strip -->
+          <div class="hero-telemetry-grid" id="heroTelemetryGrid">
+            <!-- Dynamically hydrated via JS -->
+          </div>
+
+          <!-- Station Selector Pills (HspKitchenStation) -->
+          <div class="station-bar">
+            <div class="station-pills-wrap" id="stationSelectorBar" role="tablist" aria-label="Kitchen display station selector">
+              <!-- Dynamically hydrated via JS -->
+            </div>
+            <a class="hero-pill" href="#/voids-speed-audit" data-nav="voids-speed-audit" style="text-decoration:none;font-size:11.5px;">
+              <span>Speed Analytics (p50/p90) →</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Deterministic Station Failover Banner (RKO-014 — shown when any station is offline) -->
+        <section class="failover-banner" id="failoverBanner" aria-live="polite">
+          <div class="failover-left">
+            <div class="failover-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            </div>
+            <div style="min-width:0;">
+              <div style="font-size:13px;font-weight:800;letter-spacing:-0.01em;" id="failoverHeadline">Station Failover Active</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;" id="failoverDetail">Incoming tickets route deterministically to configured fallback station with zero dropped lines.</div>
+            </div>
+          </div>
+          <button type="button" class="btn sm warning" id="btnRestoreAllStations" style="color:#ffffff !important;">Restore All Stations Online</button>
+        </section>
+
+        <!-- Search, Facets & #activeFilterTagsBar -->
+        <section class="kds-toolbar" aria-label="Ticket filters and quick facets">
+          <div class="toolbar-row">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="kdsSearchInput" placeholder="Filter ticket #, #CHK-4092, Table 12, dish, or allergen..." aria-label="Search active KDS tickets" />
+            </div>
+            <div class="facet-group" id="quickFacetGroup">
+              <button type="button" class="facet-btn active" data-facet="ALL">All Active</button>
+              <button type="button" class="facet-btn" data-facet="SLA_ALERT">Rush &amp; SLA Alerts</button>
+              <button type="button" class="facet-btn" data-facet="ALLERGY">Allergy Tickets</button>
+              <button type="button" class="facet-btn" data-facet="DELIVERY">Delivery &amp; Pickup</button>
+              <button type="button" class="facet-btn" data-facet="COURSE_2_MAINS">Course 2 Mains</button>
+            </div>
+          </div>
+          <div id="activeFilterTagsBar" aria-live="polite"></div>
+        </section>
+
+        <!-- Main 9+3 Asymmetric KDS Workspace -->
+        <section class="kds-workspace">
+          <!-- Left Primary 9-Col Area: <rapider-kanban> 4-Lane Board -->
+          <div style="min-width:0;display:flex;flex-direction:column;gap:12px;">
+            <rapider-kanban id="kdsKanbanBoard" class="kds-kanban-board" role="region" aria-label="Multi-Station KDS 4-Lane Ticket Board">
+              <!-- 4 Lanes dynamically hydrated via JS: WAITING_TO_FIRE, PREPARING, PLATING_EXPO, READY_FOR_RUNNER -->
+            </rapider-kanban>
+
+            <!-- Station Clear / Empty Filter State -->
+            <div class="station-clear-card" id="stationClearCard" aria-live="polite">
+              <div class="clear-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              </div>
+              <h2 style="margin:0;font-size:18px;font-weight:700;" id="emptyStateTitle">Station Clear — All Caught Up</h2>
+              <p style="margin:0;font-size:13px;color:var(--muted);max-width:460px;" id="emptyStateDesc">Zero open tickets remaining for the selected station filter. Shift average cook time is holding inside SLA target.</p>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;">
+                <button type="button" class="btn primary" id="btnEmptyClearFilters" style="color:#ffffff !important;">Show All Stations</button>
+                <button type="button" class="btn" id="btnEmptyRecall">Recall Last Bumped Ticket</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Docked 3-Col Sidebar: All-Day Production Counter + Station Failover Deck -->
+          <aside class="allday-rail" aria-label="All-Day production counts and station failover routing">
+            <!-- Live All-Day Aggregated Production Counter (RKO-013) -->
+            <section class="rail-card">
+              <div class="rail-head">
+                <div>
+                  <h2 class="rail-title">All-Day Production</h2>
+                  <div class="rail-sub" id="allDaySub">Click any dish to highlight tickets</div>
+                </div>
+                <span class="tag tag-primary tabular" id="allDayTotalBadge">0 items</span>
+              </div>
+              <div class="allday-list" id="allDayList">
+                <!-- Dynamically hydrated grouped dish tallies -->
+              </div>
+            </section>
+
+            <!-- Station Online & Failover Control Deck (RKO-014) -->
+            <section class="rail-card">
+              <div class="rail-head">
+                <div>
+                  <h2 class="rail-title">Station Routing &amp; Failover</h2>
+                  <div class="rail-sub">Off-peak consolidation · zero dropped lines</div>
+                </div>
+                <span class="tag tag-success tabular" id="stationsOnlineBadge">6 / 6</span>
+              </div>
+              <div class="station-ctrl-list" id="stationFailoverList">
+                <!-- Dynamically hydrated station switches -->
+              </div>
+            </section>
+          </aside>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Expo Override Confirmation Modal (Zero native window.confirm) -->
+  <div class="modal-backdrop" id="expoOverrideModal" role="dialog" aria-modal="true" aria-labelledby="expoOverrideTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <span class="tag tag-warning" style="margin-bottom:6px;">EXPO READINESS GUARD</span>
+          <h2 class="modal-title" id="expoOverrideTitle">Confirm Expo Override?</h2>
+          <p class="modal-sub" id="expoOverrideSub">Parent-child readiness or delivery tamper-seal verification is incomplete.</p>
+        </div>
+        <button type="button" class="btn sm" id="btnCloseExpoModal" aria-label="Close modal">✕</button>
+      </div>
+      <div id="expoOverrideDetails" style="padding:12px 14px;border-radius:10px;background:var(--warning-soft);border:1px solid var(--warning-border);font-size:13px;line-height:1.5;">
+        <!-- Dynamic details -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" id="btnCancelExpoOverride">Keep on Expo Pass</button>
+        <button type="button" class="btn danger" id="btnConfirmExpoOverride" style="color:#ffffff !important;">Confirm Expo Override &amp; Bump</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fire Synchronized Course / Test Failover Modal (RKO-012 & RKO-014) -->
+  <div class="modal-backdrop" id="fireCourseModal" role="dialog" aria-modal="true" aria-labelledby="fireCourseTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <span class="tag tag-primary" style="margin-bottom:6px;">SYNCHRONIZED PACING · RKO-012</span>
+          <h2 class="modal-title" id="fireCourseTitle">Fire Synchronized Multi-Station Course</h2>
+          <p class="modal-sub">Calculates delayed firing offsets (`maxCourseCook - itemTargetCook`) and enforces station failover routing.</p>
+        </div>
+        <button type="button" class="btn sm" id="btnCloseFireModal" aria-label="Close modal">✕</button>
+      </div>
+      <form id="fireCourseForm" style="display:flex;flex-direction:column;gap:12px;">
+        <div>
+          <label class="field-label" for="fireCheckSelect">Dining Check &amp; Table</label>
+          <select id="fireCheckSelect" class="field-select"></select>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div>
+            <label class="field-label" for="fireCourseSelect">Course</label>
+            <select id="fireCourseSelect" class="field-select">
+              <option value="COURSE_2_MAINS">COURSE_2_MAINS (Entrees)</option>
+              <option value="COURSE_1_APPS">COURSE_1_APPS (Starters)</option>
+              <option value="DRINKS">DRINKS (Service Bar)</option>
+              <option value="COURSE_3_DESSERT">COURSE_3_DESSERT</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="firePresetSelect">Course Bundle Preset</label>
+            <select id="firePresetSelect" class="field-select">
+              <option value="SYNC_GRILL_FRY">14m Ribeye (GRILL) + 4m Fish &amp; Chips (FRY)</option>
+              <option value="SAUTE_RISOTTO">11m Truffle Risotto (SAUTE) — Tests Failover</option>
+              <option value="RUSH_WAGYU">Rush Refire: A5 Wagyu Strip (GRILL)</option>
+            </select>
+          </div>
+        </div>
+        <div id="firePreviewBox" style="padding:11px 13px;border-radius:10px;background:var(--info-soft);border:1px solid var(--info-border);font-size:12.5px;line-height:1.5;">
+          <!-- Dynamic synchronized fire preview -->
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" id="btnCancelFireModal">Cancel</button>
+          <button type="submit" class="btn primary" id="btnSubmitFireCourse" style="color:#ffffff !important;">Fire to KDS Stations</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Ticket Recall & Bumped History Slide-Over Drawer (RKO-013) -->
+  <div class="drawer-backdrop" id="recallDrawer" role="dialog" aria-modal="true" aria-labelledby="recallDrawerTitle">
+    <div class="drawer-sheet">
+      <div class="modal-head">
+        <div>
+          <span class="tag tag-warning" style="margin-bottom:6px;">TICKET RECALL &amp; BUMP HISTORY</span>
+          <h2 class="modal-title" id="recallDrawerTitle">Recently Bumped &amp; Recalled</h2>
+          <p class="modal-sub">Pull any bumped ticket back onto the active line rail with full modifier &amp; allergy history.</p>
+        </div>
+        <button type="button" class="btn sm" id="btnCloseRecallDrawer" aria-label="Close recall drawer">✕</button>
+      </div>
+      <div id="recallListContainer" style="display:flex;flex-direction:column;gap:10px;flex:1;">
+        <!-- Dynamically hydrated bumped/recalled tickets -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Grounded Ask Rapider AI Slide-Over Drawer (RKO-026) -->
+  <div class="drawer-backdrop" id="aiDrawer" role="dialog" aria-modal="true" aria-labelledby="aiDrawerTitle">
+    <div class="drawer-sheet">
+      <div class="modal-head">
+        <div>
+          <span class="tag tag-primary" style="margin-bottom:6px;">GROUNDED KDS INTELLIGENCE · RKO-026</span>
+          <h2 class="modal-title" id="aiDrawerTitle">Ask Rapider — Kitchen Advisor</h2>
+          <p class="modal-sub">Grounded in live KDS tickets, SLA thresholds, allergy banners, and station failover topology.</p>
+        </div>
+        <button type="button" class="btn sm" id="btnCloseAiDrawer" aria-label="Close Ask Rapider">✕</button>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <button type="button" class="ai-prompt-btn" data-ai-prompt="Which station is the current bottleneck and should we enable SAUTE failover?">Which station is the current bottleneck and should we enable SAUTE failover?</button>
+        <button type="button" class="ai-prompt-btn" data-ai-prompt="List all active tickets with SHELLFISH, GLUTEN, or TREE NUT allergies">List all active tickets with SHELLFISH, GLUTEN, or TREE NUT allergies</button>
+        <button type="button" class="ai-prompt-btn" data-ai-prompt="Explain why TKT-9042-FRY is held in WAITING_TO_FIRE">Explain why TKT-9042-FRY is held in WAITING_TO_FIRE</button>
+        <button type="button" class="ai-prompt-btn" data-ai-prompt="Draft a Kitchen Bottleneck Advisory for projectChannelMessage">Draft a Kitchen Bottleneck Advisory for projectChannelMessage</button>
+      </div>
+
+      <div class="ai-thread" id="aiThread">
+        <!-- Dynamically hydrated messages -->
+      </div>
+
+      <form id="aiForm" style="display:flex;gap:8px;padding-top:10px;border-top:1px solid var(--border);">
+        <input type="text" id="aiInput" class="field-input" placeholder="Ask about overdue tickets, allergies, pacing..." aria-label="Ask Rapider kitchen question" />
+        <button type="submit" class="btn primary" id="btnSendAi" style="color:#ffffff !important;">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Non-blocking Toast Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. Safe Helpers & Host Navigation
+      // =========================================================================
+      function esc(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function toast(message, type) {
+        const stack = document.getElementById('toastStack');
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          try {
+            window.rapiderApi.showNotification({ type: type || 'info', message: message });
+          } catch (_e) {}
+        }
+        if (!stack) return;
+        const item = document.createElement('div');
+        item.className = 'toast-item ' + (type || 'info');
+        item.innerHTML = '<span>' + esc(message) + '</span>';
+        stack.appendChild(item);
+        setTimeout(function () {
+          item.style.opacity = '0';
+          item.style.transition = 'opacity 0.25s ease';
+          setTimeout(function () { item.remove(); }, 260);
+        }, 3800);
+      }
+      window.toast = toast;
+
+      function navigateRoute(route, entityId) {
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          if (entityId) {
+            window.rapiderApi.navigate([route, entityId]);
+          } else {
+            window.rapiderApi.navigate([route]);
+          }
+          return;
+        }
+        window.location.hash = entityId ? ('#/' + route + '/' + encodeURIComponent(entityId)) : ('#/' + route);
+      }
+
+      function clearSwrCache() {
+        try {
+          Object.keys(sessionStorage).forEach(function (k) {
+            if (k.startsWith('swr_find_') || k.startsWith('swr_count_')) {
+              sessionStorage.removeItem(k);
+            }
+          });
+        } catch (_e) {}
+      }
+
+      function formatMMSS(totalSeconds) {
+        const s = Math.max(0, Math.floor(Number(totalSeconds) || 0));
+        const m = Math.floor(s / 60);
+        const rem = s % 60;
+        return String(m).padStart(2, '0') + ':' + String(rem).padStart(2, '0');
+      }
+
+      function safeParseLines(raw) {
+        if (Array.isArray(raw)) return raw;
+        if (typeof raw === 'string') {
+          try {
+            const parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed : [];
+          } catch (_e) {
+            return [];
+          }
+        }
+        return [];
+      }
+
+      // =========================================================================
+      // 2. Authentic Domain Preview Data (Aligned 100% with sample-data.json)
+      //    Uses clean non-zero preview IDs; live host overrides via findSWR()
+      // =========================================================================
+      const PREVIEW_DATA = {
+        outlets: [
+          { id: 'eh-out-01', code: 'OUT-EH-01', name: 'Ember & Harbor Grill', conceptType: 'FULL_SERVICE', defaultQuoteMinutes: 22, throttleMode: 'NORMAL', status: 'OPEN' },
+          { id: 'eh-out-02', code: 'OUT-EH-02', name: 'Harborline Rooftop & Oyster Bar', conceptType: 'BAR_LOUNGE', defaultQuoteMinutes: 16, throttleMode: 'NORMAL', status: 'OPEN' },
+          { id: 'eh-out-03', code: 'OUT-EH-03', name: 'Ember Express Market & Rotisserie', conceptType: 'QSR_FAST_CASUAL', defaultQuoteMinutes: 30, throttleMode: 'EXTENDED_PREP', status: 'OPEN' },
+          { id: 'eh-out-04', code: 'OUT-EH-04', name: 'The Harborline Grand Hotel Dining Room', conceptType: 'HOTEL_FB', defaultQuoteMinutes: 25, throttleMode: 'NORMAL', status: 'OPEN' },
+          { id: 'eh-out-05', code: 'OUT-EH-05', name: 'Bayview Ghost Kitchen Collective', conceptType: 'GHOST_KITCHEN', defaultQuoteMinutes: 40, throttleMode: 'PAUSED_3P', status: 'CLOSED_SHIFT' }
+        ],
+        stations: [
+          { id: 'eh-stn-grill', outletId: 'eh-out-01', fallbackStationId: null, code: 'GRILL', name: 'Wood-Fire Grill & Broiler', stationRole: 'PREP_LINE', warningThresholdSeconds: 720, overdueThresholdSeconds: 960, isOnline: true, status: 'ONLINE', version: 2 },
+          { id: 'eh-stn-saute', outletId: 'eh-out-01', fallbackStationId: 'eh-stn-grill', code: 'SAUTE', name: 'Saute, Pasta & Seafood Pan', stationRole: 'PREP_LINE', warningThresholdSeconds: 600, overdueThresholdSeconds: 840, isOnline: true, status: 'ONLINE', version: 3 },
+          { id: 'eh-stn-fry', outletId: 'eh-out-01', fallbackStationId: 'eh-stn-saute', code: 'FRY', name: 'Fryer & Crispy Sides', stationRole: 'PREP_LINE', warningThresholdSeconds: 300, overdueThresholdSeconds: 480, isOnline: true, status: 'ONLINE', version: 2 },
+          { id: 'eh-stn-gm', outletId: 'eh-out-01', fallbackStationId: 'eh-stn-saute', code: 'GARDE_MANGER', name: 'Garde Manger, Raw Bar & Pastry', stationRole: 'PREP_LINE', warningThresholdSeconds: 360, overdueThresholdSeconds: 540, isOnline: true, status: 'ONLINE', version: 1 },
+          { id: 'eh-stn-bar', outletId: 'eh-out-01', fallbackStationId: null, code: 'SERVICE_BAR', name: 'Craft Cocktail & Service Bar', stationRole: 'BAR', warningThresholdSeconds: 240, overdueThresholdSeconds: 420, isOnline: true, status: 'ONLINE', version: 2 },
+          { id: 'eh-stn-expo', outletId: 'eh-out-01', fallbackStationId: null, code: 'MASTER_EXPO', name: 'Master Pass Expeditor & Bagging', stationRole: 'MASTER_EXPO', warningThresholdSeconds: 900, overdueThresholdSeconds: 1200, isOnline: true, status: 'ONLINE', version: 4 }
+        ],
+        menuItems: [
+          { id: 'eh-mi-ribeye', sku: 'EH-GRL-101', name: '14oz Dry-Aged Prime Ribeye', kitchenShortName: '14OZ RIBEYE', primaryStationId: 'eh-stn-grill', targetCookSeconds: 840, availabilityStatus: 'COUNTDOWN', remainingPortions: 5 },
+          { id: 'eh-mi-halibut', sku: 'EH-SAU-102', name: 'Pan-Seared Pacific Halibut', kitchenShortName: 'HALIBUT', primaryStationId: 'eh-stn-saute', targetCookSeconds: 660, availabilityStatus: 'EIGHTY_SIXED', remainingPortions: 0 },
+          { id: 'eh-mi-wagyu', sku: 'EH-GRL-103', name: 'A5 Snake River Wagyu Strip', kitchenShortName: 'WAGYU STRIP', primaryStationId: 'eh-stn-grill', targetCookSeconds: 780, availabilityStatus: 'COUNTDOWN', remainingPortions: 2 },
+          { id: 'eh-mi-calamari', sku: 'EH-FRY-201', name: 'Crispy Monterey Calamari', kitchenShortName: 'CALAMARI', primaryStationId: 'eh-stn-fry', targetCookSeconds: 240, availabilityStatus: 'AVAILABLE', remainingPortions: 38 },
+          { id: 'eh-mi-burrata', sku: 'EH-GM-202', name: 'Heirloom Tomato & Pugliese Burrata', kitchenShortName: 'BURRATA', primaryStationId: 'eh-stn-gm', targetCookSeconds: 210, availabilityStatus: 'AVAILABLE', remainingPortions: 24 },
+          { id: 'eh-mi-fish', sku: 'EH-FRY-301', name: 'Beer-Battered Pacific Cod Fish & Chips', kitchenShortName: 'FISH & CHIPS', primaryStationId: 'eh-stn-fry', targetCookSeconds: 240, availabilityStatus: 'AVAILABLE', remainingPortions: 30 },
+          { id: 'eh-mi-fries', sku: 'EH-FRY-302', name: 'Crispy Black-Truffle Fries', kitchenShortName: 'TRUFFLE FRIES', primaryStationId: 'eh-stn-fry', targetCookSeconds: 210, availabilityStatus: 'AVAILABLE', remainingPortions: 60 },
+          { id: 'eh-mi-burger', sku: 'EH-GRL-401', name: 'Double Wagyu Smash Burger', kitchenShortName: 'SMASH BURGER', primaryStationId: 'eh-stn-grill', targetCookSeconds: 420, availabilityStatus: 'AVAILABLE', remainingPortions: 42 },
+          { id: 'eh-mi-caesar', sku: 'EH-GM-402', name: 'Charred Little Gem Caesar', kitchenShortName: 'CAESAR SALAD', primaryStationId: 'eh-stn-gm', targetCookSeconds: 180, availabilityStatus: 'AVAILABLE', remainingPortions: 50 },
+          { id: 'eh-mi-lava', sku: 'EH-PAS-501', name: 'Valrhona Molten Chocolate Cake', kitchenShortName: 'LAVA CAKE', primaryStationId: 'eh-stn-gm', targetCookSeconds: 480, availabilityStatus: 'EIGHTY_SIXED', remainingPortions: 0 },
+          { id: 'eh-mi-oldfash', sku: 'EH-BAR-601', name: 'Smoked Maple Bourbon Old Fashioned', kitchenShortName: 'SMOKED OLD FASH', primaryStationId: 'eh-stn-bar', targetCookSeconds: 150, availabilityStatus: 'AVAILABLE', remainingPortions: 80 },
+          { id: 'eh-mi-prixfixe', sku: 'EH-BND-701', name: 'Chef 3-Course Winter Prix-Fixe', kitchenShortName: '3-COURSE PRIX FIXE', primaryStationId: 'eh-stn-saute', targetCookSeconds: 660, availabilityStatus: 'COUNTDOWN', remainingPortions: 4 }
+        ],
+        checks: [
+          {
+            id: 'eh-chk-4092', outletId: 'eh-out-01', checkNumber: 'CHK-4092', serviceMode: 'DINE_IN', externalDeliveryRef: '', tableLabel: 'Table 12', guestCount: 4, serverName: 'Claire Beaumont',
+            allergyAlertBanner: 'SEVERE SHELLFISH ALLERGY (SEAT 3)', status: 'COURSES_FIRING',
+            lines: [
+              { lineId: 'L1', seatNo: 1, course: 'COURSE_1_APPS', menuItemId: 'eh-mi-calamari', itemName: 'Crispy Monterey Calamari', modifiers: ['Dressing On Side'], fireState: 'DELIVERED_BUMPED', voidState: 'NONE' },
+              { lineId: 'L2', seatNo: 3, course: 'COURSE_1_APPS', menuItemId: 'eh-mi-burrata', itemName: 'Heirloom Tomato & Pugliese Burrata', modifiers: ['Shellfish-Safe Prep'], fireState: 'DELIVERED_BUMPED', voidState: 'NONE' },
+              { lineId: 'L3', seatNo: 1, course: 'COURSE_2_MAINS', menuItemId: 'eh-mi-ribeye', itemName: '14oz Dry-Aged Prime Ribeye', modifiers: ['Medium Rare', 'Whipped Yukon Gold Puree'], fireState: 'PREPARING', voidState: 'NONE' },
+              { lineId: 'L4', seatNo: 2, course: 'COURSE_2_MAINS', menuItemId: 'eh-mi-fish', itemName: 'Beer-Battered Pacific Cod Fish & Chips', modifiers: ['Charred Broccolini'], fireState: 'WAITING_TO_FIRE', voidState: 'NONE' },
+              { lineId: 'L5', seatNo: 2, course: 'COURSE_2_MAINS', menuItemId: 'eh-mi-fries', itemName: 'Crispy Black-Truffle Fries', modifiers: [], fireState: 'WAITING_TO_FIRE', voidState: 'NONE' },
+              { lineId: 'L6', seatNo: 3, course: 'COURSE_2_MAINS', menuItemId: 'eh-mi-prixfixe', itemName: 'Chef 3-Course Winter Prix-Fixe', modifiers: ['Wild Mushroom Truffle Risotto (V)', 'Shellfish-Safe Pan'], fireState: 'PREPARING', voidState: 'NONE' }
+            ]
+          },
+          {
+            id: 'eh-chk-4093', outletId: 'eh-out-01', checkNumber: 'CHK-4093', serviceMode: 'DINE_IN', externalDeliveryRef: '', tableLabel: 'Table 07', guestCount: 2, serverName: 'Mateo Silva',
+            allergyAlertBanner: '', status: 'COURSES_FIRING',
+            lines: [
+              { lineId: 'L4093-1', seatNo: 1, course: 'COURSE_2_MAINS', menuItemId: 'eh-mi-wagyu', itemName: 'A5 Snake River Wagyu Strip', modifiers: ['Medium Rare'], fireState: 'DELIVERED_BUMPED', voidState: 'MADE_WAS_WASTED' },
+              { lineId: 'L4093-2', seatNo: 1, course: 'COURSE_2_MAINS', menuItemId: 'eh-mi-wagyu', itemName: 'A5 Snake River Wagyu Strip (RUSH REFIRE)', modifiers: ['Medium Rare', 'ON THE FLY'], fireState: 'PREPARING', voidState: 'NONE' },
+              { lineId: 'L4093-3', seatNo: 2, course: 'COURSE_2_MAINS', menuItemId: 'eh-mi-ribeye', itemName: '14oz Dry-Aged Prime Ribeye', modifiers: ['Medium', 'Charred Broccolini'], fireState: 'PLATING_EXPO', voidState: 'NONE' }
+            ]
+          },
+          {
+            id: 'eh-chk-4094', outletId: 'eh-out-02', checkNumber: 'CHK-4094', serviceMode: 'QR_TABLE', externalDeliveryRef: 'QR-PATIO-04', tableLabel: 'Patio 04 (QR Synced)', guestCount: 3, serverName: 'Devon Callahan',
+            allergyAlertBanner: 'TREE NUT ALLERGY (SEAT 2)', status: 'PARTIALLY_PAID',
+            lines: [
+              { lineId: 'L4094-1', seatNo: 1, course: 'DRINKS', menuItemId: 'eh-mi-oldfash', itemName: 'Smoked Maple Bourbon Old Fashioned', modifiers: ['King Cube', 'No Walnut Bitters'], fireState: 'DELIVERED_BUMPED', voidState: 'NONE' },
+              { lineId: 'L4094-2', seatNo: 2, course: 'COURSE_1_APPS', menuItemId: 'eh-mi-caesar', itemName: 'Charred Little Gem Caesar', modifiers: ['Dressing On Side', 'No Anchovy'], fireState: 'RECALLED', voidState: 'NONE' },
+              { lineId: 'L4094-3', seatNo: 3, course: 'COURSE_2_MAINS', menuItemId: 'eh-mi-burger', itemName: 'Double Wagyu Smash Burger', modifiers: ['Medium', 'Aged Cheddar', 'QR Append'], fireState: 'PREPARING', voidState: 'NONE' }
+            ]
+          },
+          {
+            id: 'eh-chk-4095', outletId: 'eh-out-02', checkNumber: 'CHK-4095', serviceMode: 'BAR_TAB', externalDeliveryRef: '', tableLabel: 'Bar Stool 06-07', guestCount: 2, serverName: 'Devon Callahan',
+            allergyAlertBanner: '', status: 'OPEN',
+            lines: [
+              { lineId: 'L4095-1', seatNo: 1, course: 'DRINKS', menuItemId: 'eh-mi-oldfash', itemName: 'Smoked Maple Bourbon Old Fashioned', modifiers: ['Top-Shelf Bourbon Upgrade'], fireState: 'DELIVERED_BUMPED', voidState: 'NONE' },
+              { lineId: 'L4095-2', seatNo: 2, course: 'DRINKS', menuItemId: 'eh-mi-oldfash', itemName: 'Smoked Maple Bourbon Old Fashioned', modifiers: ['Served Up / Neat'], fireState: 'DELIVERED_BUMPED', voidState: 'NONE' }
+            ]
+          },
+          {
+            id: 'eh-chk-4096', outletId: 'eh-out-01', checkNumber: 'CHK-4096', serviceMode: 'DELIVERY_3P', externalDeliveryRef: 'DOORDASH-DD88412', tableLabel: 'DoorDash · Courier ETA 7m', guestCount: 2, serverName: 'Priya Nair',
+            allergyAlertBanner: 'GLUTEN FREE BUN REQUIRED', status: 'COURSES_FIRING',
+            lines: [
+              { lineId: 'L4096-1', seatNo: 1, course: 'COURSE_2_MAINS', menuItemId: 'eh-mi-burger', itemName: 'Double Wagyu Smash Burger', modifiers: ['Medium', 'Gluten-Free Brioche Bun', 'Aged Cheddar'], fireState: 'PLATING_EXPO', voidState: 'NONE' },
+              { lineId: 'L4096-2', seatNo: 2, course: 'COURSE_2_MAINS', menuItemId: 'eh-mi-fish', itemName: 'Beer-Battered Pacific Cod Fish & Chips', modifiers: [], fireState: 'READY_FOR_RUNNER', voidState: 'NONE' },
+              { lineId: 'L4096-3', seatNo: 1, course: 'COURSE_2_MAINS', menuItemId: 'eh-mi-fries', itemName: 'Crispy Black-Truffle Fries', modifiers: ['Utensils: OPT-OUT'], fireState: 'READY_FOR_RUNNER', voidState: 'NONE' }
+            ]
+          },
+          {
+            id: 'eh-chk-4097', outletId: 'eh-out-03', checkNumber: 'CHK-4097', serviceMode: 'DELIVERY_3P', externalDeliveryRef: 'UBEREATS-UE51903', tableLabel: 'Uber Eats · Courier Arrived', guestCount: 2, serverName: 'Priya Nair',
+            allergyAlertBanner: '', status: 'CHECK_PRESENTED',
+            lines: [
+              { lineId: 'L4097-1', seatNo: 1, course: 'COURSE_1_APPS', menuItemId: 'eh-mi-caesar', itemName: 'Charred Little Gem Caesar', modifiers: ['Dressing On Side'], fireState: 'READY_FOR_RUNNER', voidState: 'NONE' },
+              { lineId: 'L4097-2', seatNo: 2, course: 'COURSE_2_MAINS', menuItemId: 'eh-mi-burger', itemName: 'Double Wagyu Smash Burger', modifiers: ['Medium Well', 'Applewood Smoked Bacon'], fireState: 'READY_FOR_RUNNER', voidState: 'NONE' }
+            ]
+          },
+          {
+            id: 'eh-chk-4098', outletId: 'eh-out-01', checkNumber: 'CHK-4098', serviceMode: 'TAKEOUT', externalDeliveryRef: 'COMSITE-WEB-3044', tableLabel: 'Pickup Shelf B · SMS Sent', guestCount: 1, serverName: 'Mateo Silva',
+            allergyAlertBanner: '', status: 'PAID_CLOSED',
+            lines: [
+              { lineId: 'L4098-1', seatNo: 1, course: 'COURSE_2_MAINS', menuItemId: 'eh-mi-ribeye', itemName: '14oz Dry-Aged Prime Ribeye', modifiers: ['Medium Rare', 'Charred Broccolini'], fireState: 'READY_FOR_RUNNER', voidState: 'NONE' },
+              { lineId: 'L4098-2', seatNo: 1, course: 'COURSE_1_APPS', menuItemId: 'eh-mi-burrata', itemName: 'Heirloom Tomato & Pugliese Burrata', modifiers: ['Tossed Lightly'], fireState: 'READY_FOR_RUNNER', voidState: 'NONE' }
+            ]
+          }
+        ],
+        tickets: [
+          {
+            id: 'eh-tkt-9041', outletId: 'eh-out-01', diningCheckId: 'eh-chk-4092', stationId: 'eh-stn-grill',
+            ticketNumber: 'TKT-9041-GRL', course: 'COURSE_2_MAINS', isRushRefire: false,
+            scheduledFireAt: '2026-12-17T19:02:00-08:00', firedAt: '2026-12-17T19:02:00-08:00', startedAt: '2026-12-17T19:02:18-08:00', bumpedAt: null,
+            actualCookSeconds: 510, slaState: 'ON_TIME', status: 'PREPARING', version: 2,
+            syncGroupLabel: 'Lead 14m · Syncs TKT-9042-FRY',
+            ticketItems: [
+              { qty: 1, seatNo: 1, name: '14oz Dry-Aged Prime Ribeye', shortName: '14OZ RIBEYE', temp: 'Medium Rare', modifiers: ['MED RARE', 'Yukon Gold Puree'], stationCode: 'GRILL' }
+            ]
+          },
+          {
+            id: 'eh-tkt-9042', outletId: 'eh-out-01', diningCheckId: 'eh-chk-4092', stationId: 'eh-stn-fry',
+            ticketNumber: 'TKT-9042-FRY', course: 'COURSE_2_MAINS', isRushRefire: false,
+            scheduledFireAt: '2026-12-17T19:12:00-08:00', firedAt: '2026-12-17T19:02:00-08:00', startedAt: null, bumpedAt: null,
+            actualCookSeconds: 0, holdSecondsRemaining: 582, holdTotalSeconds: 600, slaState: 'ON_TIME', status: 'WAITING_TO_FIRE', version: 1,
+            syncParentTicket: 'TKT-9041-GRL (14m Ribeye)',
+            ticketItems: [
+              { qty: 1, seatNo: 2, name: 'Beer-Battered Pacific Cod Fish & Chips', shortName: 'FISH & CHIPS', temp: 'Standard', modifiers: ['Charred Broccolini'], stationCode: 'FRY' },
+              { qty: 1, seatNo: 2, name: 'Crispy Black-Truffle Fries', shortName: 'TRUFFLE FRIES', temp: 'Standard', modifiers: ['Extra Crisp'], stationCode: 'FRY' }
+            ]
+          },
+          {
+            id: 'eh-tkt-9043', outletId: 'eh-out-01', diningCheckId: 'eh-chk-4092', stationId: 'eh-stn-saute',
+            ticketNumber: 'TKT-9043-SAU', course: 'COURSE_2_MAINS', isRushRefire: false,
+            scheduledFireAt: '2026-12-17T19:05:00-08:00', firedAt: '2026-12-17T19:02:00-08:00', startedAt: '2026-12-17T19:05:10-08:00', bumpedAt: null,
+            actualCookSeconds: 615, slaState: 'WARNING', status: 'PREPARING', version: 2,
+            ticketItems: [
+              { qty: 1, seatNo: 3, name: 'Chef 3-Course Winter Prix-Fixe', shortName: '3-COURSE PRIX FIXE', temp: 'Vegetarian', modifiers: ['Wild Mushroom Truffle Risotto (V)', 'SHELLFISH-SAFE PAN'], stationCode: 'SAUTE' }
+            ]
+          },
+          {
+            id: 'eh-tkt-9044', outletId: 'eh-out-01', diningCheckId: 'eh-chk-4093', stationId: 'eh-stn-grill',
+            ticketNumber: 'TKT-9044-GRL', course: 'COURSE_2_MAINS', isRushRefire: true,
+            scheduledFireAt: '2026-12-17T18:56:00-08:00', firedAt: '2026-12-17T18:56:00-08:00', startedAt: '2026-12-17T18:56:12-08:00', bumpedAt: null,
+            actualCookSeconds: 1020, slaState: 'OVERDUE', status: 'PREPARING', version: 3,
+            ticketItems: [
+              { qty: 1, seatNo: 1, name: 'A5 Snake River Wagyu Strip', shortName: 'WAGYU STRIP', temp: 'Med-Rare RUSH', modifiers: ['MED RARE', 'RUSH REFIRE — OVERCOOKED COMP'], stationCode: 'GRILL' }
+            ]
+          },
+          {
+            id: 'eh-tkt-9045', outletId: 'eh-out-01', diningCheckId: 'eh-chk-4093', stationId: 'eh-stn-expo',
+            ticketNumber: 'TKT-9045-EXP', course: 'COURSE_2_MAINS', isRushRefire: false,
+            scheduledFireAt: '2026-12-17T18:54:00-08:00', firedAt: '2026-12-17T18:54:00-08:00', startedAt: '2026-12-17T18:54:30-08:00', bumpedAt: null,
+            actualCookSeconds: 860, slaState: 'WARNING', status: 'PLATING_EXPO', version: 3,
+            ticketItems: [
+              { qty: 1, seatNo: 2, name: '14oz Dry-Aged Prime Ribeye', shortName: '14OZ RIBEYE', temp: 'Medium', modifiers: ['MEDIUM', 'Charred Broccolini'], stationCode: 'GRILL' }
+            ]
+          },
+          {
+            id: 'eh-tkt-9046', outletId: 'eh-out-01', diningCheckId: 'eh-chk-4096', stationId: 'eh-stn-expo',
+            ticketNumber: 'TKT-9046-EXP', course: 'COURSE_2_MAINS', isRushRefire: false,
+            scheduledFireAt: '2026-12-17T18:58:00-08:00', firedAt: '2026-12-17T18:58:00-08:00', startedAt: '2026-12-17T18:58:20-08:00', bumpedAt: null,
+            actualCookSeconds: 640, slaState: 'ON_TIME', status: 'PLATING_EXPO', version: 2,
+            expoChecklist: { allergySticker: true, utensilsVerified: true, tamperSealLocked: false },
+            ticketItems: [
+              { qty: 1, seatNo: 1, name: 'Double Wagyu Smash Burger', shortName: 'SMASH BURGER', temp: 'GF Bun · Med', modifiers: ['MEDIUM', 'GF BRIOCHE BUN', 'Aged Cheddar'], stationCode: 'GRILL' },
+              { qty: 1, seatNo: 2, name: 'Beer-Battered Pacific Cod Fish & Chips', shortName: 'FISH & CHIPS', temp: 'Standard', modifiers: ['Tartar On Side'], stationCode: 'FRY' },
+              { qty: 1, seatNo: 1, name: 'Crispy Black-Truffle Fries', shortName: 'TRUFFLE FRIES', temp: 'Standard', modifiers: ['UTENSILS: OPT-OUT'], stationCode: 'FRY' }
+            ]
+          },
+          {
+            id: 'eh-tkt-9047', outletId: 'eh-out-03', diningCheckId: 'eh-chk-4097', stationId: 'eh-stn-expo',
+            ticketNumber: 'TKT-9047-EXP', course: 'COURSE_2_MAINS', isRushRefire: false,
+            scheduledFireAt: '2026-12-17T18:48:00-08:00', firedAt: '2026-12-17T18:48:00-08:00', startedAt: '2026-12-17T18:48:15-08:00', bumpedAt: '2026-12-17T18:56:45-08:00',
+            actualCookSeconds: 510, slaState: 'ON_TIME', status: 'READY_FOR_RUNNER', version: 4,
+            courierBadge: 'Courier Arrived · Bag Sealed',
+            ticketItems: [
+              { qty: 1, seatNo: 1, name: 'Charred Little Gem Caesar', shortName: 'CAESAR SALAD', temp: 'Cold', modifiers: ['Dressing On Side'], stationCode: 'GARDE_MANGER' },
+              { qty: 1, seatNo: 2, name: 'Double Wagyu Smash Burger', shortName: 'SMASH BURGER', temp: 'Med-Well', modifiers: ['MED WELL', 'Applewood Smoked Bacon'], stationCode: 'GRILL' }
+            ]
+          },
+          {
+            id: 'eh-tkt-9048', outletId: 'eh-out-01', diningCheckId: 'eh-chk-4098', stationId: 'eh-stn-expo',
+            ticketNumber: 'TKT-9048-EXP', course: 'COURSE_2_MAINS', isRushRefire: false,
+            scheduledFireAt: '2026-12-17T18:40:00-08:00', firedAt: '2026-12-17T18:40:00-08:00', startedAt: '2026-12-17T18:40:10-08:00', bumpedAt: '2026-12-17T18:52:20-08:00',
+            actualCookSeconds: 730, slaState: 'ON_TIME', status: 'READY_FOR_RUNNER', version: 4,
+            courierBadge: 'Pickup Shelf B · SMS Sent',
+            ticketItems: [
+              { qty: 1, seatNo: 1, name: '14oz Dry-Aged Prime Ribeye', shortName: '14OZ RIBEYE', temp: 'Medium Rare', modifiers: ['MED RARE', 'Charred Broccolini'], stationCode: 'GRILL' },
+              { qty: 1, seatNo: 1, name: 'Heirloom Tomato & Pugliese Burrata', shortName: 'BURRATA', temp: 'Cold', modifiers: ['Tossed Lightly'], stationCode: 'GARDE_MANGER' }
+            ]
+          },
+          {
+            id: 'eh-tkt-9049', outletId: 'eh-out-02', diningCheckId: 'eh-chk-4095', stationId: 'eh-stn-bar',
+            ticketNumber: 'TKT-9049-BAR', course: 'DRINKS', isRushRefire: false,
+            scheduledFireAt: '2026-12-17T18:55:00-08:00', firedAt: '2026-12-17T18:55:00-08:00', startedAt: '2026-12-17T18:55:05-08:00', bumpedAt: '2026-12-17T18:57:40-08:00',
+            actualCookSeconds: 155, slaState: 'ON_TIME', status: 'DELIVERED_BUMPED', version: 3,
+            ticketItems: [
+              { qty: 2, seatNo: 1, name: 'Smoked Maple Bourbon Old Fashioned', shortName: 'SMOKED OLD FASH', temp: 'Cocktails', modifiers: ['Top-Shelf Bourbon Upgrade', 'Served Up / Neat'], stationCode: 'SERVICE_BAR' }
+            ]
+          },
+          {
+            id: 'eh-tkt-9050', outletId: 'eh-out-02', diningCheckId: 'eh-chk-4094', stationId: 'eh-stn-gm',
+            ticketNumber: 'TKT-9050-GM', course: 'COURSE_1_APPS', isRushRefire: false,
+            scheduledFireAt: '2026-12-17T18:45:00-08:00', firedAt: '2026-12-17T18:45:00-08:00', startedAt: '2026-12-17T18:45:12-08:00', bumpedAt: '2026-12-17T18:49:10-08:00',
+            actualCookSeconds: 238, slaState: 'ON_TIME', status: 'RECALLED', version: 4,
+            ticketItems: [
+              { qty: 1, seatNo: 2, name: 'Charred Little Gem Caesar', shortName: 'CAESAR SALAD', temp: 'Cold', modifiers: ['Dressing On Side', 'NO ANCHOVY'], stationCode: 'GARDE_MANGER' }
+            ]
+          }
+        ]
+      };
+
+      // =========================================================================
+      // 3. Application State
+      // =========================================================================
+      const LANES = [
+        { key: 'WAITING_TO_FIRE', title: 'Waiting to Fire', sub: 'Synchronized cook hold', indicator: 'waiting' },
+        { key: 'PREPARING', title: 'Preparing', sub: 'Active prep stations', indicator: 'preparing' },
+        { key: 'PLATING_EXPO', title: 'Plating / Expo', sub: 'Master pass & bagging', indicator: 'expo' },
+        { key: 'READY_FOR_RUNNER', title: 'Ready for Runner', sub: 'Pass / pickup shelf', indicator: 'ready' }
+      ];
+
+      const NEXT_STAGE_MAP = {
+        WAITING_TO_FIRE: 'PREPARING',
+        PREPARING: 'PLATING_EXPO',
+        PLATING_EXPO: 'READY_FOR_RUNNER',
+        READY_FOR_RUNNER: 'DELIVERED_BUMPED'
+      };
+
+      const state = {
+        outlets: [],
+        stations: [],
+        menuItems: [],
+        checks: [],
+        tickets: [],
+        outletFilter: 'ALL',
+        stationFilter: 'ALL_EXPO', // ALL_EXPO | GRILL | SAUTE | FRY | GARDE_MANGER | SERVICE_BAR
+        facetFilter: 'ALL',        // ALL | SLA_ALERT | ALLERGY | DELIVERY | COURSE_2_MAINS
+        searchQuery: '',
+        focusedDishName: null,
+        expoReadinessGuard: true,
+        kdsDarkMode: false,
+        inFlightIds: new Set(),
+        pendingOverrideTicketId: null,
+        pendingOverrideTargetStatus: null,
+        sweepCountdown: 10,
+        clockSeconds: 19 * 3600 + 15 * 60,
+        draggedTicketId: null
+      };
+
+      // =========================================================================
+      // 4. Lookup & Station Failover Resolution (RKO-014 Deterministic Routing)
+      // =========================================================================
+      function getOutletById(id) {
+        return state.outlets.find(function (o) { return o.id === id; }) || null;
+      }
+
+      function getStationById(id) {
+        return state.stations.find(function (s) { return s.id === id; }) || null;
+      }
+
+      function getStationByCode(code) {
+        return state.stations.find(function (s) { return s.code === code; }) || null;
+      }
+
+      function getCheckById(id) {
+        return state.checks.find(function (c) { return c.id === id; }) || null;
+      }
+
+      /**
+       * Resolves effective station when original station is offline (isOnline === false).
+       * Follows fallbackStationId deterministically (with cycle guard) so zero lines ever drop.
+       */
+      function resolveEffectiveStation(stationId) {
+        const orig = getStationById(stationId);
+        if (!orig) return { station: null, reroutedFrom: null };
+        if (orig.isOnline !== false) return { station: orig, reroutedFrom: null };
+
+        const visited = new Set([orig.id]);
+        let curr = orig;
+        while (curr && curr.isOnline === false && curr.fallbackStationId) {
+          if (visited.has(curr.fallbackStationId)) break;
+          visited.add(curr.fallbackStationId);
+          const next = getStationById(curr.fallbackStationId);
+          if (!next) break;
+          curr = next;
+        }
+        return {
+          station: curr || orig,
+          reroutedFrom: (curr && curr.id !== orig.id) ? orig : null
+        };
+      }
+
+      function deriveTicketItemsFromCheck(ticket, check, station) {
+        if (Array.isArray(ticket.ticketItems) && ticket.ticketItems.length > 0) {
+          return ticket.ticketItems;
+        }
+        const lines = check ? safeParseLines(check.lines) : [];
+        const activeLines = lines.filter(function (l) {
+          return l && l.voidState !== 'MADE_WAS_WASTED' && l.voidState !== 'NOT_MADE';
+        });
+        const matchingCourse = activeLines.filter(function (l) {
+          return !ticket.course || l.course === ticket.course;
+        });
+        const picked = matchingCourse.length > 0 ? matchingCourse : activeLines;
+        if (picked.length === 0) {
+          return [{
+            qty: 1,
+            seatNo: 1,
+            name: ticket.course ? ticket.course.replace(/_/g, ' ') + ' Order' : 'Kitchen Order Line',
+            shortName: ticket.ticketNumber || 'ORDER LINE',
+            temp: 'Standard',
+            modifiers: [],
+            stationCode: station ? station.code : 'EXPO'
+          }];
+        }
+        return picked.map(function (l) {
+          const mi = state.menuItems.find(function (m) { return m.id === l.menuItemId; });
+          const mods = Array.isArray(l.modifiers) ? l.modifiers : [];
+          return {
+            qty: Number(l.qty || 1),
+            seatNo: l.seatNo || 1,
+            name: l.itemName || (mi ? mi.name : 'Menu Item'),
+            shortName: (mi && mi.kitchenShortName) ? mi.kitchenShortName : (l.itemName || 'DISH').toUpperCase(),
+            temp: mods[0] || 'Standard',
+            modifiers: mods,
+            stationCode: station ? station.code : 'EXPO'
+          };
+        });
+      }
+
+      function computeSlaState(ticket, effectiveStation) {
+        if (ticket.status === 'WAITING_TO_FIRE') return 'ON_TIME';
+        if (ticket.isRushRefire && ticket.actualCookSeconds >= 900) return 'OVERDUE';
+        const warnSec = (effectiveStation && effectiveStation.warningThresholdSeconds) ? effectiveStation.warningThresholdSeconds : 600;
+        const overSec = (effectiveStation && effectiveStation.overdueThresholdSeconds) ? effectiveStation.overdueThresholdSeconds : 900;
+        const elapsed = Number(ticket.actualCookSeconds || 0);
+        if (elapsed >= overSec) return 'OVERDUE';
+        if (elapsed >= warnSec) return 'WARNING';
+        return 'ON_TIME';
+      }
+
+      // =========================================================================
+      // 5. Data Hydration (Live window.rapiderApi.findSWR + Preview Fallback)
+      // =========================================================================
+      async function hydrateData() {
+        const api = window.rapiderApi;
+        if (api && typeof api.findSWR === 'function') {
+          try {
+            const results = await Promise.all([
+              api.findSWR('HspRestaurantOutlet', { limit: 50 }).catch(function () { return []; }),
+              api.findSWR('HspKitchenStation', { limit: 50 }).catch(function () { return []; }),
+              api.findSWR('HspMenuItem', { limit: 100 }).catch(function () { return []; }),
+              api.findSWR('HspDiningCheck', { limit: 100 }).catch(function () { return []; }),
+              api.findSWR('HspKitchenTicket', { limit: 100 }).catch(function () { return []; })
+            ]);
+            const clean = function (arr) { return Array.isArray(arr) ? arr.filter(function (r) { return r && r.isDeleted !== true; }) : []; };
+            const liveTickets = clean(results[4]);
+            const liveStations = clean(results[1]);
+
+            if (liveTickets.length > 0 && liveStations.length > 0) {
+              state.outlets = clean(results[0]);
+              state.stations = liveStations;
+              state.menuItems = clean(results[2]);
+              state.checks = clean(results[3]);
+              state.tickets = liveTickets.map(function (t) {
+                const check = state.checks.find(function (c) { return c.id === t.diningCheckId; });
+                const stn = state.stations.find(function (s) { return s.id === t.stationId; });
+                const isDelivery = check && (check.serviceMode === 'DELIVERY_3P' || check.serviceMode === 'TAKEOUT');
+                const copy = Object.assign({}, t);
+                if (copy.status === 'WAITING_TO_FIRE' && copy.holdSecondsRemaining == null) {
+                  copy.holdSecondsRemaining = 582;
+                  copy.holdTotalSeconds = 600;
+                }
+                if (copy.status === 'PLATING_EXPO' && isDelivery && !copy.expoChecklist) {
+                  copy.expoChecklist = { allergySticker: true, utensilsVerified: true, tamperSealLocked: false };
+                }
+                copy.ticketItems = deriveTicketItemsFromCheck(copy, check, stn);
+                return copy;
+              });
+              populateSelectors();
+              renderAll();
+              return;
+            }
+          } catch (_err) {
+            // Fall back cleanly to authentic preview dataset
+          }
+        }
+
+        // Standalone preview hydration aligned with sample-data.json
+        state.outlets = JSON.parse(JSON.stringify(PREVIEW_DATA.outlets));
+        state.stations = JSON.parse(JSON.stringify(PREVIEW_DATA.stations));
+        state.menuItems = JSON.parse(JSON.stringify(PREVIEW_DATA.menuItems));
+        state.checks = JSON.parse(JSON.stringify(PREVIEW_DATA.checks));
+        state.tickets = JSON.parse(JSON.stringify(PREVIEW_DATA.tickets));
+        populateSelectors();
+        renderAll();
+      }
+
+      function populateSelectors() {
+        const outletSel = document.getElementById('outletSelector');
+        if (outletSel) {
+          const current = state.outletFilter;
+          outletSel.innerHTML = '<option value="ALL">All Outlets (' + state.outlets.length + ' Venues)</option>' +
+            state.outlets.map(function (o) {
+              return '<option value="' + esc(o.id) + '">' + esc(o.code + ' · ' + o.name) + '</option>';
+            }).join('');
+          outletSel.value = current;
+        }
+
+        const fireCheckSel = document.getElementById('fireCheckSelect');
+        if (fireCheckSel) {
+          fireCheckSel.innerHTML = state.checks.map(function (c) {
+            return '<option value="' + esc(c.id) + '">' + esc(c.checkNumber + ' — ' + (c.tableLabel || c.serviceMode)) + '</option>';
+          }).join('');
+        }
+      }
+
+      // =========================================================================
+      // 6. Filtering & Active Board Tickets
+      // =========================================================================
+      const ACTIVE_BOARD_STATUSES = new Set(['WAITING_TO_FIRE', 'PREPARING', 'PLATING_EXPO', 'READY_FOR_RUNNER']);
+
+      function getFilteredBoardTickets() {
+        const q = state.searchQuery.trim().toLowerCase();
+        return state.tickets.filter(function (t) {
+          if (!ACTIVE_BOARD_STATUSES.has(t.status)) return false;
+
+          if (state.outletFilter !== 'ALL' && t.outletId !== state.outletFilter) return false;
+
+          const resolved = resolveEffectiveStation(t.stationId);
+          const effCode = resolved.station ? resolved.station.code : '';
+          if (state.stationFilter !== 'ALL_EXPO') {
+            // Prep station screen shows tickets routed to that station (including failover arrivals)
+            if (effCode !== state.stationFilter) return false;
+          }
+
+          const check = getCheckById(t.diningCheckId);
+          const sla = computeSlaState(t, resolved.station);
+
+          if (state.facetFilter === 'SLA_ALERT') {
+            if (!(t.isRushRefire || sla === 'WARNING' || sla === 'OVERDUE')) return false;
+          } else if (state.facetFilter === 'ALLERGY') {
+            if (!check || !check.allergyAlertBanner) return false;
+          } else if (state.facetFilter === 'DELIVERY') {
+            if (!check || (check.serviceMode !== 'DELIVERY_3P' && check.serviceMode !== 'TAKEOUT')) return false;
+          } else if (state.facetFilter === 'COURSE_2_MAINS') {
+            if (t.course !== 'COURSE_2_MAINS') return false;
+          }
+
+          if (q) {
+            const items = deriveTicketItemsFromCheck(t, check, resolved.station);
+            const hay = [
+              t.ticketNumber,
+              t.course,
+              effCode,
+              check ? check.checkNumber : '',
+              check ? check.tableLabel : '',
+              check ? check.externalDeliveryRef : '',
+              check ? check.allergyAlertBanner : '',
+              check ? check.serviceMode : '',
+              items.map(function (it) { return it.name + ' ' + it.shortName + ' ' + (it.modifiers || []).join(' '); }).join(' ')
+            ].join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+
+          return true;
+        });
+      }
+
+      // =========================================================================
+      // 7. Render Functions
+      // =========================================================================
+      function renderAll() {
+        renderHeroTelemetry();
+        renderStationSelector();
+        renderFailoverBanner();
+        renderActiveFilterTagsBar();
+        const visibleTickets = getFilteredBoardTickets();
+        renderKanbanBoard(visibleTickets);
+        renderAllDaySidebar(visibleTickets);
+        renderStationFailoverList();
+        renderSidebarBadges();
+      }
+
+      function renderSidebarBadges() {
+        const overdueCount = state.tickets.filter(function (t) {
+          if (!ACTIVE_BOARD_STATUSES.has(t.status)) return false;
+          const res = resolveEffectiveStation(t.stationId);
+          return computeSlaState(t, res.station) === 'OVERDUE' || t.isRushRefire;
+        }).length;
+        const kdsBadge = document.getElementById('navKdsOverdueBadge');
+        if (kdsBadge) {
+          kdsBadge.textContent = String(overdueCount);
+          kdsBadge.style.display = overdueCount > 0 ? 'inline-block' : 'none';
+        }
+
+        const eightySixCount = state.menuItems.filter(function (m) { return m.availabilityStatus === 'EIGHTY_SIXED'; }).length;
+        const countdownCount = state.menuItems.filter(function (m) { return m.availabilityStatus === 'COUNTDOWN'; }).length;
+        const nav86 = document.getElementById('navEightySixBadge');
+        if (nav86) nav86.textContent = String(eightySixCount);
+        const hero86 = document.getElementById('hero86Summary');
+        if (hero86) hero86.textContent = eightySixCount + " 86'd · " + countdownCount + ' Countdown';
+      }
+
+      function renderHeroTelemetry() {
+        const allActive = state.tickets.filter(function (t) { return ACTIVE_BOARD_STATUSES.has(t.status); });
+        const waitingCnt = allActive.filter(function (t) { return t.status === 'WAITING_TO_FIRE'; }).length;
+        const prepCnt = allActive.filter(function (t) { return t.status === 'PREPARING'; }).length;
+        const expoCnt = allActive.filter(function (t) { return t.status === 'PLATING_EXPO'; }).length;
+        const readyCnt = allActive.filter(function (t) { return t.status === 'READY_FOR_RUNNER'; }).length;
+
+        let onTime = 0, warning = 0, overdue = 0;
+        state.tickets.forEach(function (t) {
+          const res = resolveEffectiveStation(t.stationId);
+          const sla = computeSlaState(t, res.station);
+          if (sla === 'OVERDUE') overdue++;
+          else if (sla === 'WARNING') warning++;
+          else onTime++;
+        });
+        const totalAll = Math.max(1, onTime + warning + overdue);
+        const wOk = Math.round((onTime / totalAll) * 100);
+        const wWarn = Math.round((warning / totalAll) * 100);
+        const wOver = Math.max(0, 100 - wOk - wWarn);
+
+        const cookedTickets = state.tickets.filter(function (t) { return Number(t.actualCookSeconds || 0) > 0; });
+        const avgSec = cookedTickets.length > 0
+          ? Math.round(cookedTickets.reduce(function (acc, t) { return acc + Number(t.actualCookSeconds || 0); }, 0) / cookedTickets.length)
+          : 0;
+
+        const onlineCount = state.stations.filter(function (s) { return s.isOnline !== false; }).length;
+        const totalStations = state.stations.length || 6;
+
+        const recalledList = state.tickets.filter(function (t) { return t.status === 'RECALLED'; });
+        const bumpedList = state.tickets.filter(function (t) { return t.status === 'DELIVERED_BUMPED'; });
+        const recallBadge = document.getElementById('recallCountBadge');
+        if (recallBadge) recallBadge.textContent = String(recalledList.length + bumpedList.length);
+
+        const recalledBtn = document.getElementById('btnRecalledBanner');
+        const recalledText = document.getElementById('recalledBannerText');
+        if (recalledBtn && recalledText) {
+          if (recalledList.length > 0) {
+            recalledBtn.style.display = 'inline-flex';
+            recalledText.textContent = recalledList.length + ' Recalled: ' + recalledList[0].ticketNumber;
+          } else {
+            recalledBtn.style.display = 'none';
+          }
+        }
+
+        const grid = document.getElementById('heroTelemetryGrid');
+        if (!grid) return;
+        grid.innerHTML =
+          '<div class="hero-stat">' +
+            '<div class="hero-stat-label"><span>Active Board Tickets</span><span style="color:#a7f3d0;">LIVE</span></div>' +
+            '<div class="hero-stat-val"><span>' + allActive.length + '</span><span style="font-size:12px;font-weight:600;color:rgba(255,255,255,0.68);">/ ' + state.tickets.length + ' shift total</span></div>' +
+            '<div class="hero-stat-sub">' + waitingCnt + ' Hold · ' + prepCnt + ' Prep · ' + expoCnt + ' Expo · ' + readyCnt + ' Ready</div>' +
+          '</div>' +
+          '<div class="hero-stat">' +
+            '<div class="hero-stat-label"><span>SLA Health Distribution</span><span>' + overdue + ' Overdue</span></div>' +
+            '<div class="hero-stat-val" style="font-size:16px;">' +
+              '<span style="color:#34d399;">' + onTime + ' OK</span>' +
+              '<span style="color:#fbbf24;">' + warning + ' Warn</span>' +
+              '<span style="color:#f87171;">' + overdue + ' Late</span>' +
+            '</div>' +
+            '<svg width="100%" height="7" viewBox="0 0 100 7" preserveAspectRatio="none" aria-label="SLA breakdown bar" style="border-radius:4px;overflow:hidden;margin-top:3px;">' +
+              '<rect x="0" y="0" width="' + wOk + '" height="7" fill="#10b981"/>' +
+              '<rect x="' + wOk + '" y="0" width="' + wWarn + '" height="7" fill="#f59e0b"/>' +
+              '<rect x="' + (wOk + wWarn) + '" y="0" width="' + wOver + '" height="7" fill="#ef4444"/>' +
+            '</svg>' +
+          '</div>' +
+          '<div class="hero-stat">' +
+            '<div class="hero-stat-label"><span>Avg KDS Bump Time</span><span>SLA ≤ 12:00</span></div>' +
+            '<div class="hero-stat-val"><span>' + formatMMSS(avgSec) + '</span><span style="font-size:12px;font-weight:600;color:#6ee7b7;">' + avgSec + 's</span></div>' +
+            '<div class="hero-stat-sub">Weighted across active &amp; bumped tickets</div>' +
+          '</div>' +
+          '<div class="hero-stat">' +
+            '<div class="hero-stat-label"><span>Stations Online</span><span>Failover Ready</span></div>' +
+            '<div class="hero-stat-val"><span>' + onlineCount + ' / ' + totalStations + '</span><span style="font-size:12px;font-weight:600;color:' + (onlineCount === totalStations ? '#6ee7b7' : '#fde68a') + ';">' + (onlineCount === totalStations ? 'All Active' : (totalStations - onlineCount) + ' Rerouting') + '</span></div>' +
+            '<div class="hero-stat-sub">SAUTE→GRILL · FRY/GM→SAUTE</div>' +
+          '</div>';
+      }
+
+      function renderStationSelector() {
+        const container = document.getElementById('stationSelectorBar');
+        if (!container) return;
+
+        const allActive = state.tickets.filter(function (t) {
+          if (!ACTIVE_BOARD_STATUSES.has(t.status)) return false;
+          if (state.outletFilter !== 'ALL' && t.outletId !== state.outletFilter) return false;
+          return true;
+        });
+
+        const pills = [
+          { code: 'ALL_EXPO', label: 'ALL_EXPO (Master)', isOnline: true, count: allActive.length, hasOverdue: allActive.some(function (t) { return computeSlaState(t, resolveEffectiveStation(t.stationId).station) === 'OVERDUE'; }) }
+        ];
+
+        const orderedCodes = ['GRILL', 'SAUTE', 'FRY', 'GARDE_MANGER', 'SERVICE_BAR'];
+        orderedCodes.forEach(function (code) {
+          const stn = getStationByCode(code);
+          if (!stn) return;
+          const routedTickets = allActive.filter(function (t) {
+            const res = resolveEffectiveStation(t.stationId);
+            return res.station && res.station.code === code;
+          });
+          const hasOver = routedTickets.some(function (t) { return computeSlaState(t, stn) === 'OVERDUE' || t.isRushRefire; });
+          const hasWarn = routedTickets.some(function (t) { return computeSlaState(t, stn) === 'WARNING'; });
+          pills.push({
+            code: code,
+            label: code === 'GARDE_MANGER' ? 'GARDE MANGER' : code === 'SERVICE_BAR' ? 'BAR' : code,
+            isOnline: stn.isOnline !== false,
+            count: routedTickets.length,
+            hasOverdue: hasOver,
+            hasWarn: hasWarn
+          });
+        });
+
+        container.innerHTML = pills.map(function (p) {
+          const isActive = state.stationFilter === p.code;
+          let dotClass = 'online';
+          if (!p.isOnline) dotClass = 'offline';
+          else if (p.hasOverdue) dotClass = 'overdue';
+          else if (p.hasWarn) dotClass = 'warn';
+
+          return '<button type="button" role="tab" aria-selected="' + (isActive ? 'true' : 'false') + '" ' +
+            'class="station-pill' + (isActive ? ' active' : '') + (!p.isOnline ? ' is-offline' : '') + '" ' +
+            'data-station-code="' + esc(p.code) + '">' +
+            '<span class="station-dot ' + dotClass + '"></span>' +
+            '<span>' + esc(p.label) + (!p.isOnline ? ' (OFFLINE)' : '') + '</span>' +
+            '<span class="station-count">' + p.count + '</span>' +
+          '</button>';
+        }).join('');
+      }
+
+      function renderFailoverBanner() {
+        const banner = document.getElementById('failoverBanner');
+        const headline = document.getElementById('failoverHeadline');
+        const detail = document.getElementById('failoverDetail');
+        if (!banner || !headline || !detail) return;
+
+        const offlineStations = state.stations.filter(function (s) { return s.isOnline === false; });
+        if (offlineStations.length === 0) {
+          banner.classList.remove('visible');
+          return;
+        }
+
+        const routesText = offlineStations.map(function (s) {
+          const resolved = resolveEffectiveStation(s.id);
+          const targetName = resolved.station ? resolved.station.code : 'MASTER_EXPO';
+          return s.code + ' Offline → Auto-Routing to Fallback: ' + targetName;
+        }).join('  |  ');
+
+        const reroutedTickets = state.tickets.filter(function (t) {
+          if (!ACTIVE_BOARD_STATUSES.has(t.status)) return false;
+          const res = resolveEffectiveStation(t.stationId);
+          return Boolean(res.reroutedFrom);
+        });
+
+        headline.textContent = routesText;
+        detail.textContent = reroutedTickets.length > 0
+          ? reroutedTickets.map(function (t) { return t.ticketNumber; }).join(', ') + ' deterministically rerouted with zero dropped ticket lines (RKO-014).'
+          : 'All newly fired tickets for offline stations automatically route to their configured fallback station (zero dropped lines).';
+        banner.classList.add('visible');
+      }
+
+      function renderActiveFilterTagsBar() {
+        const bar = document.getElementById('activeFilterTagsBar');
+        if (!bar) return;
+
+        const chips = [];
+        if (state.outletFilter !== 'ALL') {
+          const out = getOutletById(state.outletFilter);
+          chips.push({ key: 'outlet', label: 'Outlet: ' + (out ? out.code : state.outletFilter) });
+        }
+        if (state.stationFilter !== 'ALL_EXPO') {
+          chips.push({ key: 'station', label: 'Station: ' + state.stationFilter });
+        }
+        if (state.facetFilter !== 'ALL') {
+          const labels = {
+            SLA_ALERT: 'Rush & SLA Alerts',
+            ALLERGY: 'Allergy Tickets',
+            DELIVERY: 'Delivery & Pickup',
+            COURSE_2_MAINS: 'Course 2 Mains'
+          };
+          chips.push({ key: 'facet', label: 'View: ' + (labels[state.facetFilter] || state.facetFilter) });
+        }
+        if (state.searchQuery.trim()) {
+          chips.push({ key: 'search', label: 'Search: "' + state.searchQuery.trim() + '"' });
+        }
+        if (state.focusedDishName) {
+          chips.push({ key: 'dish', label: 'All-Day Dish: ' + state.focusedDishName });
+        }
+
+        if (chips.length === 0) {
+          bar.classList.remove('visible');
+          bar.innerHTML = '';
+          return;
+        }
+
+        bar.classList.add('visible');
+        bar.innerHTML =
+          '<span style="font-size:11.5px;font-weight:700;color:var(--accent);margin-right:2px;">Active Filters:</span>' +
+          chips.map(function (c) {
+            return '<span class="filter-chip">' +
+              '<span>' + esc(c.label) + '</span>' +
+              '<button type="button" data-dismiss-filter="' + esc(c.key) + '" aria-label="Remove filter ' + esc(c.label) + '">✕</button>' +
+            '</span>';
+          }).join('') +
+          '<button type="button" class="btn sm" id="btnClearAllFilters" style="margin-left:auto;">Clear all</button>';
+      }
+
+      function getChildPrepBlockers(ticket) {
+        if (ticket.status !== 'PLATING_EXPO') return [];
+        return state.tickets.filter(function (other) {
+          return other.id !== ticket.id &&
+            other.diningCheckId === ticket.diningCheckId &&
+            (other.status === 'WAITING_TO_FIRE' || other.status === 'PREPARING');
+        });
+      }
+
+      function renderTicketCardHtml(ticket) {
+        const check = getCheckById(ticket.diningCheckId);
+        const resolved = resolveEffectiveStation(ticket.stationId);
+        const effStation = resolved.station;
+        const sla = computeSlaState(ticket, effStation);
+        const items = deriveTicketItemsFromCheck(ticket, check, effStation);
+
+        const matchesDishFocus = !state.focusedDishName || items.some(function (it) {
+          return it.shortName === state.focusedDishName || it.name === state.focusedDishName;
+        });
+        const cardClasses = [
+          'ticket-card',
+          ticket.isRushRefire ? 'rush-card' : '',
+          state.focusedDishName ? (matchesDishFocus ? 'dish-highlighted' : 'dish-dimmed') : ''
+        ].filter(Boolean).join(' ');
+
+        const slaClass = ticket.status === 'WAITING_TO_FIRE'
+          ? 'sla-waiting'
+          : (sla === 'OVERDUE' ? 'sla-overdue' : (sla === 'WARNING' ? 'sla-warning' : 'sla-on-time'));
+
+        const clockDisplay = ticket.status === 'WAITING_TO_FIRE'
+          ? ('HOLD ' + formatMMSS(ticket.holdSecondsRemaining || 0))
+          : formatMMSS(ticket.actualCookSeconds || 0);
+
+        const checkNum = check ? check.checkNumber : 'CHK-OPEN';
+        const checkId = check ? check.id : ticket.diningCheckId;
+        const tableLbl = check ? (check.tableLabel || check.serviceMode) : 'Dining Floor';
+        const serviceMode = check ? check.serviceMode : 'DINE_IN';
+        const courseShort = String(ticket.course || 'COURSE_2_MAINS').replace('COURSE_', 'C').replace(/_/g, ' ');
+
+        let html = '<article class="' + cardClasses + '" draggable="true" data-ticket-id="' + esc(ticket.id) + '" data-ticket-code="' + esc(ticket.ticketNumber) + '">';
+
+        // Rush Refire Pulsing Banner
+        if (ticket.isRushRefire) {
+          html += '<div class="rush-ribbon">' +
+            '<span>⚡ RUSH REFIRE · ON THE FLY</span>' +
+            '<span>PRIORITY 1</span>' +
+          '</div>';
+        }
+
+        // SLA Header
+        html += '<div class="ticket-sla-head ' + slaClass + '">' +
+          '<div class="ticket-id-stack">' +
+            '<div class="ticket-num-row">' +
+              '<span class="ticket-code">' + esc(ticket.ticketNumber) + '</span>' +
+              '<a class="check-link" href="#/check-detail/' + encodeURIComponent(checkId) + '" data-check-nav="' + esc(checkId) + '">#' + esc(checkNum) + '</a>' +
+            '</div>' +
+            '<div class="ticket-table-label" title="' + esc(tableLbl) + '">' + esc(tableLbl) + '</div>' +
+          '</div>' +
+          '<div class="sla-timer-box">' +
+            '<span class="sla-clock" data-timer-ticket="' + esc(ticket.id) + '">' + esc(clockDisplay) + '</span>' +
+            '<span class="sla-station-tag">' + esc(effStation ? effStation.code : 'EXPO') + '</span>' +
+          '</div>' +
+        '</div>';
+
+        // Crimson Allergy Banner (FDA / EU 1169/2011 Unbroken Propagation)
+        if (check && check.allergyAlertBanner) {
+          html += '<div class="allergy-banner">' +
+            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>' +
+            '<span>' + esc(check.allergyAlertBanner) + '</span>' +
+          '</div>';
+        }
+
+        // Station Failover Reroute Indicator (RKO-014)
+        if (resolved.reroutedFrom) {
+          html += '<div class="reroute-strip">' +
+            '<span>↪ Rerouted from ' + esc(resolved.reroutedFrom.code) + ' (Offline Fallback)</span>' +
+          '</div>';
+        }
+
+        // Synchronized Delayed-Fire Countdown (RKO-012)
+        if (ticket.status === 'WAITING_TO_FIRE') {
+          const rem = Math.max(0, Number(ticket.holdSecondsRemaining || 0));
+          const tot = Math.max(1, Number(ticket.holdTotalSeconds || 600));
+          const pct = Math.min(100, Math.max(4, Math.round(((tot - rem) / tot) * 100)));
+          html += '<div class="sync-hold-strip">' +
+            '<div class="sync-hold-top">' +
+              '<span>⏱ Auto-fires in <strong class="tabular" data-hold-ticket="' + esc(ticket.id) + '">' + formatMMSS(rem) + '</strong></span>' +
+              '<span>Sync Hold</span>' +
+            '</div>' +
+            '<div class="sync-progress-track"><div class="sync-progress-fill" style="width:' + pct + '%;"></div></div>' +
+            '<div style="font-size:11px;color:var(--muted);">Synced to ' + esc(ticket.syncParentTicket || 'Long-cook parent course') + '</div>' +
+          '</div>';
+        }
+
+        // Ticket Body
+        html += '<div class="ticket-body">';
+        html += '<div class="ticket-meta-pills">' +
+          '<span class="tag tag-neutral">' + esc(courseShort) + '</span>' +
+          '<span class="tag ' + (serviceMode === 'DELIVERY_3P' ? 'tag-info' : (serviceMode === 'TAKEOUT' ? 'tag-primary' : 'tag-neutral')) + '">' + esc(serviceMode.replace(/_/g, ' ')) + '</span>' +
+          (ticket.courierBadge ? '<span class="tag tag-success">' + esc(ticket.courierBadge) + '</span>' : '') +
+          (ticket.syncGroupLabel ? '<span class="tag tag-info">' + esc(ticket.syncGroupLabel) + '</span>' : '') +
+        '</div>';
+
+        // Itemized Dishes & Modifiers
+        html += '<div class="ticket-items">';
+        items.forEach(function (it) {
+          html += '<div class="ticket-item-row">' +
+            '<div class="item-line-main">' +
+              '<span class="item-qty">' + esc(it.qty || 1) + 'x</span>' +
+              '<div class="item-name-col">' +
+                '<div class="item-short-name">' + esc(it.shortName || it.name) + '</div>' +
+                '<div class="item-seat-meta">Seat ' + esc(it.seatNo || 1) + ' · ' + esc(it.name) + '</div>' +
+              '</div>' +
+            '</div>';
+          if (Array.isArray(it.modifiers) && it.modifiers.length > 0) {
+            html += '<div class="modifier-list">' +
+              it.modifiers.map(function (mod) {
+                const isCrit = /allergy|shellfish|gf |gluten|no anchovy|rush|opt-out|no walnut/i.test(mod);
+                return '<span class="modifier-chip' + (isCrit ? ' mod-critical' : '') + '">' + esc(mod) + '</span>';
+              }).join('') +
+            '</div>';
+          }
+          html += '</div>';
+        });
+        html += '</div>';
+
+        // Parent-Child Station Readiness Check on PLATING_EXPO
+        const blockers = getChildPrepBlockers(ticket);
+        if (blockers.length > 0) {
+          html += '<div class="child-readiness-box">' +
+            '<span>⏳ Waiting on prep: <strong>' + esc(blockers.map(function (b) { return b.ticketNumber; }).join(', ')) + '</strong></span>' +
+          '</div>';
+        }
+
+        // Delivery Packaging & Tamper-Seal Expo Checklist (RKO-018)
+        if (ticket.status === 'PLATING_EXPO' && ticket.expoChecklist) {
+          const chk = ticket.expoChecklist;
+          const doneCnt = (chk.allergySticker ? 1 : 0) + (chk.utensilsVerified ? 1 : 0) + (chk.tamperSealLocked ? 1 : 0);
+          html += '<div class="expo-checklist" data-checklist-ticket="' + esc(ticket.id) + '">' +
+            '<div class="expo-checklist-title"><span>Expo Bag &amp; Tamper-Seal</span><span class="tabular">' + doneCnt + '/3</span></div>' +
+            '<label class="expo-check-item">' +
+              '<input type="checkbox" data-expo-check="allergySticker" data-ticket-id="' + esc(ticket.id) + '"' + (chk.allergySticker ? ' checked' : '') + ' />' +
+              '<span>Allergy Sticker Applied</span>' +
+            '</label>' +
+            '<label class="expo-check-item">' +
+              '<input type="checkbox" data-expo-check="utensilsVerified" data-ticket-id="' + esc(ticket.id) + '"' + (chk.utensilsVerified ? ' checked' : '') + ' />' +
+              '<span>Utensils: OPT-OUT Verified</span>' +
+            '</label>' +
+            '<label class="expo-check-item">' +
+              '<input type="checkbox" data-expo-check="tamperSealLocked" data-ticket-id="' + esc(ticket.id) + '"' + (chk.tamperSealLocked ? ' checked' : '') + ' />' +
+              '<span>Tamper Seal Locked</span>' +
+            '</label>' +
+          '</div>';
+        }
+
+        html += '</div>'; // end ticket-body
+
+        // Tactile >=44px Footer Bump / Fire Action
+        const inFlight = state.inFlightIds.has(ticket.id);
+        let actionLabel = 'Bump to Expo';
+        let btnStyleClass = 'primary';
+        if (ticket.status === 'WAITING_TO_FIRE') {
+          actionLabel = 'Fire Early to Line';
+          btnStyleClass = 'primary';
+        } else if (ticket.status === 'PREPARING') {
+          actionLabel = ticket.isRushRefire ? 'Bump Rush to Expo' : 'Bump to Expo';
+          btnStyleClass = ticket.isRushRefire ? 'danger' : 'primary';
+        } else if (ticket.status === 'PLATING_EXPO') {
+          actionLabel = 'Bump to Runner';
+          btnStyleClass = 'primary';
+        } else if (ticket.status === 'READY_FOR_RUNNER') {
+          actionLabel = 'Hand Off / Final Bump';
+          btnStyleClass = 'success';
+        }
+
+        html += '<div class="ticket-foot">' +
+          '<button type="button" class="btn touch-lg btn-bump ' + btnStyleClass + '" ' +
+            'data-bump-ticket="' + esc(ticket.id) + '" ' +
+            (inFlight ? 'disabled ' : '') +
+            'style="color:#ffffff !important;">' +
+            (inFlight ? 'Syncing...' : esc(actionLabel)) +
+          '</button>' +
+        '</div>';
+
+        html += '</article>';
+        return html;
+      }
+
+      function renderKanbanBoard(visibleTickets) {
+        const board = document.getElementById('kdsKanbanBoard');
+        const clearCard = document.getElementById('stationClearCard');
+        if (!board || !clearCard) return;
+
+        if (visibleTickets.length === 0) {
+          board.style.display = 'none';
+          clearCard.classList.add('visible');
+          const title = document.getElementById('emptyStateTitle');
+          const desc = document.getElementById('emptyStateDesc');
+          if (title && desc) {
+            if (state.stationFilter !== 'ALL_EXPO') {
+              title.textContent = state.stationFilter + ' Station Clear — All Caught Up';
+              desc.textContent = 'Zero active tickets queued on ' + state.stationFilter + '. Switch to ALL_EXPO or recall a recently bumped ticket if a remake is needed.';
+            } else {
+              title.textContent = 'No KDS Tickets Match Current Filters';
+              desc.textContent = 'Clear your search query or facet filters to view all active dining and delivery tickets.';
+            }
+          }
+          return;
+        }
+
+        board.style.display = 'grid';
+        clearCard.classList.remove('visible');
+
+        board.innerHTML = LANES.map(function (lane) {
+          const laneTickets = visibleTickets
+            .filter(function (t) { return t.status === lane.key; })
+            .sort(function (a, b) {
+              // Rush refires & oldest/overdue tickets pin to the top
+              if (a.isRushRefire && !b.isRushRefire) return -1;
+              if (!a.isRushRefire && b.isRushRefire) return 1;
+              return Number(b.actualCookSeconds || 0) - Number(a.actualCookSeconds || 0);
+            });
+
+          const bodyHtml = laneTickets.length > 0
+            ? laneTickets.map(renderTicketCardHtml).join('')
+            : '<div class="lane-empty">' +
+                '<span>No tickets in ' + esc(lane.title) + '</span>' +
+                '<span style="font-size:11px;opacity:0.8;">Drag a ticket here or tap Bump</span>' +
+              '</div>';
+
+          return '<section class="kds-lane" data-lane-status="' + esc(lane.key) + '" aria-label="' + esc(lane.title) + ' lane">' +
+            '<div class="lane-head">' +
+              '<div class="lane-title-wrap">' +
+                '<span class="lane-indicator ' + esc(lane.indicator) + '"></span>' +
+                '<div style="min-width:0;">' +
+                  '<h2 class="lane-title">' + esc(lane.title) + '</h2>' +
+                  '<div class="lane-sub">' + esc(lane.sub) + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<span class="lane-count-badge">' + laneTickets.length + '</span>' +
+            '</div>' +
+            '<div class="lane-body">' + bodyHtml + '</div>' +
+          '</section>';
+        }).join('');
+      }
+
+      function renderAllDaySidebar(visibleTickets) {
+        const listEl = document.getElementById('allDayList');
+        const totalBadge = document.getElementById('allDayTotalBadge');
+        if (!listEl || !totalBadge) return;
+
+        const dishMap = new Map();
+        let totalPortions = 0;
+
+        visibleTickets.forEach(function (t) {
+          const check = getCheckById(t.diningCheckId);
+          const resolved = resolveEffectiveStation(t.stationId);
+          const items = deriveTicketItemsFromCheck(t, check, resolved.station);
+          items.forEach(function (it) {
+            const key = it.shortName || it.name;
+            const qty = Number(it.qty || 1);
+            totalPortions += qty;
+            if (!dishMap.has(key)) {
+              dishMap.set(key, {
+                shortName: key,
+                fullName: it.name,
+                totalQty: 0,
+                stationCode: it.stationCode || (resolved.station ? resolved.station.code : 'EXPO'),
+                hasRush: false,
+                breakdown: {}
+              });
+            }
+            const entry = dishMap.get(key);
+            entry.totalQty += qty;
+            if (t.isRushRefire) entry.hasRush = true;
+            const bucket = t.status === 'WAITING_TO_FIRE'
+              ? 'Hold'
+              : (it.temp && it.temp !== 'Standard' ? it.temp : (t.status === 'READY_FOR_RUNNER' ? 'Ready' : 'Active'));
+            entry.breakdown[bucket] = (entry.breakdown[bucket] || 0) + qty;
+          });
+        });
+
+        totalBadge.textContent = totalPortions + (totalPortions === 1 ? ' item' : ' items');
+
+        const rows = Array.from(dishMap.values()).sort(function (a, b) {
+          if (a.hasRush && !b.hasRush) return -1;
+          if (!a.hasRush && b.hasRush) return 1;
+          return b.totalQty - a.totalQty;
+        });
+
+        if (rows.length === 0) {
+          listEl.innerHTML = '<div style="padding:18px 12px;text-align:center;color:var(--muted);font-size:12.5px;">All-Day count is 0 for current view.</div>';
+          return;
+        }
+
+        listEl.innerHTML = rows.map(function (r) {
+          const isFocused = state.focusedDishName === r.shortName;
+          const parts = Object.keys(r.breakdown).map(function (k) {
+            return r.breakdown[k] + ' ' + k;
+          }).join(' · ');
+          return '<button type="button" class="allday-row' + (isFocused ? ' focused' : '') + '" data-allday-dish="' + esc(r.shortName) + '">' +
+            '<div class="allday-info">' +
+              '<div class="allday-dish">' + esc(r.shortName) + (r.hasRush ? ' ⚡' : '') + '</div>' +
+              '<div class="allday-breakdown">' + esc(r.stationCode) + ' · ' + esc(parts) + '</div>' +
+            '</div>' +
+            '<span class="allday-qty-pill' + (r.hasRush ? ' rush' : '') + '">' + r.totalQty + '</span>' +
+          '</button>';
+        }).join('');
+      }
+
+      function renderStationFailoverList() {
+        const container = document.getElementById('stationFailoverList');
+        const badge = document.getElementById('stationsOnlineBadge');
+        if (!container || !badge) return;
+
+        const onlineCnt = state.stations.filter(function (s) { return s.isOnline !== false; }).length;
+        badge.textContent = onlineCnt + ' / ' + state.stations.length;
+        badge.className = 'tag tabular ' + (onlineCnt === state.stations.length ? 'tag-success' : 'tag-warning');
+
+        container.innerHTML = state.stations.map(function (s) {
+          const fb = s.fallbackStationId ? getStationById(s.fallbackStationId) : null;
+          const canToggle = Boolean(fb);
+          const isOn = s.isOnline !== false;
+          const activeOnStation = state.tickets.filter(function (t) {
+            if (!ACTIVE_BOARD_STATUSES.has(t.status)) return false;
+            const res = resolveEffectiveStation(t.stationId);
+            return res.station && res.station.id === s.id;
+          }).length;
+
+          return '<div class="station-ctrl-row">' +
+            '<div class="station-ctrl-info">' +
+              '<div class="station-ctrl-name">' +
+                '<span class="station-dot ' + (isOn ? 'online' : 'offline') + '"></span>' +
+                '<span>' + esc(s.code) + '</span>' +
+                '<span class="tag tag-neutral tabular" style="padding:1px 5px;font-size:10px;">' + activeOnStation + '</span>' +
+              '</div>' +
+              '<div class="station-ctrl-meta">' +
+                (isOn
+                  ? ('Warn ' + Math.round((s.warningThresholdSeconds || 600) / 60) + 'm · Late ' + Math.round((s.overdueThresholdSeconds || 900) / 60) + 'm' + (fb ? (' · Fallback: ' + fb.code) : ' · Primary'))
+                  : ('OFFLINE → Routing to ' + (fb ? fb.code : 'EXPO'))) +
+              '</div>' +
+            '</div>' +
+            '<button type="button" class="switch-btn' + (isOn ? '' : ' off') + '" ' +
+              'data-toggle-station="' + esc(s.id) + '" ' +
+              'aria-label="Toggle ' + esc(s.code) + ' online or fallback routing" ' +
+              'aria-pressed="' + (isOn ? 'true' : 'false') + '" ' +
+              (!canToggle ? 'disabled title="Primary station has no fallback target"' : 'title="Toggle station failover routing"') + '>' +
+            '</button>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderRecallDrawer() {
+        const container = document.getElementById('recallListContainer');
+        if (!container) return;
+
+        const recallable = state.tickets.filter(function (t) {
+          return t.status === 'RECALLED' || t.status === 'DELIVERED_BUMPED';
+        });
+
+        if (recallable.length === 0) {
+          container.innerHTML = '<div style="padding:24px;text-align:center;color:var(--muted);font-size:13px;">No bumped or recalled tickets available yet.</div>';
+          return;
+        }
+
+        container.innerHTML = recallable.map(function (t) {
+          const check = getCheckById(t.diningCheckId);
+          const stn = getStationById(t.stationId);
+          const items = deriveTicketItemsFromCheck(t, check, stn);
+          const isRecalled = t.status === 'RECALLED';
+
+          return '<div class="recall-card">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+              '<div>' +
+                '<strong class="tabular">' + esc(t.ticketNumber) + '</strong> ' +
+                '<span style="font-size:12px;color:var(--muted);">· #' + esc(check ? check.checkNumber : 'CHK') + ' (' + esc(check ? check.tableLabel : '') + ')</span>' +
+              '</div>' +
+              '<span class="tag ' + (isRecalled ? 'tag-warning' : 'tag-success') + '">' + esc(t.status.replace(/_/g, ' ')) + '</span>' +
+            '</div>' +
+            (check && check.allergyAlertBanner ? '<div class="allergy-banner" style="border-radius:6px;">⚠ ' + esc(check.allergyAlertBanner) + '</div>' : '') +
+            '<div style="font-size:12.5px;color:var(--ink);">' +
+              items.map(function (it) {
+                return '<div><strong>' + esc(it.qty || 1) + 'x ' + esc(it.shortName) + '</strong> <span style="color:var(--muted);">(' + esc((it.modifiers || []).join(', ') || 'Standard') + ')</span></div>';
+              }).join('') +
+            '</div>' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px;border-top:1px solid var(--border);">' +
+              '<span class="tabular" style="font-size:11.5px;color:var(--muted);">Cook time: ' + formatMMSS(t.actualCookSeconds || 0) + ' · ' + esc(stn ? stn.code : 'EXPO') + '</span>' +
+              '<button type="button" class="btn sm primary" data-recall-ticket="' + esc(t.id) + '" style="color:#ffffff !important;">Pull Back to Line (PREPARING)</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      // =========================================================================
+      // 8. Guarded Domain Commands (SHARED-07 Idempotent Transitions)
+      // =========================================================================
+      async function transitionTicketStatus(ticketId, targetStatus, bypassGuard) {
+        const ticket = state.tickets.find(function (t) { return t.id === ticketId; });
+        if (!ticket || state.inFlightIds.has(ticketId)) return;
+
+        // Expo Readiness Guard (Parent-Child Readiness + Delivery Tamper-Seal RKO-018)
+        if (!bypassGuard && state.expoReadinessGuard && ticket.status === 'PLATING_EXPO' &&
+            (targetStatus === 'READY_FOR_RUNNER' || targetStatus === 'DELIVERED_BUMPED')) {
+          const blockers = getChildPrepBlockers(ticket);
+          const chk = ticket.expoChecklist;
+          const sealIncomplete = chk && !(chk.allergySticker && chk.utensilsVerified && chk.tamperSealLocked);
+          if (blockers.length > 0 || sealIncomplete) {
+            openExpoOverrideModal(ticket, targetStatus, blockers, sealIncomplete);
+            return;
+          }
+        }
+
+        state.inFlightIds.add(ticketId);
+        renderAll();
+
+        const prevStatus = ticket.status;
+        const nextVersion = Number(ticket.version || 1) + 1;
+        const nowIso = new Date().toISOString();
+        const patch = {
+          status: targetStatus,
+          version: nextVersion
+        };
+        if (prevStatus === 'WAITING_TO_FIRE' && targetStatus === 'PREPARING') {
+          patch.startedAt = nowIso;
+          patch.actualCookSeconds = Math.max(1, Number(ticket.actualCookSeconds || 0));
+        }
+        if (targetStatus === 'READY_FOR_RUNNER' || targetStatus === 'DELIVERED_BUMPED') {
+          patch.bumpedAt = nowIso;
+          patch.actualCookSeconds = Number(ticket.actualCookSeconds || 0);
+        }
+
+        try {
+          // Optimistic state update
+          Object.assign(ticket, patch);
+          if (targetStatus === 'PREPARING' && prevStatus === 'WAITING_TO_FIRE') {
+            ticket.holdSecondsRemaining = 0;
+          }
+
+          if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+            await window.rapiderApi.updateById('HspKitchenTicket', ticket.id, patch).catch(function () {});
+            clearSwrCache();
+          }
+
+          const verbMap = {
+            PREPARING: prevStatus === 'WAITING_TO_FIRE' ? 'fired to active prep line' : 'recalled to PREPARING',
+            PLATING_EXPO: 'bumped to Master Expo Pass',
+            READY_FOR_RUNNER: 'bumped to Ready for Runner',
+            DELIVERED_BUMPED: 'completed & handed off (recorded ' + formatMMSS(ticket.actualCookSeconds) + ')'
+          };
+          toast(ticket.ticketNumber + ' ' + (verbMap[targetStatus] || ('moved to ' + targetStatus)) + '.', 'success');
+        } catch (_err) {
+          ticket.status = prevStatus;
+          toast('Failed to update ' + ticket.ticketNumber + '. Reverted safely.', 'danger');
+        } finally {
+          state.inFlightIds.delete(ticketId);
+          renderAll();
+          if (document.getElementById('recallDrawer').classList.contains('open')) {
+            renderRecallDrawer();
+          }
+        }
+      }
+
+      async function toggleStationFailover(stationId) {
+        const stn = getStationById(stationId);
+        if (!stn || !stn.fallbackStationId) return;
+        const nextOnline = !(stn.isOnline !== false);
+        const fb = getStationById(stn.fallbackStationId);
+
+        stn.isOnline = nextOnline;
+        stn.status = nextOnline ? 'ONLINE' : 'OFFLINE_FAILOVER';
+        stn.version = Number(stn.version || 1) + 1;
+
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+            await window.rapiderApi.updateById('HspKitchenStation', stn.id, {
+              isOnline: stn.isOnline,
+              status: stn.status,
+              version: stn.version
+            }).catch(function () {});
+            clearSwrCache();
+          }
+          if (!nextOnline) {
+            toast(stn.code + ' marked OFFLINE → Auto-routing tickets to ' + (fb ? fb.code : 'Fallback') + ' (zero dropped lines).', 'warning');
+          } else {
+            toast(stn.code + ' restored ONLINE. Direct station routing resumed.', 'success');
+          }
+        } finally {
+          renderAll();
+        }
+      }
+
+      function openExpoOverrideModal(ticket, targetStatus, blockers, sealIncomplete) {
+        state.pendingOverrideTicketId = ticket.id;
+        state.pendingOverrideTargetStatus = targetStatus;
+        const sub = document.getElementById('expoOverrideSub');
+        const details = document.getElementById('expoOverrideDetails');
+        if (sub) sub.textContent = 'Ticket ' + ticket.ticketNumber + ' triggered Expo Readiness Guard.';
+
+        const reasons = [];
+        if (blockers.length > 0) {
+          reasons.push('<div><strong>Unfinished Child Prep Stations:</strong> ' + esc(blockers.map(function (b) { return b.ticketNumber + ' (' + b.status + ')'; }).join(', ')) + ' are still active on the same check.</div>');
+        }
+        if (sealIncomplete) {
+          reasons.push('<div style="margin-top:6px;"><strong>Expo Bag &amp; Tamper-Seal Checklist Incomplete:</strong> Verify Allergy Sticker, Utensils Opt-Out, and Tamper-Evident Bag Seal before courier handoff (RKO-018).</div>');
+        }
+        if (details) details.innerHTML = reasons.join('');
+        document.getElementById('expoOverrideModal').classList.add('open');
+      }
+
+      function closeExpoOverrideModal() {
+        state.pendingOverrideTicketId = null;
+        state.pendingOverrideTargetStatus = null;
+        document.getElementById('expoOverrideModal').classList.remove('open');
+      }
+
+      // =========================================================================
+      // 9. Synchronized Course Fire Modal (RKO-012 & RKO-014 Interactive Proof)
+      // =========================================================================
+      function updateFirePreview() {
+        const preset = document.getElementById('firePresetSelect').value;
+        const box = document.getElementById('firePreviewBox');
+        if (!box) return;
+
+        if (preset === 'SYNC_GRILL_FRY') {
+          const fryRes = resolveEffectiveStation('eh-stn-fry');
+          box.innerHTML = '<strong>Synchronized Multi-Station Plan (RKO-012):</strong><br/>' +
+            '• <strong>GRILL (14:00):</strong> 1x 14oz Prime Ribeye → fires immediately to <code>PREPARING</code>.<br/>' +
+            '• <strong>' + esc(fryRes.station ? fryRes.station.code : 'FRY') + ' (04:00):</strong> 1x Fish &amp; Chips → held in <code>WAITING_TO_FIRE</code> for <strong>10:00 (600s)</strong> so both plates hit Expo hot together.';
+        } else if (preset === 'SAUTE_RISOTTO') {
+          const sauRes = resolveEffectiveStation('eh-stn-saute');
+          box.innerHTML = '<strong>Station Routing Check (RKO-014):</strong><br/>' +
+            '• Target Dish: Wild Mushroom Truffle Risotto (11:00, SAUTE).<br/>' +
+            (sauRes.reroutedFrom
+              ? '• <strong style="color:var(--warning);">SAUTE IS OFFLINE:</strong> Deterministically fails over to <strong>' + esc(sauRes.station.code) + '</strong> with zero dropped lines.'
+              : '• SAUTE is ONLINE — routes directly to Saute, Pasta &amp; Seafood Pan.');
+        } else {
+          box.innerHTML = '<strong>Rush Refire Dispatch (Journey 4):</strong><br/>' +
+            '• Spawns high-priority <code>isRushRefire: true</code> ticket on <strong>GRILL</strong> pinned to the top of <code>PREPARING</code>.';
+        }
+      }
+
+      async function handleFireCourseSubmit(e) {
+        e.preventDefault();
+        const btn = document.getElementById('btnSubmitFireCourse');
+        const checkId = document.getElementById('fireCheckSelect').value || (state.checks[0] && state.checks[0].id);
+        const course = document.getElementById('fireCourseSelect').value;
+        const preset = document.getElementById('firePresetSelect').value;
+        const check = getCheckById(checkId);
+        const outletId = check ? check.outletId : (state.outlets[0] ? state.outlets[0].id : 'eh-out-01');
+        const seq = 9051 + state.tickets.length;
+
+        btn.disabled = true;
+        btn.textContent = 'Firing...';
+        try {
+          const newTickets = [];
+          const nowIso = new Date().toISOString();
+          if (preset === 'SYNC_GRILL_FRY') {
+            newTickets.push({
+              id: 'eh-tkt-' + seq,
+              outletId: outletId,
+              diningCheckId: checkId,
+              stationId: 'eh-stn-grill',
+              ticketNumber: 'TKT-' + seq + '-GRL',
+              course: course,
+              isRushRefire: false,
+              scheduledFireAt: nowIso,
+              firedAt: nowIso,
+              startedAt: nowIso,
+              actualCookSeconds: 5,
+              slaState: 'ON_TIME',
+              status: 'PREPARING',
+              version: 1,
+              syncGroupLabel: 'Lead 14m · Syncs TKT-' + (seq + 1) + '-FRY',
+              ticketItems: [{ qty: 1, seatNo: 1, name: '14oz Dry-Aged Prime Ribeye', shortName: '14OZ RIBEYE', temp: 'Medium Rare', modifiers: ['MED RARE', 'Yukon Gold Puree'], stationCode: 'GRILL' }]
+            });
+            newTickets.push({
+              id: 'eh-tkt-' + (seq + 1),
+              outletId: outletId,
+              diningCheckId: checkId,
+              stationId: 'eh-stn-fry',
+              ticketNumber: 'TKT-' + (seq + 1) + '-FRY',
+              course: course,
+              isRushRefire: false,
+              scheduledFireAt: new Date(Date.now() + 600000).toISOString(),
+              firedAt: nowIso,
+              startedAt: null,
+              actualCookSeconds: 0,
+              holdSecondsRemaining: 600,
+              holdTotalSeconds: 600,
+              slaState: 'ON_TIME',
+              status: 'WAITING_TO_FIRE',
+              version: 1,
+              syncParentTicket: 'TKT-' + seq + '-GRL (14m Ribeye)',
+              ticketItems: [{ qty: 1, seatNo: 2, name: 'Beer-Battered Pacific Cod Fish & Chips', shortName: 'FISH & CHIPS', temp: 'Standard', modifiers: ['Synced +10m Hold'], stationCode: 'FRY' }]
+            });
+          } else if (preset === 'SAUTE_RISOTTO') {
+            newTickets.push({
+              id: 'eh-tkt-' + seq,
+              outletId: outletId,
+              diningCheckId: checkId,
+              stationId: 'eh-stn-saute',
+              ticketNumber: 'TKT-' + seq + '-SAU',
+              course: course,
+              isRushRefire: false,
+              scheduledFireAt: nowIso,
+              firedAt: nowIso,
+              startedAt: nowIso,
+              actualCookSeconds: 5,
+              slaState: 'ON_TIME',
+              status: 'PREPARING',
+              version: 1,
+              ticketItems: [{ qty: 1, seatNo: 2, name: 'Wild Mushroom Truffle Risotto (V)', shortName: 'TRUFFLE RISOTTO', temp: 'Vegetarian', modifiers: ['Shellfish-Safe Pan'], stationCode: 'SAUTE' }]
+            });
+          } else {
+            newTickets.push({
+              id: 'eh-tkt-' + seq,
+              outletId: outletId,
+              diningCheckId: checkId,
+              stationId: 'eh-stn-grill',
+              ticketNumber: 'TKT-' + seq + '-GRL',
+              course: course,
+              isRushRefire: true,
+              scheduledFireAt: nowIso,
+              firedAt: nowIso,
+              startedAt: nowIso,
+              actualCookSeconds: 5,
+              slaState: 'ON_TIME',
+              status: 'PREPARING',
+              version: 1,
+              ticketItems: [{ qty: 1, seatNo: 1, name: 'A5 Snake River Wagyu Strip', shortName: 'WAGYU STRIP', temp: 'Med-Rare RUSH', modifiers: ['MED RARE', 'ON THE FLY'], stationCode: 'GRILL' }]
+            });
+          }
+
+          for (let i = 0; i < newTickets.length; i++) {
+            const nt = newTickets[i];
+            state.tickets.unshift(nt);
+            if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+              await window.rapiderApi.create('HspKitchenTicket', {
+                outletId: nt.outletId,
+                diningCheckId: nt.diningCheckId,
+                stationId: nt.stationId,
+                ticketNumber: nt.ticketNumber,
+                course: nt.course,
+                isRushRefire: nt.isRushRefire,
+                scheduledFireAt: nt.scheduledFireAt,
+                firedAt: nt.firedAt,
+                startedAt: nt.startedAt,
+                actualCookSeconds: nt.actualCookSeconds,
+                slaState: nt.slaState,
+                status: nt.status,
+                version: 1
+              }).catch(function () {});
+            }
+          }
+          clearSwrCache();
+          document.getElementById('fireCourseModal').classList.remove('open');
+          toast('Fired ' + newTickets.map(function (t) { return t.ticketNumber; }).join(' + ') + ' to KDS.', 'success');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Fire to KDS Stations';
+          renderAll();
+        }
+      }
+
+      // =========================================================================
+      // 10. Grounded Ask Rapider KDS Intelligence (RKO-026)
+      // =========================================================================
+      function buildGroundedAiReply(promptText) {
+        const lower = promptText.toLowerCase();
+        const active = state.tickets.filter(function (t) { return ACTIVE_BOARD_STATUSES.has(t.status); });
+        const overdue = active.filter(function (t) { return computeSlaState(t, resolveEffectiveStation(t.stationId).station) === 'OVERDUE' || t.isRushRefire; });
+        const warnings = active.filter(function (t) { return computeSlaState(t, resolveEffectiveStation(t.stationId).station) === 'WARNING'; });
+        const waiting = active.filter(function (t) { return t.status === 'WAITING_TO_FIRE'; });
+        const allergyTickets = active.filter(function (t) {
+          const c = getCheckById(t.diningCheckId);
+          return c && c.allergyAlertBanner;
+        });
+
+        if (lower.indexOf('allerg') !== -1) {
+          if (allergyTickets.length === 0) {
+            return 'No active KDS tickets currently carry food allergy alert banners.';
+          }
+          return '<strong>Active Allergy-Flagged KDS Tickets (' + allergyTickets.length + '):</strong><br/>' +
+            allergyTickets.map(function (t) {
+              const c = getCheckById(t.diningCheckId);
+              const s = resolveEffectiveStation(t.stationId).station;
+              return '• <strong>' + esc(t.ticketNumber) + '</strong> (#' + esc(c.checkNumber) + ' · ' + esc(s ? s.code : 'EXPO') + ' · ' + esc(t.status) + '): <span style="color:var(--danger);font-weight:700;">' + esc(c.allergyAlertBanner) + '</span>';
+            }).join('<br/>') +
+            '<br/><br/><span style="font-size:12px;color:var(--muted);">Verify purple allergen kit &amp; allergy stickers before Expo bump (FDA/EU 1169/2011).</span>';
+        }
+
+        if (lower.indexOf('waiting') !== -1 || lower.indexOf('9042') !== -1 || lower.indexOf('delay') !== -1) {
+          const wList = waiting.map(function (t) {
+            return '• <strong>' + esc(t.ticketNumber) + '</strong>: Holding <strong>' + formatMMSS(t.holdSecondsRemaining || 0) + '</strong> synced to ' + esc(t.syncParentTicket || 'TKT-9041-GRL (14m Ribeye)') + '.';
+          }).join('<br/>');
+          return '<strong>Synchronized Delayed Firing (RKO-012):</strong><br/>' +
+            (wList || 'No tickets are currently in WAITING_TO_FIRE.') +
+            '<br/><br/>The 10-second <code>wf-hsp-kds-delayed-course-awakener</code> workflow holds 4-minute FRY items for 600s behind 14-minute GRILL entrees so every plate hits the Master Expo pass hot simultaneously.';
+        }
+
+        if (lower.indexOf('advisory') !== -1 || lower.indexOf('channel') !== -1) {
+          return '<strong>Draft Pre-Shift / Mid-Rush Bottleneck Advisory (<code>projectChannelMessage</code>):</strong><br/>' +
+            '<div style="margin:8px 0;padding:9px 11px;border-radius:8px;background:var(--canvas);border:1px solid var(--border);font-size:12.5px;">' +
+            '"PM Dinner Pass Update — GRILL is carrying Rush Refire <strong>TKT-9044-GRL</strong> (CHK-4093 Wagyu) at 17m OVERDUE while SAUTE holds <strong>TKT-9043-SAU</strong> at WARNING. Keep SAUTE online until 21:30 rush clears; hold Expo bump on TKT-9045-EXP until Wagyu hits the pass."' +
+            '</div>' +
+            '<button type="button" class="btn sm primary" data-post-channel-advisory="true" style="color:#ffffff !important;">Confirm &amp; Post to projectChannelMessage</button>';
+        }
+
+        // Default bottleneck & failover diagnosis
+        const sauteStn = getStationByCode('SAUTE');
+        const sauteOnline = sauteStn ? sauteStn.isOnline !== false : true;
+        return '<strong>Live Kitchen Bottleneck &amp; Failover Assessment:</strong><br/>' +
+          '• <strong>Primary Bottleneck:</strong> <strong>GRILL</strong> (' + overdue.map(function (t) { return esc(t.ticketNumber); }).join(', ') + ' Rush Refire OVERDUE) and <strong>SAUTE</strong> (' + warnings.map(function (t) { return esc(t.ticketNumber); }).join(', ') + ' WARNING).<br/>' +
+          '• <strong>Failover Recommendation:</strong> ' + (sauteOnline
+            ? 'Keep <strong>SAUTE ONLINE</strong> right now — failing SAUTE over to GRILL during peak dinner would stack risotto onto GRILL while TKT-9044-GRL is overdue. Enable <code>SAUTE → GRILL</code> consolidation after 21:30 off-peak.'
+            : '<strong>SAUTE is currently OFFLINE</strong> and auto-routing to GRILL. Consider restoring SAUTE online while GRILL clears TKT-9044-GRL.') +
+          '<br/><br/><span style="font-size:11.5px;color:var(--muted);">Grounded in ' + active.length + ' active HspKitchenTicket records. Human confirmation required before mutating station routing.</span>';
+      }
+
+      function appendAiMessage(role, htmlContent) {
+        const thread = document.getElementById('aiThread');
+        if (!thread) return;
+        const div = document.createElement('div');
+        div.className = 'ai-msg ' + role;
+        div.innerHTML = htmlContent;
+        thread.appendChild(div);
+        thread.scrollTop = thread.scrollHeight;
+      }
+
+      function handleAiPrompt(promptText) {
+        if (!promptText || !promptText.trim()) return;
+        appendAiMessage('user', esc(promptText.trim()));
+        if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+          try {
+            window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+              route: 'kds-board',
+              prompt: promptText.trim(),
+              activeTicketCodes: state.tickets.filter(function (t) { return ACTIVE_BOARD_STATUSES.has(t.status); }).map(function (t) { return t.ticketNumber; }),
+              stationFilter: state.stationFilter
+            });
+          } catch (_e) {}
+        }
+        const reply = buildGroundedAiReply(promptText.trim());
+        appendAiMessage('assistant', reply);
+      }
+
+      // =========================================================================
+      // 11. Live 1-Second Kitchen SLA Timers & 10-Second Delayed-Fire Awakener
+      // =========================================================================
+      function startKitchenClock() {
+        setInterval(function () {
+          state.clockSeconds += 1;
+          const h = Math.floor(state.clockSeconds / 3600) % 24;
+          const m = Math.floor((state.clockSeconds % 3600) / 60);
+          const s = state.clockSeconds % 60;
+          const clockEl = document.getElementById('liveClockText');
+          if (clockEl) {
+            clockEl.textContent = String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0') + ' PST';
+          }
+
+          // 10-second delayed-fire awakener countdown (wf-hsp-kds-delayed-course-awakener)
+          state.sweepCountdown -= 1;
+          if (state.sweepCountdown <= 0) state.sweepCountdown = 10;
+
+          let needsFullRerender = false;
+          let holdingCount = 0;
+
+          state.tickets.forEach(function (t) {
+            if (t.status === 'WAITING_TO_FIRE') {
+              holdingCount++;
+              t.holdSecondsRemaining = Math.max(0, Number(t.holdSecondsRemaining || 0) - 1);
+              const holdEl = document.querySelector('[data-hold-ticket="' + t.id + '"]');
+              const timerEl = document.querySelector('[data-timer-ticket="' + t.id + '"]');
+              if (holdEl) holdEl.textContent = formatMMSS(t.holdSecondsRemaining);
+              if (timerEl) timerEl.textContent = 'HOLD ' + formatMMSS(t.holdSecondsRemaining);
+              if (t.holdSecondsRemaining === 0) {
+                t.status = 'PREPARING';
+                t.startedAt = new Date().toISOString();
+                t.actualCookSeconds = 1;
+                needsFullRerender = true;
+                toast(t.ticketNumber + ' auto-fired to PREPARING (Synchronized Pacing Awakener).', 'info');
+              }
+            } else if (t.status === 'PREPARING' || t.status === 'PLATING_EXPO' || t.status === 'READY_FOR_RUNNER') {
+              const prevSla = computeSlaState(t, resolveEffectiveStation(t.stationId).station);
+              t.actualCookSeconds = Number(t.actualCookSeconds || 0) + 1;
+              const nextSla = computeSlaState(t, resolveEffectiveStation(t.stationId).station);
+              const timerEl = document.querySelector('[data-timer-ticket="' + t.id + '"]');
+              if (timerEl) timerEl.textContent = formatMMSS(t.actualCookSeconds);
+              if (prevSla !== nextSla) needsFullRerender = true;
+            }
+          });
+
+          const awakenerEl = document.getElementById('awakenerStatusText');
+          if (awakenerEl) {
+            awakenerEl.textContent = 'Sync Awakener · ' + holdingCount + ' Hold · ' + state.sweepCountdown + 's';
+          }
+
+          if (needsFullRerender) {
+            renderAll();
+          }
+        }, 1000);
+      }
+
+      // =========================================================================
+      // 12. Event Listeners & Drag-and-Drop Wiring
+      // =========================================================================
+      function clearAllFilters() {
+        state.outletFilter = 'ALL';
+        state.stationFilter = 'ALL_EXPO';
+        state.facetFilter = 'ALL';
+        state.searchQuery = '';
+        state.focusedDishName = null;
+        const searchInput = document.getElementById('kdsSearchInput');
+        if (searchInput) searchInput.value = '';
+        const outletSel = document.getElementById('outletSelector');
+        if (outletSel) outletSel.value = 'ALL';
+        document.querySelectorAll('#quickFacetGroup .facet-btn').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-facet') === 'ALL');
+        });
+        renderAll();
+      }
+      window.clearAllFilters = clearAllFilters;
+
+      function bindEvents() {
+        // Sidebar & Header Navigation (Host-Safe)
+        document.addEventListener('click', function (e) {
+          const navLink = e.target.closest('a[data-nav]');
+          if (navLink) {
+            e.preventDefault();
+            navigateRoute(navLink.getAttribute('data-nav'));
+            return;
+          }
+
+          const checkNav = e.target.closest('a[data-check-nav]');
+          if (checkNav) {
+            e.preventDefault();
+            navigateRoute('check-detail', checkNav.getAttribute('data-check-nav'));
+            return;
+          }
+
+          // Station selector pills
+          const stnPill = e.target.closest('[data-station-code]');
+          if (stnPill) {
+            state.stationFilter = stnPill.getAttribute('data-station-code');
+            renderAll();
+            return;
+          }
+
+          // Quick facet buttons
+          const facetBtn = e.target.closest('[data-facet]');
+          if (facetBtn) {
+            state.facetFilter = facetBtn.getAttribute('data-facet');
+            document.querySelectorAll('#quickFacetGroup .facet-btn').forEach(function (b) {
+              b.classList.toggle('active', b === facetBtn);
+            });
+            renderAll();
+            return;
+          }
+
+          // Active filter chip dismiss
+          const dismissBtn = e.target.closest('[data-dismiss-filter]');
+          if (dismissBtn) {
+            const key = dismissBtn.getAttribute('data-dismiss-filter');
+            if (key === 'outlet') {
+              state.outletFilter = 'ALL';
+              const s = document.getElementById('outletSelector');
+              if (s) s.value = 'ALL';
+            } else if (key === 'station') {
+              state.stationFilter = 'ALL_EXPO';
+            } else if (key === 'facet') {
+              state.facetFilter = 'ALL';
+              document.querySelectorAll('#quickFacetGroup .facet-btn').forEach(function (b) {
+                b.classList.toggle('active', b.getAttribute('data-facet') === 'ALL');
+              });
+            } else if (key === 'search') {
+              state.searchQuery = '';
+              const inp = document.getElementById('kdsSearchInput');
+              if (inp) inp.value = '';
+            } else if (key === 'dish') {
+              state.focusedDishName = null;
+            }
+            renderAll();
+            return;
+          }
+
+          if (e.target.closest('#btnClearAllFilters') || e.target.closest('#btnEmptyClearFilters')) {
+            clearAllFilters();
+            return;
+          }
+
+          // All-Day dish click focus
+          const dishRow = e.target.closest('[data-allday-dish]');
+          if (dishRow) {
+            const dish = dishRow.getAttribute('data-allday-dish');
+            state.focusedDishName = (state.focusedDishName === dish) ? null : dish;
+            renderAll();
+            return;
+          }
+
+          // Station failover switch
+          const toggleStn = e.target.closest('[data-toggle-station]');
+          if (toggleStn && !toggleStn.disabled) {
+            toggleStationFailover(toggleStn.getAttribute('data-toggle-station'));
+            return;
+          }
+
+          // One-tap Bump / Fire Early button
+          const bumpBtn = e.target.closest('[data-bump-ticket]');
+          if (bumpBtn) {
+            const tid = bumpBtn.getAttribute('data-bump-ticket');
+            const t = state.tickets.find(function (x) { return x.id === tid; });
+            if (t && NEXT_STAGE_MAP[t.status]) {
+              transitionTicketStatus(tid, NEXT_STAGE_MAP[t.status], false);
+            }
+            return;
+          }
+
+          // Recall ticket button inside Recall Drawer
+          const recallBtn = e.target.closest('[data-recall-ticket]');
+          if (recallBtn) {
+            const tid = recallBtn.getAttribute('data-recall-ticket');
+            transitionTicketStatus(tid, 'PREPARING', true);
+            document.getElementById('recallDrawer').classList.remove('open');
+            return;
+          }
+
+          // AI Prompt Buttons
+          const aiPrompt = e.target.closest('[data-ai-prompt]');
+          if (aiPrompt) {
+            handleAiPrompt(aiPrompt.getAttribute('data-ai-prompt'));
+            return;
+          }
+
+          // Post AI Advisory to projectChannelMessage (with confirmation toast)
+          if (e.target.closest('[data-post-channel-advisory]')) {
+            if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+              try {
+                window.rapiderApi.broadcast('PROJECT_CHANNEL_MESSAGE_POST', {
+                  channel: 'pre-shift-kitchen-ops',
+                  route: 'kds-board',
+                  message: 'PM Dinner Pass Update — GRILL Rush Refire TKT-9044-GRL (CHK-4093) OVERDUE; hold Expo bump on TKT-9045-EXP until Wagyu lands.'
+                });
+              } catch (_e) {}
+            }
+            toast('Kitchen Bottleneck Advisory posted to projectChannelMessage (#kitchen-line-ops).', 'success');
+            return;
+          }
+        });
+
+        // Expo Bag & Tamper-Seal Checkboxes (RKO-018)
+        document.addEventListener('change', function (e) {
+          const chk = e.target.closest('input[data-expo-check]');
+          if (chk) {
+            const tid = chk.getAttribute('data-ticket-id');
+            const field = chk.getAttribute('data-expo-check');
+            const ticket = state.tickets.find(function (t) { return t.id === tid; });
+            if (ticket && ticket.expoChecklist) {
+              ticket.expoChecklist[field] = chk.checked;
+              renderAll();
+              if (ticket.expoChecklist.allergySticker && ticket.expoChecklist.utensilsVerified && ticket.expoChecklist.tamperSealLocked) {
+                toast(ticket.ticketNumber + ' Expo bag & tamper-seal checklist 3/3 verified — ready to bump.', 'success');
+              }
+            }
+          }
+        });
+
+        // HTML5 Drag & Drop across <rapider-kanban> 4 Lanes
+        const board = document.getElementById('kdsKanbanBoard');
+        if (board) {
+          board.addEventListener('dragstart', function (e) {
+            const card = e.target.closest('.ticket-card');
+            if (!card) return;
+            state.draggedTicketId = card.getAttribute('data-ticket-id');
+            card.classList.add('dragging');
+            if (e.dataTransfer) {
+              e.dataTransfer.effectAllowed = 'move';
+              e.dataTransfer.setData('text/plain', state.draggedTicketId);
+            }
+          });
+
+          board.addEventListener('dragend', function (e) {
+            const card = e.target.closest('.ticket-card');
+            if (card) card.classList.remove('dragging');
+            document.querySelectorAll('.kds-lane.drag-over').forEach(function (l) { l.classList.remove('drag-over'); });
+            state.draggedTicketId = null;
+          });
+
+          board.addEventListener('dragover', function (e) {
+            const lane = e.target.closest('.kds-lane');
+            if (!lane) return;
+            e.preventDefault();
+            lane.classList.add('drag-over');
+          });
+
+          board.addEventListener('dragleave', function (e) {
+            const lane = e.target.closest('.kds-lane');
+            if (lane && !lane.contains(e.relatedTarget)) {
+              lane.classList.remove('drag-over');
+            }
+          });
+
+          board.addEventListener('drop', function (e) {
+            const lane = e.target.closest('.kds-lane');
+            if (!lane) return;
+            e.preventDefault();
+            lane.classList.remove('drag-over');
+            const targetStatus = lane.getAttribute('data-lane-status');
+            const tid = state.draggedTicketId || (e.dataTransfer ? e.dataTransfer.getData('text/plain') : null);
+            if (!tid || !targetStatus) return;
+            const ticket = state.tickets.find(function (t) { return t.id === tid; });
+            if (ticket && ticket.status !== targetStatus) {
+              transitionTicketStatus(tid, targetStatus, false);
+            }
+          });
+        }
+
+        // Outlet Selector & Search Input
+        document.getElementById('outletSelector').addEventListener('change', function (e) {
+          state.outletFilter = e.target.value;
+          renderAll();
+        });
+
+        document.getElementById('kdsSearchInput').addEventListener('input', function (e) {
+          state.searchQuery = e.target.value;
+          renderAll();
+        });
+
+        // High-Contrast Kitchen Dark Mode Toggle
+        document.getElementById('btnKdsThemeToggle').addEventListener('click', function () {
+          state.kdsDarkMode = !state.kdsDarkMode;
+          document.body.classList.toggle('kds-dark', state.kdsDarkMode);
+          this.setAttribute('aria-pressed', state.kdsDarkMode ? 'true' : 'false');
+          document.getElementById('kdsThemeLabel').textContent = state.kdsDarkMode ? 'Daylight Mode' : 'Kitchen Dark Mode';
+        });
+
+        // Expo Readiness Guard Toggle
+        document.getElementById('btnExpoGuardToggle').addEventListener('click', function () {
+          state.expoReadinessGuard = !state.expoReadinessGuard;
+          this.className = 'hero-pill ' + (state.expoReadinessGuard ? 'guard-on' : 'guard-off');
+          document.getElementById('expoGuardText').textContent = state.expoReadinessGuard
+            ? 'Expo Readiness Guard: ON'
+            : 'Expo Readiness Guard: OVERRIDE';
+          toast(state.expoReadinessGuard
+            ? 'Expo Readiness Guard enabled — enforces child prep completion & tamper seals.'
+            : 'Expo Readiness Guard set to Permissive Override mode.', 'info');
+        });
+
+        // Manual Awakener Sweep Click
+        document.getElementById('btnRunAwakener').addEventListener('click', function () {
+          state.sweepCountdown = 10;
+          const holding = state.tickets.filter(function (t) { return t.status === 'WAITING_TO_FIRE'; });
+          if (holding.length === 0) {
+            toast('Awakener sweep complete — zero delayed tickets waiting.', 'info');
+          } else {
+            toast('Awakener evaluated ' + holding.length + ' delayed ticket(s) — next auto-fire in ' + formatMMSS(holding[0].holdSecondsRemaining || 0) + '.', 'info');
+          }
+        });
+
+        // Restore All Stations Online Button
+        document.getElementById('btnRestoreAllStations').addEventListener('click', function () {
+          state.stations.forEach(function (s) {
+            s.isOnline = true;
+            s.status = 'ONLINE';
+          });
+          toast('All 6 kitchen stations restored ONLINE.', 'success');
+          renderAll();
+        });
+
+        // Recall Drawer Open/Close
+        function openRecall() {
+          renderRecallDrawer();
+          document.getElementById('recallDrawer').classList.add('open');
+        }
+        document.getElementById('btnRecallDrawer').addEventListener('click', openRecall);
+        document.getElementById('btnRecalledBanner').addEventListener('click', openRecall);
+        document.getElementById('btnEmptyRecall').addEventListener('click', openRecall);
+        document.getElementById('btnCloseRecallDrawer').addEventListener('click', function () {
+          document.getElementById('recallDrawer').classList.remove('open');
+        });
+        document.getElementById('recallDrawer').addEventListener('click', function (e) {
+          if (e.target === this) this.classList.remove('open');
+        });
+
+        // Expo Override Modal Controls
+        document.getElementById('btnCloseExpoModal').addEventListener('click', closeExpoOverrideModal);
+        document.getElementById('btnCancelExpoOverride').addEventListener('click', closeExpoOverrideModal);
+        document.getElementById('btnConfirmExpoOverride').addEventListener('click', function () {
+          const tid = state.pendingOverrideTicketId;
+          const target = state.pendingOverrideTargetStatus;
+          closeExpoOverrideModal();
+          if (tid && target) {
+            transitionTicketStatus(tid, target, true);
+          }
+        });
+
+        // Fire Sync Course Modal Controls
+        document.getElementById('btnOpenFireCourse').addEventListener('click', function () {
+          updateFirePreview();
+          document.getElementById('fireCourseModal').classList.add('open');
+        });
+        document.getElementById('btnCloseFireModal').addEventListener('click', function () {
+          document.getElementById('fireCourseModal').classList.remove('open');
+        });
+        document.getElementById('btnCancelFireModal').addEventListener('click', function () {
+          document.getElementById('fireCourseModal').classList.remove('open');
+        });
+        document.getElementById('firePresetSelect').addEventListener('change', updateFirePreview);
+        document.getElementById('fireCourseForm').addEventListener('submit', handleFireCourseSubmit);
+
+        // Ask Rapider AI Drawer Controls
+        document.getElementById('btnAskRapider').addEventListener('click', function () {
+          const thread = document.getElementById('aiThread');
+          if (thread && thread.children.length === 0) {
+            appendAiMessage('assistant',
+              'Hello Chef! I am monitoring <strong>' +
+              state.tickets.filter(function (t) { return ACTIVE_BOARD_STATUSES.has(t.status); }).length +
+              ' active KDS tickets</strong> across <strong>' + state.stations.length + ' stations</strong>. Ask about current bottlenecks, delayed-fire holds, allergy tickets, or failover routing.'
+            );
+          }
+          document.getElementById('aiDrawer').classList.add('open');
+        });
+        document.getElementById('btnCloseAiDrawer').addEventListener('click', function () {
+          document.getElementById('aiDrawer').classList.remove('open');
+        });
+        document.getElementById('aiDrawer').addEventListener('click', function (e) {
+          if (e.target === this) this.classList.remove('open');
+        });
+        document.getElementById('aiForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const input = document.getElementById('aiInput');
+          if (!input.value.trim()) return;
+          handleAiPrompt(input.value);
+          input.value = '';
+        });
+
+        // Escape key closes open overlays
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            closeExpoOverrideModal();
+            document.getElementById('fireCourseModal').classList.remove('open');
+            document.getElementById('recallDrawer').classList.remove('open');
+            document.getElementById('aiDrawer').classList.remove('open');
+          }
+        });
+      }
+
+      // =========================================================================
+      // 13. Boot
+      // =========================================================================
+      bindEvents();
+      hydrateData();
+      startKitchenClock();
+    })();
+  </script>
+</body>
+</html>
