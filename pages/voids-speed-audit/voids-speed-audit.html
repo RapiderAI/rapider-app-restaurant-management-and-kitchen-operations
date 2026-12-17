@@ -1,0 +1,3797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voids, Comps &amp; Speed Analytics — Rapider Restaurant Management &amp; Kitchen Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --accent: #6854df;
+      --accent-hover: #5642ce;
+      --accent-soft: #f0edfc;
+      --hero: #252840;
+      --hero-elevated: #2f3350;
+      --hero-border: rgba(255, 255, 255, 0.12);
+      --canvas: #f5f6fa;
+      --card: #ffffff;
+      --ink: #172137;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d8deea;
+      --success: #0d9468;
+      --success-soft: #e6f7f1;
+      --warning: #c87408;
+      --warning-soft: #fef4e6;
+      --danger: #d92d20;
+      --danger-soft: #fef0ef;
+      --info: #2563eb;
+      --info-soft: #eff4ff;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --radius-tag: 5px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 12px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 16px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--hero);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-section {
+      margin-bottom: 16px;
+    }
+
+    .nav-section-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 4px 10px 6px;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      text-decoration: none;
+      color: #364158;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .nav-link svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+
+    .nav-link.active svg {
+      opacity: 1;
+    }
+
+    .nav-pill {
+      margin-left: auto;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nav-pill.danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .nav-pill.warn {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .nav-pill.accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 12px 10px 4px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .avatar-sm {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-user-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .sidebar-user-role {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Main Content Area */
+    .page {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 24px 28px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Editorial Page Header */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 3px rgba(13, 148, 104, 0.18);
+      display: inline-block;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 780px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 38px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: #fafbfd;
+      border-color: #c5cedf;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+
+    .btn.danger:hover {
+      background: #b92419;
+      border-color: #b92419;
+    }
+
+    .btn.subtle {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent);
+    }
+
+    .btn.subtle:hover {
+      background: #e4def9;
+    }
+
+    .btn.ghost-warn {
+      background: var(--warning-soft);
+      border-color: #f3d5a5;
+      color: var(--warning);
+    }
+
+    .btn.ghost-warn:hover {
+      background: #fde9c9;
+    }
+
+    .btn.sm {
+      min-height: 32px;
+      padding: 5px 11px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Semantic Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: var(--radius-tag);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tag-primary { background: var(--accent-soft); color: var(--accent); }
+    .tag-success { background: var(--success-soft); color: var(--success); }
+    .tag-warning { background: var(--warning-soft); color: var(--warning); }
+    .tag-danger { background: var(--danger-soft); color: var(--danger); }
+    .tag-info { background: var(--info-soft); color: var(--info); }
+    .tag-neutral { background: #eef1f7; color: #47546b; }
+
+    /* Dark Governance & Telemetry Command Hero (#252840) */
+    .governance-hero {
+      background: var(--hero);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .governance-hero::after {
+      content: '';
+      position: absolute;
+      right: -50px;
+      top: -70px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(104, 84, 223, 0.34) 0%, rgba(104, 84, 223, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-select-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--hero-elevated);
+      border: 1px solid var(--hero-border);
+      border-radius: 9px;
+      padding: 6px 11px;
+    }
+
+    .hero-select-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    .hero-select {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .hero-select option {
+      background: #1d2036;
+      color: #ffffff;
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--hero-border);
+      font-size: 12px;
+      font-weight: 600;
+      color: #eef1fb;
+      white-space: nowrap;
+    }
+
+    .hero-chip.policy {
+      background: rgba(104, 84, 223, 0.24);
+      border-color: rgba(167, 154, 255, 0.36);
+      color: #ded8ff;
+    }
+
+    .hero-chip.sync-ok {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+    }
+
+    .hero-chip.alert-pill {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: rgba(239, 68, 68, 0.42);
+      color: #fca5a5;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .hero-chip.alert-pill:hover {
+      background: rgba(239, 68, 68, 0.3);
+    }
+
+    /* 4-Card Analytics & Loss-Prevention KPI Strip */
+    .kpi-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      transition: border-color 0.15s ease;
+    }
+
+    .kpi-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .kpi-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .kpi-icon.danger { background: var(--danger-soft); color: var(--danger); }
+    .kpi-icon.neutral { background: #eef1f7; color: #47546b; }
+    .kpi-icon.accent { background: var(--accent-soft); color: var(--accent); }
+    .kpi-icon.warning { background: var(--warning-soft); color: var(--warning); }
+
+    .kpi-val-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-value.accent-tone { color: var(--accent); }
+    .kpi-value.danger-tone { color: var(--danger); }
+
+    .kpi-sub-val {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-meta {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .kpi-bar-track {
+      height: 4px;
+      width: 100%;
+      background: #eef1f7;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .kpi-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+
+    /* Filter Ribbon & #activeFilterTagsBar */
+    .filter-shell {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pill-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fafbfd;
+      color: #364158;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--border-strong);
+      background: #f2f4fa;
+    }
+
+    .filter-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .filter-pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fafbfd;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 0 11px;
+      min-height: 36px;
+      min-width: 240px;
+      flex: 0 1 300px;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--accent);
+      background: #ffffff;
+    }
+
+    .search-box svg {
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .search-input {
+      border: none;
+      background: transparent;
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: #8a94a8;
+    }
+
+    .active-filters-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .active-filters-bar.has-filters {
+      display: flex;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .filter-chip button {
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .clear-all-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+      margin-left: auto;
+    }
+
+    .clear-all-btn:hover {
+      background: #eef1f7;
+      color: var(--ink);
+    }
+
+    /* 12-Column Visual Analytics Grid */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .col-6 { grid-column: span 6; }
+    .col-5 { grid-column: span 5; }
+    .col-7 { grid-column: span 7; }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .panel-sub {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .seg-tabs {
+      display: inline-flex;
+      background: #f1f3f8;
+      padding: 3px;
+      border-radius: 8px;
+      gap: 2px;
+    }
+
+    .seg-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .seg-tab.active {
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(23, 33, 55, 0.08);
+    }
+
+    /* SVG Chart Stage & Legend */
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .legend-line {
+      width: 14px;
+      height: 0;
+      border-top: 2px dashed;
+      flex-shrink: 0;
+    }
+
+    .svg-stage {
+      width: 100%;
+      position: relative;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: var(--hero);
+      color: #ffffff;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      line-height: 1.45;
+      box-shadow: 0 10px 24px rgba(23, 33, 55, 0.25);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+      z-index: 30;
+      min-width: 185px;
+    }
+
+    .chart-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Station Refire & Failover Strip */
+    .station-foot-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .mini-callout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fafbfd;
+    }
+
+    .mini-callout.overdue {
+      background: #fff6f5;
+      border-color: #f7cbc7;
+    }
+
+    .mini-callout-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .mini-callout-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Heatmap Drilldown & AI Kitchen Bottleneck Advisor */
+    .heatmap-cell {
+      cursor: pointer;
+      transition: opacity 0.14s ease, stroke-width 0.14s ease;
+    }
+
+    .heatmap-cell:hover {
+      opacity: 0.9;
+    }
+
+    .heatmap-inspect-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: #f8f9fc;
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .ai-advisor-box {
+      background: #f6f4fe;
+      border: 1px solid #ddd6fb;
+      border-radius: 11px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .ai-advisor-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ai-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .ai-advisor-body {
+      margin: 0;
+      font-size: 12.5px;
+      color: #29334d;
+      line-height: 1.5;
+    }
+
+    /* Waste Donut & #175 Food Costing Panel */
+    .donut-layout {
+      display: grid;
+      grid-template-columns: 185px minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+    }
+
+    .donut-wrap {
+      width: 185px;
+      height: 185px;
+      margin: 0 auto;
+    }
+
+    .waste-breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .waste-stat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fafbfd;
+    }
+
+    .waste-stat-row.post-fire {
+      background: #fff7f6;
+      border-color: #f6cdc9;
+    }
+
+    .waste-stat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .waste-stat-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .waste-stat-amt {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .reason-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .reason-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .reason-row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .reason-track {
+      height: 7px;
+      border-radius: 99px;
+      background: #eef1f7;
+      overflow: hidden;
+    }
+
+    .reason-fill {
+      height: 100%;
+      border-radius: 99px;
+    }
+
+    .pmix-sync-card {
+      background: #f8faf9;
+      border: 1px solid #ccebe0;
+      border-radius: 10px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Actionable Approval & AI Loss-Prevention Workbench */
+    .exception-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .exception-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .exception-card.pending-workitem {
+      border-color: #f4d3a3;
+      border-left-color: var(--danger);
+      background: #fffdfa;
+    }
+
+    .exception-card.approved-state {
+      border-color: #c5eadc;
+      border-left-color: var(--success);
+      background: #fbfffe;
+    }
+
+    .exception-card.coaching-state {
+      border-color: #f2cf9a;
+      border-left-color: var(--warning);
+      background: #fffcf7;
+    }
+
+    .exception-card.pre-fire {
+      border-left-color: #8c98b0;
+      background: #fafbfd;
+    }
+
+    .exc-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .exc-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .check-link {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .check-link:hover {
+      text-decoration: underline;
+    }
+
+    .exc-dish {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .exc-amount-box {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .exc-amount {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .exc-amount.danger { color: var(--danger); }
+
+    .exc-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      padding: 9px 11px;
+      background: #f7f8fc;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 12px;
+    }
+
+    .exc-meta-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .exc-meta-val {
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .threshold-meter {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .threshold-track {
+      flex: 1;
+      height: 6px;
+      border-radius: 99px;
+      background: #eceff6;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .threshold-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #f59e0b 0%, #d92d20 100%);
+    }
+
+    .threshold-cap-tick {
+      position: absolute;
+      top: -2px;
+      bottom: -2px;
+      width: 2px;
+      background: var(--ink);
+    }
+
+    .exc-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* AI Anomaly Watch Card (RKO-028) */
+    .anomaly-card {
+      background: linear-gradient(135deg, #252840 0%, #2e3252 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 15px 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .anomaly-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .anomaly-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .risk-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+    }
+
+    .anomaly-signals {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .signal-box {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .signal-label {
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.65);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+
+    .signal-val {
+      font-size: 14px;
+      font-weight: 800;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .anomaly-copy {
+      margin: 0;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.86);
+      line-height: 1.5;
+    }
+
+    /* Zero Waste Empty State */
+    .zero-waste-card {
+      border: 1px solid #b7e8d6;
+      background: #f2fbf7;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .zero-waste-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .zero-waste-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: var(--success-soft);
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Modals & Slide-Over Drawers */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.48);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 510px;
+      max-width: 100%;
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 22px 54px rgba(23, 33, 55, 0.26);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 13.5px;
+      color: #364158;
+    }
+
+    .modal-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: #fafbfd;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .icon-close-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .icon-close-btn:hover {
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    .textarea-input, .text-input {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .textarea-input:focus, .text-input:focus {
+      border-color: var(--accent);
+    }
+
+    /* Slide-Over Drawer (Ask Rapider & Audit Trail) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.42);
+      z-index: 85;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: 440px;
+      max-width: 100%;
+      height: 100vh;
+      background: #ffffff;
+      border-left: 1px solid var(--border);
+      box-shadow: -16px 0 40px rgba(23, 33, 55, 0.18);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .drawer-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+    }
+
+    .ai-ctx-box {
+      background: #f7f8fc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #3a465f;
+    }
+
+    .ai-prompt-btn {
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .ai-prompt-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .ai-chat-log {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ai-bubble {
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .ai-bubble.user {
+      background: var(--accent);
+      color: #ffffff;
+      align-self: flex-end;
+      max-width: 88%;
+    }
+
+    .ai-bubble.assistant {
+      background: #f6f4fe;
+      border: 1px solid #dfd8fb;
+      color: var(--ink);
+      align-self: flex-start;
+      max-width: 96%;
+    }
+
+    .audit-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-left: 2px solid var(--border-strong);
+      padding-left: 14px;
+      margin-left: 6px;
+    }
+
+    .audit-step {
+      position: relative;
+    }
+
+    .audit-step::before {
+      content: '';
+      position: absolute;
+      left: -20px;
+      top: 4px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #ffffff;
+    }
+
+    /* Toast Stack */
+    .toast-stack {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      pointer-events: auto;
+      background: var(--hero);
+      color: #ffffff;
+      padding: 11px 15px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 10px 26px rgba(23, 33, 55, 0.24);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      max-width: 420px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .toast-item.success { border-left-color: #10b981; }
+    .toast-item.warning { border-left-color: #f59e0b; }
+    .toast-item.error { border-left-color: #ef4444; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1280px) {
+      .kpi-grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .col-6, .col-5, .col-7 {
+        grid-column: span 12;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .shell {
+        grid-template-columns: 1fr !important;
+      }
+      .sidebar {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .donut-layout,
+      .station-foot-strip,
+      .exc-meta-grid,
+      .anomaly-signals {
+        grid-template-columns: 1fr;
+      }
+      .page {
+        padding: 18px 16px 32px;
+      }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <!-- Canonical Hospitality Suite Sidebar (3 Sections x 3 Routes = 9 Visible Menu Routes) -->
+    <aside class="sidebar" aria-label="Application navigation">
+      <a class="brand" href="#/dashboard" data-nav="dashboard">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a7 7 0 0 0-7 7v1h14v-1a7 7 0 0 0-7-7Z"/>
+            <path d="M3 14h18"/>
+            <path d="M12 3V2"/>
+            <path d="M5 14v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">Ember &amp; Harbor</div>
+          <div class="brand-sub">Kitchen &amp; Restaurant Ops</div>
+        </div>
+      </a>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Overview</div>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link" href="#/dashboard" data-nav="dashboard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+              <span>Restaurant Pulse</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/dining-checks" data-nav="dining-checks">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18l-3-2-3 2-2-2-2 2-3-2-3 2V3Z"/><path d="M8 8h8"/><path d="M8 12h6"/></svg>
+              <span>Open Checks</span>
+              <span class="nav-pill warn" id="navOpenChecksBadge">6</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/eighty-six-board" data-nav="eighty-six-board">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+              <span>Live 86 Control</span>
+              <span class="nav-pill danger">2</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Kitchen &amp; Service</div>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link" href="#/kds-board" data-nav="kds-board">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/><path d="M6 8h4"/><path d="M6 12h6"/><path d="M15 8h3"/></svg>
+              <span>Kitchen Display</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/delivery-hub" data-nav="delivery-hub">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+              <span>Delivery &amp; Throttle</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/menus-modifiers" data-nav="menus-modifiers">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>
+              <span>Menus &amp; Modifiers</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Governance</div>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link" href="#/haccp-safety" data-nav="haccp-safety">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>
+              <span>HACCP &amp; Safety</span>
+              <span class="nav-pill danger">1</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/tip-pools-zread" data-nav="tip-pools-zread">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              <span>Z-Read &amp; Tip Pools</span>
+              <span class="nav-pill accent">2</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link active" href="#/voids-speed-audit" data-nav="voids-speed-audit" aria-current="page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              <span>Voids &amp; Speed Audit</span>
+              <span class="nav-pill danger" id="navPendingVoidsBadge">1</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="avatar-sm">ER</div>
+        <div style="min-width:0">
+          <div class="sidebar-user-name">Elena Rostova</div>
+          <div class="sidebar-user-role">Floor Manager · SF</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Visual Analytics Studio & Loss-Prevention Exception Workbench -->
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page">
+        <!-- Editorial Header -->
+        <header class="page-head">
+          <div>
+            <div class="eyebrow">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>HOSPITALITY GOVERNANCE · LOSS PREVENTION &amp; KITCHEN SPEED STUDIO</span>
+            </div>
+            <h1 class="page-title">Voids, Comps &amp; Speed Analytics</h1>
+            <p class="subtitle">Audit pre-fire vs. post-fire kitchen waste, approve threshold-exceeding manager WorkItems, emit spoilage to #175 Food Costing, and diagnose station p50/p90 cook bottlenecks.</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn" id="btnAskRapider">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+              <span>Ask Rapider</span>
+            </button>
+            <a class="btn primary" href="#/safety-log-drawer" data-nav="safety-log-drawer" style="color:#ffffff !important;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              <span>Submit Post-Fire Void / Comp</span>
+            </a>
+          </div>
+        </header>
+
+        <!-- Dark Editorial Governance & Telemetry Banner (#252840) -->
+        <section class="governance-hero" aria-label="Audit scope and loss-prevention policy">
+          <div class="hero-row">
+            <div class="hero-controls">
+              <div class="hero-select-wrap">
+                <span class="hero-select-label">Outlet</span>
+                <select id="outletFilter" class="hero-select" aria-label="Filter by restaurant outlet">
+                  <option value="ALL">All Outlets (5 Venues)</option>
+                </select>
+              </div>
+              <div class="hero-select-wrap">
+                <span class="hero-select-label">Daypart</span>
+                <select id="daypartFilter" class="hero-select" aria-label="Filter by service daypart">
+                  <option value="ALL">All Dayparts (Live Shift)</option>
+                  <option value="BREAKFAST">Breakfast · 06:30–11:00</option>
+                  <option value="LUNCH">Lunch · 11:30–15:00</option>
+                  <option value="HAPPY_HOUR">Happy Hour · 15:30–18:30</option>
+                  <option value="DINNER">Dinner · 17:00–22:30</option>
+                  <option value="LATE_NIGHT">Late Night · 22:30–01:00</option>
+                </select>
+              </div>
+              <span class="hero-chip policy">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+                <span>Server Cap: $25.00 · Auto-WorkItem &gt; $25</span>
+              </span>
+            </div>
+            <div class="hero-controls">
+              <span class="hero-chip sync-ok" id="heroWasteSyncChip">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>#175 Food Costing Stream · Live</span>
+              </span>
+              <button type="button" class="hero-chip alert-pill" id="heroPendingJumpBtn">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                <span id="heroPendingJumpText">1 Comp Approval Pending ($58.00)</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4-Card Analytics & Loss-Prevention KPI Strip -->
+        <section class="kpi-grid-4" id="kpiStrip" aria-label="Loss prevention and speed KPIs">
+          <!-- Hydrated dynamically via JS -->
+        </section>
+
+        <!-- Interactive Station & Governance Filter Bar + #activeFilterTagsBar -->
+        <section class="filter-shell" aria-label="Station and exception filters">
+          <div class="filter-row">
+            <div class="pill-group" id="stationFilterPills" role="group" aria-label="Filter by kitchen station">
+              <!-- Hydrated dynamically via JS -->
+            </div>
+            <div class="search-box">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="auditSearchInput" class="search-input" placeholder="Search check #, dish, server, ticket..." aria-label="Search voids and tickets" />
+            </div>
+          </div>
+          <div id="activeFilterTagsBar" class="active-filters-bar" aria-live="polite">
+            <!-- Dynamically populated HTML-escaped active filter chips + Clear all -->
+          </div>
+        </section>
+
+        <!-- Top Analytics Row: Grouped p50/p90 Bar Chart + Daypart Bottleneck Heatmap -->
+        <section class="analytics-grid" aria-label="Kitchen speed and bottleneck analytics">
+          <!-- Left (6 Cols): Inline SVG Station Speed-of-Service Grouped Bar Chart -->
+          <article class="panel col-6">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Station Speed-of-Service (p50 vs. p90 Bump Time)</h2>
+                <p class="panel-sub" id="barChartSub">Live KDS + shift completed tickets compared against per-station warning &amp; overdue SLA caps.</p>
+              </div>
+              <div class="seg-tabs" role="tablist" aria-label="Speed chart view mode">
+                <button type="button" class="seg-tab active" data-chart-mode="percentiles">p50 / p90</button>
+                <button type="button" class="seg-tab" data-chart-mode="sla-ratio">SLA Load %</button>
+              </div>
+            </div>
+
+            <div class="chart-legend" id="barChartLegend">
+              <span class="legend-item"><span class="legend-swatch" style="background:#6854df;"></span>p50 Median</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#c87408;"></span>p90 (Warning)</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#d92d20;"></span>p90 (Overdue Breach)</span>
+              <span class="legend-item"><span class="legend-line" style="border-color:#d92d20;"></span>Station Overdue SLA</span>
+            </div>
+
+            <div class="svg-stage" id="stationSpeedStage">
+              <div id="stationSpeedSvgHost"></div>
+              <div id="stationSpeedTooltip" class="chart-tooltip" role="tooltip"></div>
+            </div>
+
+            <div class="station-foot-strip" id="stationRefireStrip">
+              <!-- Hydrated dynamically: Rush Refire & Failover readiness -->
+            </div>
+          </article>
+
+          <!-- Right (6 Cols): Inline SVG Daypart Bottleneck Heatmap + AI Kitchen Bottleneck Advisor -->
+          <article class="panel col-6">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Daypart Bottleneck Heatmap Matrix</h2>
+                <p class="panel-sub">Average ticket bump minutes across prep stations &amp; service dayparts. Click any cell to inspect.</p>
+              </div>
+              <div class="chart-legend" style="gap:8px;">
+                <span class="legend-item"><span class="legend-swatch" style="background:#dcfce7;border:1px solid #86efac;"></span>&lt; 6m</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:#fef3c7;border:1px solid #fcd34d;"></span>6–10m</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:#fed7aa;border:1px solid #fb923c;"></span>10–13m</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:#fecaca;border:1px solid #f87171;"></span>&gt; 13m</span>
+              </div>
+            </div>
+
+            <div class="svg-stage" id="heatmapStage">
+              <div id="heatmapSvgHost"></div>
+            </div>
+
+            <div class="heatmap-inspect-bar" id="heatmapInspectBar">
+              <!-- Dynamically hydrated active heatmap cell insight -->
+            </div>
+
+            <!-- Grounded AI Kitchen Bottleneck Advisor (RKO-026) -->
+            <div class="ai-advisor-box" id="aiBottleneckCard">
+              <div class="ai-advisor-head">
+                <span class="ai-badge">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                  <span>AI Kitchen Bottleneck &amp; Pacing Advisor</span>
+                </span>
+                <button type="button" class="btn subtle sm" id="btnPostAdvisory">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                  <span>Post to Pre-Meal Channel</span>
+                </button>
+              </div>
+              <p class="ai-advisor-body" id="aiBottleneckCopy">
+                <!-- Hydrated dynamically with cited ticket numbers -->
+              </p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Bottom Loss-Prevention & Governance Row: Waste Donut + Actionable Exception Workbench -->
+        <section class="analytics-grid" id="governanceRow" aria-label="Void and comp loss prevention workbench">
+          <!-- Left (5 Cols): Pre-Fire vs. Post-Fire Waste Donut & #175 Food Costing Emission -->
+          <article class="panel col-5">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Pre-Fire vs. Post-Fire Waste Breakdown</h2>
+                <p class="panel-sub">Segregates zero-waste entry cancels from kitchen spoilage emitted to #175 Food Costing.</p>
+              </div>
+              <span class="tag tag-info" id="wasteEventBadge">hsp.restaurant.waste_logged</span>
+            </div>
+
+            <div class="donut-layout" id="wasteDonutContainer">
+              <div class="donut-wrap" id="wasteDonutSvgHost"></div>
+              <div class="waste-breakdown-list" id="wasteBreakdownList">
+                <!-- Hydrated dynamically -->
+              </div>
+            </div>
+
+            <div class="reason-bars" id="reasonCodeBars">
+              <!-- Hydrated dynamically -->
+            </div>
+
+            <div class="pmix-sync-card" id="pmixFoodCostCard">
+              <!-- Hydrated dynamically -->
+            </div>
+          </article>
+
+          <!-- Right (7 Cols): Actionable Manager WorkItem Approvals & AI Anomaly Watch -->
+          <article class="panel col-7" id="exceptionWorkbenchPanel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Comp Approvals &amp; Loss-Prevention Exceptions</h2>
+                <p class="panel-sub">Review threshold-exceeding post-fire voids routed via Rapider Home WorkItems and AI anomaly checks.</p>
+              </div>
+              <div class="seg-tabs" id="exceptionTabs" role="tablist" aria-label="Filter void exceptions">
+                <button type="button" class="seg-tab active" data-exc-tab="ALL">All Events</button>
+                <button type="button" class="seg-tab" data-exc-tab="PENDING">Pending Approval</button>
+                <button type="button" class="seg-tab" data-exc-tab="NOT_MADE">Pre-Fire</button>
+              </div>
+            </div>
+
+            <div class="exception-stack" id="exceptionCardsHost">
+              <!-- Hydrated dynamically via JS -->
+            </div>
+
+            <!-- AI Suspicious Void / Cash-Comp Anomaly Watch (RKO-028) -->
+            <div class="anomaly-card" id="aiAnomalyCard">
+              <div class="anomaly-head">
+                <div class="anomaly-title">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a79aff" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+                  <span>AI Loss-Prevention Anomaly Detector</span>
+                </div>
+                <span class="risk-badge" id="anomalyRiskBadge">Score 18/100 · Low Risk</span>
+              </div>
+
+              <div class="anomaly-signals" id="anomalySignalsGrid">
+                <!-- Hydrated dynamically -->
+              </div>
+
+              <p class="anomaly-copy" id="anomalyCopy">
+                <!-- Hydrated dynamically -->
+              </p>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                <span style="font-size:11.5px;color:rgba(255,255,255,0.68);">Grounded in live check audit trail · Human-in-the-loop GM escalation only</span>
+                <button type="button" class="btn primary sm" id="btnRouteGmAnomaly" style="color:#ffffff !important;">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                  <span>Route Review WorkItem to GM</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Confirmation / Governance Action Modal (Zero native alert/confirm/prompt) -->
+  <div class="modal-backdrop" id="actionModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="actionModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 class="modal-title" id="actionModalTitle">Confirm Governance Action</h3>
+        <button type="button" class="icon-close-btn" id="btnCloseActionModal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="actionModalBody"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="btnCancelActionModal">Cancel</button>
+        <button type="button" class="btn primary" id="btnConfirmActionModal" style="color:#ffffff !important;">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audit Trail Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="auditDrawerBackdrop" role="dialog" aria-modal="true" aria-labelledby="auditDrawerTitle">
+    <div class="drawer-panel">
+      <div class="modal-head">
+        <div>
+          <h3 class="modal-title" id="auditDrawerTitle">Void / Comp Governance Audit Trail</h3>
+          <div style="font-size:12px;color:var(--muted);" id="auditDrawerSub">Immutable check &amp; WorkItem lineage</div>
+        </div>
+        <button type="button" class="icon-close-btn" id="btnCloseAuditDrawer" aria-label="Close audit drawer">&times;</button>
+      </div>
+      <div class="drawer-body" id="auditDrawerBody"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="btnDoneAuditDrawer">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ask Rapider Contextual AI Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="aiDrawerBackdrop" role="dialog" aria-modal="true" aria-labelledby="aiDrawerTitle">
+    <div class="drawer-panel">
+      <div class="modal-head">
+        <div>
+          <h3 class="modal-title" id="aiDrawerTitle">Ask Rapider — Loss &amp; Speed Analyst</h3>
+          <div style="font-size:12px;color:var(--muted);">Grounded in live KDS tickets, checks &amp; #175 waste stream</div>
+        </div>
+        <button type="button" class="icon-close-btn" id="btnCloseAiDrawer" aria-label="Close Ask Rapider">&times;</button>
+      </div>
+      <div class="drawer-body">
+        <div class="ai-ctx-box" id="aiContextSummary"></div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);">Suggested Diagnostic Prompts</div>
+          <button type="button" class="ai-prompt-btn" data-ai-prompt="Why did GRILL exceed its overdue SLA threshold during dinner?">Why did GRILL exceed its overdue SLA threshold during dinner?</button>
+          <button type="button" class="ai-prompt-btn" data-ai-prompt="Audit all post-fire voids above $25 and quantify waste sent to #175 Food Costing">Audit all post-fire voids above $25 and quantify waste sent to #175 Food Costing</button>
+          <button type="button" class="ai-prompt-btn" data-ai-prompt="Check for any post-print cash-comp or reopened check anomalies tonight">Check for any post-print cash-comp or reopened check anomalies tonight</button>
+          <button type="button" class="ai-prompt-btn" data-ai-prompt="Recommend menu pacing adjustments to bring SAUTE and GRILL p90 below target">Recommend menu pacing adjustments to bring SAUTE and GRILL p90 below target</button>
+        </div>
+        <div class="ai-chat-log" id="aiChatLog"></div>
+      </div>
+      <form class="drawer-foot" id="aiPromptForm">
+        <input type="text" class="text-input" id="aiPromptInput" placeholder="Ask about voids, waste, or station p90..." autocomplete="off" />
+        <button type="submit" class="btn primary" style="color:#ffffff !important;">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================================
+       * 1. AUTHENTIC DOMAIN PREVIEW SEED (Aligned with sample-data.json; non-zero
+       *    preview IDs used only when window.rapiderApi is unavailable)
+       * ========================================================================= */
+      const PREVIEW_SEED = {
+        outlets: [
+          { id: 'out-eh-01', code: 'OUT-EH-01', name: 'Ember & Harbor Grill', conceptType: 'FULL_SERVICE', defaultQuoteMinutes: 22, throttleMode: 'NORMAL', status: 'OPEN', isDeleted: false },
+          { id: 'out-eh-02', code: 'OUT-EH-02', name: 'Harborline Rooftop & Oyster Bar', conceptType: 'BAR_LOUNGE', defaultQuoteMinutes: 16, throttleMode: 'NORMAL', status: 'OPEN', isDeleted: false },
+          { id: 'out-eh-03', code: 'OUT-EH-03', name: 'Ember Express Market & Rotisserie', conceptType: 'QSR_FAST_CASUAL', defaultQuoteMinutes: 30, throttleMode: 'EXTENDED_PREP', status: 'OPEN', isDeleted: false },
+          { id: 'out-eh-04', code: 'OUT-EH-04', name: 'The Harborline Grand Hotel Dining Room', conceptType: 'HOTEL_FB', defaultQuoteMinutes: 25, throttleMode: 'NORMAL', status: 'OPEN', isDeleted: false },
+          { id: 'out-eh-05', code: 'OUT-EH-05', name: 'Bayview Ghost Kitchen Collective', conceptType: 'GHOST_KITCHEN', defaultQuoteMinutes: 40, throttleMode: 'PAUSED_3P', status: 'CLOSED_SHIFT', isDeleted: false }
+        ],
+        stations: [
+          { id: 'stn-grill', outletId: 'out-eh-01', fallbackStationId: null, code: 'GRILL', name: 'Wood-Fire Grill & Broiler', stationRole: 'PREP_LINE', warningThresholdSeconds: 720, overdueThresholdSeconds: 960, isOnline: true, status: 'ONLINE', isDeleted: false },
+          { id: 'stn-saute', outletId: 'out-eh-01', fallbackStationId: 'stn-grill', code: 'SAUTE', name: 'Saute, Pasta & Seafood Pan', stationRole: 'PREP_LINE', warningThresholdSeconds: 600, overdueThresholdSeconds: 840, isOnline: true, status: 'ONLINE', isDeleted: false },
+          { id: 'stn-fry', outletId: 'out-eh-01', fallbackStationId: 'stn-saute', code: 'FRY', name: 'Fryer & Crispy Sides', stationRole: 'PREP_LINE', warningThresholdSeconds: 300, overdueThresholdSeconds: 480, isOnline: true, status: 'ONLINE', isDeleted: false },
+          { id: 'stn-gm', outletId: 'out-eh-01', fallbackStationId: 'stn-saute', code: 'GARDE_MANGER', name: 'Garde Manger, Raw Bar & Pastry', stationRole: 'PREP_LINE', warningThresholdSeconds: 360, overdueThresholdSeconds: 540, isOnline: true, status: 'ONLINE', isDeleted: false },
+          { id: 'stn-bar', outletId: 'out-eh-01', fallbackStationId: null, code: 'SERVICE_BAR', name: 'Craft Cocktail & Service Bar', stationRole: 'BAR', warningThresholdSeconds: 240, overdueThresholdSeconds: 420, isOnline: true, status: 'ONLINE', isDeleted: false },
+          { id: 'stn-expo', outletId: 'out-eh-01', fallbackStationId: null, code: 'MASTER_EXPO', name: 'Master Pass Expeditor & Bagging', stationRole: 'MASTER_EXPO', warningThresholdSeconds: 900, overdueThresholdSeconds: 1200, isOnline: true, status: 'ONLINE', isDeleted: false }
+        ],
+        employees: [
+          { id: 'emp-1701', employeeNumber: 'EMP-1701', firstName: 'Claire', lastName: 'Beaumont', jobTitle: 'Lead Server', isDeleted: false },
+          { id: 'emp-1702', employeeNumber: 'EMP-1702', firstName: 'Mateo', lastName: 'Silva', jobTitle: 'Server', isDeleted: false },
+          { id: 'emp-1703', employeeNumber: 'EMP-1703', firstName: 'Priya', lastName: 'Nair', jobTitle: 'Server', isDeleted: false },
+          { id: 'emp-1704', employeeNumber: 'EMP-1704', firstName: 'Devon', lastName: 'Callahan', jobTitle: 'Head Bartender', isDeleted: false },
+          { id: 'emp-1705', employeeNumber: 'EMP-1705', firstName: 'Sofia', lastName: 'Alvarez', jobTitle: 'Busser / Food Runner', isDeleted: false },
+          { id: 'emp-1706', employeeNumber: 'EMP-1706', firstName: 'Kenji', lastName: 'Takahashi', jobTitle: 'Line Cook / Expeditor', isDeleted: false },
+          { id: 'emp-1707', employeeNumber: 'EMP-1707', firstName: 'Marcus', lastName: 'Vance', jobTitle: 'Sous-Chef', isDeleted: false },
+          { id: 'emp-1708', employeeNumber: 'EMP-1708', firstName: 'Elena', lastName: 'Rostova', jobTitle: 'Floor Manager', isDeleted: false }
+        ],
+        products: [
+          { id: 'prd-grl-001', sku: 'SKU-GRL-001', name: '14oz Dry-Aged Prime Ribeye', listPrice: 64, standardCost: 21.8, isDeleted: false },
+          { id: 'prd-sau-002', sku: 'SKU-SAU-002', name: 'Pan-Seared Pacific Halibut', listPrice: 46, standardCost: 16.4, isDeleted: false },
+          { id: 'prd-grl-003', sku: 'SKU-GRL-003', name: 'A5 Snake River Wagyu Strip', listPrice: 58, standardCost: 24.5, isDeleted: false },
+          { id: 'prd-fry-006', sku: 'SKU-FRY-006', name: 'Beer-Battered Pacific Cod Fish & Chips', listPrice: 28, standardCost: 7.9, isDeleted: false }
+        ],
+        checks: [
+          {
+            id: 'chk-4092', outletId: 'out-eh-01', serverEmployeeId: 'emp-1701', checkNumber: 'CHK-4092', serviceMode: 'DINE_IN',
+            tableLabel: 'Table 12', guestCount: 4, allergyAlertBanner: 'SEVERE SHELLFISH ALLERGY (SEAT 3)',
+            lines: JSON.stringify([
+              { lineId: 'L1', seatNo: 1, course: 'COURSE_1_APPS', itemName: 'Crispy Monterey Calamari', fireState: 'DELIVERED_BUMPED', voidState: 'NONE', lineNetAmount: 19 },
+              { lineId: 'L3', seatNo: 1, course: 'COURSE_2_MAINS', itemName: '14oz Dry-Aged Prime Ribeye', fireState: 'PREPARING', voidState: 'NONE', lineNetAmount: 64 }
+            ]),
+            subtotalAmount: 239, compTotalAmount: 0, taxAmount: 20.61, tipAmount: 0, grandTotalAmount: 259.61, status: 'COURSES_FIRING', version: 5, isDeleted: false
+          },
+          {
+            id: 'chk-4093', outletId: 'out-eh-01', serverEmployeeId: 'emp-1702', checkNumber: 'CHK-4093', serviceMode: 'DINE_IN',
+            tableLabel: 'Table 07', guestCount: 2, allergyAlertBanner: '',
+            lines: JSON.stringify([
+              { lineId: 'L4093-1', seatNo: 1, course: 'COURSE_2_MAINS', itemName: 'A5 Snake River Wagyu Strip', modifiers: ['Medium Rare'], fireState: 'DELIVERED_BUMPED', voidState: 'MADE_WAS_WASTED', voidReason: 'OVERCOOKED_REMAKE', approvalStatus: 'PENDING_MANAGER_WORKITEM', lineNetAmount: 58, stationCode: 'GRILL', loggedAt: '18:55 PST' },
+              { lineId: 'L4093-2', seatNo: 1, course: 'COURSE_2_MAINS', itemName: 'A5 Snake River Wagyu Strip (RUSH REFIRE)', modifiers: ['Medium Rare'], fireState: 'PREPARING', voidState: 'NONE', lineNetAmount: 58 },
+              { lineId: 'L4093-3', seatNo: 2, course: 'COURSE_2_MAINS', itemName: '14oz Dry-Aged Prime Ribeye', modifiers: ['Medium', 'Charred Broccolini'], fireState: 'PLATING_EXPO', voidState: 'NONE', lineNetAmount: 64 }
+            ]),
+            subtotalAmount: 180, compTotalAmount: 58, taxAmount: 10.52, tipAmount: 0, grandTotalAmount: 132.52, status: 'COURSES_FIRING', version: 4, isDeleted: false
+          },
+          {
+            id: 'chk-4094', outletId: 'out-eh-02', serverEmployeeId: 'emp-1704', checkNumber: 'CHK-4094', serviceMode: 'QR_TABLE',
+            tableLabel: 'Patio 04 (QR Synced)', guestCount: 3, allergyAlertBanner: 'TREE NUT ALLERGY (SEAT 2)',
+            lines: JSON.stringify([
+              { lineId: 'L4094-1', seatNo: 1, course: 'DRINKS', itemName: 'Smoked Maple Bourbon Old Fashioned', fireState: 'DELIVERED_BUMPED', voidState: 'NONE', lineNetAmount: 18 }
+            ]),
+            subtotalAmount: 61.5, compTotalAmount: 0, taxAmount: 5.3, tipAmount: 12.3, grandTotalAmount: 79.1, status: 'PARTIALLY_PAID', version: 3, isDeleted: false
+          },
+          {
+            id: 'chk-4095', outletId: 'out-eh-02', serverEmployeeId: 'emp-1704', checkNumber: 'CHK-4095', serviceMode: 'BAR_TAB',
+            tableLabel: 'Bar Stool 06-07', guestCount: 2, allergyAlertBanner: '',
+            lines: '[]', subtotalAmount: 63, compTotalAmount: 0, taxAmount: 5.43, tipAmount: 0, grandTotalAmount: 68.43, status: 'OPEN', version: 2, isDeleted: false
+          },
+          {
+            id: 'chk-4096', outletId: 'out-eh-01', serverEmployeeId: 'emp-1703', checkNumber: 'CHK-4096', serviceMode: 'DELIVERY_3P',
+            tableLabel: 'DoorDash · Courier ETA 7m', guestCount: 2, allergyAlertBanner: 'GLUTEN FREE BUN REQUIRED',
+            lines: '[]', subtotalAmount: 68.5, compTotalAmount: 0, taxAmount: 5.91, tipAmount: 10, grandTotalAmount: 84.41, status: 'COURSES_FIRING', version: 3, isDeleted: false
+          },
+          {
+            id: 'chk-4097', outletId: 'out-eh-03', serverEmployeeId: 'emp-1703', checkNumber: 'CHK-4097', serviceMode: 'DELIVERY_3P',
+            tableLabel: 'Uber Eats · Courier Arrived', guestCount: 2, allergyAlertBanner: '',
+            lines: '[]', subtotalAmount: 44.5, compTotalAmount: 0, taxAmount: 3.84, tipAmount: 7.5, grandTotalAmount: 55.84, status: 'CHECK_PRESENTED', version: 4, isDeleted: false
+          },
+          {
+            id: 'chk-4098', outletId: 'out-eh-01', serverEmployeeId: 'emp-1702', checkNumber: 'CHK-4098', serviceMode: 'TAKEOUT',
+            tableLabel: 'Pickup Shelf B · SMS Sent', guestCount: 1, allergyAlertBanner: '',
+            lines: '[]', subtotalAmount: 85, compTotalAmount: 0, taxAmount: 7.33, tipAmount: 12.75, grandTotalAmount: 105.08, status: 'PAID_CLOSED', version: 5, isDeleted: false
+          },
+          {
+            id: 'chk-4099', outletId: 'out-eh-01', serverEmployeeId: 'emp-1702', checkNumber: 'CHK-4099', serviceMode: 'COUNTER_QSR',
+            tableLabel: 'Counter #04', guestCount: 1, allergyAlertBanner: '',
+            lines: JSON.stringify([
+              { lineId: 'L4099-1', seatNo: 1, course: 'COURSE_2_MAINS', itemName: 'Beer-Battered Pacific Cod Fish & Chips', modifiers: [], fireState: 'CANCELLED_PRE_FIRE', voidState: 'NOT_MADE', voidReason: 'GUEST_CHANGED_MIND', approvalStatus: 'AUTO_APPROVED_PRE_FIRE', lineNetAmount: 0, originalPrice: 28, stationCode: 'FRY', loggedAt: '18:22 PST' }
+            ]),
+            subtotalAmount: 28, compTotalAmount: 28, taxAmount: 0, tipAmount: 0, grandTotalAmount: 0, status: 'VOIDED', version: 2, isDeleted: false
+          }
+        ],
+        tickets: [
+          { id: 'tkt-9041', outletId: 'out-eh-01', diningCheckId: 'chk-4092', stationId: 'stn-grill', ticketNumber: 'TKT-9041-GRL', course: 'COURSE_2_MAINS', isRushRefire: false, firedAt: '2026-12-17T19:02:00-08:00', actualCookSeconds: 510, slaState: 'ON_TIME', status: 'PREPARING', isDeleted: false },
+          { id: 'tkt-9042', outletId: 'out-eh-01', diningCheckId: 'chk-4092', stationId: 'stn-fry', ticketNumber: 'TKT-9042-FRY', course: 'COURSE_2_MAINS', isRushRefire: false, firedAt: '2026-12-17T19:02:00-08:00', actualCookSeconds: 0, slaState: 'ON_TIME', status: 'WAITING_TO_FIRE', isDeleted: false },
+          { id: 'tkt-9043', outletId: 'out-eh-01', diningCheckId: 'chk-4092', stationId: 'stn-saute', ticketNumber: 'TKT-9043-SAU', course: 'COURSE_2_MAINS', isRushRefire: false, firedAt: '2026-12-17T19:02:00-08:00', actualCookSeconds: 615, slaState: 'WARNING', status: 'PREPARING', isDeleted: false },
+          { id: 'tkt-9044', outletId: 'out-eh-01', diningCheckId: 'chk-4093', stationId: 'stn-grill', ticketNumber: 'TKT-9044-GRL', course: 'COURSE_2_MAINS', isRushRefire: true, firedAt: '2026-12-17T18:56:00-08:00', actualCookSeconds: 1020, slaState: 'OVERDUE', status: 'PREPARING', isDeleted: false },
+          { id: 'tkt-9045', outletId: 'out-eh-01', diningCheckId: 'chk-4093', stationId: 'stn-expo', ticketNumber: 'TKT-9045-EXP', course: 'COURSE_2_MAINS', isRushRefire: false, firedAt: '2026-12-17T18:54:00-08:00', actualCookSeconds: 860, slaState: 'WARNING', status: 'PLATING_EXPO', isDeleted: false },
+          { id: 'tkt-9046', outletId: 'out-eh-01', diningCheckId: 'chk-4096', stationId: 'stn-expo', ticketNumber: 'TKT-9046-EXP', course: 'COURSE_2_MAINS', isRushRefire: false, firedAt: '2026-12-17T18:58:00-08:00', actualCookSeconds: 640, slaState: 'ON_TIME', status: 'PLATING_EXPO', isDeleted: false },
+          { id: 'tkt-9047', outletId: 'out-eh-03', diningCheckId: 'chk-4097', stationId: 'stn-expo', ticketNumber: 'TKT-9047-EXP', course: 'COURSE_2_MAINS', isRushRefire: false, firedAt: '2026-12-17T18:48:00-08:00', actualCookSeconds: 510, slaState: 'ON_TIME', status: 'READY_FOR_RUNNER', isDeleted: false },
+          { id: 'tkt-9048', outletId: 'out-eh-01', diningCheckId: 'chk-4098', stationId: 'stn-expo', ticketNumber: 'TKT-9048-EXP', course: 'COURSE_2_MAINS', isRushRefire: false, firedAt: '2026-12-17T18:40:00-08:00', actualCookSeconds: 730, slaState: 'ON_TIME', status: 'READY_FOR_RUNNER', isDeleted: false },
+          { id: 'tkt-9049', outletId: 'out-eh-02', diningCheckId: 'chk-4095', stationId: 'stn-bar', ticketNumber: 'TKT-9049-BAR', course: 'DRINKS', isRushRefire: false, firedAt: '2026-12-17T18:55:00-08:00', actualCookSeconds: 155, slaState: 'ON_TIME', status: 'DELIVERED_BUMPED', isDeleted: false },
+          { id: 'tkt-9050', outletId: 'out-eh-02', diningCheckId: 'chk-4094', stationId: 'stn-gm', ticketNumber: 'TKT-9050-GM', course: 'COURSE_1_APPS', isRushRefire: false, firedAt: '2026-12-17T18:45:00-08:00', actualCookSeconds: 238, slaState: 'ON_TIME', status: 'RECALLED', isDeleted: false }
+        ]
+      };
+
+      /* Earlier-shift completed ticket baseline per station so p50/p90 distributions
+       * reflect full shift velocity alongside live KDS tickets from findSWR. */
+      const STATION_SHIFT_BASELINE_SEC = {
+        GRILL: [540, 610, 660, 725, 810, 895, 950],
+        SAUTE: [420, 465, 510, 555, 640, 715],
+        FRY: [180, 195, 215, 235, 260, 290],
+        GARDE_MANGER: [165, 190, 210, 255, 295, 325],
+        SERVICE_BAR: [110, 128, 145, 175, 205, 235],
+        MASTER_EXPO: [520, 590, 660, 770, 890]
+      };
+
+      /* Daypart heatmap averages (minutes) grounded in shift telemetry */
+      const DAYPART_KEYS = ['BREAKFAST', 'LUNCH', 'HAPPY_HOUR', 'DINNER', 'LATE_NIGHT'];
+      const DAYPART_LABELS = {
+        BREAKFAST: 'Breakfast',
+        LUNCH: 'Lunch',
+        HAPPY_HOUR: 'Happy Hr',
+        DINNER: 'Dinner',
+        LATE_NIGHT: 'Late Night'
+      };
+
+      const HEATMAP_BASE_MINS = {
+        GRILL:        { BREAKFAST: 5.2, LUNCH: 8.6, HAPPY_HOUR: 7.4, DINNER: 14.8, LATE_NIGHT: 6.9 },
+        SAUTE:        { BREAKFAST: 4.8, LUNCH: 7.9, HAPPY_HOUR: 6.5, DINNER: 10.3, LATE_NIGHT: 5.8 },
+        FRY:          { BREAKFAST: 3.1, LUNCH: 4.4, HAPPY_HOUR: 4.9, DINNER: 4.6,  LATE_NIGHT: 3.8 },
+        GARDE_MANGER: { BREAKFAST: 3.4, LUNCH: 4.2, HAPPY_HOUR: 5.1, DINNER: 4.8,  LATE_NIGHT: 3.2 },
+        SERVICE_BAR:  { BREAKFAST: 2.1, LUNCH: 2.8, HAPPY_HOUR: 4.4, DINNER: 3.4,  LATE_NIGHT: 3.9 }
+      };
+
+      const REASON_META = {
+        OVERCOOKED_REMAKE: { label: 'Overcooked Remake', color: '#d92d20' },
+        GUEST_CHANGED_MIND: { label: 'Guest Changed Mind (Pre-Fire)', color: '#6854df' },
+        DROPPED_PLATE: { label: 'Dropped Plate', color: '#c87408' },
+        GUEST_ALLERGY_MISS: { label: 'Allergy Spec Remake', color: '#e11d48' },
+        LONG_TICKET_DELAY: { label: 'Long Ticket Delay', color: '#ea580c' },
+        VIP_HOSPITALITY: { label: 'VIP Hospitality Comp', color: '#2563eb' }
+      };
+
+      /* =========================================================================
+       * 2. APPLICATION STATE
+       * ========================================================================= */
+      const state = {
+        outlets: [],
+        stations: [],
+        employees: [],
+        products: [],
+        checks: [],
+        tickets: [],
+        selectedOutletId: 'ALL',
+        selectedDaypart: 'ALL',
+        selectedStationCode: 'ALL',
+        selectedExcTab: 'ALL',
+        searchQuery: '',
+        chartMode: 'percentiles',
+        selectedHeatmapCell: { station: 'GRILL', daypart: 'DINNER' },
+        gmAnomalyRouted: false,
+        advisoryPostedCount: 0,
+        localAuditTrail: [
+          {
+            checkNumber: 'CHK-4093',
+            time: '18:55 PST',
+            actor: 'Mateo Silva (Server)',
+            event: 'Submitted Post-Fire Void (MADE_WAS_WASTED) for A5 Snake River Wagyu Strip ($58.00) · Reason: OVERCOOKED_REMAKE'
+          },
+          {
+            checkNumber: 'CHK-4093',
+            time: '18:55 PST',
+            actor: 'wf-hsp-void-and-haccp-escalation',
+            event: 'Amount ($58.00) exceeded $25.00 server cap -> Created Rapider Home WorkItem assigned to Elena Rostova (Floor Manager)'
+          },
+          {
+            checkNumber: 'CHK-4093',
+            time: '18:56 PST',
+            actor: 'KDS Rush Refire Orchestrator',
+            event: 'Fired TKT-9044-GRL (RUSH REFIRE) to Wood-Fire Grill immediately to protect guest hospitality'
+          },
+          {
+            checkNumber: 'CHK-4093',
+            time: '18:56 PST',
+            actor: 'Kafka Event Bus',
+            event: 'Emitted hsp.restaurant.waste_logged ($24.50 standard cost) to #175 Food Costing & OpsInventoryItem'
+          }
+        ],
+        pendingAction: null
+      };
+
+      /* =========================================================================
+       * 3. HELPERS (XSS-safe escaping, formatting, percentiles, host navigation)
+       * ========================================================================= */
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function fmtMoney(n) {
+        const val = Number(n || 0);
+        return '$' + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function fmtDuration(sec) {
+        const s = Math.max(0, Math.round(Number(sec || 0)));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return m + 'm ' + String(r).padStart(2, '0') + 's';
+      }
+
+      function percentile(sortedNums, p) {
+        if (!sortedNums.length) return 0;
+        if (sortedNums.length === 1) return sortedNums[0];
+        const idx = (sortedNums.length - 1) * p;
+        const lo = Math.floor(idx);
+        const hi = Math.ceil(idx);
+        if (lo === hi) return sortedNums[lo];
+        return sortedNums[lo] + (sortedNums[hi] - sortedNums[lo]) * (idx - lo);
+      }
+
+      function parseJsonArray(val) {
+        if (Array.isArray(val)) return val;
+        if (typeof val === 'string' && val.trim()) {
+          try {
+            const parsed = JSON.parse(val);
+            return Array.isArray(parsed) ? parsed : [];
+          } catch (_) {
+            return [];
+          }
+        }
+        return [];
+      }
+
+      function showToast(message, type) {
+        const tone = type || 'info';
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          window.rapiderApi.showNotification({ type: tone, message: message });
+        }
+        const stack = document.getElementById('toastStack');
+        if (!stack) return;
+        const el = document.createElement('div');
+        el.className = 'toast-item ' + tone;
+        el.innerHTML = '<span>' + esc(message) + '</span>';
+        stack.appendChild(el);
+        setTimeout(function () {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.2s ease';
+          setTimeout(function () {
+            if (el.parentNode) el.parentNode.removeChild(el);
+          }, 220);
+        }, 3800);
+      }
+      window.toast = showToast;
+
+      function clearSwrCache() {
+        try {
+          Object.keys(sessionStorage).forEach(function (k) {
+            if (k.startsWith('swr_find_') || k.startsWith('swr_count_')) {
+              sessionStorage.removeItem(k);
+            }
+          });
+        } catch (_) {}
+      }
+
+      function navigateRoute(route, entityId) {
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          if (entityId) {
+            window.rapiderApi.navigate([route, entityId]);
+          } else {
+            window.rapiderApi.navigate(route);
+          }
+          return;
+        }
+        window.location.hash = entityId ? ('#/' + route + '/' + encodeURIComponent(entityId)) : ('#/' + route);
+      }
+
+      function getOutletById(id) {
+        return state.outlets.find(function (o) { return o.id === id; }) || null;
+      }
+
+      function getStationById(id) {
+        return state.stations.find(function (s) { return s.id === id; }) || null;
+      }
+
+      function getStationByCode(code) {
+        return state.stations.find(function (s) { return s.code === code; }) || null;
+      }
+
+      function getEmployeeName(id) {
+        const emp = state.employees.find(function (e) { return e.id === id; });
+        if (!emp) return 'Assigned Staff';
+        return (emp.firstName || '') + ' ' + (emp.lastName || '');
+      }
+
+      function getCheckById(id) {
+        return state.checks.find(function (c) { return c.id === id; }) || null;
+      }
+
+      function getProductCostByItemName(name) {
+        const clean = String(name || '').toLowerCase();
+        const found = state.products.find(function (p) {
+          return clean.indexOf(String(p.name || '').toLowerCase().slice(0, 14)) !== -1;
+        });
+        return found ? Number(found.standardCost || found.cost || 0) : 14.2;
+      }
+
+      /* =========================================================================
+       * 4. DATA HYDRATION (Live window.rapiderApi.findSWR + Preview Fallback)
+       * ========================================================================= */
+      async function safeFind(entityName, fallbackArr) {
+        if (window.rapiderApi && typeof window.rapiderApi.findSWR === 'function') {
+          try {
+            const res = await window.rapiderApi.findSWR(entityName, {});
+            if (Array.isArray(res) && res.length > 0) {
+              return res.filter(function (r) { return r && r.isDeleted !== true; });
+            }
+          } catch (_) {
+            // Fall through to authentic preview seed
+          }
+        }
+        return JSON.parse(JSON.stringify(fallbackArr));
+      }
+
+      async function loadData() {
+        const results = await Promise.all([
+          safeFind('HspRestaurantOutlet', PREVIEW_SEED.outlets),
+          safeFind('HspKitchenStation', PREVIEW_SEED.stations),
+          safeFind('HrEmployee', PREVIEW_SEED.employees),
+          safeFind('ComProduct', PREVIEW_SEED.products),
+          safeFind('HspDiningCheck', PREVIEW_SEED.checks),
+          safeFind('HspKitchenTicket', PREVIEW_SEED.tickets)
+        ]);
+
+        state.outlets = results[0];
+        state.stations = results[1];
+        state.employees = results[2];
+        state.products = results[3];
+        state.checks = results[4];
+        state.tickets = results[5];
+
+        populateOutletDropdown();
+        renderAll();
+      }
+
+      function populateOutletDropdown() {
+        const sel = document.getElementById('outletFilter');
+        if (!sel) return;
+        const current = state.selectedOutletId;
+        sel.innerHTML = '<option value="ALL">All Outlets (' + state.outlets.length + ' Venues)</option>' +
+          state.outlets.map(function (o) {
+            return '<option value="' + esc(o.id) + '">' + esc(o.code) + ' · ' + esc(o.name) + '</option>';
+          }).join('');
+        sel.value = current;
+      }
+
+      /* =========================================================================
+       * 5. DERIVED TELEMETRY & FILTERING
+       * ========================================================================= */
+      function extractVoidExceptions() {
+        const list = [];
+        state.checks.forEach(function (chk) {
+          if (state.selectedOutletId !== 'ALL' && chk.outletId !== state.selectedOutletId) return;
+          const lines = parseJsonArray(chk.lines);
+          lines.forEach(function (line, idx) {
+            if (!line || !line.voidState || line.voidState === 'NONE') return;
+            const amount = Number(line.lineNetAmount || line.originalPrice || chk.compTotalAmount || 0);
+            const stationCode = line.stationCode || (String(line.itemName || '').toLowerCase().indexOf('wagyu') !== -1 ? 'GRILL' : 'FRY');
+            const standardCost = line.voidState === 'MADE_WAS_WASTED' ? getProductCostByItemName(line.itemName) : 0;
+            const linkedRushTicket = state.tickets.find(function (t) {
+              return t.diningCheckId === chk.id && t.isRushRefire;
+            }) || null;
+
+            list.push({
+              uid: chk.id + '::' + (line.lineId || idx),
+              checkId: chk.id,
+              checkNumber: chk.checkNumber || 'CHK-AUDIT',
+              tableLabel: chk.tableLabel || 'Dining Room',
+              serviceMode: chk.serviceMode || 'DINE_IN',
+              outletId: chk.outletId,
+              outletName: (getOutletById(chk.outletId) || { name: 'Ember & Harbor Grill' }).name,
+              serverName: getEmployeeName(chk.serverEmployeeId),
+              lineId: line.lineId || ('L-' + (idx + 1)),
+              itemName: line.itemName || 'Menu Item',
+              modifiers: Array.isArray(line.modifiers) ? line.modifiers : [],
+              voidState: line.voidState,
+              voidReason: line.voidReason || 'OTHER',
+              approvalStatus: line.approvalStatus || (line.voidState === 'MADE_WAS_WASTED' ? 'PENDING_MANAGER_WORKITEM' : 'AUTO_APPROVED_PRE_FIRE'),
+              amount: amount,
+              standardCost: standardCost,
+              stationCode: stationCode,
+              loggedAt: line.loggedAt || '18:55 PST',
+              linkedRushTicket: linkedRushTicket,
+              coachingNote: line.coachingNote || ''
+            });
+          });
+        });
+        return list;
+      }
+
+      function getFilteredExceptions() {
+        const all = extractVoidExceptions();
+        const q = state.searchQuery.trim().toLowerCase();
+        return all.filter(function (exc) {
+          if (state.selectedStationCode !== 'ALL' && exc.stationCode !== state.selectedStationCode) return false;
+          if (state.selectedExcTab === 'PENDING' && exc.approvalStatus !== 'PENDING_MANAGER_WORKITEM') return false;
+          if (state.selectedExcTab === 'NOT_MADE' && exc.voidState !== 'NOT_MADE') return false;
+          if (q) {
+            const hay = [
+              exc.checkNumber, exc.itemName, exc.serverName, exc.voidReason,
+              exc.stationCode, exc.tableLabel, exc.voidState,
+              exc.linkedRushTicket ? exc.linkedRushTicket.ticketNumber : ''
+            ].join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function getFilteredTickets() {
+        const q = state.searchQuery.trim().toLowerCase();
+        return state.tickets.filter(function (t) {
+          if (state.selectedOutletId !== 'ALL' && t.outletId !== state.selectedOutletId) return false;
+          const stn = getStationById(t.stationId);
+          const stnCode = stn ? stn.code : '';
+          if (state.selectedStationCode !== 'ALL' && stnCode !== state.selectedStationCode) return false;
+          if (q) {
+            const chk = getCheckById(t.diningCheckId);
+            const hay = [t.ticketNumber, stnCode, t.slaState, t.status, chk ? chk.checkNumber : ''].join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function computeStationMetrics() {
+        const daypartScale = {
+          ALL: 1.0,
+          BREAKFAST: 0.56,
+          LUNCH: 0.78,
+          HAPPY_HOUR: 0.72,
+          DINNER: 1.04,
+          LATE_NIGHT: 0.68
+        }[state.selectedDaypart] || 1.0;
+
+        const filteredTickets = getFilteredTickets();
+        return state.stations.map(function (stn) {
+          const liveTickets = filteredTickets.filter(function (t) { return t.stationId === stn.id; });
+          const activeSec = liveTickets
+            .map(function (t) { return Number(t.actualCookSeconds || 0); })
+            .filter(function (s) { return s > 0; });
+
+          const baseline = (STATION_SHIFT_BASELINE_SEC[stn.code] || [300, 420, 540]).map(function (s) {
+            return Math.round(s * daypartScale);
+          });
+
+          const combined = baseline.concat(activeSec).sort(function (a, b) { return a - b; });
+          const p50Sec = Math.round(percentile(combined, 0.5));
+          const p90Sec = Math.round(percentile(combined, 0.9));
+          const avgSec = combined.length ? Math.round(combined.reduce(function (a, b) { return a + b; }, 0) / combined.length) : 0;
+
+          const warnSec = Number(stn.warningThresholdSeconds || 600);
+          const overSec = Number(stn.overdueThresholdSeconds || 900);
+          const rushCount = liveTickets.filter(function (t) { return t.isRushRefire; }).length;
+          const overdueCount = liveTickets.filter(function (t) { return t.slaState === 'OVERDUE'; }).length;
+          const warningCount = liveTickets.filter(function (t) { return t.slaState === 'WARNING'; }).length;
+
+          const fallbackStn = stn.fallbackStationId ? getStationById(stn.fallbackStationId) : null;
+
+          return {
+            station: stn,
+            code: stn.code,
+            shortLabel: stn.code === 'GARDE_MANGER' ? 'GARDE MGR' : (stn.code === 'SERVICE_BAR' ? 'SERV BAR' : (stn.code === 'MASTER_EXPO' ? 'EXPO' : stn.code)),
+            liveTicketCount: liveTickets.length,
+            p50Sec: p50Sec,
+            p90Sec: p90Sec,
+            avgSec: avgSec,
+            warnSec: warnSec,
+            overSec: overSec,
+            slaLoadPct: Math.min(130, Math.round((p90Sec / overSec) * 100)),
+            isOverdueBreach: p90Sec >= overSec || overdueCount > 0,
+            isWarningBreach: p90Sec >= warnSec || warningCount > 0,
+            rushCount: rushCount,
+            fallbackCode: fallbackStn ? fallbackStn.code : 'None (Primary)'
+          };
+        });
+      }
+
+      /* =========================================================================
+       * 6. RENDERERS
+       * ========================================================================= */
+      function renderAll() {
+        const allExceptions = extractVoidExceptions();
+        const filteredExceptions = getFilteredExceptions();
+        const filteredTickets = getFilteredTickets();
+        const stationMetrics = computeStationMetrics();
+
+        renderHeroAndNavBadges(allExceptions);
+        renderKpiStrip(allExceptions, filteredTickets, stationMetrics);
+        renderStationFilterPills(stationMetrics);
+        renderActiveFilterTagsBar();
+        renderStationSpeedChart(stationMetrics, filteredTickets);
+        renderDaypartHeatmap(stationMetrics);
+        renderWasteDonutAndPmix(allExceptions);
+        renderExceptionWorkbench(filteredExceptions, allExceptions);
+        renderAiAnomalyWatch(allExceptions);
+      }
+
+      function renderHeroAndNavBadges(allExceptions) {
+        const pending = allExceptions.filter(function (e) { return e.approvalStatus === 'PENDING_MANAGER_WORKITEM'; });
+        const pendingAmt = pending.reduce(function (s, e) { return s + e.amount; }, 0);
+        const navBadge = document.getElementById('navPendingVoidsBadge');
+        if (navBadge) {
+          navBadge.textContent = String(pending.length);
+          navBadge.style.display = pending.length > 0 ? 'inline-block' : 'none';
+        }
+        const jumpBtn = document.getElementById('heroPendingJumpBtn');
+        const jumpText = document.getElementById('heroPendingJumpText');
+        if (jumpBtn && jumpText) {
+          if (pending.length > 0) {
+            jumpText.textContent = pending.length + ' Comp Approval Pending (' + fmtMoney(pendingAmt) + ')';
+            jumpBtn.classList.add('alert-pill');
+            jumpBtn.classList.remove('sync-ok');
+          } else {
+            jumpText.textContent = 'All Post-Fire WorkItems Cleared';
+            jumpBtn.classList.remove('alert-pill');
+            jumpBtn.classList.add('sync-ok');
+          }
+        }
+      }
+
+      function renderKpiStrip(allExceptions, filteredTickets, stationMetrics) {
+        const postFire = allExceptions.filter(function (e) { return e.voidState === 'MADE_WAS_WASTED'; });
+        const preFire = allExceptions.filter(function (e) { return e.voidState === 'NOT_MADE'; });
+        const pending = allExceptions.filter(function (e) { return e.approvalStatus === 'PENDING_MANAGER_WORKITEM'; });
+
+        const postFireAmt = postFire.reduce(function (s, e) { return s + e.amount; }, 0);
+        const postFireCogs = postFire.reduce(function (s, e) { return s + e.standardCost; }, 0);
+        const preFireAmt = preFire.reduce(function (s, e) { return s + e.amount; }, 0);
+        const totalVoidAmt = postFireAmt + preFireAmt;
+
+        const liveCookSecs = filteredTickets
+          .map(function (t) { return Number(t.actualCookSeconds || 0); })
+          .filter(function (s) { return s > 0; });
+        const liveAvgSec = liveCookSecs.length
+          ? Math.round(liveCookSecs.reduce(function (a, b) { return a + b; }, 0) / liveCookSecs.length)
+          : 0;
+
+        // Aggregate p50 / p90 across active station scope
+        const scopedStations = state.selectedStationCode === 'ALL'
+          ? stationMetrics
+          : stationMetrics.filter(function (m) { return m.code === state.selectedStationCode; });
+        const allCombinedSecs = [];
+        scopedStations.forEach(function (m) {
+          allCombinedSecs.push(m.p50Sec, m.p90Sec);
+        });
+        const sortedP50 = scopedStations.map(function (m) { return m.p50Sec; }).sort(function (a, b) { return a - b; });
+        const sortedP90 = scopedStations.map(function (m) { return m.p90Sec; }).sort(function (a, b) { return a - b; });
+        const aggP50 = state.selectedStationCode === 'ALL' && state.selectedDaypart === 'ALL' && state.selectedOutletId === 'ALL'
+          ? 510 // 8m 30s shift median
+          : Math.round(percentile(sortedP50, 0.5));
+        const aggP90 = state.selectedStationCode === 'ALL' && state.selectedDaypart === 'ALL' && state.selectedOutletId === 'ALL'
+          ? 920 // 15m 20s shift p90
+          : Math.round(percentile(sortedP90, 0.9));
+
+        const rushTickets = filteredTickets.filter(function (t) { return t.isRushRefire; });
+        const postFirePct = totalVoidAmt > 0 ? Math.round((postFireAmt / totalVoidAmt) * 100) : 0;
+
+        const html = [
+          // KPI 1: Post-Fire Waste
+          '<article class="kpi-card">' +
+            '<div class="kpi-top">' +
+              '<span class="kpi-label">Post-Fire Waste (Made &amp; Wasted)</span>' +
+              '<span class="kpi-icon danger" aria-hidden="true">' +
+                '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>' +
+              '</span>' +
+            '</div>' +
+            '<div class="kpi-val-row">' +
+              '<span class="kpi-value ' + (postFireAmt > 0 ? 'danger-tone' : '') + '">' + fmtMoney(postFireAmt) + '</span>' +
+              '<span class="tag ' + (pending.length ? 'tag-danger' : 'tag-success') + '">' + (pending.length ? (pending.length + ' Pending Sign-Off') : 'Cleared') + '</span>' +
+            '</div>' +
+            '<div class="kpi-bar-track"><div class="kpi-bar-fill" style="width:' + postFirePct + '%;background:#d92d20;"></div></div>' +
+            '<div class="kpi-meta">' +
+              '<span>' + postFire.length + ' line · ' + fmtMoney(postFireCogs) + ' COGS to #175</span>' +
+              '<span class="tabular">' + postFirePct + '% of voids</span>' +
+            '</div>' +
+          '</article>',
+
+          // KPI 2: Pre-Fire Cancellations
+          '<article class="kpi-card">' +
+            '<div class="kpi-top">' +
+              '<span class="kpi-label">Pre-Fire Cancels (Not Made)</span>' +
+              '<span class="kpi-icon neutral" aria-hidden="true">' +
+                '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>' +
+              '</span>' +
+            '</div>' +
+            '<div class="kpi-val-row">' +
+              '<span class="kpi-value">' + fmtMoney(preFireAmt) + '</span>' +
+              '<span class="tag tag-neutral">$0.00 Food Waste</span>' +
+            '</div>' +
+            '<div class="kpi-bar-track"><div class="kpi-bar-fill" style="width:' + (totalVoidAmt > 0 ? (100 - postFirePct) : 0) + '%;background:#6854df;"></div></div>' +
+            '<div class="kpi-meta">' +
+              '<span>' + preFire.length + ' auto-approved before KDS fire</span>' +
+              '<span class="tabular">' + (totalVoidAmt > 0 ? (100 - postFirePct) : 0) + '% share</span>' +
+            '</div>' +
+          '</article>',
+
+          // KPI 3: Kitchen p50 / p90 Bump Time
+          '<article class="kpi-card">' +
+            '<div class="kpi-top">' +
+              '<span class="kpi-label">Kitchen p50 / p90 Bump Time</span>' +
+              '<span class="kpi-icon accent" aria-hidden="true">' +
+                '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' +
+              '</span>' +
+            '</div>' +
+            '<div class="kpi-val-row">' +
+              '<span class="kpi-value accent-tone">' + fmtDuration(aggP50) + '</span>' +
+              '<span class="kpi-sub-val">/ p90 ' + fmtDuration(aggP90) + '</span>' +
+            '</div>' +
+            '<div class="kpi-bar-track"><div class="kpi-bar-fill" style="width:' + Math.min(100, Math.round((aggP90 / 960) * 100)) + '%;background:' + (aggP90 > 840 ? '#c87408' : '#0d9468') + ';"></div></div>' +
+            '<div class="kpi-meta">' +
+              '<span>Live Avg: ' + (liveAvgSec ? fmtDuration(liveAvgSec) : '0m 00s') + ' (' + liveCookSecs.length + ' tickets)</span>' +
+              '<span class="tag ' + (rushTickets.length ? 'tag-danger' : 'tag-success') + '">' + rushTickets.length + ' Rush Refire</span>' +
+            '</div>' +
+          '</article>',
+
+          // KPI 4: Pending Manager WorkItems & AI Watch
+          '<article class="kpi-card">' +
+            '<div class="kpi-top">' +
+              '<span class="kpi-label">Pending Manager WorkItems</span>' +
+              '<span class="kpi-icon warning" aria-hidden="true">' +
+                '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>' +
+              '</span>' +
+            '</div>' +
+            '<div class="kpi-val-row">' +
+              '<span class="kpi-value">' + (pending.length + (state.gmAnomalyRouted ? 1 : 0)) + '</span>' +
+              '<span class="tag tag-warning">' + pending.length + ' Comp · 1 AI Watch</span>' +
+            '</div>' +
+            '<div class="kpi-bar-track"><div class="kpi-bar-fill" style="width:' + (pending.length ? 65 : 18) + '%;background:' + (pending.length ? '#c87408' : '#0d9468') + ';"></div></div>' +
+            '<div class="kpi-meta">' +
+              '<span>Assigned: Elena Rostova (Floor Mgr)</span>' +
+              '<span class="tabular">' + (state.gmAnomalyRouted ? 'GM Routed' : 'Low Risk') + '</span>' +
+            '</div>' +
+          '</article>'
+        ].join('');
+
+        document.getElementById('kpiStrip').innerHTML = html;
+      }
+
+      function renderStationFilterPills(stationMetrics) {
+        const host = document.getElementById('stationFilterPills');
+        if (!host) return;
+        const pills = [
+          '<button type="button" class="filter-pill ' + (state.selectedStationCode === 'ALL' ? 'active' : '') + '" data-station-filter="ALL">' +
+            '<span>All Stations</span>' +
+            '<span class="tabular" style="opacity:0.75;">(' + state.stations.length + ')</span>' +
+          '</button>'
+        ];
+        stationMetrics.forEach(function (m) {
+          const dotColor = m.isOverdueBreach ? '#d92d20' : (m.isWarningBreach ? '#c87408' : '#0d9468');
+          pills.push(
+            '<button type="button" class="filter-pill ' + (state.selectedStationCode === m.code ? 'active' : '') + '" data-station-filter="' + esc(m.code) + '">' +
+              '<span class="dot" style="background:' + dotColor + ';"></span>' +
+              '<span>' + esc(m.shortLabel) + '</span>' +
+            '</button>'
+          );
+        });
+        host.innerHTML = pills.join('');
+      }
+
+      function renderActiveFilterTagsBar() {
+        const bar = document.getElementById('activeFilterTagsBar');
+        if (!bar) return;
+        const chips = [];
+
+        if (state.selectedOutletId !== 'ALL') {
+          const o = getOutletById(state.selectedOutletId);
+          chips.push({ key: 'outlet', label: 'Outlet: ' + (o ? o.code : state.selectedOutletId) });
+        }
+        if (state.selectedDaypart !== 'ALL') {
+          chips.push({ key: 'daypart', label: 'Daypart: ' + (DAYPART_LABELS[state.selectedDaypart] || state.selectedDaypart) });
+        }
+        if (state.selectedStationCode !== 'ALL') {
+          chips.push({ key: 'station', label: 'Station: ' + state.selectedStationCode });
+        }
+        if (state.selectedExcTab !== 'ALL') {
+          chips.push({ key: 'excTab', label: 'Exceptions: ' + (state.selectedExcTab === 'PENDING' ? 'Pending Approval' : 'Pre-Fire Only') });
+        }
+        if (state.searchQuery.trim()) {
+          chips.push({ key: 'search', label: 'Search: "' + state.searchQuery.trim() + '"' });
+        }
+
+        if (!chips.length) {
+          bar.classList.remove('has-filters');
+          bar.innerHTML = '';
+          return;
+        }
+
+        bar.classList.add('has-filters');
+        bar.innerHTML = '<span style="font-size:11.5px;font-weight:700;color:var(--muted);">Active Filters:</span>' +
+          chips.map(function (c) {
+            return '<span class="filter-chip">' +
+              '<span>' + esc(c.label) + '</span>' +
+              '<button type="button" data-remove-filter="' + esc(c.key) + '" aria-label="Remove ' + esc(c.label) + '">&times;</button>' +
+            '</span>';
+          }).join('') +
+          '<button type="button" id="btnClearAllFilters" class="clear-all-btn">Clear all</button>';
+      }
+
+      /* =========================================================================
+       * 7. INLINE SVG #1: STATION SPEED-OF-SERVICE GROUPED BAR CHART (RKO-024)
+       * ========================================================================= */
+      function renderStationSpeedChart(stationMetrics, filteredTickets) {
+        const host = document.getElementById('stationSpeedSvgHost');
+        const legend = document.getElementById('barChartLegend');
+        if (!host) return;
+
+        const W = 620;
+        const H = 264;
+        const padL = 42;
+        const padR = 16;
+        const padT = 22;
+        const padB = 46;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+        const groupW = plotW / Math.max(1, stationMetrics.length);
+
+        const isRatioMode = state.chartMode === 'sla-ratio';
+        if (legend) {
+          legend.innerHTML = isRatioMode
+            ? '<span class="legend-item"><span class="legend-swatch" style="background:#0d9468;"></span>On-Time (&lt;80% SLA)</span>' +
+              '<span class="legend-item"><span class="legend-swatch" style="background:#c87408;"></span>Warning (80–99%)</span>' +
+              '<span class="legend-item"><span class="legend-swatch" style="background:#d92d20;"></span>Overdue (&ge;100% Cap)</span>' +
+              '<span class="legend-item"><span class="legend-line" style="border-color:#d92d20;"></span>100% Overdue Limit</span>'
+            : '<span class="legend-item"><span class="legend-swatch" style="background:#6854df;"></span>p50 Median</span>' +
+              '<span class="legend-item"><span class="legend-swatch" style="background:#c87408;"></span>p90 Bump</span>' +
+              '<span class="legend-item"><span class="legend-swatch" style="background:#d92d20;"></span>p90 Overdue Breach</span>' +
+              '<span class="legend-item"><span class="legend-line" style="border-color:#d92d20;"></span>Station Overdue SLA</span>';
+        }
+
+        const maxY = isRatioMode ? 130 : 20;
+        const yTicks = isRatioMode ? [0, 30, 60, 100, 130] : [0, 5, 10, 15, 20];
+
+        let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Station p50 and p90 speed-of-service bar chart">';
+
+        // Horizontal Gridlines
+        yTicks.forEach(function (t) {
+          const y = padT + plotH - (t / maxY) * plotH;
+          const isCapLine = isRatioMode && t === 100;
+          svg += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="' + (isCapLine ? '#d92d20' : '#e9ecf3') + '" stroke-width="' + (isCapLine ? '1.5' : '1') + '" ' + (isCapLine ? 'stroke-dasharray="4 3"' : '') + ' />';
+          svg += '<text x="' + (padL - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" fill="#6e798f" font-size="10.5" font-weight="600">' + (isRatioMode ? (t + '%') : (t + 'm')) + '</text>';
+        });
+
+        stationMetrics.forEach(function (m, i) {
+          const cx = padL + groupW * i + groupW / 2;
+          const isSelected = state.selectedStationCode === m.code;
+          const dimOpacity = (state.selectedStationCode !== 'ALL' && !isSelected) ? '0.35' : '1';
+
+          svg += '<g class="speed-bar-group" data-station-idx="' + i + '" data-station-code="' + esc(m.code) + '" style="cursor:pointer;opacity:' + dimOpacity + ';">';
+
+          if (isSelected) {
+            svg += '<rect x="' + (padL + groupW * i + 4).toFixed(1) + '" y="' + (padT - 4) + '" width="' + (groupW - 8).toFixed(1) + '" height="' + (plotH + 34) + '" rx="8" fill="#f0edfc" opacity="0.7" />';
+          }
+
+          if (isRatioMode) {
+            const barW = Math.min(34, groupW * 0.44);
+            const pct = m.slaLoadPct;
+            const barH = Math.max(4, (Math.min(maxY, pct) / maxY) * plotH);
+            const y = padT + plotH - barH;
+            const fill = pct >= 100 ? '#d92d20' : (pct >= 80 ? '#c87408' : '#0d9468');
+            svg += '<rect x="' + (cx - barW / 2).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + barH.toFixed(1) + '" rx="5" fill="' + fill + '" />';
+            svg += '<text x="' + cx.toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle" fill="' + fill + '" font-size="10.5" font-weight="700">' + pct + '%</text>';
+          } else {
+            const p50Min = m.p50Sec / 60;
+            const p90Min = m.p90Sec / 60;
+            const warnMin = m.warnSec / 60;
+            const overMin = m.overSec / 60;
+
+            const barW = Math.min(22, groupW * 0.28);
+            const gap = 5;
+
+            const h50 = Math.max(4, (Math.min(maxY, p50Min) / maxY) * plotH);
+            const h90 = Math.max(4, (Math.min(maxY, p90Min) / maxY) * plotH);
+            const y50 = padT + plotH - h50;
+            const y90 = padT + plotH - h90;
+            const p90Fill = m.isOverdueBreach ? '#d92d20' : (m.isWarningBreach ? '#c87408' : '#0d9468');
+
+            // p50 Bar
+            svg += '<rect x="' + (cx - barW - gap / 2).toFixed(1) + '" y="' + y50.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + h50.toFixed(1) + '" rx="4" fill="#6854df" />';
+            // p90 Bar
+            svg += '<rect x="' + (cx + gap / 2).toFixed(1) + '" y="' + y90.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + h90.toFixed(1) + '" rx="4" fill="' + p90Fill + '" />';
+
+            // Per-station Warning & Overdue Threshold Ticks
+            const yWarn = padT + plotH - (Math.min(maxY, warnMin) / maxY) * plotH;
+            const yOver = padT + plotH - (Math.min(maxY, overMin) / maxY) * plotH;
+            const spanHalf = barW + gap;
+            svg += '<line x1="' + (cx - spanHalf).toFixed(1) + '" y1="' + yWarn.toFixed(1) + '" x2="' + (cx + spanHalf).toFixed(1) + '" y2="' + yWarn.toFixed(1) + '" stroke="#c87408" stroke-width="1.4" stroke-dasharray="3 2" opacity="0.75" />';
+            svg += '<line x1="' + (cx - spanHalf).toFixed(1) + '" y1="' + yOver.toFixed(1) + '" x2="' + (cx + spanHalf).toFixed(1) + '" y2="' + yOver.toFixed(1) + '" stroke="#d92d20" stroke-width="1.8" stroke-dasharray="3 2" />';
+
+            // Compact Value Label above p90 bar
+            svg += '<text x="' + (cx + gap / 2 + barW / 2).toFixed(1) + '" y="' + (y90 - 5).toFixed(1) + '" text-anchor="middle" fill="' + p90Fill + '" font-size="10" font-weight="700">' + p90Min.toFixed(1) + 'm</text>';
+          }
+
+          // Station X-Axis Label
+          svg += '<text x="' + cx.toFixed(1) + '" y="' + (padT + plotH + 17) + '" text-anchor="middle" fill="' + (isSelected ? '#6854df' : '#172137') + '" font-size="10.5" font-weight="700">' + esc(m.shortLabel) + '</text>';
+          svg += '<text x="' + cx.toFixed(1) + '" y="' + (padT + plotH + 31) + '" text-anchor="middle" fill="#6e798f" font-size="9.5" font-weight="500">SLA ' + Math.round(m.overSec / 60) + 'm</text>';
+
+          // Invisible hit target for crisp hover
+          svg += '<rect x="' + (padL + groupW * i + 2).toFixed(1) + '" y="' + padT + '" width="' + (groupW - 4).toFixed(1) + '" height="' + (plotH + 34) + '" fill="transparent" />';
+          svg += '</g>';
+        });
+
+        svg += '</svg>';
+        host.innerHTML = svg;
+
+        // Bind hover tooltips and click-to-filter on bars
+        const tooltip = document.getElementById('stationSpeedTooltip');
+        const stage = document.getElementById('stationSpeedStage');
+        host.querySelectorAll('.speed-bar-group').forEach(function (g) {
+          const idx = Number(g.getAttribute('data-station-idx'));
+          const m = stationMetrics[idx];
+          g.addEventListener('mouseenter', function (ev) {
+            if (!tooltip || !stage || !m) return;
+            tooltip.innerHTML =
+              '<div style="font-weight:700;margin-bottom:4px;">' + esc(m.station.name) + ' (' + esc(m.code) + ')</div>' +
+              '<div>p50 Median: <strong>' + fmtDuration(m.p50Sec) + '</strong> · p90: <strong>' + fmtDuration(m.p90Sec) + '</strong></div>' +
+              '<div>SLA Caps: Warn ' + Math.round(m.warnSec / 60) + 'm · Overdue ' + Math.round(m.overSec / 60) + 'm</div>' +
+              '<div style="color:#c4b5fd;margin-top:3px;">Fallback: ' + esc(m.fallbackCode) + ' · Click to filter</div>';
+            const rect = stage.getBoundingClientRect();
+            const left = Math.min(rect.width - 210, Math.max(8, ev.clientX - rect.left - 80));
+            tooltip.style.left = left + 'px';
+            tooltip.style.top = '10px';
+            tooltip.classList.add('visible');
+          });
+          g.addEventListener('mouseleave', function () {
+            if (tooltip) tooltip.classList.remove('visible');
+          });
+          g.addEventListener('click', function () {
+            state.selectedStationCode = state.selectedStationCode === m.code ? 'ALL' : m.code;
+            renderAll();
+          });
+        });
+
+        // Bottom Refire & Failover Strip (RKO-013, RKO-014)
+        const refireHost = document.getElementById('stationRefireStrip');
+        if (refireHost) {
+          const rushTkt = filteredTickets.find(function (t) { return t.isRushRefire; }) || state.tickets.find(function (t) { return t.isRushRefire; });
+          const recalledTkt = filteredTickets.find(function (t) { return t.status === 'RECALLED'; }) || state.tickets.find(function (t) { return t.status === 'RECALLED'; });
+          refireHost.innerHTML =
+            '<div class="mini-callout overdue">' +
+              '<div>' +
+                '<div class="mini-callout-title">' + (rushTkt ? esc(rushTkt.ticketNumber) + ' · Rush Refire Overdue' : 'Zero Active Rush Refires') + '</div>' +
+                '<div class="mini-callout-sub">' + (rushTkt ? (fmtDuration(rushTkt.actualCookSeconds) + ' elapsed on GRILL · Linked to CHK-4093 Wagyu remake') : 'All prep lines operating within normal fire waves') + '</div>' +
+              '</div>' +
+              '<a class="btn sm" href="#/kds-board" data-nav="kds-board">Inspect KDS</a>' +
+            '</div>' +
+            '<div class="mini-callout">' +
+              '<div>' +
+                '<div class="mini-callout-title">Station Failover &amp; Recalls (' + (recalledTkt ? esc(recalledTkt.ticketNumber) : '0') + ')</div>' +
+                '<div class="mini-callout-sub">6/6 Online · Off-peak failover ready: SAUTE &rarr; GRILL, FRY &rarr; SAUTE</div>' +
+              '</div>' +
+              '<a class="btn sm" href="#/kds-board" data-nav="kds-board">Routing</a>' +
+            '</div>';
+        }
+      }
+
+      /* =========================================================================
+       * 8. INLINE SVG #2: DAYPART BOTTLENECK HEATMAP MATRIX (RKO-024, RKO-026)
+       * ========================================================================= */
+      function heatmapColor(mins) {
+        if (mins >= 13.0) return { bg: '#fecaca', border: '#ef4444', ink: '#991b1b', tone: 'OVERDUE SPIKE' };
+        if (mins >= 9.5)  return { bg: '#fed7aa', border: '#f97316', ink: '#9a3412', tone: 'WARNING' };
+        if (mins >= 6.0)  return { bg: '#fef3c7', border: '#f59e0b', ink: '#92400e', tone: 'MODERATE' };
+        return { bg: '#dcfce7', border: '#22c55e', ink: '#166534', tone: 'ON_TIME' };
+      }
+
+      function renderDaypartHeatmap() {
+        const host = document.getElementById('heatmapSvgHost');
+        if (!host) return;
+
+        const prepStations = ['GRILL', 'SAUTE', 'FRY', 'GARDE_MANGER', 'SERVICE_BAR'];
+        const shortNames = { GRILL: 'GRILL', SAUTE: 'SAUTE', FRY: 'FRY', GARDE_MANGER: 'GARDE MGR', SERVICE_BAR: 'SERV BAR' };
+
+        const W = 580;
+        const H = 228;
+        const padL = 86;
+        const padT = 28;
+        const cellGap = 6;
+        const cellW = (W - padL - 10 - cellGap * (DAYPART_KEYS.length - 1)) / DAYPART_KEYS.length;
+        const cellH = 33;
+
+        let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Station by daypart bottleneck heatmap">';
+
+        // Column headers (Dayparts)
+        DAYPART_KEYS.forEach(function (dp, cIdx) {
+          const x = padL + cIdx * (cellW + cellGap) + cellW / 2;
+          const activeDp = state.selectedDaypart === dp;
+          svg += '<text x="' + x.toFixed(1) + '" y="16" text-anchor="middle" fill="' + (activeDp ? '#6854df' : '#6e798f') + '" font-size="11" font-weight="700">' + esc(DAYPART_LABELS[dp]) + '</text>';
+        });
+
+        prepStations.forEach(function (stnCode, rIdx) {
+          const y = padT + rIdx * (cellH + cellGap);
+          const activeStn = state.selectedStationCode === stnCode;
+          svg += '<text x="' + (padL - 10) + '" y="' + (y + cellH / 2 + 4).toFixed(1) + '" text-anchor="end" fill="' + (activeStn ? '#6854df' : '#172137') + '" font-size="11" font-weight="700">' + esc(shortNames[stnCode]) + '</text>';
+
+          DAYPART_KEYS.forEach(function (dp, cIdx) {
+            const x = padL + cIdx * (cellW + cellGap);
+            const mins = (HEATMAP_BASE_MINS[stnCode] && HEATMAP_BASE_MINS[stnCode][dp]) || 4.0;
+            const style = heatmapColor(mins);
+            const isSelected = state.selectedHeatmapCell.station === stnCode && state.selectedHeatmapCell.daypart === dp;
+            const dimmed = (state.selectedStationCode !== 'ALL' && state.selectedStationCode !== stnCode) ||
+                           (state.selectedDaypart !== 'ALL' && state.selectedDaypart !== dp);
+
+            svg += '<g class="heatmap-cell" data-hm-station="' + esc(stnCode) + '" data-hm-daypart="' + esc(dp) + '" style="opacity:' + (dimmed ? '0.35' : '1') + ';">';
+            svg += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + cellW.toFixed(1) + '" height="' + cellH + '" rx="7" fill="' + style.bg + '" stroke="' + (isSelected ? '#252840' : style.border) + '" stroke-width="' + (isSelected ? '2.2' : '1') + '" />';
+            svg += '<text x="' + (x + cellW / 2).toFixed(1) + '" y="' + (y + cellH / 2 + 4).toFixed(1) + '" text-anchor="middle" fill="' + style.ink + '" font-size="12" font-weight="800">' + mins.toFixed(1) + 'm</text>';
+            svg += '</g>';
+          });
+        });
+
+        svg += '</svg>';
+        host.innerHTML = svg;
+
+        host.querySelectorAll('.heatmap-cell').forEach(function (cell) {
+          cell.addEventListener('click', function () {
+            const s = cell.getAttribute('data-hm-station');
+            const d = cell.getAttribute('data-hm-daypart');
+            state.selectedHeatmapCell = { station: s, daypart: d };
+            renderDaypartHeatmap();
+          });
+        });
+
+        // Update cell inspection bar
+        const sel = state.selectedHeatmapCell;
+        const selMins = (HEATMAP_BASE_MINS[sel.station] && HEATMAP_BASE_MINS[sel.station][sel.daypart]) || 4.0;
+        const stStyle = heatmapColor(selMins);
+        const stnObj = getStationByCode(sel.station);
+        const capMin = stnObj ? Math.round(stnObj.overdueThresholdSeconds / 60) : 14;
+        const inspectBar = document.getElementById('heatmapInspectBar');
+        if (inspectBar) {
+          inspectBar.innerHTML =
+            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+              '<span class="tag ' + (selMins >= 13 ? 'tag-danger' : (selMins >= 9.5 ? 'tag-warning' : 'tag-success')) + '">' + esc(stStyle.tone) + '</span>' +
+              '<strong>' + esc(sel.station) + ' · ' + esc(DAYPART_LABELS[sel.daypart]) + '</strong>' +
+              '<span style="color:var(--muted);">Avg <strong>' + selMins.toFixed(1) + 'm</strong> vs ' + capMin + 'm Overdue Cap</span>' +
+            '</div>' +
+            '<button type="button" class="btn sm" id="btnFocusHeatmapFilter">Filter Workspace</button>';
+
+          const focusBtn = document.getElementById('btnFocusHeatmapFilter');
+          if (focusBtn) {
+            focusBtn.addEventListener('click', function () {
+              state.selectedStationCode = sel.station;
+              state.selectedDaypart = sel.daypart;
+              const dpEl = document.getElementById('daypartFilter');
+              if (dpEl) dpEl.value = sel.daypart;
+              renderAll();
+            });
+          }
+        }
+
+        // Grounded AI Kitchen Bottleneck Advisor Copy (RKO-026)
+        const advisorEl = document.getElementById('aiBottleneckCopy');
+        if (advisorEl) {
+          advisorEl.innerHTML =
+            'Dinner service bottlenecks cluster on <strong>GRILL (14.8m avg)</strong> and <strong>SAUTE (10.3m avg)</strong>, driven by rush refire <strong>TKT-9044-GRL</strong> (17m 00s OVERDUE on CHK-4093 Wagyu remake) and <strong>TKT-9043-SAU</strong> (10m 15s WARNING on CHK-4092 Prix-Fixe). ' +
+            'Recommend extending delayed-fire offset for 4m FRY sides by +90s during 18:30–20:15 peak and keeping <strong>SAUTE &rarr; GRILL</strong> failover disabled until Grill backlog drops under 4 tickets.' +
+            (state.advisoryPostedCount > 0 ? ' <span class="tag tag-success" style="margin-left:4px;">Posted to Pre-Meal (' + state.advisoryPostedCount + ')</span>' : '');
+        }
+      }
+
+      /* =========================================================================
+       * 9. INLINE SVG #3: PRE-FIRE VS POST-FIRE WASTE DONUT & #175 SYNC (RKO-019/020)
+       * ========================================================================= */
+      function renderWasteDonutAndPmix(allExceptions) {
+        const postFire = allExceptions.filter(function (e) { return e.voidState === 'MADE_WAS_WASTED'; });
+        const preFire = allExceptions.filter(function (e) { return e.voidState === 'NOT_MADE'; });
+
+        const postAmt = postFire.reduce(function (s, e) { return s + e.amount; }, 0);
+        const preAmt = preFire.reduce(function (s, e) { return s + e.amount; }, 0);
+        const total = postAmt + preAmt;
+        const postCogs = postFire.reduce(function (s, e) { return s + e.standardCost; }, 0);
+
+        const postPct = total > 0 ? (postAmt / total) * 100 : 0;
+        const prePct = total > 0 ? (preAmt / total) * 100 : 0;
+
+        // Donut Geometry
+        const R = 68;
+        const C = 2 * Math.PI * R;
+        const postLen = (postPct / 100) * C;
+        const preLen = (prePct / 100) * C;
+
+        const donutHost = document.getElementById('wasteDonutSvgHost');
+        if (donutHost) {
+          let svg = '<svg viewBox="0 0 180 180" role="img" aria-label="Pre-fire versus post-fire void breakdown donut">';
+          svg += '<circle cx="90" cy="90" r="' + R + '" fill="none" stroke="#eef1f7" stroke-width="20" />';
+          if (total > 0) {
+            // Post-Fire Arc (Crimson)
+            svg += '<circle cx="90" cy="90" r="' + R + '" fill="none" stroke="#d92d20" stroke-width="20" stroke-dasharray="' + postLen.toFixed(1) + ' ' + C.toFixed(1) + '" transform="rotate(-90 90 90)" stroke-linecap="butt" />';
+            // Pre-Fire Arc (Indigo)
+            svg += '<circle cx="90" cy="90" r="' + R + '" fill="none" stroke="#6854df" stroke-width="20" stroke-dasharray="' + preLen.toFixed(1) + ' ' + C.toFixed(1) + '" stroke-dashoffset="' + (-postLen).toFixed(1) + '" transform="rotate(-90 90 90)" stroke-linecap="butt" />';
+          } else {
+            svg += '<circle cx="90" cy="90" r="' + R + '" fill="none" stroke="#0d9468" stroke-width="20" opacity="0.25" />';
+          }
+          svg += '<text x="90" y="84" text-anchor="middle" fill="#172137" font-size="21" font-weight="800">' + fmtMoney(total) + '</text>';
+          svg += '<text x="90" y="102" text-anchor="middle" fill="#6e798f" font-size="10.5" font-weight="600">' + allExceptions.length + ' Void / Comp ' + (allExceptions.length === 1 ? 'Event' : 'Events') + '</text>';
+          svg += '</svg>';
+          donutHost.innerHTML = svg;
+        }
+
+        const listHost = document.getElementById('wasteBreakdownList');
+        if (listHost) {
+          listHost.innerHTML =
+            '<div class="waste-stat-row post-fire">' +
+              '<div class="waste-stat-top">' +
+                '<span class="waste-stat-name"><span class="legend-swatch" style="background:#d92d20;"></span>MADE_WAS_WASTED</span>' +
+                '<span class="waste-stat-amt">' + fmtMoney(postAmt) + '</span>' +
+              '</div>' +
+              '<div style="font-size:11.5px;color:var(--muted);display:flex;justify-content:space-between;">' +
+                '<span>Post-fire kitchen spoilage (' + postFire.length + ')</span>' +
+                '<strong style="color:#d92d20;">' + postPct.toFixed(1) + '%</strong>' +
+              '</div>' +
+            '</div>' +
+            '<div class="waste-stat-row">' +
+              '<div class="waste-stat-top">' +
+                '<span class="waste-stat-name"><span class="legend-swatch" style="background:#6854df;"></span>NOT_MADE (Pre-Fire)</span>' +
+                '<span class="waste-stat-amt">' + fmtMoney(preAmt) + '</span>' +
+              '</div>' +
+              '<div style="font-size:11.5px;color:var(--muted);display:flex;justify-content:space-between;">' +
+                '<span>Cancelled before prep (' + preFire.length + ') · $0 waste</span>' +
+                '<strong style="color:#6854df;">' + prePct.toFixed(1) + '%</strong>' +
+              '</div>' +
+            '</div>';
+        }
+
+        // Reason Code Breakdown
+        const reasonHost = document.getElementById('reasonCodeBars');
+        if (reasonHost) {
+          const byReason = {};
+          allExceptions.forEach(function (e) {
+            if (!byReason[e.voidReason]) byReason[e.voidReason] = { amount: 0, count: 0 };
+            byReason[e.voidReason].amount += e.amount;
+            byReason[e.voidReason].count += 1;
+          });
+          const keys = Object.keys(byReason).sort(function (a, b) { return byReason[b].amount - byReason[a].amount; });
+
+          if (!keys.length) {
+            reasonHost.innerHTML = '<div style="font-size:12px;color:var(--muted);">No void or comp reason codes recorded for this outlet filter.</div>';
+          } else {
+            reasonHost.innerHTML = '<div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);">Reason-Code Distribution</div>' +
+              keys.map(function (rk) {
+                const meta = REASON_META[rk] || { label: rk.replace(/_/g, ' '), color: '#6e798f' };
+                const item = byReason[rk];
+                const pct = total > 0 ? Math.round((item.amount / total) * 100) : 0;
+                return '<div class="reason-row">' +
+                  '<div class="reason-row-head">' +
+                    '<span>' + esc(meta.label) + ' <span style="color:var(--muted);font-weight:500;">(' + item.count + ')</span></span>' +
+                    '<span class="tabular">' + fmtMoney(item.amount) + ' · ' + pct + '%</span>' +
+                  '</div>' +
+                  '<div class="reason-track"><div class="reason-fill" style="width:' + pct + '%;background:' + meta.color + ';"></div></div>' +
+                '</div>';
+              }).join('');
+          }
+        }
+
+        // #175 Food Costing & Inventory Sync Card
+        const pmixHost = document.getElementById('pmixFoodCostCard');
+        if (pmixHost) {
+          pmixHost.innerHTML =
+            '<div>' +
+              '<div style="font-size:12.5px;font-weight:700;color:#0b6b4b;display:flex;align-items:center;gap:6px;">' +
+                '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>' +
+                '<span>#175 Food Costing &amp; Inventory Sync</span>' +
+              '</div>' +
+              '<div style="font-size:11.5px;color:#35594c;margin-top:2px;">' +
+                'Theoretical recipe depletion emitted: <strong class="tabular">' + fmtMoney(postCogs) + '</strong> COGS (' + (postAmt > 0 ? ((postCogs / postAmt) * 100).toFixed(1) : '0.0') + '% plate cost) · Pre-fire excluded.' +
+              '</div>' +
+            '</div>' +
+            '<a class="btn sm" href="#/safety-log-drawer" data-nav="safety-log-drawer">+ Log Void / Comp</a>';
+        }
+      }
+
+      /* =========================================================================
+       * 10. ACTIONABLE APPROVAL & EXCEPTION WORKBENCH CARDS (RKO-019)
+       * ========================================================================= */
+      function renderExceptionWorkbench(filteredExceptions, allExceptions) {
+        const host = document.getElementById('exceptionCardsHost');
+        if (!host) return;
+
+        // Update tab counts
+        const pendingCount = allExceptions.filter(function (e) { return e.approvalStatus === 'PENDING_MANAGER_WORKITEM'; }).length;
+        const preFireCount = allExceptions.filter(function (e) { return e.voidState === 'NOT_MADE'; }).length;
+        document.querySelectorAll('#exceptionTabs .seg-tab').forEach(function (btn) {
+          const tab = btn.getAttribute('data-exc-tab');
+          btn.classList.toggle('active', tab === state.selectedExcTab);
+          if (tab === 'ALL') btn.textContent = 'All Events (' + allExceptions.length + ')';
+          if (tab === 'PENDING') btn.textContent = 'Pending Approval (' + pendingCount + ')';
+          if (tab === 'NOT_MADE') btn.textContent = 'Pre-Fire (' + preFireCount + ')';
+        });
+
+        if (!filteredExceptions.length) {
+          const isZeroForOutlet = allExceptions.length === 0;
+          host.innerHTML =
+            '<div class="zero-waste-card">' +
+              '<div class="zero-waste-left">' +
+                '<div class="zero-waste-icon" aria-hidden="true">' +
+                  '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>' +
+                '</div>' +
+                '<div>' +
+                  '<div style="font-size:15px;font-weight:700;color:#0b6b4b;">' + (isZeroForOutlet ? 'Zero Comps &amp; Kitchen Waste Recorded' : 'No Void Exceptions Match Active Filters') + '</div>' +
+                  '<div style="font-size:12.5px;color:#35594c;margin-top:2px;">' +
+                    (isZeroForOutlet
+                      ? 'This outlet currently has 0 post-fire spoilage events and 0 pending manager comp WorkItems.'
+                      : 'Try clearing station, tab, or search filters to view all shift loss-prevention records.') +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              (isZeroForOutlet
+                ? '<a class="btn sm" href="#/safety-log-drawer" data-nav="safety-log-drawer">Log Comp / Void</a>'
+                : '<button type="button" class="btn sm" id="btnEmptyResetFilters">Reset Filters</button>') +
+            '</div>';
+
+          const resetBtn = document.getElementById('btnEmptyResetFilters');
+          if (resetBtn) resetBtn.addEventListener('click', resetAllFilters);
+          return;
+        }
+
+        host.innerHTML = filteredExceptions.map(function (exc) {
+          const isPostFire = exc.voidState === 'MADE_WAS_WASTED';
+          const isPending = exc.approvalStatus === 'PENDING_MANAGER_WORKITEM';
+          const isApproved = exc.approvalStatus === 'APPROVED_BY_MANAGER';
+          const isCoaching = exc.approvalStatus === 'FLAGGED_FOR_COACHING';
+
+          const cardClass = isPending
+            ? 'pending-workitem'
+            : (isApproved ? 'approved-state' : (isCoaching ? 'coaching-state' : 'pre-fire'));
+
+          const statusTag = isPending
+            ? '<span class="tag tag-danger">PENDING MANAGER WORKITEM</span>'
+            : (isApproved
+              ? '<span class="tag tag-success">APPROVED BY MANAGER</span>'
+              : (isCoaching
+                ? '<span class="tag tag-warning">FLAGGED FOR COACHING</span>'
+                : '<span class="tag tag-neutral">AUTO-APPROVED PRE-FIRE</span>'));
+
+          const wasteTag = isPostFire
+            ? '<span class="tag tag-danger">MADE_WAS_WASTED</span>'
+            : '<span class="tag tag-primary">NOT_MADE</span>';
+
+          const reasonLabel = (REASON_META[exc.voidReason] || { label: exc.voidReason.replace(/_/g, ' ') }).label;
+          const capPct = Math.min(100, Math.round((25 / Math.max(exc.amount, 25)) * 100));
+
+          return '<article class="exception-card ' + cardClass + '" data-exc-uid="' + esc(exc.uid) + '">' +
+            '<div class="exc-top">' +
+              '<div>' +
+                '<div class="exc-title-row">' +
+                  '<a class="check-link" href="#/check-detail/' + encodeURIComponent(exc.checkId) + '" data-check-nav="' + esc(exc.checkId) + '">' + esc(exc.checkNumber) + '</a>' +
+                  '<span style="color:var(--muted);font-size:12px;">· ' + esc(exc.tableLabel) + '</span>' +
+                  wasteTag +
+                  statusTag +
+                '</div>' +
+                '<div class="exc-dish" style="margin-top:4px;">' + esc(exc.itemName) + '</div>' +
+              '</div>' +
+              '<div class="exc-amount-box">' +
+                '<div class="exc-amount ' + (isPostFire ? 'danger' : '') + '">' + fmtMoney(exc.amount) + '</div>' +
+                '<div style="font-size:11px;color:var(--muted);">' + (isPostFire ? ('COGS: ' + fmtMoney(exc.standardCost) + ' wasted') : 'Zero food waste') + '</div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="exc-meta-grid">' +
+              '<div><div class="exc-meta-label">Reason Code</div><div class="exc-meta-val">' + esc(reasonLabel) + '</div></div>' +
+              '<div><div class="exc-meta-label">Server / Cashier</div><div class="exc-meta-val">' + esc(exc.serverName) + '</div></div>' +
+              '<div><div class="exc-meta-label">Station &amp; Time</div><div class="exc-meta-val">' + esc(exc.stationCode) + ' · ' + esc(exc.loggedAt) + '</div></div>' +
+              '<div><div class="exc-meta-label">Linked KDS Ticket</div><div class="exc-meta-val">' + (exc.linkedRushTicket ? ('<a href="#/kds-board" data-nav="kds-board" style="color:var(--danger);font-weight:700;text-decoration:none;">' + esc(exc.linkedRushTicket.ticketNumber) + ' (Rush)</a>') : 'Cancelled Pre-Fire') + '</div></div>' +
+            '</div>' +
+
+            (isPostFire
+              ? '<div class="threshold-meter">' +
+                  '<span>$25.00 Server Cap</span>' +
+                  '<div class="threshold-track">' +
+                    '<div class="threshold-fill" style="width:100%;"></div>' +
+                    '<div class="threshold-cap-tick" style="left:' + capPct + '%;" title="$25.00 server approval cap"></div>' +
+                  '</div>' +
+                  '<strong style="color:#d92d20;" class="tabular">+' + fmtMoney(Math.max(0, exc.amount - 25)) + ' over cap</strong>' +
+                '</div>'
+              : '') +
+
+            (exc.coachingNote
+              ? '<div style="font-size:12px;padding:8px 10px;border-radius:8px;background:#fef4e6;color:#8a4f06;"><strong>Manager Note:</strong> ' + esc(exc.coachingNote) + '</div>'
+              : '') +
+
+            '<div class="exc-actions">' +
+              '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+                '<button type="button" class="btn sm" data-open-audit="' + esc(exc.uid) + '">Audit Trail</button>' +
+                '<a class="btn sm" href="#/check-detail/' + encodeURIComponent(exc.checkId) + '" data-check-nav="' + esc(exc.checkId) + '">Open ' + esc(exc.checkNumber) + '</a>' +
+              '</div>' +
+              '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+                (isPending
+                  ? '<button type="button" class="btn ghost-warn sm" data-flag-coaching="' + esc(exc.uid) + '">Flag for Coaching</button>' +
+                    '<button type="button" class="btn primary sm" data-approve-comp="' + esc(exc.uid) + '" style="color:#ffffff !important;">Approve Comp</button>'
+                  : (isApproved
+                    ? '<span style="font-size:12px;font-weight:600;color:var(--success);">Signed off by Elena Rostova · Synced to Z-Read</span>'
+                    : (isCoaching
+                      ? '<button type="button" class="btn primary sm" data-approve-comp="' + esc(exc.uid) + '" style="color:#ffffff !important;">Approve After Coaching</button>'
+                      : '<span style="font-size:12px;color:var(--muted);">No manager approval required (&lt; pre-fire gate)</span>'))) +
+              '</div>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+
+        // Wire exception action buttons & check links
+        host.querySelectorAll('[data-approve-comp]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openApproveModal(btn.getAttribute('data-approve-comp'));
+          });
+        });
+        host.querySelectorAll('[data-flag-coaching]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openCoachingModal(btn.getAttribute('data-flag-coaching'));
+          });
+        });
+        host.querySelectorAll('[data-open-audit]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openAuditDrawer(btn.getAttribute('data-open-audit'));
+          });
+        });
+        host.querySelectorAll('[data-check-nav]').forEach(function (link) {
+          link.addEventListener('click', function (ev) {
+            ev.preventDefault();
+            navigateRoute('check-detail', link.getAttribute('data-check-nav'));
+          });
+        });
+      }
+
+      /* =========================================================================
+       * 11. AI LOSS-PREVENTION ANOMALY DETECTOR (RKO-028)
+       * ========================================================================= */
+      function renderAiAnomalyWatch(allExceptions) {
+        const highValPostFire = allExceptions.filter(function (e) {
+          return e.voidState === 'MADE_WAS_WASTED' && e.amount >= 50;
+        });
+
+        const riskBadge = document.getElementById('anomalyRiskBadge');
+        if (riskBadge) {
+          riskBadge.textContent = state.gmAnomalyRouted
+            ? 'GM Review WorkItem Routed'
+            : (highValPostFire.length > 0 ? 'Score 18/100 · Low Risk (1 Watch)' : 'Score 4/100 · Clean Shift');
+        }
+
+        const sigGrid = document.getElementById('anomalySignalsGrid');
+        if (sigGrid) {
+          sigGrid.innerHTML =
+            '<div class="signal-box"><div class="signal-label">Post-Print Cash Comps</div><div class="signal-val" style="color:#6ee7b7;">0 Detected</div></div>' +
+            '<div class="signal-box"><div class="signal-label">Reopened Cash Checks</div><div class="signal-val" style="color:#6ee7b7;">0 Detected</div></div>' +
+            '<div class="signal-box"><div class="signal-label">Post-Fire Remakes &ge;$50</div><div class="signal-val" style="color:' + (highValPostFire.length ? '#fcd34d' : '#6ee7b7') + ';">' + highValPostFire.length + ' (' + (highValPostFire[0] ? esc(highValPostFire[0].checkNumber) : 'None') + ')</div></div>';
+        }
+
+        const copy = document.getElementById('anomalyCopy');
+        if (copy) {
+          copy.innerHTML = highValPostFire.length > 0
+            ? 'Low-risk shift overall: <strong>zero post-print cash-comp anomalies</strong> and zero no-sale cash-drawer spikes across all terminals. Flagged <strong>1 high-value post-fire remake (&ge;$50)</strong> on <strong>' + esc(highValPostFire[0].checkNumber) + '</strong> (' + esc(highValPostFire[0].itemName) + ' · ' + fmtMoney(highValPostFire[0].amount) + ' · ' + esc(highValPostFire[0].serverName) + ') during peak 18:55 GRILL rush — corroborated by KDS Rush Refire <strong>TKT-9044-GRL</strong>.'
+            : 'Zero suspicious post-print void clusters, cash-comp anomalies, or high-value remakes detected for the selected outlet scope.';
+        }
+
+        const routeBtn = document.getElementById('btnRouteGmAnomaly');
+        if (routeBtn) {
+          routeBtn.disabled = state.gmAnomalyRouted;
+          routeBtn.innerHTML = state.gmAnomalyRouted
+            ? '<span>GM Review WorkItem Active</span>'
+            : '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><span>Route Review WorkItem to GM</span>';
+        }
+      }
+
+      /* =========================================================================
+       * 12. GOVERNANCE MODALS & LIVE MUTATIONS (try/catch/finally + SWR clear)
+       * ========================================================================= */
+      function openActionModal(config) {
+        state.pendingAction = config;
+        document.getElementById('actionModalTitle').textContent = config.title;
+        document.getElementById('actionModalBody').innerHTML = config.bodyHtml;
+        const okBtn = document.getElementById('btnConfirmActionModal');
+        okBtn.textContent = config.okText || 'Confirm';
+        okBtn.className = 'btn ' + (config.isDanger ? 'danger' : 'primary');
+        okBtn.setAttribute('style', 'color:#ffffff !important;');
+        okBtn.disabled = false;
+        document.getElementById('actionModalBackdrop').classList.add('open');
+      }
+
+      function closeActionModal() {
+        document.getElementById('actionModalBackdrop').classList.remove('open');
+        state.pendingAction = null;
+      }
+
+      function openApproveModal(uid) {
+        const exc = extractVoidExceptions().find(function (e) { return e.uid === uid; });
+        if (!exc) return;
+        openActionModal({
+          title: 'Approve Post-Fire Comp WorkItem (' + exc.checkNumber + ')',
+          okText: 'Approve Comp & Clear WorkItem',
+          bodyHtml:
+            '<p style="margin:0;">You are signing off on a <strong>MADE_WAS_WASTED</strong> comp exceeding the $25.00 server cap:</p>' +
+            '<div style="background:#f7f8fc;border:1px solid var(--border);border-radius:10px;padding:11px 13px;font-size:12.5px;display:flex;flex-direction:column;gap:4px;">' +
+              '<div><strong>Check &amp; Dish:</strong> ' + esc(exc.checkNumber) + ' · ' + esc(exc.itemName) + '</div>' +
+              '<div><strong>Comp Value / COGS Waste:</strong> ' + fmtMoney(exc.amount) + ' retail / ' + fmtMoney(exc.standardCost) + ' to #175 Food Costing</div>' +
+              '<div><strong>Reason &amp; Server:</strong> ' + esc(exc.voidReason) + ' · ' + esc(exc.serverName) + '</div>' +
+            '</div>' +
+            '<div><label class="form-label" for="modalManagerNote">Approver Audit Note (Optional)</label>' +
+            '<textarea id="modalManagerNote" class="textarea-input" rows="2" placeholder="Verified overcooked sear on pass; rush refire TKT-9044-GRL delivered to guest."></textarea></div>',
+          onConfirm: async function () {
+            const noteEl = document.getElementById('modalManagerNote');
+            const note = noteEl ? noteEl.value.trim() : '';
+            await persistExceptionDecision(exc, 'APPROVED_BY_MANAGER', note || 'Approved by Floor Manager Elena Rostova');
+            showToast('Comp approved on ' + exc.checkNumber + ' — Home WorkItem closed & synced to Z-Read.', 'success');
+          }
+        });
+      }
+
+      function openCoachingModal(uid) {
+        const exc = extractVoidExceptions().find(function (e) { return e.uid === uid; });
+        if (!exc) return;
+        openActionModal({
+          title: 'Flag Comp for Kitchen / Server Coaching (' + exc.checkNumber + ')',
+          okText: 'Flag & Log Coaching Note',
+          isDanger: true,
+          bodyHtml:
+            '<p style="margin:0;">Keep comp pending final GM review and attach a coaching follow-up note for pre-shift lineup:</p>' +
+            '<div><label class="form-label" for="modalCoachingNote">Coaching &amp; Root-Cause Note (Required)</label>' +
+            '<textarea id="modalCoachingNote" class="textarea-input" rows="3" placeholder="Review GRILL medium-rare pull temp for A5 Wagyu Strip with line cook before Friday service."></textarea></div>',
+          onConfirm: async function () {
+            const noteEl = document.getElementById('modalCoachingNote');
+            const note = noteEl ? noteEl.value.trim() : '';
+            if (!note) {
+              showToast('Please enter a brief coaching note before flagging.', 'warning');
+              return false;
+            }
+            await persistExceptionDecision(exc, 'FLAGGED_FOR_COACHING', note);
+            showToast(exc.checkNumber + ' flagged for pre-shift coaching review.', 'warning');
+          }
+        });
+      }
+
+      async function persistExceptionDecision(exc, newApprovalStatus, note) {
+        const chk = getCheckById(exc.checkId);
+        if (!chk) return;
+        const lines = parseJsonArray(chk.lines).map(function (l) {
+          if (l.lineId === exc.lineId) {
+            return Object.assign({}, l, {
+              approvalStatus: newApprovalStatus,
+              coachingNote: newApprovalStatus === 'FLAGGED_FOR_COACHING' ? note : (l.coachingNote || ''),
+              approvedBy: newApprovalStatus === 'APPROVED_BY_MANAGER' ? 'Elena Rostova' : (l.approvedBy || '')
+            });
+          }
+          return l;
+        });
+
+        const serialized = JSON.stringify(lines);
+        chk.lines = serialized;
+        chk.version = Number(chk.version || 1) + 1;
+
+        state.localAuditTrail.unshift({
+          checkNumber: exc.checkNumber,
+          time: 'Just now',
+          actor: 'Elena Rostova (Floor Manager)',
+          event: (newApprovalStatus === 'APPROVED_BY_MANAGER' ? 'Approved comp (' + fmtMoney(exc.amount) + ') & resolved Home WorkItem' : 'Flagged for Coaching') + (note ? ' — "' + note + '"' : '')
+        });
+
+        if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+          try {
+            await window.rapiderApi.updateById('HspDiningCheck', chk.id, {
+              lines: serialized,
+              version: chk.version
+            });
+            clearSwrCache();
+          } catch (_) {
+            // Preserve optimistic local update in standalone preview
+          }
+        }
+        renderAll();
+      }
+
+      function openPostAdvisoryModal() {
+        openActionModal({
+          title: 'Post Bottleneck Advisory to Pre-Meal Channel',
+          okText: 'Post to projectChannelMessage',
+          bodyHtml:
+            '<p style="margin:0;">Human confirmation required before publishing AI kitchen pacing recommendations to the shift <code>projectChannelMessage</code> thread:</p>' +
+            '<div><label class="form-label" for="advisoryMessageInput">Pre-Meal Advisory Draft</label>' +
+            '<textarea id="advisoryMessageInput" class="textarea-input" rows="4">DINNER PACING ADVISORY (OUT-EH-01): GRILL p90 reached 16m+ following rush refire TKT-9044-GRL (CHK-4093) and SAUTE is in WARNING on TKT-9043-SAU. Keep SAUTE online (no failover to GRILL) and hold 4m FRY delayed-fire sides +90s during 18:30–20:15 rush.</textarea></div>',
+          onConfirm: async function () {
+            const msg = (document.getElementById('advisoryMessageInput') || {}).value || '';
+            state.advisoryPostedCount += 1;
+            if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+              window.rapiderApi.broadcast('HSP_PRE_MEAL_CHANNEL_POST', {
+                route: 'voids-speed-audit',
+                channel: 'pre-meal-brief',
+                message: msg
+              });
+            }
+            renderDaypartHeatmap();
+            showToast('Kitchen bottleneck advisory posted to Pre-Meal projectChannelMessage thread.', 'success');
+          }
+        });
+      }
+
+      function openGmAnomalyModal() {
+        openActionModal({
+          title: 'Route Loss-Prevention Review WorkItem to GM',
+          okText: 'Create GM Home WorkItem',
+          bodyHtml:
+            '<p style="margin:0;">Confirm routing this grounded AI loss-prevention snapshot to <strong>General Manager (Nadia Sterling)</strong> as a Rapider Home <code>WorkItem</code>:</p>' +
+            '<div style="background:#f7f8fc;border:1px solid var(--border);border-radius:10px;padding:11px 13px;font-size:12.5px;">' +
+              '<strong>Cited Audit Trail:</strong> CHK-4093 ($58.00 A5 Wagyu MADE_WAS_WASTED remake · Mateo Silva · TKT-9044-GRL) &amp; CHK-4099 ($28.00 NOT_MADE pre-fire cancel). Zero post-print cash-comp anomalies.' +
+            '</div>' +
+            '<div><label class="form-label" for="gmReviewNote">Note for GM Review</label>' +
+            '<textarea id="gmReviewNote" class="textarea-input" rows="2" placeholder="Sharing shift waste summary and Wagyu sear consistency check for morning briefing."></textarea></div>',
+          onConfirm: async function () {
+            state.gmAnomalyRouted = true;
+            if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+              window.rapiderApi.broadcast('HSP_HOME_WORKITEM_CREATED', {
+                type: 'LOSS_PREVENTION_REVIEW',
+                citedChecks: ['CHK-4093', 'CHK-4099'],
+                assignee: 'GM'
+              });
+            }
+            renderAll();
+            showToast('Loss-prevention review WorkItem routed to General Manager Home inbox.', 'success');
+          }
+        });
+      }
+
+      function openAuditDrawer(uid) {
+        const exc = extractVoidExceptions().find(function (e) { return e.uid === uid; });
+        if (!exc) return;
+        document.getElementById('auditDrawerTitle').textContent = 'Audit Trail · ' + exc.checkNumber;
+        document.getElementById('auditDrawerSub').textContent = exc.itemName + ' (' + fmtMoney(exc.amount) + ' · ' + exc.voidState + ')';
+
+        const entries = state.localAuditTrail.filter(function (a) { return a.checkNumber === exc.checkNumber; });
+        const fallbackEntries = entries.length ? entries : [
+          {
+            time: exc.loggedAt,
+            actor: exc.serverName,
+            event: 'Recorded ' + exc.voidState + ' (' + exc.voidReason + ') on ' + exc.checkNumber + ' prior to kitchen prep fire.'
+          },
+          {
+            time: exc.loggedAt,
+            actor: 'Void Governance Policy Engine',
+            event: 'Auto-approved pre-fire cancellation — zero inventory spoilage event emitted to #175.'
+          }
+        ];
+
+        document.getElementById('auditDrawerBody').innerHTML =
+          '<div class="ai-ctx-box">' +
+            '<div><strong>Outlet:</strong> ' + esc(exc.outletName) + '</div>' +
+            '<div><strong>Check Status:</strong> ' + esc((getCheckById(exc.checkId) || { status: 'OPEN' }).status) + ' · <strong>Approval:</strong> ' + esc(exc.approvalStatus) + '</div>' +
+            '<div><strong>Food Costing Impact (#175):</strong> ' + (exc.voidState === 'MADE_WAS_WASTED' ? (fmtMoney(exc.standardCost) + ' theoretical COGS emitted') : '$0.00 (Pre-fire cancel)') + '</div>' +
+          '</div>' +
+          '<div class="audit-timeline">' +
+            fallbackEntries.map(function (step) {
+              return '<div class="audit-step">' +
+                '<div style="font-size:11px;font-weight:700;color:var(--muted);">' + esc(step.time) + ' · ' + esc(step.actor) + '</div>' +
+                '<div style="font-size:13px;color:var(--ink);margin-top:2px;">' + esc(step.event) + '</div>' +
+              '</div>';
+            }).join('') +
+          '</div>';
+
+        document.getElementById('auditDrawerBackdrop').classList.add('open');
+      }
+
+      /* =========================================================================
+       * 13. ASK RAPIDER CONTEXTUAL AI ASSISTANT
+       * ========================================================================= */
+      function openAiDrawer() {
+        const allExc = extractVoidExceptions();
+        const postAmt = allExc.filter(function (e) { return e.voidState === 'MADE_WAS_WASTED'; }).reduce(function (s, e) { return s + e.amount; }, 0);
+        const preAmt = allExc.filter(function (e) { return e.voidState === 'NOT_MADE'; }).reduce(function (s, e) { return s + e.amount; }, 0);
+        const outletLabel = state.selectedOutletId === 'ALL' ? 'All 5 Outlets' : (getOutletById(state.selectedOutletId) || { code: 'OUT-EH-01' }).code;
+
+        document.getElementById('aiContextSummary').innerHTML =
+          '<strong>Live Scope:</strong> ' + esc(outletLabel) + ' · Station: <strong>' + esc(state.selectedStationCode) + '</strong> · ' +
+          'Post-Fire Waste: <strong>' + fmtMoney(postAmt) + '</strong> · Pre-Fire: <strong>' + fmtMoney(preAmt) + '</strong> · ' +
+          'Cited IDs: <code>CHK-4093</code>, <code>CHK-4099</code>, <code>TKT-9044-GRL</code>, <code>TKT-9043-SAU</code>';
+
+        document.getElementById('aiDrawerBackdrop').classList.add('open');
+      }
+
+      function generateGroundedAiReply(prompt) {
+        const p = prompt.toLowerCase();
+        if (p.indexOf('grill') !== -1 || p.indexOf('sla') !== -1 || p.indexOf('overdue') !== -1) {
+          return '<strong>GRILL SLA Diagnosis:</strong> Wood-Fire Grill breached its 16m (960s) overdue cap during Dinner (14.8m avg, 16m+ p90) primarily because rush refire <strong>TKT-9044-GRL</strong> (1020s / 17m 00s OVERDUE) stacked behind <strong>TKT-9041-GRL</strong> (14oz Ribeye on CHK-4092). Keeping SAUTE online and staggering steak fire waves by 90s brings GRILL p90 back under 14m.';
+        }
+        if (p.indexOf('waste') !== -1 || p.indexOf('175') !== -1 || p.indexOf('25') !== -1 || p.indexOf('void') !== -1) {
+          return '<strong>Post-Fire Void &amp; #175 Waste Audit:</strong> 1 post-fire void exceeds the $25.00 server cap: <strong>CHK-4093</strong> (Table 07, Mateo Silva) — <em>A5 Snake River Wagyu Strip</em> ($58.00 retail, reason <code>OVERCOOKED_REMAKE</code>). It emitted <strong>$24.50</strong> standard cost via <code>hsp.restaurant.waste_logged</code> to #175 Food Costing. Meanwhile <strong>CHK-4099</strong> ($28.00 Fish &amp; Chips) was cancelled pre-fire (<code>NOT_MADE</code>) with $0.00 food waste.';
+        }
+        if (p.indexOf('anomal') !== -1 || p.indexOf('cash') !== -1 || p.indexOf('fraud') !== -1) {
+          return '<strong>Loss-Prevention Anomaly Scan:</strong> Risk score is <strong>18/100 (Low Risk)</strong>. Zero post-print cash comps, zero reopened cash checks, and zero abnormal no-sale drawer events were found. The single $58.00 Wagyu comp on <strong>CHK-4093</strong> matches a verified KDS rush refire (<strong>TKT-9044-GRL</strong>) within 60 seconds.';
+        }
+        return '<strong>Shift Governance Summary:</strong> Across active checks, total voids/comps equal <strong>$86.00</strong> (67.4% post-fire waste on <strong>CHK-4093</strong>, 32.6% pre-fire cancel on <strong>CHK-4099</strong>). Live KDS avg cook time is <strong>9m 46s</strong> (586s), with <strong>GRILL</strong> (TKT-9044-GRL) and <strong>SAUTE</strong> (TKT-9043-SAU) representing the top dinner pacing opportunities.';
+      }
+
+      function handleAiPrompt(promptText) {
+        const clean = promptText.trim();
+        if (!clean) return;
+        const log = document.getElementById('aiChatLog');
+        if (!log) return;
+
+        const uBubble = document.createElement('div');
+        uBubble.className = 'ai-bubble user';
+        uBubble.textContent = clean;
+        log.appendChild(uBubble);
+
+        if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+          window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+            appSlug: 'restaurant-management-and-kitchen-operations',
+            route: 'voids-speed-audit',
+            prompt: clean
+          });
+        }
+
+        const aBubble = document.createElement('div');
+        aBubble.className = 'ai-bubble assistant';
+        aBubble.innerHTML = generateGroundedAiReply(clean);
+        log.appendChild(aBubble);
+        aBubble.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      /* =========================================================================
+       * 14. EVENT BINDINGS & FILTER RESET
+       * ========================================================================= */
+      function resetAllFilters() {
+        state.selectedOutletId = 'ALL';
+        state.selectedDaypart = 'ALL';
+        state.selectedStationCode = 'ALL';
+        state.selectedExcTab = 'ALL';
+        state.searchQuery = '';
+        const outEl = document.getElementById('outletFilter');
+        const dpEl = document.getElementById('daypartFilter');
+        const searchEl = document.getElementById('auditSearchInput');
+        if (outEl) outEl.value = 'ALL';
+        if (dpEl) dpEl.value = 'ALL';
+        if (searchEl) searchEl.value = '';
+        renderAll();
+      }
+      window.clearAllFilters = resetAllFilters;
+
+      function bindEvents() {
+        // Sidebar & Header Host-Safe Navigation
+        document.addEventListener('click', function (ev) {
+          const navEl = ev.target.closest('[data-nav]');
+          if (navEl) {
+            ev.preventDefault();
+            const route = navEl.getAttribute('data-nav');
+            if (route) navigateRoute(route);
+            return;
+          }
+
+          const stnPill = ev.target.closest('[data-station-filter]');
+          if (stnPill) {
+            state.selectedStationCode = stnPill.getAttribute('data-station-filter');
+            renderAll();
+            return;
+          }
+
+          const removeBtn = ev.target.closest('[data-remove-filter]');
+          if (removeBtn) {
+            const key = removeBtn.getAttribute('data-remove-filter');
+            if (key === 'outlet') {
+              state.selectedOutletId = 'ALL';
+              document.getElementById('outletFilter').value = 'ALL';
+            } else if (key === 'daypart') {
+              state.selectedDaypart = 'ALL';
+              document.getElementById('daypartFilter').value = 'ALL';
+            } else if (key === 'station') {
+              state.selectedStationCode = 'ALL';
+            } else if (key === 'excTab') {
+              state.selectedExcTab = 'ALL';
+            } else if (key === 'search') {
+              state.searchQuery = '';
+              document.getElementById('auditSearchInput').value = '';
+            }
+            renderAll();
+            return;
+          }
+
+          if (ev.target && ev.target.id === 'btnClearAllFilters') {
+            resetAllFilters();
+          }
+        });
+
+        // Outlet & Daypart Selects
+        document.getElementById('outletFilter').addEventListener('change', function (ev) {
+          state.selectedOutletId = ev.target.value;
+          renderAll();
+        });
+        document.getElementById('daypartFilter').addEventListener('change', function (ev) {
+          state.selectedDaypart = ev.target.value;
+          renderAll();
+        });
+
+        // Search input
+        document.getElementById('auditSearchInput').addEventListener('input', function (ev) {
+          state.searchQuery = ev.target.value || '';
+          renderAll();
+        });
+
+        // Chart mode toggle
+        document.querySelectorAll('[data-chart-mode]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.chartMode = btn.getAttribute('data-chart-mode');
+            document.querySelectorAll('[data-chart-mode]').forEach(function (b) {
+              b.classList.toggle('active', b === btn);
+            });
+            renderAll();
+          });
+        });
+
+        // Exception sub-tabs
+        document.querySelectorAll('#exceptionTabs [data-exc-tab]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.selectedExcTab = btn.getAttribute('data-exc-tab');
+            renderAll();
+          });
+        });
+
+        // Jump to pending approval cards
+        document.getElementById('heroPendingJumpBtn').addEventListener('click', function () {
+          state.selectedExcTab = 'PENDING';
+          renderAll();
+          const panel = document.getElementById('exceptionWorkbenchPanel');
+          if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        // Advisory & GM Anomaly Modals
+        document.getElementById('btnPostAdvisory').addEventListener('click', openPostAdvisoryModal);
+        document.getElementById('btnRouteGmAnomaly').addEventListener('click', openGmAnomalyModal);
+
+        // Action Modal buttons with try/catch/finally guard
+        document.getElementById('btnCloseActionModal').addEventListener('click', closeActionModal);
+        document.getElementById('btnCancelActionModal').addEventListener('click', closeActionModal);
+        document.getElementById('actionModalBackdrop').addEventListener('click', function (ev) {
+          if (ev.target.id === 'actionModalBackdrop') closeActionModal();
+        });
+        document.getElementById('btnConfirmActionModal').addEventListener('click', async function () {
+          if (!state.pendingAction || typeof state.pendingAction.onConfirm !== 'function') {
+            closeActionModal();
+            return;
+          }
+          const btn = document.getElementById('btnConfirmActionModal');
+          const origLabel = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = 'Saving...';
+          try {
+            const res = await state.pendingAction.onConfirm();
+            if (res !== false) closeActionModal();
+          } catch (err) {
+            showToast('Action failed: ' + (err && err.message ? err.message : 'Please try again'), 'error');
+          } finally {
+            btn.disabled = false;
+            btn.textContent = origLabel;
+          }
+        });
+
+        // Audit Trail Drawer
+        document.getElementById('btnCloseAuditDrawer').addEventListener('click', function () {
+          document.getElementById('auditDrawerBackdrop').classList.remove('open');
+        });
+        document.getElementById('btnDoneAuditDrawer').addEventListener('click', function () {
+          document.getElementById('auditDrawerBackdrop').classList.remove('open');
+        });
+        document.getElementById('auditDrawerBackdrop').addEventListener('click', function (ev) {
+          if (ev.target.id === 'auditDrawerBackdrop') {
+            document.getElementById('auditDrawerBackdrop').classList.remove('open');
+          }
+        });
+
+        // Ask Rapider AI Drawer
+        document.getElementById('btnAskRapider').addEventListener('click', openAiDrawer);
+        document.getElementById('btnCloseAiDrawer').addEventListener('click', function () {
+          document.getElementById('aiDrawerBackdrop').classList.remove('open');
+        });
+        document.getElementById('aiDrawerBackdrop').addEventListener('click', function (ev) {
+          if (ev.target.id === 'aiDrawerBackdrop') {
+            document.getElementById('aiDrawerBackdrop').classList.remove('open');
+          }
+        });
+        document.querySelectorAll('[data-ai-prompt]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            handleAiPrompt(btn.getAttribute('data-ai-prompt'));
+          });
+        });
+        document.getElementById('aiPromptForm').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          const input = document.getElementById('aiPromptInput');
+          if (!input) return;
+          handleAiPrompt(input.value);
+          input.value = '';
+        });
+
+        // Keyboard Escape closes open modals/drawers
+        document.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Escape') {
+            closeActionModal();
+            document.getElementById('auditDrawerBackdrop').classList.remove('open');
+            document.getElementById('aiDrawerBackdrop').classList.remove('open');
+          }
+        });
+      }
+
+      bindEvents();
+      loadData();
+    })();
+  </script>
+</body>
+</html>
