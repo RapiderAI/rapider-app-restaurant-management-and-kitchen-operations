@@ -1,0 +1,4395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create / Edit Menu Item — Rapider Restaurant Management &amp; Kitchen Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --accent: #6854df;
+      --accent-hover: #5642ce;
+      --accent-soft: #f0edfc;
+      --accent-border: #d8cff9;
+      --hero: #252840;
+      --hero-elevated: #2f3350;
+      --hero-border: rgba(255, 255, 255, 0.12);
+      --canvas: #f5f6fa;
+      --card: #ffffff;
+      --card-subtle: #fafbfe;
+      --ink: #172137;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d8deea;
+      --success: #0d9468;
+      --success-soft: #e6f7f1;
+      --success-border: #a7e6cf;
+      --warning: #c87408;
+      --warning-soft: #fef4e6;
+      --warning-border: #f8d49d;
+      --danger: #d92d20;
+      --danger-hover: #b82318;
+      --danger-soft: #fef0ef;
+      --danger-border: #f7c4bf;
+      --info: #2563eb;
+      --info-soft: #eff4ff;
+      --info-border: #bfdbfe;
+      --rose: #be185d;
+      --rose-soft: #fdf2f8;
+      --kds-bg: #121726;
+      --kds-surface: #1b2236;
+      --kds-border: #2e3856;
+      --kds-ink: #f8fafc;
+      --kds-muted: #94a3b8;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --radius-tag: 5px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* Sidebar Navigation (Canonical Stage 1 Editorial Shell) */
+    .sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 12px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 16px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--hero);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text { min-width: 0; }
+
+    .brand-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-section { margin-bottom: 16px; }
+
+    .nav-section-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 4px 10px 6px;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      text-decoration: none;
+      color: #364158;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .nav-link svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+
+    .nav-link.active svg { opacity: 1; }
+
+    .nav-pill {
+      margin-left: auto;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nav-pill.danger { background: var(--danger-soft); color: var(--danger); }
+    .nav-pill.warn { background: var(--warning-soft); color: var(--warning); }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 12px 10px 4px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .avatar-sm {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-user-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .sidebar-user-role {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Main Content Canvas */
+    .page {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 20px 26px 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 36px;
+      padding: 7px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover { background: #f8f9fd; border-color: #c2cce0; }
+    .btn:active { transform: translateY(1px); }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+
+    .btn.danger:hover {
+      background: var(--danger-hover);
+      border-color: var(--danger-hover);
+    }
+
+    .btn.danger-outline {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .btn.danger-outline:hover {
+      background: #fde2e0;
+    }
+
+    .btn.hero-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.18);
+      color: #ffffff !important;
+    }
+
+    .btn.hero-ghost:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .btn.subtle {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent);
+    }
+
+    .btn.subtle:hover { background: #e4ddfb; }
+
+    .btn.sm {
+      min-height: 30px;
+      padding: 4px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn.xs {
+      min-height: 26px;
+      padding: 3px 8px;
+      font-size: 11.5px;
+      border-radius: 6px;
+    }
+
+    .btn:disabled {
+      opacity: 0.58;
+      cursor: not-allowed;
+    }
+
+    /* Non-Wrapping Semantic Tags (5px radius) */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2.5px 7.5px;
+      border-radius: var(--radius-tag);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1.35;
+    }
+
+    .tag-primary { background: var(--accent-soft); color: var(--accent); }
+    .tag-success { background: var(--success-soft); color: var(--success); }
+    .tag-warning { background: var(--warning-soft); color: var(--warning); }
+    .tag-danger { background: var(--danger-soft); color: var(--danger); }
+    .tag-info { background: var(--info-soft); color: var(--info); }
+    .tag-rose { background: var(--rose-soft); color: var(--rose); }
+    .tag-neutral { background: #eef1f7; color: #47546b; }
+    .tag-dark { background: rgba(255, 255, 255, 0.13); color: #eef1ff; }
+    .tag-dark-success { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
+    .tag-dark-warn { background: rgba(245, 158, 11, 0.22); color: #fcd34d; }
+    .tag-dark-danger { background: rgba(239, 68, 68, 0.24); color: #fca5a5; }
+    .tag-dark-accent { background: rgba(165, 148, 255, 0.22); color: #d8cff9; }
+
+    /* Top Breadcrumb & Studio Switcher Strip */
+    .studio-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .crumb-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .crumb-sep { color: var(--border-strong); font-weight: 700; }
+
+    .crumb-link {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .crumb-link:hover { color: var(--accent); }
+
+    .crumb-current {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .mode-control-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .seg-btn:hover { color: var(--ink); }
+
+    .seg-btn.active {
+      background: var(--hero);
+      color: #ffffff;
+    }
+
+    .item-picker-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 4px 10px;
+      min-height: 34px;
+    }
+
+    .item-picker-wrap label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .item-picker-wrap select {
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+      max-width: 260px;
+    }
+
+    /* Dark Editorial Slide-Over Studio Hero (#252840) */
+    .studio-hero {
+      background: var(--hero);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .studio-hero::after {
+      content: '';
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(104, 84, 223, 0.28) 0%, rgba(104, 84, 223, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+      flex: 1 1 460px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-eyebrow-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow-light {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #b7bce0;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 13px;
+      color: #c2c7e4;
+      max-width: 720px;
+    }
+
+    .hero-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-kpi-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 8px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 116px;
+    }
+
+    .hero-kpi-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #aeb4d8;
+    }
+
+    .hero-kpi-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    /* Validation Summary Banner */
+    .validation-banner {
+      display: none;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 11px;
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: #991b1b;
+      font-size: 13px;
+    }
+
+    .validation-banner.visible { display: flex; }
+
+    .validation-banner ul {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      font-size: 12.5px;
+    }
+
+    /* Main Split Studio Grid: 60% Left Form / 40% Right Live Dual Preview */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(350px, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .form-column {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .preview-column {
+      position: sticky;
+      top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    /* Section Card Panels */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .panel-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--card-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .step-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .panel-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .panel-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    /* Form Fields */
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .form-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .field-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .req-star { color: var(--danger); }
+
+    .field-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .field-error {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--danger);
+      display: none;
+    }
+
+    .field.has-error .field-error { display: block; }
+
+    .field.has-error input,
+    .field.has-error select,
+    .field.has-error .currency-wrap {
+      border-color: var(--danger);
+      background: #fffafa;
+    }
+
+    .input, .select {
+      width: 100%;
+      min-height: 38px;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .input:focus, .select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(104, 84, 223, 0.12);
+    }
+
+    .currency-wrap {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      background: var(--card);
+      overflow: hidden;
+      min-height: 38px;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .currency-wrap:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(104, 84, 223, 0.12);
+    }
+
+    .currency-prefix, .currency-suffix {
+      padding: 0 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--card-subtle);
+      align-self: stretch;
+      display: flex;
+      align-items: center;
+      border-right: 1px solid var(--border);
+    }
+
+    .currency-suffix {
+      border-right: none;
+      border-left: 1px solid var(--border);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+
+    .currency-wrap input {
+      border: none;
+      outline: none;
+      background: transparent;
+      flex: 1;
+      min-width: 0;
+      padding: 8px 11px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* KDS Brevity Meter */
+    .brevity-counter {
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .brevity-counter.ok { color: var(--success); }
+    .brevity-counter.warn { color: var(--warning); }
+
+    .brevity-bar {
+      height: 4px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .brevity-fill {
+      height: 100%;
+      background: var(--success);
+      border-radius: 99px;
+      transition: width 0.16s ease, background 0.16s ease;
+    }
+
+    /* Default Course Pill Selector */
+    .course-pills {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .course-pill {
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 9px;
+      padding: 8px 10px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .course-pill:hover { background: var(--card-subtle); border-color: #bcc6dc; }
+
+    .course-pill.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .course-pill-code {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.8;
+    }
+
+    .course-pill-name {
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    /* ComProduct Margin Strip */
+    .product-margin-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .pm-metric {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .pm-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .pm-val {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pm-val.good { color: var(--success); }
+    .pm-val.warn { color: var(--warning); }
+    .pm-val.bad { color: var(--danger); }
+
+    /* Prix-Fixe Callout */
+    .bundle-callout {
+      display: none;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: #3d2c9e;
+      font-size: 12.5px;
+    }
+
+    .bundle-callout.visible { display: flex; }
+
+    /* Station Tile Picker */
+    .station-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .station-tile {
+      border: 1.5px solid var(--border-strong);
+      background: var(--card);
+      border-radius: 10px;
+      padding: 10px 11px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .station-tile:hover {
+      background: var(--card-subtle);
+      border-color: #b7c2da;
+    }
+
+    .station-tile.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .station-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .station-code {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--ink);
+    }
+
+    .station-tile.active .station-code { color: var(--accent); }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      flex-shrink: 0;
+    }
+
+    .status-dot.offline { background: var(--danger); }
+
+    .station-name {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .station-sla {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    /* Cook Time Presets & Sync Pacing Visualizer */
+    .preset-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .preset-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .preset-chip:hover { background: var(--canvas); border-color: #b7c2da; }
+
+    .preset-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .pacing-viz-card {
+      border: 1px solid var(--border);
+      background: var(--card-subtle);
+      border-radius: 11px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .pacing-viz-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pacing-viz-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pacing-note {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* 14-Major Allergen Matrix */
+    .allergen-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+      gap: 8px;
+    }
+
+    .allergen-chip {
+      min-height: 38px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--card);
+      color: #364158;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      transition: all 0.13s ease;
+    }
+
+    .allergen-chip:hover {
+      border-color: #f3a8a2;
+      background: #fff9f9;
+    }
+
+    .allergen-chip.selected {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: #b42318;
+    }
+
+    .allergen-check {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 1.5px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 10px;
+      background: var(--card);
+    }
+
+    .allergen-chip.selected .allergen-check {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .inherited-allergen-bar {
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--warning-soft);
+      border: 1px solid var(--warning-border);
+      font-size: 12px;
+      color: #92400e;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .inherited-allergen-bar.visible { display: flex; }
+
+    /* Availability & Portion Countdown Radio Cards (>=44px touch targets) */
+    .avail-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .avail-card {
+      min-height: 76px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 11px;
+      background: var(--card);
+      padding: 12px 13px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: all 0.14s ease;
+    }
+
+    .avail-card:hover { background: var(--card-subtle); }
+
+    .avail-card.selected-avail {
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .avail-card.selected-countdown {
+      border-color: var(--warning);
+      background: var(--warning-soft);
+    }
+
+    .avail-card.selected-86 {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .avail-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .avail-desc {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .countdown-box {
+      display: none;
+      padding: 14px 16px;
+      border-radius: 11px;
+      background: var(--warning-soft);
+      border: 1px solid var(--warning-border);
+      gap: 12px;
+      flex-direction: column;
+    }
+
+    .countdown-box.visible { display: flex; }
+
+    .countdown-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stepper-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 9px;
+      border: 1px solid var(--warning-border);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .stepper-btn:hover { background: #fff9f0; }
+
+    .countdown-num-input {
+      width: 96px;
+      min-height: 44px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 800;
+      border-radius: 9px;
+      border: 1.5px solid var(--warning);
+      background: var(--card);
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+
+    .eighty-six-lock-notice {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: #991b1b;
+      font-size: 12.5px;
+      gap: 9px;
+      align-items: flex-start;
+    }
+
+    .eighty-six-lock-notice.visible { display: flex; }
+
+    /* Modifier Group Checklist */
+    .modifier-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .modifier-row {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: var(--card);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .modifier-row:hover { background: var(--card-subtle); border-color: #c8d1e4; }
+
+    .modifier-row.attached {
+      border-color: var(--accent);
+      background: #f8f6fe;
+    }
+
+    .modifier-checkbox {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .modifier-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .modifier-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modifier-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .modifier-badges {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .modifier-options-preview {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .mod-opt-pill {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      color: #364158;
+      font-weight: 500;
+    }
+
+    .mod-opt-pill.is-86 {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger);
+      text-decoration: line-through;
+    }
+
+    /* RIGHT COLUMN: Real-Time Dual Live Preview Canvas */
+    .preview-shell-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 2px 0;
+    }
+
+    .preview-shell-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .live-pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 3px rgba(13, 148, 104, 0.2);
+    }
+
+    /* Guest QR / Delivery Menu Card Preview */
+    .guest-preview-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .guest-preview-bar {
+      padding: 10px 15px;
+      background: var(--card-subtle);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .preview-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-tabs {
+      display: inline-flex;
+      background: #eef1f7;
+      border-radius: 6px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .mini-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .mini-tab.active {
+      background: var(--card);
+      color: var(--ink);
+    }
+
+    .guest-card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      position: relative;
+    }
+
+    .guest-card-body.is-86-dim {
+      background: #fffbfb;
+    }
+
+    .guest-dish-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .guest-cat {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .guest-title {
+      margin: 2px 0 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .guest-price {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .guest-desc {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .guest-meta-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .guest-mod-preview {
+      border-top: 1px dashed var(--border-strong);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .guest-mod-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink);
+    }
+
+    .guest-cta-mock {
+      margin-top: 2px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .guest-cta-mock.locked {
+      background: #9ca3af;
+      color: #ffffff;
+    }
+
+    /* High-Contrast KDS Station Ticket Preview */
+    .kds-preview-card {
+      background: var(--kds-bg);
+      color: var(--kds-ink);
+      border: 1px solid var(--kds-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .kds-preview-card.daylight {
+      background: #ffffff;
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .kds-top-bar {
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid var(--kds-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kds-preview-card.daylight .kds-top-bar {
+      background: var(--card-subtle);
+      border-bottom-color: var(--border);
+    }
+
+    .kds-ticket-shell {
+      margin: 14px;
+      border-radius: 10px;
+      border: 1.5px solid #2e3a59;
+      background: var(--kds-surface);
+      overflow: hidden;
+    }
+
+    .kds-preview-card.daylight .kds-ticket-shell {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .kds-ticket-header {
+      padding: 9px 12px;
+      background: #0d9468;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .kds-ticket-header.warn { background: #d97706; }
+    .kds-ticket-header.locked { background: #b91c1c; }
+
+    .kds-ticket-meta {
+      padding: 8px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--kds-muted);
+      font-weight: 600;
+    }
+
+    .kds-preview-card.daylight .kds-ticket-meta {
+      border-bottom-color: #e2e8f0;
+      color: #475569;
+    }
+
+    .kds-ticket-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .kds-item-line {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .kds-preview-card.daylight .kds-item-line { color: #0f172a; }
+
+    .kds-qty {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 24px;
+      border-radius: 5px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .kds-mod-lines {
+      padding-left: 10px;
+      border-left: 3px solid #6854df;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fcd34d;
+    }
+
+    .kds-preview-card.daylight .kds-mod-lines { color: #b45309; }
+
+    .kds-allergen-strip {
+      padding: 7px 10px;
+      border-radius: 6px;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .kds-allergen-strip.safe {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .kds-preview-card.daylight .kds-allergen-strip.safe {
+      background: #e6f7f1;
+      color: #0d9468;
+      border-color: #a7e6cf;
+    }
+
+    .kds-ticket-foot {
+      padding: 8px 12px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.14);
+      font-size: 11px;
+      color: var(--kds-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .kds-preview-card.daylight .kds-ticket-foot {
+      border-top-color: #cbd5e1;
+      color: #475569;
+    }
+
+    /* Empty Preview Wireframe State (Create Mode before input) */
+    .preview-empty-wireframe {
+      padding: 28px 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--card);
+    }
+
+    .wireframe-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Readiness & Margin Card */
+    .readiness-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink);
+    }
+
+    .check-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 500;
+    }
+
+    .check-dot {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .check-dot.pass { background: var(--success-soft); color: var(--success); }
+    .check-dot.fail { background: var(--danger-soft); color: var(--danger); }
+    .check-dot.warn { background: var(--warning-soft); color: var(--warning); }
+
+    /* Sticky Drawer Footer Bar */
+    .sticky-footer {
+      position: fixed;
+      bottom: 0;
+      left: 224px;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border-strong);
+      padding: 12px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      z-index: 40;
+    }
+
+    .footer-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .dirty-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    .dirty-dot.dirty { background: var(--warning); }
+
+    .footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Slide-Over AI Drawer & Confirmation Modal */
+    .drawer-backdrop, .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 23, 41, 0.48);
+      display: none;
+      z-index: 80;
+    }
+
+    .drawer-backdrop { justify-content: flex-end; }
+    .drawer-backdrop.open { display: flex; }
+
+    .modal-backdrop {
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 440px;
+      height: 100%;
+      background: var(--card);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -14px 0 38px rgba(17, 23, 41, 0.2);
+    }
+
+    .modal-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 460px;
+      overflow: hidden;
+      box-shadow: 0 22px 54px rgba(17, 23, 41, 0.25);
+    }
+
+    .modal-head, .drawer-head {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-body, .drawer-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .modal-foot, .drawer-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--card-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .ai-prompt-btn {
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ai-prompt-btn:hover { background: #e4ddfb; }
+
+    .ai-msg {
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .ai-msg.user {
+      background: var(--hero);
+      color: #ffffff;
+      align-self: flex-end;
+      max-width: 90%;
+    }
+
+    .ai-msg.assistant {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    /* Toast Stack */
+    .toast-stack {
+      position: fixed;
+      bottom: 76px;
+      right: 22px;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      pointer-events: auto;
+      min-width: 280px;
+      max-width: 420px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--hero);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 10px 26px rgba(17, 24, 39, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .toast-item.success { border-left-color: #10b981; }
+    .toast-item.warning { border-left-color: #f59e0b; }
+    .toast-item.danger { border-left-color: #ef4444; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1180px) {
+      .studio-grid { grid-template-columns: 1fr; }
+      .preview-column { position: static; }
+    }
+
+    @media (max-width: 880px) {
+      .shell { grid-template-columns: 1fr !important; }
+      .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+      .sticky-footer { left: 0; }
+      .station-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .course-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .avail-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page { padding: 14px 14px 110px; }
+      .form-row-2, .form-row-3 { grid-template-columns: 1fr; }
+      .product-margin-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .station-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <!-- Canonical Hospitality Suite Sidebar -->
+    <aside class="sidebar" aria-label="Application navigation">
+      <a class="brand" href="#/dashboard" data-nav="dashboard">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 14h18"/>
+            <path d="M6 14a6 6 0 0 1 12 0"/>
+            <path d="M12 8V4"/>
+            <path d="M10 4h4"/>
+            <path d="M5 18h14"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">Ember &amp; Harbor</div>
+          <div class="brand-sub">Kitchen &amp; Restaurant Ops</div>
+        </div>
+      </a>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Overview</div>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link" href="#/dashboard" data-nav="dashboard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+              <span>Restaurant Pulse</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/dining-checks" data-nav="dining-checks">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18l-3-2-3 2-2-2-2 2-3-2-3 2V3Z"/><path d="M8 8h8"/><path d="M8 12h6"/></svg>
+              <span>Open Checks</span>
+              <span class="nav-pill warn">6</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/eighty-six-board" data-nav="eighty-six-board">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+              <span>Live 86 Control</span>
+              <span class="nav-pill danger" id="navEightySixBadge">2</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Kitchen &amp; Service</div>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link" href="#/kds-board" data-nav="kds-board">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/><path d="M6 8h4"/><path d="M6 12h6"/><path d="M15 8h3"/></svg>
+              <span>Kitchen Display</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/delivery-hub" data-nav="delivery-hub">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+              <span>Delivery &amp; Throttle</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link active" href="#/menus-modifiers" data-nav="menus-modifiers" aria-current="page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>
+              <span>Menus &amp; Modifiers</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Governance</div>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link" href="#/haccp-safety" data-nav="haccp-safety">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>
+              <span>HACCP &amp; Safety</span>
+              <span class="nav-pill danger">1</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/tip-pools-zread" data-nav="tip-pools-zread">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              <span>Z-Read &amp; Tip Pools</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/voids-speed-audit" data-nav="voids-speed-audit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              <span>Voids &amp; Speed Audit</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="avatar-sm">MV</div>
+        <div>
+          <div class="sidebar-user-name">Marcus Vance</div>
+          <div class="sidebar-user-role">Sous-Chef &bull; Culinary Ops</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Focused Slide-Over Studio + Live Dual Preview Canvas -->
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+        <!-- Breadcrumb & Studio Mode Switcher -->
+        <div class="studio-top-bar">
+          <div class="crumb-group">
+            <a class="btn sm" id="btnBackToMenu" href="#/menus-modifiers" data-nav="menus-modifiers">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              <span id="backToMenuLabel">Back to Menu Workspace</span>
+            </a>
+            <span class="crumb-sep">/</span>
+            <a class="crumb-link" href="#/menus-modifiers" data-nav="menus-modifiers">Menus &amp; Modifiers</a>
+            <span class="crumb-sep">/</span>
+            <span class="crumb-current" id="crumbItemLabel">Edit Menu Item</span>
+          </div>
+
+          <div class="mode-control-group">
+            <div class="segmented" role="tablist" aria-label="Studio Mode">
+              <button type="button" class="seg-btn active" id="btnModeEdit" role="tab" aria-selected="true">Edit Existing</button>
+              <button type="button" class="seg-btn" id="btnModeCreate" role="tab" aria-selected="false">+ Create New Item</button>
+            </div>
+            <div class="item-picker-wrap" id="itemPickerWrap">
+              <label for="itemSwitcherSelect">Dish:</label>
+              <select id="itemSwitcherSelect" aria-label="Select menu item to edit"></select>
+            </div>
+            <button type="button" class="btn sm subtle" id="btnAskRapider" data-action="ai">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+              <span>Ask Rapider</span>
+            </button>
+            <button type="button" class="btn sm" id="btnCloseStudio" aria-label="Close studio and return to menu">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              <span>Close</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Dark Editorial Studio Header Banner -->
+        <section class="studio-hero" aria-label="Active menu item studio summary">
+          <div class="hero-left">
+            <div class="hero-eyebrow-row">
+              <span class="eyebrow-light">CULINARY ITEM STUDIO</span>
+              <span class="tag tag-dark-accent" id="heroModeBadge">EDIT MENU ITEM</span>
+              <span class="tag tag-dark" id="heroMenuBadge">MNU-EH01-DIN &bull; DINNER</span>
+              <span class="tag tag-dark-success" id="heroVersionBadge">v6 &bull; Optimistic Lock</span>
+            </div>
+            <h1 class="hero-title" id="heroTitle">Edit: 14oz Dry-Aged Prime Ribeye (EH-GRL-101)</h1>
+            <p class="hero-sub" id="heroSubtitle">Configure Decimal128 pricing, kitchen station routing, synchronized delayed-fire cook seconds, 14-major allergen flags, and live omnichannel 86 countdowns.</p>
+          </div>
+          <div class="hero-right">
+            <div class="hero-kpi-pill">
+              <span class="hero-kpi-label">Menu Price</span>
+              <span class="hero-kpi-val tabular" id="heroPriceStat">$64.00</span>
+            </div>
+            <div class="hero-kpi-pill">
+              <span class="hero-kpi-label">Plate Margin</span>
+              <span class="hero-kpi-val tabular" id="heroMarginStat">65.9%</span>
+            </div>
+            <div class="hero-kpi-pill">
+              <span class="hero-kpi-label">Cook SLA</span>
+              <span class="hero-kpi-val tabular" id="heroCookStat">14m 00s</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Inline Form Validation Banner -->
+        <div class="validation-banner" id="validationBanner" role="alert" aria-live="assertive">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0;margin-top:2px;"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+          <div>
+            <strong>Please fix the following before saving this menu item:</strong>
+            <ul id="validationErrorList"></ul>
+          </div>
+        </div>
+
+        <!-- Main Split Workspace: 60% Form Left + 40% Real-Time Dual Live Preview Right -->
+        <div class="studio-grid">
+          <!-- LEFT COLUMN (60%): Structured Configuration Form -->
+          <form id="menuItemForm" class="form-column" data-save-form novalidate>
+            <!-- Section 1: Identity, Menu Assignment & Decimal128 Pricing -->
+            <section class="panel" aria-labelledby="sec1Heading">
+              <div class="panel-head">
+                <div class="panel-title-wrap">
+                  <span class="step-badge">1</span>
+                  <div>
+                    <h2 class="panel-title" id="sec1Heading">Identity, Menu Assignment &amp; Decimal128 Pricing</h2>
+                    <p class="panel-sub">Map to a daypart menu, canonical ComProduct SKU, default course, and exact USD price.</p>
+                  </div>
+                </div>
+                <span class="tag tag-primary" id="menuPublishPill">Published Menu</span>
+              </div>
+
+              <div class="panel-body">
+                <div class="form-row-2">
+                  <div class="field" id="fieldMenuId">
+                    <label for="inputMenuId">Parent Menu &amp; Daypart <span class="req-star">*</span></label>
+                    <select class="select" id="inputMenuId" name="menuId" required></select>
+                    <span class="field-hint" id="menuWindowHint">Active 17:00–22:30 across 5 channels.</span>
+                    <span class="field-error">Select a parent restaurant menu.</span>
+                  </div>
+
+                  <div class="field" id="fieldProductId">
+                    <label for="inputProductId">Canonical Catalog Product (ComProduct)</label>
+                    <select class="select" id="inputProductId" name="productId"></select>
+                    <span class="field-hint">Links #175 Food Costing standardCost &amp; POS tax category.</span>
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="field" id="fieldName">
+                    <label for="inputName">Guest Dish Name <span class="req-star">*</span></label>
+                    <input class="input" type="text" id="inputName" name="name" placeholder="e.g., Pan-Seared Duck Breast with Cherry Jus" autocomplete="off" required />
+                    <span class="field-error">Dish name is required.</span>
+                  </div>
+
+                  <div class="field" id="fieldSku">
+                    <div class="field-head">
+                      <label for="inputSku">Item SKU <span class="req-star">*</span></label>
+                      <button type="button" class="btn xs subtle" id="btnAutoSku">Auto-Generate SKU</button>
+                    </div>
+                    <input class="input mono" type="text" id="inputSku" name="sku" placeholder="e.g., EH-GRL-104" autocomplete="off" required />
+                    <span class="field-error">Unique item SKU is required.</span>
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="field" id="fieldShortName">
+                    <div class="field-head">
+                      <label for="inputShortName">KDS Kitchen Short Name <span class="req-star">*</span></label>
+                      <span class="brevity-counter ok" id="shortNameCounter">0 / 16 chars</span>
+                    </div>
+                    <input class="input mono" type="text" id="inputShortName" name="kitchenShortName" maxlength="24" placeholder="e.g., DUCK BREAST" autocomplete="off" required style="text-transform:uppercase;font-weight:700;" />
+                    <div class="brevity-bar"><div class="brevity-fill" id="shortNameFill" style="width:0%"></div></div>
+                    <span class="field-hint">Target &le;16 uppercase chars for instant line-cook scan speed on KDS.</span>
+                    <span class="field-error">Kitchen short name is required.</span>
+                  </div>
+
+                  <div class="field" id="fieldCategory">
+                    <label for="inputCategory">Menu Section / Category <span class="req-star">*</span></label>
+                    <select class="select" id="inputCategory" name="categoryName" required>
+                      <option value="Starters & Small Plates">Starters &amp; Small Plates</option>
+                      <option value="Wood-Fired Mains">Wood-Fired Mains</option>
+                      <option value="Seafood & Saute">Seafood &amp; Saute</option>
+                      <option value="Sides & Shares">Sides &amp; Shares</option>
+                      <option value="Burgers & Handhelds">Burgers &amp; Handhelds</option>
+                      <option value="Salads & Greens">Salads &amp; Greens</option>
+                      <option value="Signature Cocktails">Signature Cocktails</option>
+                      <option value="Prix-Fixe & Combos">Prix-Fixe &amp; Combos</option>
+                      <option value="Desserts">Desserts</option>
+                    </select>
+                    <span class="field-error">Select a menu category.</span>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label>Default Service Course (Hold &amp; Fire Grouping)</label>
+                  <div class="course-pills" id="coursePills" role="radiogroup" aria-label="Default service course">
+                    <button type="button" class="course-pill" data-course="DRINKS">
+                      <span class="course-pill-code">Course 0</span>
+                      <span class="course-pill-name">Drinks &amp; Bar</span>
+                    </button>
+                    <button type="button" class="course-pill" data-course="COURSE_1_APPS">
+                      <span class="course-pill-code">Course 1</span>
+                      <span class="course-pill-name">Apps &amp; Starters</span>
+                    </button>
+                    <button type="button" class="course-pill active" data-course="COURSE_2_MAINS">
+                      <span class="course-pill-code">Course 2</span>
+                      <span class="course-pill-name">Mains &amp; Entrees</span>
+                    </button>
+                    <button type="button" class="course-pill" data-course="COURSE_3_DESSERT">
+                      <span class="course-pill-code">Course 3</span>
+                      <span class="course-pill-name">Desserts</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="field" id="fieldBasePrice">
+                    <label for="inputBasePrice">Base Menu Price (Decimal128) <span class="req-star">*</span></label>
+                    <div class="currency-wrap">
+                      <span class="currency-prefix">$</span>
+                      <input type="number" id="inputBasePrice" name="basePrice" min="0" step="0.01" placeholder="0.00" required />
+                      <span class="currency-suffix">USD</span>
+                    </div>
+                    <span class="field-hint">Exact penny precision across POS, QR, split checks &amp; Z-Read GL.</span>
+                    <span class="field-error">Enter a valid non-negative price (e.g., 28.00).</span>
+                  </div>
+
+                  <div class="field">
+                    <label for="inputGuestDesc">Guest Menu Description (QR &amp; Delivery Copy)</label>
+                    <input class="input" type="text" id="inputGuestDesc" name="description" placeholder="Auto-filled from ComProduct or customize for QR/Delivery..." />
+                    <span class="field-hint">Displayed on tabletop QR &amp; DoorDash/Uber Eats dish cards.</span>
+                  </div>
+                </div>
+
+                <!-- Live Food Costing & Margin Telemetry Strip -->
+                <div class="product-margin-strip" id="productMarginStrip" aria-label="Live plate margin calculator">
+                  <div class="pm-metric">
+                    <span class="pm-label">Recipe Std Cost</span>
+                    <span class="pm-val" id="pmStdCost">$21.80</span>
+                  </div>
+                  <div class="pm-metric">
+                    <span class="pm-label">Food Cost %</span>
+                    <span class="pm-val good" id="pmFoodCostPct">34.1%</span>
+                  </div>
+                  <div class="pm-metric">
+                    <span class="pm-label">Plate Contribution</span>
+                    <span class="pm-val good" id="pmGrossProfit">$42.20</span>
+                  </div>
+                  <div class="pm-metric">
+                    <span class="pm-label">POS Tax Category</span>
+                    <span class="pm-val" id="pmTaxCat" style="font-size:12px;">PREPARED_FOOD</span>
+                  </div>
+                </div>
+
+                <!-- Prix-Fixe / Bundle Callout (RKO-004) -->
+                <div class="bundle-callout" id="bundleCallout">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0;margin-top:1px;"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                  <div>
+                    <strong>Multi-Course Prix-Fixe / Combo Bundle Active (RKO-004):</strong>
+                    Course selections and item-level upcharges (e.g., 14oz Prime Ribeye +$12.00) are driven by attached forced modifier groups below and synchronized across KDS courses automatically.
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Section 2: Kitchen Station Routing & Synchronized Cook-Time Pacing -->
+            <section class="panel" aria-labelledby="sec2Heading">
+              <div class="panel-head">
+                <div class="panel-title-wrap">
+                  <span class="step-badge">2</span>
+                  <div>
+                    <h2 class="panel-title" id="sec2Heading">Kitchen Routing &amp; Synchronized Cook-Time Pacing</h2>
+                    <p class="panel-sub">Assign prep station and target cook seconds for automated delayed-fire Expo alignment.</p>
+                  </div>
+                </div>
+                <span class="tag tag-info" id="stationRolePill">PREP_LINE</span>
+              </div>
+
+              <div class="panel-body">
+                <div class="field" id="fieldStation">
+                  <label>Primary Kitchen Station (HspKitchenStation) <span class="req-star">*</span></label>
+                  <div class="station-grid" id="stationGrid" role="radiogroup" aria-label="Primary kitchen station">
+                    <!-- Dynamically hydrated from HspKitchenStation -->
+                  </div>
+                  <span class="field-error">Select a primary kitchen routing station.</span>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="field" id="fieldCookSeconds">
+                    <div class="field-head">
+                      <label for="inputCookSeconds">Target Cook Time (Seconds) <span class="req-star">*</span></label>
+                      <span class="tag tag-primary tabular" id="cookTimeHumanBadge">14m 00s</span>
+                    </div>
+                    <input class="input tabular" type="number" id="inputCookSeconds" name="targetCookSeconds" min="15" max="3600" step="15" placeholder="840" required />
+                    <span class="field-error">Target cook time must be greater than 0 seconds.</span>
+                  </div>
+
+                  <div class="field">
+                    <label>Quick Cook-Time Presets</label>
+                    <div class="preset-row" id="cookPresetRow">
+                      <button type="button" class="preset-chip" data-sec="180">3m (180s)</button>
+                      <button type="button" class="preset-chip" data-sec="240">4m (240s)</button>
+                      <button type="button" class="preset-chip" data-sec="420">7m (420s)</button>
+                      <button type="button" class="preset-chip" data-sec="660">11m (660s)</button>
+                      <button type="button" class="preset-chip" data-sec="840">14m (840s)</button>
+                      <button type="button" class="preset-chip" data-sec="900">15m (900s)</button>
+                    </div>
+                    <span class="field-hint">Used by <code>wf-hsp-kds-delayed-course-awakener</code> for synchronized firing.</span>
+                  </div>
+                </div>
+
+                <!-- Interactive Inline SVG Synchronized Delayed-Fire Pacing Timeline -->
+                <div class="pacing-viz-card" aria-label="Synchronized delayed-fire timeline simulation">
+                  <div class="pacing-viz-head">
+                    <span class="pacing-viz-title">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6854df" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                      <span>Synchronized Multi-Station Firing Preview (Course Sync)</span>
+                    </span>
+                    <span class="tag tag-success tabular" id="syncDelayBadge">Anchor Dish (0m delay)</span>
+                  </div>
+                  <div id="pacingSvgContainer">
+                    <!-- Rendered dynamically via SVG -->
+                  </div>
+                  <div class="pacing-note" id="pacingSummaryNote">
+                    Comparing this item against Table 12 Course 2 dishes so every plate arrives hot together at Master Expo.
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Section 3: 14-Major Allergen Multi-Toggle Matrix -->
+            <section class="panel" aria-labelledby="sec3Heading">
+              <div class="panel-head">
+                <div class="panel-title-wrap">
+                  <span class="step-badge">3</span>
+                  <div>
+                    <h2 class="panel-title" id="sec3Heading">14-Major Allergen Matrix (FDA / EU 1169/2011)</h2>
+                    <p class="panel-sub">Declared flags propagate automatically to Dining Checks, QR Menus, and KDS red strips.</p>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="tag tag-danger" id="allergenCountBadge">1 Declared</span>
+                  <button type="button" class="btn xs" id="btnClearAllergens">Clear All</button>
+                </div>
+              </div>
+
+              <div class="panel-body">
+                <div class="allergen-grid" id="allergenGrid" role="group" aria-label="14 major food allergens">
+                  <!-- Rendered dynamically via JS -->
+                </div>
+                <div class="inherited-allergen-bar" id="inheritedAllergenBar">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0;"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
+                  <span id="inheritedAllergenText"></span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Section 4: Live Availability & Portion Countdown (RKO-003) -->
+            <section class="panel" aria-labelledby="sec4Heading">
+              <div class="panel-head">
+                <div class="panel-title-wrap">
+                  <span class="step-badge">4</span>
+                  <div>
+                    <h2 class="panel-title" id="sec4Heading">Live Availability &amp; Portion Countdown Control</h2>
+                    <p class="panel-sub">Broadcasts within &lt;2 seconds to POS handhelds, ComSite Tabletop QR, DoorDash &amp; Uber Eats.</p>
+                  </div>
+                </div>
+                <a class="btn xs subtle" href="#/eighty-six-board" data-nav="eighty-six-board">Open Live 86 Board &rarr;</a>
+              </div>
+
+              <div class="panel-body">
+                <div class="avail-grid" id="availGrid" role="radiogroup" aria-label="Availability status">
+                  <button type="button" class="avail-card" data-avail="AVAILABLE">
+                    <div class="avail-title">
+                      <span>Available</span>
+                      <span class="tag tag-success">OPEN</span>
+                    </div>
+                    <div class="avail-desc">Unrestricted ordering across dine-in POS, QR &amp; delivery feeds.</div>
+                  </button>
+
+                  <button type="button" class="avail-card" data-avail="COUNTDOWN">
+                    <div class="avail-title">
+                      <span>Portion Countdown</span>
+                      <span class="tag tag-warning">TRACKED</span>
+                    </div>
+                    <div class="avail-desc">Atomically decrements per order; auto-86s at 0 remaining.</div>
+                  </button>
+
+                  <button type="button" class="avail-card" data-avail="EIGHTY_SIXED">
+                    <div class="avail-title">
+                      <span>86'd / Sold Out</span>
+                      <span class="tag tag-danger">LOCKED</span>
+                    </div>
+                    <div class="avail-desc">Immediately blocks ordering on POS, QR &amp; 3P delivery webhooks.</div>
+                  </button>
+                </div>
+
+                <!-- Conditional Portion Countdown Stepper -->
+                <div class="countdown-box" id="countdownBox">
+                  <div class="field" id="fieldPortions">
+                    <div class="field-head">
+                      <label for="inputRemainingPortions">Remaining Portions Before Auto-86 Lockout <span class="req-star">*</span></label>
+                      <span class="tag tag-warning">Atomic Guard Active</span>
+                    </div>
+                    <div class="countdown-controls">
+                      <button type="button" class="stepper-btn" id="btnPortionMinus" aria-label="Decrease remaining portions">&minus;</button>
+                      <input type="number" class="countdown-num-input" id="inputRemainingPortions" name="remainingPortions" min="0" max="500" step="1" value="5" />
+                      <button type="button" class="stepper-btn" id="btnPortionPlus" aria-label="Increase remaining portions">+</button>
+                      <button type="button" class="preset-chip" data-par="3">Set 3</button>
+                      <button type="button" class="preset-chip" data-par="5">Set 5</button>
+                      <button type="button" class="preset-chip" data-par="10">Set 10</button>
+                      <button type="button" class="preset-chip" data-par="20">Set 20</button>
+                    </div>
+                    <span class="field-hint">When <code>remainingPortions</code> decrements to <strong>0</strong>, this dish atomically transitions to <code>EIGHTY_SIXED</code> and rejects concurrent oversells.</span>
+                    <span class="field-error">Portion countdown requires remainingPortions &gt; 0 (or switch directly to 86'd).</span>
+                  </div>
+                </div>
+
+                <!-- Conditional 86 Lock Notice -->
+                <div class="eighty-six-lock-notice" id="eightySixNotice">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0;margin-top:1px;"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+                  <div>
+                    <strong>Omnichannel 86 Lockout Engaged:</strong> Saving in <code>EIGHTY_SIXED</code> sets <code>remainingPortions = 0</code> and invokes <code>wf-hsp-omnichannel-86-and-throttle-sync</code> to disable ordering across POS, Tabletop QR, DoorDash, and Uber Eats within 2 seconds.
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Section 5: Attached Modifier Groups (HspModifierGroup) -->
+            <section class="panel" aria-labelledby="sec5Heading">
+              <div class="panel-head">
+                <div class="panel-title-wrap">
+                  <span class="step-badge">5</span>
+                  <div>
+                    <h2 class="panel-title" id="sec5Heading">Attached Nested Modifier Groups</h2>
+                    <p class="panel-sub">Attach forced or optional modifier rules, conversational prefixes, and option upcharges.</p>
+                  </div>
+                </div>
+                <span class="tag tag-primary" id="modifierCountBadge">2 Attached</span>
+              </div>
+
+              <div class="panel-body">
+                <div class="modifier-list" id="modifierChecklist">
+                  <!-- Dynamically hydrated from all 6 HspModifierGroup records -->
+                </div>
+              </div>
+            </section>
+          </form>
+
+          <!-- RIGHT COLUMN (40%): Sticky Real-Time Dual Live Preview Canvas -->
+          <aside class="preview-column" aria-label="Real-time dual live preview canvas">
+            <div class="preview-shell-head">
+              <span class="preview-shell-title">
+                <span class="live-pulse-dot" aria-hidden="true"></span>
+                <span>Live Dual Preview Canvas</span>
+              </span>
+              <span class="tag tag-neutral" id="previewSyncStamp">Instant Keystroke Sync</span>
+            </div>
+
+            <!-- Empty Wireframe State (shown in Create Mode when name & cook time are blank) -->
+            <div class="preview-empty-wireframe" id="previewEmptyWireframe" style="display:none;">
+              <div class="wireframe-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/><path d="M6 8h6"/><path d="M6 12h4"/></svg>
+              </div>
+              <div style="font-size:14.5px;font-weight:700;color:var(--ink);">Enter dish name &amp; cook time to preview KDS ticket</div>
+              <div style="font-size:12.5px;color:var(--muted);max-width:300px;">As you configure pricing, station routing, and allergens on the left, both the Guest QR Card and High-Contrast KDS Ticket render live here.</div>
+              <button type="button" class="btn sm subtle" id="btnFillSampleTemplate">Load Duck Breast Sample Draft</button>
+            </div>
+
+            <!-- Dual Live Previews Wrapper -->
+            <div id="dualPreviewWrapper" style="display:flex;flex-direction:column;gap:14px;">
+              <!-- TOP CARD: Guest QR / Delivery Menu Card Preview -->
+              <section class="guest-preview-card" aria-label="Guest QR and delivery menu preview">
+                <div class="guest-preview-bar">
+                  <span class="preview-label">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6854df" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+                    <span>Guest Menu Card</span>
+                  </span>
+                  <div class="mini-tabs" role="tablist" aria-label="Guest preview channel">
+                    <button type="button" class="mini-tab active" data-channel="TABLE_QR">Table QR</button>
+                    <button type="button" class="mini-tab" data-channel="DOORDASH">DoorDash</button>
+                    <button type="button" class="mini-tab" data-channel="POS_DINE_IN">POS</button>
+                  </div>
+                </div>
+                <div class="guest-card-body" id="guestPreviewBody">
+                  <!-- Live rendered via JS -->
+                </div>
+              </section>
+
+              <!-- BOTTOM CARD: High-Contrast KDS Station Ticket Preview -->
+              <section class="kds-preview-card" id="kdsPreviewCard" aria-label="High-contrast KDS station ticket preview">
+                <div class="kds-top-bar">
+                  <span class="preview-label" id="kdsPreviewLabel" style="color:inherit;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/></svg>
+                    <span>KDS Station Ticket</span>
+                  </span>
+                  <div class="mini-tabs" id="kdsThemeTabs" role="tablist" aria-label="KDS polarity preview">
+                    <button type="button" class="mini-tab active" data-kds-theme="dark">Kitchen Dark</button>
+                    <button type="button" class="mini-tab" data-kds-theme="light">Daylight</button>
+                  </div>
+                </div>
+                <div id="kdsPreviewBody">
+                  <!-- Live rendered via JS -->
+                </div>
+              </section>
+
+              <!-- READINESS & GOVERNANCE CARD -->
+              <section class="readiness-card" aria-label="Save readiness and validation checklist">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                  <span style="font-size:12.5px;font-weight:700;color:var(--ink);">Studio Readiness &amp; Guardrails</span>
+                  <span class="tag tag-success" id="readinessScoreBadge">5 / 5 Ready</span>
+                </div>
+                <div class="check-list" id="readinessChecklist">
+                  <!-- Live rendered via JS -->
+                </div>
+              </section>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Sticky Studio Action Footer -->
+      <footer class="sticky-footer" aria-label="Form save actions">
+        <div class="footer-status">
+          <span class="dirty-dot" id="dirtyIndicatorDot"></span>
+          <span id="footerStatusText">All changes synced with Ember &amp; Harbor catalog</span>
+        </div>
+        <div class="footer-actions">
+          <button type="button" class="btn danger-outline sm" id="btnDeleteItem" style="display:inline-flex;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+            <span>Delete</span>
+          </button>
+          <button type="button" class="btn sm" id="btnResetForm">Reset</button>
+          <button type="button" class="btn sm" id="btnCancelForm">Cancel</button>
+          <button type="button" class="btn sm" id="btnSaveAndStay">Save &amp; Keep Editing</button>
+          <button type="submit" form="menuItemForm" class="btn primary" id="btnSaveMenuItem" style="color: #ffffff !important;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            <span id="saveBtnLabel">Save Menu Item</span>
+          </button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Ask Rapider AI Culinary Assistant Slide-Over -->
+  <div class="drawer-backdrop" id="aiDrawerBackdrop" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="aiDrawerTitle">
+      <div class="drawer-head">
+        <div>
+          <div style="font-size:14.5px;font-weight:800;color:var(--ink);" id="aiDrawerTitle">Ask Rapider &mdash; Menu Item Studio</div>
+          <div style="font-size:11.5px;color:var(--muted);">Grounded in live draft fields, sibling cook times &amp; allergen rules</div>
+        </div>
+        <button type="button" class="btn sm" id="btnCloseAiDrawer" aria-label="Close Ask Rapider">Close</button>
+      </div>
+      <div class="drawer-body" id="aiDrawerMessages">
+        <div class="ai-msg assistant">
+          <strong>Culinary &amp; KDS Advisor ready.</strong> Select a quick prompt below or ask about KDS short names, allergen compliance, synchronized cook pacing, or plate margin.
+        </div>
+        <button type="button" class="ai-prompt-btn" data-ai-prompt="Suggest a concise 14-char kitchenShortName and realistic targetCookSeconds for a pan-seared duck breast">
+          Suggest a concise 14-char kitchenShortName &amp; realistic targetCookSeconds for a pan-seared duck breast
+        </button>
+        <button type="button" class="ai-prompt-btn" data-ai-prompt="Verify which major allergens apply to a classic Caesar dressing">
+          Verify which major allergens apply to a classic Caesar dressing
+        </button>
+        <button type="button" class="ai-prompt-btn" data-ai-prompt="Audit synchronized cook-time pacing and modifier compliance for my current draft">
+          Audit synchronized cook-time pacing &amp; modifier compliance for my current draft
+        </button>
+      </div>
+      <form class="drawer-foot" id="aiPromptForm" style="justify-content:stretch;">
+        <input type="text" class="input" id="aiPromptInput" placeholder="Ask about KDS brevity, allergens, or food cost..." style="flex:1;min-height:36px;" />
+        <button type="submit" class="btn primary sm" style="color: #ffffff !important;">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Custom Confirmation Modal (Zero native window.confirm) -->
+  <div class="modal-backdrop" id="confirmModalBackdrop" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+      <div class="modal-head">
+        <h3 style="margin:0;font-size:15px;font-weight:800;color:var(--ink);" id="confirmModalTitle">Delete Menu Item</h3>
+        <button type="button" class="btn xs" id="btnCancelConfirm">Close</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0;font-size:13.5px;color:var(--ink);" id="confirmModalMessage"></p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn sm" id="btnConfirmCancel">Cancel</button>
+        <button type="button" class="btn danger sm" id="rapiderConfirmOkBtn" style="color: #ffffff !important;">Delete Item</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-Blocking Toast Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. SAFE UTILITIES & HOST ROUTING HELPERS
+         ===================================================================== */
+      function esc(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function fmtMoney(val) {
+        var n = Number(val);
+        if (!Number.isFinite(n)) n = 0;
+        return '$' + n.toFixed(2);
+      }
+
+      function fmtSeconds(sec) {
+        var s = Math.max(0, Math.round(Number(sec) || 0));
+        var m = Math.floor(s / 60);
+        var rem = s % 60;
+        return m + 'm ' + String(rem).padStart(2, '0') + 's';
+      }
+
+      function fmtClockMMSS(sec) {
+        var s = Math.max(0, Math.round(Number(sec) || 0));
+        var m = Math.floor(s / 60);
+        var rem = s % 60;
+        return String(m).padStart(2, '0') + ':' + String(rem).padStart(2, '0');
+      }
+
+      function parseJsonSafe(val, fallback) {
+        if (Array.isArray(val)) return val;
+        if (typeof val === 'string') {
+          try {
+            var parsed = JSON.parse(val);
+            return Array.isArray(parsed) ? parsed : fallback;
+          } catch (_e) {
+            return fallback;
+          }
+        }
+        return fallback;
+      }
+
+      function showToast(message, type) {
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          window.rapiderApi.showNotification({
+            type: type === 'danger' ? 'error' : (type || 'info'),
+            message: message
+          });
+        }
+        var stack = document.getElementById('toastStack');
+        if (!stack) return;
+        var el = document.createElement('div');
+        el.className = 'toast-item ' + (type || 'info');
+        el.innerHTML = '<span>' + esc(message) + '</span>';
+        stack.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 3800);
+      }
+      window.toast = showToast;
+
+      function navigateRoute(routeKey, entityId) {
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          if (entityId) {
+            window.rapiderApi.navigate([routeKey, entityId]);
+          } else {
+            window.rapiderApi.navigate([routeKey]);
+          }
+          return;
+        }
+        window.location.hash = entityId
+          ? '#/' + routeKey + '/' + encodeURIComponent(entityId)
+          : '#/' + routeKey;
+      }
+
+      function clearSwrCache() {
+        try {
+          var keys = Object.keys(sessionStorage);
+          keys.forEach(function (k) {
+            if (k.indexOf('swr_find_') === 0 || k.indexOf('swr_count_') === 0) {
+              sessionStorage.removeItem(k);
+            }
+          });
+        } catch (_e) { /* ignore storage restrictions */ }
+      }
+
+      function resolveIncomingRouteId() {
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.getRouteParam === 'function') {
+            var rp = window.rapiderApi.getRouteParam('id');
+            if (rp) return rp;
+          }
+        } catch (_e) { /* ignore */ }
+        var hash = window.location.hash || '';
+        var match = hash.match(/#\/menu-item-drawer\/([^/?#]+)/);
+        if (match && match[1]) return decodeURIComponent(match[1]);
+        var q = new URLSearchParams(window.location.search || '');
+        if (q.get('mode') === 'create' || hash.indexOf('mode=create') !== -1) return '__CREATE__';
+        return null;
+      }
+
+      /* =====================================================================
+         2. CONSTANTS & AUTHENTIC DOMAIN PREVIEW SEED (Aligned with sample-data.json)
+         ===================================================================== */
+      var FOURTEEN_ALLERGENS = [
+        { code: 'SHELLFISH', label: 'Shellfish' },
+        { code: 'FISH', label: 'Fish' },
+        { code: 'DAIRY', label: 'Dairy' },
+        { code: 'GLUTEN', label: 'Gluten' },
+        { code: 'EGGS', label: 'Eggs' },
+        { code: 'TREE_NUTS', label: 'Tree Nuts' },
+        { code: 'PEANUTS', label: 'Peanuts' },
+        { code: 'SOY', label: 'Soy' },
+        { code: 'SESAME', label: 'Sesame' },
+        { code: 'MUSTARD', label: 'Mustard' },
+        { code: 'CELERY', label: 'Celery' },
+        { code: 'LUPIN', label: 'Lupin' },
+        { code: 'MOLLUSCS', label: 'Molluscs' },
+        { code: 'SULFITES', label: 'Sulfites' }
+      ];
+
+      var COURSE_LABELS = {
+        DRINKS: 'Course 0 • Drinks',
+        COURSE_1_APPS: 'Course 1 • Apps',
+        COURSE_2_MAINS: 'Course 2 • Mains',
+        COURSE_3_DESSERT: 'Course 3 • Dessert'
+      };
+
+      var PREVIEW_OUTLETS = [
+        { id: 'out-eh-01', code: 'OUT-EH-01', name: 'Ember & Harbor Grill', conceptType: 'FULL_SERVICE', currencyCode: 'USD' },
+        { id: 'out-eh-02', code: 'OUT-EH-02', name: 'Harborline Rooftop & Oyster Bar', conceptType: 'BAR_LOUNGE', currencyCode: 'USD' },
+        { id: 'out-eh-03', code: 'OUT-EH-03', name: 'Ember Express Market & Rotisserie', conceptType: 'QSR_FAST_CASUAL', currencyCode: 'USD' },
+        { id: 'out-eh-04', code: 'OUT-EH-04', name: 'The Harborline Grand Hotel Dining Room', conceptType: 'HOTEL_FB', currencyCode: 'USD' },
+        { id: 'out-eh-05', code: 'OUT-EH-05', name: 'Bayview Ghost Kitchen Collective', conceptType: 'GHOST_KITCHEN', currencyCode: 'USD' }
+      ];
+
+      var PREVIEW_MENUS = [
+        { id: 'mnu-master-din', outletId: 'out-eh-01', parentMasterMenuId: null, code: 'MNU-MASTER-DIN', name: 'Ember & Harbor Brand Master Dinner (Winter LTO)', daypart: 'DINNER', startTime: '17:00', endTime: '23:00', channels: ['POS_DINE_IN', 'TABLE_QR', 'COMSITE_WEB'], isPublished: true, status: 'PUBLISHED' },
+        { id: 'mnu-eh01-din', outletId: 'out-eh-01', parentMasterMenuId: 'mnu-master-din', code: 'MNU-EH01-DIN', name: 'Ember & Harbor Grill — Dinner & Wood-Fire Tasting', daypart: 'DINNER', startTime: '17:00', endTime: '22:30', channels: ['POS_DINE_IN', 'TABLE_QR', 'DOORDASH', 'UBEREATS', 'COMSITE_WEB'], isPublished: true, status: 'PUBLISHED' },
+        { id: 'mnu-eh01-lun', outletId: 'out-eh-01', parentMasterMenuId: null, code: 'MNU-EH01-LUN', name: 'Ember & Harbor Grill — Power Lunch & Bowls', daypart: 'LUNCH', startTime: '11:30', endTime: '15:00', channels: ['POS_DINE_IN', 'TABLE_QR', 'COMSITE_WEB', 'DOORDASH'], isPublished: true, status: 'PUBLISHED' },
+        { id: 'mnu-eh02-hh', outletId: 'out-eh-02', parentMasterMenuId: null, code: 'MNU-EH02-HH', name: 'Harborline Rooftop — Golden Hour Raw Bar & Cocktails', daypart: 'HAPPY_HOUR', startTime: '15:30', endTime: '18:30', channels: ['POS_DINE_IN', 'TABLE_QR'], isPublished: true, status: 'PUBLISHED' },
+        { id: 'mnu-eh04-brk', outletId: 'out-eh-04', parentMasterMenuId: null, code: 'MNU-EH04-BRK', name: 'Harborline Grand — Hotel Breakfast & Room Service', daypart: 'BREAKFAST', startTime: '06:30', endTime: '11:00', channels: ['POS_DINE_IN', 'TABLE_QR', 'HOTEL_ROOM_SERVICE'], isPublished: true, status: 'PUBLISHED' },
+        { id: 'mnu-eh03-all', outletId: 'out-eh-03', parentMasterMenuId: null, code: 'MNU-EH03-ALL', name: 'Ember Express — All-Day Counter & Delivery Combos', daypart: 'ALL_DAY', startTime: '10:30', endTime: '22:00', channels: ['POS_QSR', 'COMSITE_WEB', 'DOORDASH', 'UBEREATS'], isPublished: false, status: 'DRAFT' }
+      ];
+
+      var PREVIEW_STATIONS = [
+        { id: 'stn-grill', outletId: 'out-eh-01', fallbackStationId: null, code: 'GRILL', name: 'Wood-Fire Grill & Broiler', stationRole: 'PREP_LINE', warningThresholdSeconds: 720, overdueThresholdSeconds: 960, isOnline: true, status: 'ONLINE' },
+        { id: 'stn-saute', outletId: 'out-eh-01', fallbackStationId: 'stn-grill', code: 'SAUTE', name: 'Saute, Pasta & Seafood Pan', stationRole: 'PREP_LINE', warningThresholdSeconds: 600, overdueThresholdSeconds: 840, isOnline: true, status: 'ONLINE' },
+        { id: 'stn-fry', outletId: 'out-eh-01', fallbackStationId: 'stn-saute', code: 'FRY', name: 'Fryer & Crispy Sides', stationRole: 'PREP_LINE', warningThresholdSeconds: 300, overdueThresholdSeconds: 480, isOnline: true, status: 'ONLINE' },
+        { id: 'stn-gm', outletId: 'out-eh-01', fallbackStationId: 'stn-saute', code: 'GARDE_MANGER', name: 'Garde Manger, Raw Bar & Pastry', stationRole: 'PREP_LINE', warningThresholdSeconds: 360, overdueThresholdSeconds: 540, isOnline: true, status: 'ONLINE' },
+        { id: 'stn-bar', outletId: 'out-eh-01', fallbackStationId: null, code: 'SERVICE_BAR', name: 'Craft Cocktail & Service Bar', stationRole: 'BAR', warningThresholdSeconds: 240, overdueThresholdSeconds: 420, isOnline: true, status: 'ONLINE' },
+        { id: 'stn-expo', outletId: 'out-eh-01', fallbackStationId: null, code: 'MASTER_EXPO', name: 'Master Pass Expeditor & Bagging', stationRole: 'MASTER_EXPO', warningThresholdSeconds: 900, overdueThresholdSeconds: 1200, isOnline: true, status: 'ONLINE' }
+      ];
+
+      var PREVIEW_MODIFIERS = [
+        {
+          id: 'mod-steak-temp',
+          outletId: 'out-eh-01',
+          name: 'Steak & Chop Temperature',
+          selectionRule: 'FORCED_EXACT',
+          minSelections: 1,
+          maxSelections: 1,
+          allowPrefixes: false,
+          options: [
+            { code: 'RARE', label: 'Rare (Cool Red Center)', upchargeAmount: 0, allergens: [], isEightySixed: false },
+            { code: 'MED_RARE', label: 'Medium Rare', upchargeAmount: 0, allergens: [], isEightySixed: false },
+            { code: 'MEDIUM', label: 'Medium', upchargeAmount: 0, allergens: [], isEightySixed: false },
+            { code: 'MED_WELL', label: 'Medium Well', upchargeAmount: 0, allergens: [], isEightySixed: false },
+            { code: 'WELL', label: 'Well Done', upchargeAmount: 0, allergens: [], isEightySixed: false }
+          ]
+        },
+        {
+          id: 'mod-comp-side',
+          outletId: 'out-eh-01',
+          name: 'Entree Companion Side',
+          selectionRule: 'FORCED_MIN_MAX',
+          minSelections: 1,
+          maxSelections: 2,
+          allowPrefixes: true,
+          options: [
+            { code: 'YUKON_MASH', label: 'Whipped Yukon Gold Puree', upchargeAmount: 0, allergens: ['DAIRY'], isEightySixed: false },
+            { code: 'CHARRED_BROC', label: 'Charred Broccolini & Lemon', upchargeAmount: 0, allergens: [], isEightySixed: false },
+            { code: 'TRUFFLE_FRIES', label: 'Upgrade: Crispy Truffle Fries', upchargeAmount: 4.5, allergens: ['DAIRY', 'GLUTEN'], isEightySixed: false },
+            { code: 'LOBSTER_MAC', label: 'Upgrade: Maine Lobster Mac', upchargeAmount: 11, allergens: ['SHELLFISH', 'DAIRY', 'GLUTEN'], isEightySixed: false }
+          ]
+        },
+        {
+          id: 'mod-grill-custom',
+          outletId: 'out-eh-01',
+          name: 'Grill & Burger Customizations',
+          selectionRule: 'OPTIONAL',
+          minSelections: 0,
+          maxSelections: 5,
+          allowPrefixes: true,
+          options: [
+            { code: 'AGED_CHEDDAR', label: 'Tillamook Aged Cheddar', upchargeAmount: 2.5, allergens: ['DAIRY'], isEightySixed: false },
+            { code: 'SMOKED_BACON', label: 'Applewood Smoked Bacon', upchargeAmount: 3.5, allergens: [], isEightySixed: false },
+            { code: 'GF_BUN', label: 'Gluten-Free Brioche Bun', upchargeAmount: 2, allergens: ['EGGS'], isEightySixed: false },
+            { code: 'TRUFFLE_AIOLI', label: 'Black Truffle Aioli', upchargeAmount: 2, allergens: ['EGGS'], isEightySixed: true }
+          ]
+        },
+        {
+          id: 'mod-salad-prep',
+          outletId: 'out-eh-01',
+          name: 'Salad Dressing & Allergy Prep',
+          selectionRule: 'FORCED_EXACT',
+          minSelections: 1,
+          maxSelections: 1,
+          allowPrefixes: true,
+          options: [
+            { code: 'TOSSED', label: 'Tossed Lightly', upchargeAmount: 0, allergens: [], isEightySixed: false },
+            { code: 'ON_SIDE', label: 'Dressing On Side', upchargeAmount: 0, allergens: [], isEightySixed: false },
+            { code: 'NO_ANCHOVY', label: 'No Anchovy / Shellfish-Safe', upchargeAmount: 0, allergens: [], isEightySixed: false }
+          ]
+        },
+        {
+          id: 'mod-spirit-ice',
+          outletId: 'out-eh-02',
+          name: 'Spirit Call & Ice Format',
+          selectionRule: 'OPTIONAL',
+          minSelections: 0,
+          maxSelections: 2,
+          allowPrefixes: true,
+          options: [
+            { code: 'KING_CUBE', label: 'Hand-Cut King Cube', upchargeAmount: 0, allergens: [], isEightySixed: false },
+            { code: 'UP_NEAT', label: 'Served Up / Neat', upchargeAmount: 0, allergens: [], isEightySixed: false },
+            { code: 'BLANTONS_UP', label: 'Top-Shelf Bourbon Upgrade', upchargeAmount: 8, allergens: [], isEightySixed: false }
+          ]
+        },
+        {
+          id: 'mod-prix-fixe',
+          outletId: 'out-eh-01',
+          name: 'Chef 3-Course Tasting Entree Selection',
+          selectionRule: 'FORCED_EXACT',
+          minSelections: 1,
+          maxSelections: 1,
+          allowPrefixes: false,
+          options: [
+            { code: 'PF_RIBEYE', label: '14oz Prime Ribeye (+$12)', upchargeAmount: 12, allergens: ['DAIRY'], isEightySixed: false },
+            { code: 'PF_HALIBUT', label: 'Pan-Seared Pacific Halibut', upchargeAmount: 0, allergens: ['FISH', 'DAIRY'], isEightySixed: true },
+            { code: 'PF_RISOTTO', label: 'Wild Mushroom Truffle Risotto (V)', upchargeAmount: 0, allergens: ['DAIRY'], isEightySixed: false }
+          ]
+        }
+      ];
+
+      var PREVIEW_PRODUCTS = [
+        { id: 'prod-ribeye', sku: 'SKU-GRL-001', name: '14oz Dry-Aged Prime Ribeye', description: '28-day dry-aged prime ribeye finished over white oak embers with bone-marrow herb butter.', listPrice: 64, standardCost: 21.8, productType: 'PHYSICAL', taxCategoryCode: 'FB_PREPARED_FOOD' },
+        { id: 'prod-halibut', sku: 'SKU-SAU-002', name: 'Pan-Seared Pacific Halibut', description: 'Wild Alaskan halibut with saffron fennel fumet, blistered cherry tomatoes, and charred leek.', listPrice: 46, standardCost: 16.4, productType: 'PHYSICAL', taxCategoryCode: 'FB_PREPARED_FOOD' },
+        { id: 'prod-wagyu', sku: 'SKU-GRL-003', name: 'A5 Snake River Wagyu Strip', description: '10oz American Wagyu New York strip seared medium-rare with black garlic jus.', listPrice: 58, standardCost: 24.5, productType: 'PHYSICAL', taxCategoryCode: 'FB_PREPARED_FOOD' },
+        { id: 'prod-calamari', sku: 'SKU-FRY-004', name: 'Crispy Monterey Calamari', description: 'Flash-fried squid rings with pickled Fresno chilies, Meyer lemon, and roasted garlic aioli.', listPrice: 19, standardCost: 5.2, productType: 'PHYSICAL', taxCategoryCode: 'FB_PREPARED_FOOD' },
+        { id: 'prod-burrata', sku: 'SKU-GM-005', name: 'Heirloom Tomato & Pugliese Burrata', description: 'Creamy burrata, early girl tomatoes, aged balsamic reduction, toasted pistachio, and sourdough.', listPrice: 21, standardCost: 6.1, productType: 'PHYSICAL', taxCategoryCode: 'FB_PREPARED_FOOD' },
+        { id: 'prod-fishchips', sku: 'SKU-FRY-006', name: 'Beer-Battered Pacific Cod Fish & Chips', description: 'Crisp IPA-battered cod loin, malt vinegar tartar, and crushed minted peas.', listPrice: 28, standardCost: 7.9, productType: 'PHYSICAL', taxCategoryCode: 'FB_PREPARED_FOOD' },
+        { id: 'prod-oldfash', sku: 'SKU-BAR-011', name: 'Smoked Maple Bourbon Old Fashioned', description: 'Small-batch rye bourbon, barrel-aged Vermont maple, walnut bitters, applewood smoke dome.', listPrice: 18, standardCost: 3.4, productType: 'PHYSICAL', taxCategoryCode: 'FB_ALCOHOL' },
+        { id: 'prod-prixfixe', sku: 'SKU-BND-012', name: 'Chef 3-Course Winter Prix-Fixe Tasting', description: 'Curated three-course dining experience: Starter, Wood-Fired or Seafood Main, and Valrhona Dessert.', listPrice: 95, standardCost: 29.0, productType: 'BUNDLE', taxCategoryCode: 'FB_PREPARED_FOOD' }
+      ];
+
+      var PREVIEW_ITEMS = [
+        { id: 'item-ribeye-101', menuId: 'mnu-eh01-din', primaryStationId: 'stn-grill', productId: 'prod-ribeye', modifierGroupIds: ['mod-steak-temp', 'mod-comp-side'], sku: 'EH-GRL-101', name: '14oz Dry-Aged Prime Ribeye', kitchenShortName: '14OZ RIBEYE', categoryName: 'Wood-Fired Mains', defaultCourse: 'COURSE_2_MAINS', basePrice: 64, targetCookSeconds: 840, allergens: ['DAIRY'], availabilityStatus: 'COUNTDOWN', remainingPortions: 5, status: 'ACTIVE', version: 6 },
+        { id: 'item-halibut-102', menuId: 'mnu-eh01-din', primaryStationId: 'stn-saute', productId: 'prod-halibut', modifierGroupIds: ['mod-comp-side'], sku: 'EH-SAU-102', name: 'Pan-Seared Pacific Halibut', kitchenShortName: 'HALIBUT', categoryName: 'Seafood & Saute', defaultCourse: 'COURSE_2_MAINS', basePrice: 46, targetCookSeconds: 660, allergens: ['FISH', 'DAIRY'], availabilityStatus: 'EIGHTY_SIXED', remainingPortions: 0, status: 'EIGHTY_SIXED', version: 9 },
+        { id: 'item-wagyu-103', menuId: 'mnu-eh01-din', primaryStationId: 'stn-grill', productId: 'prod-wagyu', modifierGroupIds: ['mod-steak-temp', 'mod-comp-side'], sku: 'EH-GRL-103', name: 'A5 Snake River Wagyu Strip', kitchenShortName: 'WAGYU STRIP', categoryName: 'Wood-Fired Mains', defaultCourse: 'COURSE_2_MAINS', basePrice: 58, targetCookSeconds: 780, allergens: ['DAIRY', 'SOY'], availabilityStatus: 'COUNTDOWN', remainingPortions: 2, status: 'ACTIVE', version: 5 },
+        { id: 'item-calamari-201', menuId: 'mnu-eh01-din', primaryStationId: 'stn-fry', productId: 'prod-calamari', modifierGroupIds: ['mod-salad-prep'], sku: 'EH-FRY-201', name: 'Crispy Monterey Calamari', kitchenShortName: 'CALAMARI', categoryName: 'Starters & Small Plates', defaultCourse: 'COURSE_1_APPS', basePrice: 19, targetCookSeconds: 240, allergens: ['SHELLFISH', 'GLUTEN', 'EGGS'], availabilityStatus: 'AVAILABLE', remainingPortions: 38, status: 'ACTIVE', version: 3 },
+        { id: 'item-burrata-202', menuId: 'mnu-eh01-din', primaryStationId: 'stn-gm', productId: 'prod-burrata', modifierGroupIds: ['mod-salad-prep'], sku: 'EH-GM-202', name: 'Heirloom Tomato & Pugliese Burrata', kitchenShortName: 'BURRATA', categoryName: 'Starters & Small Plates', defaultCourse: 'COURSE_1_APPS', basePrice: 21, targetCookSeconds: 210, allergens: ['DAIRY', 'TREE_NUTS', 'GLUTEN'], availabilityStatus: 'AVAILABLE', remainingPortions: 24, status: 'ACTIVE', version: 2 },
+        { id: 'item-fishchips-301', menuId: 'mnu-eh01-din', primaryStationId: 'stn-fry', productId: 'prod-fishchips', modifierGroupIds: ['mod-comp-side'], sku: 'EH-FRY-301', name: 'Beer-Battered Pacific Cod Fish & Chips', kitchenShortName: 'FISH & CHIPS', categoryName: 'Seafood & Saute', defaultCourse: 'COURSE_2_MAINS', basePrice: 28, targetCookSeconds: 240, allergens: ['FISH', 'GLUTEN', 'EGGS'], availabilityStatus: 'AVAILABLE', remainingPortions: 30, status: 'ACTIVE', version: 4 },
+        { id: 'item-fries-302', menuId: 'mnu-eh01-din', primaryStationId: 'stn-fry', productId: 'prod-calamari', modifierGroupIds: ['mod-grill-custom'], sku: 'EH-FRY-302', name: 'Crispy Black-Truffle Fries', kitchenShortName: 'TRUFFLE FRIES', categoryName: 'Sides & Shares', defaultCourse: 'COURSE_2_MAINS', basePrice: 12, targetCookSeconds: 210, allergens: ['DAIRY', 'GLUTEN'], availabilityStatus: 'AVAILABLE', remainingPortions: 60, status: 'ACTIVE', version: 2 },
+        { id: 'item-burger-401', menuId: 'mnu-eh01-lun', primaryStationId: 'stn-grill', productId: 'prod-ribeye', modifierGroupIds: ['mod-steak-temp', 'mod-grill-custom', 'mod-comp-side'], sku: 'EH-GRL-401', name: 'Double Wagyu Smash Burger', kitchenShortName: 'SMASH BURGER', categoryName: 'Burgers & Handhelds', defaultCourse: 'COURSE_2_MAINS', basePrice: 24, targetCookSeconds: 420, allergens: ['GLUTEN', 'DAIRY', 'EGGS', 'SESAME'], availabilityStatus: 'AVAILABLE', remainingPortions: 42, status: 'ACTIVE', version: 3 },
+        { id: 'item-caesar-402', menuId: 'mnu-eh01-lun', primaryStationId: 'stn-gm', productId: 'prod-burrata', modifierGroupIds: ['mod-salad-prep'], sku: 'EH-GM-402', name: 'Charred Little Gem Caesar', kitchenShortName: 'CAESAR SALAD', categoryName: 'Salads & Greens', defaultCourse: 'COURSE_1_APPS', basePrice: 17, targetCookSeconds: 180, allergens: ['DAIRY', 'FISH', 'EGGS', 'GLUTEN'], availabilityStatus: 'AVAILABLE', remainingPortions: 50, status: 'ACTIVE', version: 2 },
+        { id: 'item-lava-501', menuId: 'mnu-eh01-din', primaryStationId: 'stn-gm', productId: 'prod-burrata', modifierGroupIds: [], sku: 'EH-PAS-501', name: 'Valrhona Molten Chocolate Cake', kitchenShortName: 'LAVA CAKE', categoryName: 'Desserts', defaultCourse: 'COURSE_3_DESSERT', basePrice: 15, targetCookSeconds: 480, allergens: ['DAIRY', 'EGGS', 'GLUTEN'], availabilityStatus: 'EIGHTY_SIXED', remainingPortions: 0, status: 'EIGHTY_SIXED', version: 5 },
+        { id: 'item-oldfash-601', menuId: 'mnu-eh02-hh', primaryStationId: 'stn-bar', productId: 'prod-oldfash', modifierGroupIds: ['mod-spirit-ice'], sku: 'EH-BAR-601', name: 'Smoked Maple Bourbon Old Fashioned', kitchenShortName: 'SMOKED OLD FASH', categoryName: 'Signature Cocktails', defaultCourse: 'DRINKS', basePrice: 18, targetCookSeconds: 150, allergens: ['TREE_NUTS'], availabilityStatus: 'AVAILABLE', remainingPortions: 80, status: 'ACTIVE', version: 3 },
+        { id: 'item-prixfixe-701', menuId: 'mnu-eh01-din', primaryStationId: 'stn-expo', productId: 'prod-prixfixe', modifierGroupIds: ['mod-prix-fixe', 'mod-steak-temp'], sku: 'EH-BND-701', name: 'Chef 3-Course Winter Prix-Fixe', kitchenShortName: '3-COURSE PRIX FIXE', categoryName: 'Prix-Fixe & Combos', defaultCourse: 'COURSE_2_MAINS', basePrice: 95, targetCookSeconds: 900, allergens: ['DAIRY', 'GLUTEN'], availabilityStatus: 'COUNTDOWN', remainingPortions: 4, status: 'ACTIVE', version: 4 }
+      ];
+
+      /* =====================================================================
+         3. APPLICATION STATE
+         ===================================================================== */
+      var state = {
+        outlets: [],
+        menus: [],
+        stations: [],
+        modifiers: [],
+        products: [],
+        items: [],
+        mode: 'edit', // 'edit' | 'create'
+        editingId: null,
+        isDirty: false,
+        isSaving: false,
+        previewChannel: 'TABLE_QR',
+        kdsTheme: 'dark',
+        draft: {
+          menuId: '',
+          primaryStationId: '',
+          productId: '',
+          modifierGroupIds: [],
+          sku: '',
+          name: '',
+          kitchenShortName: '',
+          categoryName: 'Wood-Fired Mains',
+          defaultCourse: 'COURSE_2_MAINS',
+          basePrice: 0,
+          targetCookSeconds: 0,
+          allergens: [],
+          availabilityStatus: 'AVAILABLE',
+          remainingPortions: null,
+          description: '',
+          version: 1
+        },
+        baselineSnapshot: ''
+      };
+
+      /* =====================================================================
+         4. LOOKUP HELPERS
+         ===================================================================== */
+      function getMenuById(id) {
+        return state.menus.find(function (m) { return m.id === id; }) || state.menus[0] || null;
+      }
+
+      function getOutletById(id) {
+        return state.outlets.find(function (o) { return o.id === id; }) || state.outlets[0] || null;
+      }
+
+      function getStationById(id) {
+        return state.stations.find(function (s) { return s.id === id; }) || state.stations[0] || null;
+      }
+
+      function getProductById(id) {
+        return state.products.find(function (p) { return p.id === id; }) || null;
+      }
+
+      function getModifierById(id) {
+        return state.modifiers.find(function (m) { return m.id === id; }) || null;
+      }
+
+      function updateNavBadges() {
+        var count86 = state.items.filter(function (i) { return i.availabilityStatus === 'EIGHTY_SIXED'; }).length;
+        var badge = document.getElementById('navEightySixBadge');
+        if (badge) badge.textContent = String(count86);
+      }
+
+      /* =====================================================================
+         5. DATA HYDRATION (Live SWR with Preview Fallback)
+         ===================================================================== */
+      async function loadAllData() {
+        var usedLiveApi = false;
+        if (window.rapiderApi && typeof window.rapiderApi.findSWR === 'function') {
+          try {
+            var results = await Promise.all([
+              window.rapiderApi.findSWR('HspRestaurantOutlet', {}),
+              window.rapiderApi.findSWR('HspRestaurantMenu', {}),
+              window.rapiderApi.findSWR('HspKitchenStation', {}),
+              window.rapiderApi.findSWR('HspModifierGroup', {}),
+              window.rapiderApi.findSWR('ComProduct', {}),
+              window.rapiderApi.findSWR('HspMenuItem', {})
+            ]);
+            var clean = function (arr) {
+              return Array.isArray(arr) ? arr.filter(function (r) { return r && r.isDeleted !== true; }) : [];
+            };
+            var liveOutlets = clean(results[0]);
+            var liveMenus = clean(results[1]);
+            var liveStations = clean(results[2]);
+            var liveModifiers = clean(results[3]);
+            var liveProducts = clean(results[4]);
+            var liveItems = clean(results[5]);
+
+            if (liveMenus.length || liveStations.length || liveItems.length) {
+              usedLiveApi = true;
+              state.outlets = liveOutlets.length ? liveOutlets : PREVIEW_OUTLETS.slice();
+              state.menus = liveMenus.length ? liveMenus : PREVIEW_MENUS.slice();
+              state.stations = liveStations.length ? liveStations : PREVIEW_STATIONS.slice();
+              state.modifiers = (liveModifiers.length ? liveModifiers : PREVIEW_MODIFIERS.slice()).map(function (g) {
+                return Object.assign({}, g, { options: parseJsonSafe(g.options, []) });
+              });
+              state.products = liveProducts.length ? liveProducts : PREVIEW_PRODUCTS.slice();
+              state.items = liveItems;
+            }
+          } catch (err) {
+            console.warn('SWR load fallback activated:', err);
+          }
+        }
+
+        if (!usedLiveApi) {
+          state.outlets = PREVIEW_OUTLETS.slice();
+          state.menus = PREVIEW_MENUS.slice();
+          state.stations = PREVIEW_STATIONS.slice();
+          state.modifiers = PREVIEW_MODIFIERS.map(function (g) {
+            return Object.assign({}, g, { options: parseJsonSafe(g.options, []) });
+          });
+          state.products = PREVIEW_PRODUCTS.slice();
+          state.items = PREVIEW_ITEMS.map(function (it) { return Object.assign({}, it); });
+        }
+
+        populateStaticSelectors();
+        updateNavBadges();
+
+        var routeId = resolveIncomingRouteId();
+        if (routeId === '__CREATE__' || state.items.length === 0) {
+          enterCreateMode();
+        } else if (routeId) {
+          var target = state.items.find(function (i) { return i.id === routeId || i.sku === routeId; });
+          if (target) {
+            loadItemForEdit(target.id);
+          } else {
+            loadItemForEdit(state.items[0].id);
+          }
+        } else {
+          var ribeye = state.items.find(function (i) { return i.sku === 'EH-GRL-101'; }) || state.items[0];
+          loadItemForEdit(ribeye.id);
+        }
+      }
+
+      /* =====================================================================
+         6. RENDER STATIC & DYNAMIC SELECTORS
+         ===================================================================== */
+      function populateStaticSelectors() {
+        // Parent Menu Select
+        var menuSelect = document.getElementById('inputMenuId');
+        menuSelect.innerHTML = state.menus.map(function (m) {
+          var outlet = getOutletById(m.outletId);
+          var statusTag = m.isPublished === false || m.status === 'DRAFT' ? ' [DRAFT]' : '';
+          return '<option value="' + esc(m.id) + '">' + esc(m.code + ' — ' + m.name + ' (' + m.daypart + ')' + statusTag) + '</option>';
+        }).join('');
+
+        // ComProduct Select
+        var prodSelect = document.getElementById('inputProductId');
+        prodSelect.innerHTML = '<option value="">— No Linked ComProduct (Custom Price) —</option>' +
+          state.products.map(function (p) {
+            return '<option value="' + esc(p.id) + '">' + esc((p.sku || 'SKU') + ' — ' + p.name + ' (Cost ' + fmtMoney(p.standardCost || p.cost || 0) + ')') + '</option>';
+          }).join('');
+
+        // Item Switcher Select
+        renderItemSwitcher();
+        renderStationTiles();
+        renderAllergenMatrix();
+        renderModifierChecklist();
+      }
+
+      function renderItemSwitcher() {
+        var switcher = document.getElementById('itemSwitcherSelect');
+        if (!switcher) return;
+        switcher.innerHTML = state.items.map(function (item) {
+          var statusSuffix = item.availabilityStatus === 'EIGHTY_SIXED'
+            ? " [86'd]"
+            : (item.availabilityStatus === 'COUNTDOWN' ? ' [' + (item.remainingPortions || 0) + ' left]' : '');
+          return '<option value="' + esc(item.id) + '">' + esc(item.sku + ' · ' + item.name + statusSuffix) + '</option>';
+        }).join('');
+        if (state.editingId) switcher.value = state.editingId;
+      }
+
+      function renderStationTiles() {
+        var grid = document.getElementById('stationGrid');
+        if (!grid) return;
+        grid.innerHTML = state.stations.map(function (stn) {
+          var selected = state.draft.primaryStationId === stn.id;
+          var fallbackStn = stn.fallbackStationId ? getStationById(stn.fallbackStationId) : null;
+          var warnM = Math.round((stn.warningThresholdSeconds || 600) / 60);
+          var overM = Math.round((stn.overdueThresholdSeconds || 900) / 60);
+          return (
+            '<button type="button" class="station-tile' + (selected ? ' active' : '') + '" data-station-id="' + esc(stn.id) + '">' +
+              '<div class="station-tile-top">' +
+                '<span class="station-code">' + esc(stn.code) + '</span>' +
+                '<span class="status-dot' + (stn.isOnline === false ? ' offline' : '') + '" title="' + (stn.isOnline === false ? 'Offline' : 'Online') + '"></span>' +
+              '</div>' +
+              '<div class="station-name">' + esc(stn.name) + '</div>' +
+              '<div class="station-sla">SLA ' + warnM + 'm / ' + overM + 'm' + (fallbackStn ? ' &bull; FB: ' + esc(fallbackStn.code) : '') + '</div>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function renderAllergenMatrix() {
+        var grid = document.getElementById('allergenGrid');
+        if (!grid) return;
+        var selectedSet = new Set(state.draft.allergens || []);
+        grid.innerHTML = FOURTEEN_ALLERGENS.map(function (alg) {
+          var isSel = selectedSet.has(alg.code);
+          return (
+            '<button type="button" class="allergen-chip' + (isSel ? ' selected' : '') + '" data-allergen="' + esc(alg.code) + '" aria-pressed="' + (isSel ? 'true' : 'false') + '">' +
+              '<span>' + esc(alg.label) + '</span>' +
+              '<span class="allergen-check">' + (isSel ? '&#10003;' : '') + '</span>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function renderModifierChecklist() {
+        var list = document.getElementById('modifierChecklist');
+        if (!list) return;
+        var attachedSet = new Set(state.draft.modifierGroupIds || []);
+        list.innerHTML = state.modifiers.map(function (grp) {
+          var isAttached = attachedSet.has(grp.id);
+          var ruleClass = grp.selectionRule === 'OPTIONAL' ? 'tag-neutral' : 'tag-primary';
+          var ruleText = grp.selectionRule + ' ' + (grp.minSelections || 0) + '..' + (grp.maxSelections || 1);
+          var opts = parseJsonSafe(grp.options, []);
+          var optsHtml = opts.map(function (o) {
+            var up = Number(o.upchargeAmount) > 0 ? ' (+' + fmtMoney(o.upchargeAmount) + ')' : '';
+            return '<span class="mod-opt-pill' + (o.isEightySixed ? ' is-86' : '') + '">' + esc(o.label + up) + (o.isEightySixed ? ' [86]' : '') + '</span>';
+          }).join('');
+          return (
+            '<label class="modifier-row' + (isAttached ? ' attached' : '') + '" data-mod-row="' + esc(grp.id) + '">' +
+              '<input type="checkbox" class="modifier-checkbox" value="' + esc(grp.id) + '"' + (isAttached ? ' checked' : '') + ' />' +
+              '<div class="modifier-content">' +
+                '<div class="modifier-top">' +
+                  '<span class="modifier-name">' + esc(grp.name) + '</span>' +
+                  '<div class="modifier-badges">' +
+                    '<span class="tag ' + ruleClass + '">' + esc(ruleText) + '</span>' +
+                    (grp.allowPrefixes ? '<span class="tag tag-info">Prefixes: NO / LIGHT / EXTRA / ON_SIDE</span>' : '') +
+                  '</div>' +
+                '</div>' +
+                '<div class="modifier-options-preview">' + optsHtml + '</div>' +
+              '</div>' +
+            '</label>'
+          );
+        }).join('');
+      }
+
+      /* =====================================================================
+         7. MODE MANAGEMENT (EDIT vs. CREATE)
+         ===================================================================== */
+      function loadItemForEdit(itemId) {
+        var item = state.items.find(function (i) { return i.id === itemId; });
+        if (!item) return enterCreateMode();
+
+        state.mode = 'edit';
+        state.editingId = item.id;
+
+        var prod = getProductById(item.productId);
+        state.draft = {
+          menuId: item.menuId || (state.menus[0] ? state.menus[0].id : ''),
+          primaryStationId: item.primaryStationId || (state.stations[0] ? state.stations[0].id : ''),
+          productId: item.productId || '',
+          modifierGroupIds: Array.isArray(item.modifierGroupIds) ? item.modifierGroupIds.slice() : [],
+          sku: item.sku || '',
+          name: item.name || '',
+          kitchenShortName: item.kitchenShortName || '',
+          categoryName: item.categoryName || 'Wood-Fired Mains',
+          defaultCourse: item.defaultCourse || 'COURSE_2_MAINS',
+          basePrice: Number(item.basePrice) || 0,
+          targetCookSeconds: Number(item.targetCookSeconds) || 0,
+          allergens: Array.isArray(item.allergens) ? item.allergens.slice() : [],
+          availabilityStatus: item.availabilityStatus || 'AVAILABLE',
+          remainingPortions: item.remainingPortions !== null && item.remainingPortions !== undefined ? Number(item.remainingPortions) : null,
+          description: item.description || (prod ? prod.description : ''),
+          version: Number(item.version) || 1
+        };
+
+        state.baselineSnapshot = JSON.stringify(state.draft);
+        state.isDirty = false;
+        syncFormFromDraft();
+        renderAllViews();
+      }
+
+      function enterCreateMode() {
+        state.mode = 'create';
+        state.editingId = null;
+        var defaultMenu = state.menus.find(function (m) { return m.code === 'MNU-EH01-DIN'; }) || state.menus[0];
+        var defaultStation = state.stations.find(function (s) { return s.code === 'SAUTE'; }) || state.stations[0];
+
+        state.draft = {
+          menuId: defaultMenu ? defaultMenu.id : '',
+          primaryStationId: defaultStation ? defaultStation.id : '',
+          productId: '',
+          modifierGroupIds: [],
+          sku: '',
+          name: '',
+          kitchenShortName: '',
+          categoryName: 'Wood-Fired Mains',
+          defaultCourse: 'COURSE_2_MAINS',
+          basePrice: '',
+          targetCookSeconds: '',
+          allergens: [],
+          availabilityStatus: 'AVAILABLE',
+          remainingPortions: null,
+          description: '',
+          version: 1
+        };
+
+        state.baselineSnapshot = JSON.stringify(state.draft);
+        state.isDirty = false;
+        syncFormFromDraft();
+        renderAllViews();
+      }
+
+      function syncFormFromDraft() {
+        document.getElementById('inputMenuId').value = state.draft.menuId;
+        document.getElementById('inputProductId').value = state.draft.productId;
+        document.getElementById('inputName').value = state.draft.name;
+        document.getElementById('inputSku').value = state.draft.sku;
+        document.getElementById('inputShortName').value = state.draft.kitchenShortName;
+        document.getElementById('inputCategory').value = state.draft.categoryName;
+        document.getElementById('inputBasePrice').value = state.draft.basePrice === '' ? '' : Number(state.draft.basePrice).toFixed(2);
+        document.getElementById('inputGuestDesc').value = state.draft.description || '';
+        document.getElementById('inputCookSeconds').value = state.draft.targetCookSeconds === '' ? '' : state.draft.targetCookSeconds;
+        document.getElementById('inputRemainingPortions').value = state.draft.remainingPortions !== null && state.draft.remainingPortions !== undefined ? state.draft.remainingPortions : 5;
+
+        var switcher = document.getElementById('itemSwitcherSelect');
+        if (switcher && state.editingId) switcher.value = state.editingId;
+
+        clearValidationUi();
+      }
+
+      function markDirtyState() {
+        state.isDirty = JSON.stringify(state.draft) !== state.baselineSnapshot;
+        var dot = document.getElementById('dirtyIndicatorDot');
+        var statusTxt = document.getElementById('footerStatusText');
+        if (state.isDirty) {
+          dot.className = 'dirty-dot dirty';
+          statusTxt.textContent = 'Unsaved edits in studio — live preview updated in real time';
+        } else {
+          dot.className = 'dirty-dot';
+          statusTxt.textContent = state.mode === 'create'
+            ? 'Creating new menu item draft — live preview updates as you type'
+            : 'All changes synced with Ember & Harbor catalog (v' + state.draft.version + ')';
+        }
+      }
+
+      /* =====================================================================
+         8. MASTER RENDERER (Hero, Margin, Sync Pacing SVG, Dual Live Previews)
+         ===================================================================== */
+      function renderAllViews() {
+        renderModeChrome();
+        renderHeroAndMargins();
+        renderCourseAndAvailabilityUi();
+        renderStationTiles();
+        renderPacingTimelineSvg();
+        renderAllergenMatrix();
+        renderAllergenSummaries();
+        renderModifierChecklist();
+        renderDualLivePreview();
+        renderReadinessChecklist();
+        markDirtyState();
+      }
+
+      function renderModeChrome() {
+        var isCreate = state.mode === 'create';
+        document.getElementById('btnModeEdit').classList.toggle('active', !isCreate);
+        document.getElementById('btnModeEdit').setAttribute('aria-selected', String(!isCreate));
+        document.getElementById('btnModeCreate').classList.toggle('active', isCreate);
+        document.getElementById('btnModeCreate').setAttribute('aria-selected', String(isCreate));
+        document.getElementById('itemPickerWrap').style.display = isCreate ? 'none' : 'inline-flex';
+        document.getElementById('btnDeleteItem').style.display = isCreate ? 'none' : 'inline-flex';
+        document.getElementById('saveBtnLabel').textContent = isCreate ? 'Create Menu Item' : 'Save Menu Item';
+
+        var menu = getMenuById(state.draft.menuId);
+        var backBtn = document.getElementById('btnBackToMenu');
+        if (menu) {
+          backBtn.href = '#/menu-detail/' + encodeURIComponent(menu.id);
+          backBtn.dataset.menuReturnId = menu.id;
+          document.getElementById('backToMenuLabel').textContent = 'Back to ' + menu.code;
+        }
+        document.getElementById('crumbItemLabel').textContent = isCreate
+          ? 'Create New Menu Item'
+          : ('Edit ' + (state.draft.sku || 'Menu Item'));
+      }
+
+      function renderHeroAndMargins() {
+        var menu = getMenuById(state.draft.menuId);
+        var outlet = menu ? getOutletById(menu.outletId) : null;
+        var prod = getProductById(state.draft.productId);
+        var price = Number(state.draft.basePrice) || 0;
+        var cookSec = Number(state.draft.targetCookSeconds) || 0;
+
+        document.getElementById('heroModeBadge').textContent = state.mode === 'create' ? 'CREATE NEW ITEM' : 'EDIT MENU ITEM';
+        document.getElementById('heroMenuBadge').textContent = menu
+          ? (menu.code + ' • ' + menu.daypart + ' ' + menu.startTime + '–' + menu.endTime)
+          : 'Unassigned Menu';
+        document.getElementById('heroVersionBadge').textContent = state.mode === 'create'
+          ? 'New Draft • Unsaved'
+          : ('v' + state.draft.version + ' • Optimistic Lock');
+
+        if (state.mode === 'create') {
+          document.getElementById('heroTitle').textContent = state.draft.name.trim()
+            ? ('New Item: ' + state.draft.name.trim() + (state.draft.sku ? ' (' + state.draft.sku + ')' : ''))
+            : 'Create Menu Item';
+        } else {
+          document.getElementById('heroTitle').textContent =
+            'Edit: ' + (state.draft.name || 'Untitled Dish') + (state.draft.sku ? ' (' + state.draft.sku + ')' : '');
+        }
+
+        document.getElementById('heroSubtitle').textContent = menu && outlet
+          ? (outlet.name + ' (' + outlet.code + ') — Changes sync across ' + (menu.channels || []).join(', ') + (menu.isPublished === false ? ' once Draft menu is published.' : ' live.'))
+          : 'Configure Decimal128 pricing, station routing, cook-time sync, allergens, and portion countdowns.';
+
+        // Menu publish status pill & hint
+        var pubPill = document.getElementById('menuPublishPill');
+        var winHint = document.getElementById('menuWindowHint');
+        if (menu) {
+          var isDraftMenu = menu.isPublished === false || menu.status === 'DRAFT';
+          pubPill.className = 'tag ' + (isDraftMenu ? 'tag-warning' : 'tag-success');
+          pubPill.textContent = isDraftMenu ? 'Draft Menu (Isolated)' : 'Published Live';
+          winHint.textContent = 'Window ' + menu.startTime + '–' + menu.endTime + ' • ' + (menu.channels || []).length + ' active channels' + (isDraftMenu ? ' (isolated until published)' : '');
+        }
+
+        // KDS Short Name Brevity Meter
+        var sn = (state.draft.kitchenShortName || '').trim();
+        var counter = document.getElementById('shortNameCounter');
+        var fill = document.getElementById('shortNameFill');
+        counter.textContent = sn.length + ' / 16 chars';
+        var pct = Math.min(100, Math.round((sn.length / 16) * 100));
+        fill.style.width = pct + '%';
+        if (sn.length > 16) {
+          counter.className = 'brevity-counter warn';
+          fill.style.background = 'var(--warning)';
+        } else {
+          counter.className = 'brevity-counter ok';
+          fill.style.background = 'var(--success)';
+        }
+
+        // Plate Costing & Margin Metrics
+        var stdCost = prod ? Number(prod.standardCost || prod.cost || 0) : (price > 0 ? Number((price * 0.31).toFixed(2)) : 0);
+        var grossProfit = Math.max(0, price - stdCost);
+        var foodCostPct = price > 0 ? (stdCost / price) * 100 : 0;
+        var marginPct = price > 0 ? ((price - stdCost) / price) * 100 : 0;
+
+        document.getElementById('heroPriceStat').textContent = fmtMoney(price);
+        document.getElementById('heroMarginStat').textContent = price > 0 ? marginPct.toFixed(1) + '%' : '—';
+        document.getElementById('heroCookStat').textContent = cookSec > 0 ? fmtSeconds(cookSec) : '—';
+
+        document.getElementById('pmStdCost').textContent = prod ? fmtMoney(stdCost) : (price > 0 ? '~' + fmtMoney(stdCost) + ' est.' : '—');
+        var fcEl = document.getElementById('pmFoodCostPct');
+        fcEl.textContent = price > 0 ? foodCostPct.toFixed(1) + '%' : '—';
+        fcEl.className = 'pm-val ' + (foodCostPct === 0 ? '' : (foodCostPct <= 35 ? 'good' : (foodCostPct <= 42 ? 'warn' : 'bad')));
+
+        var gpEl = document.getElementById('pmGrossProfit');
+        gpEl.textContent = price > 0 ? fmtMoney(grossProfit) : '—';
+        gpEl.className = 'pm-val ' + (price > 0 ? 'good' : '');
+
+        document.getElementById('pmTaxCat').textContent = prod ? (prod.taxCategoryCode || 'FB_PREPARED_FOOD') : 'FB_PREPARED_FOOD';
+
+        // Prix-Fixe / Bundle Callout (RKO-004)
+        var isBundle = state.draft.categoryName === 'Prix-Fixe & Combos' || (prod && prod.productType === 'BUNDLE');
+        document.getElementById('bundleCallout').classList.toggle('visible', Boolean(isBundle));
+      }
+
+      function renderCourseAndAvailabilityUi() {
+        // Course Pills
+        document.querySelectorAll('#coursePills .course-pill').forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.course === state.draft.defaultCourse);
+        });
+
+        // Cook Preset Chips
+        var curSec = Number(state.draft.targetCookSeconds) || 0;
+        document.getElementById('cookTimeHumanBadge').textContent = curSec > 0 ? fmtSeconds(curSec) : 'Not set';
+        document.querySelectorAll('#cookPresetRow .preset-chip').forEach(function (btn) {
+          btn.classList.toggle('active', Number(btn.dataset.sec) === curSec);
+        });
+
+        // Station Role Pill
+        var stn = getStationById(state.draft.primaryStationId);
+        document.getElementById('stationRolePill').textContent = stn ? (stn.code + ' • ' + stn.stationRole) : 'Unassigned';
+
+        // Availability Cards
+        var avail = state.draft.availabilityStatus;
+        document.querySelectorAll('#availGrid .avail-card').forEach(function (card) {
+          card.classList.remove('selected-avail', 'selected-countdown', 'selected-86');
+          if (card.dataset.avail === avail) {
+            if (avail === 'AVAILABLE') card.classList.add('selected-avail');
+            if (avail === 'COUNTDOWN') card.classList.add('selected-countdown');
+            if (avail === 'EIGHTY_SIXED') card.classList.add('selected-86');
+          }
+        });
+
+        document.getElementById('countdownBox').classList.toggle('visible', avail === 'COUNTDOWN');
+        document.getElementById('eightySixNotice').classList.toggle('visible', avail === 'EIGHTY_SIXED');
+      }
+
+      function renderPacingTimelineSvg() {
+        var container = document.getElementById('pacingSvgContainer');
+        var badge = document.getElementById('syncDelayBadge');
+        var note = document.getElementById('pacingSummaryNote');
+        if (!container) return;
+
+        var thisCook = Number(state.draft.targetCookSeconds) || 0;
+        var thisStation = getStationById(state.draft.primaryStationId);
+        var thisCode = thisStation ? thisStation.code : 'STATION';
+        var thisLabel = (state.draft.kitchenShortName || state.draft.name || 'THIS ITEM').toUpperCase().slice(0, 18);
+
+        // Pick 2 authentic peer items in the same course for visual comparison
+        var peers = state.items.filter(function (i) {
+          return i.id !== state.editingId && i.defaultCourse === state.draft.defaultCourse;
+        });
+        if (peers.length < 2) {
+          peers = state.items.filter(function (i) { return i.id !== state.editingId; });
+        }
+        // Sort by cook time descending to show realistic anchor + fast companion
+        peers.sort(function (a, b) { return (b.targetCookSeconds || 0) - (a.targetCookSeconds || 0); });
+        var longPeer = peers[0] || { kitchenShortName: '14OZ RIBEYE', targetCookSeconds: 840, primaryStationId: 'stn-grill' };
+        var fastPeer = peers[peers.length - 1] || { kitchenShortName: 'FISH & CHIPS', targetCookSeconds: 240, primaryStationId: 'stn-fry' };
+
+        var rows = [
+          {
+            label: thisLabel + ' (Editing)',
+            station: thisCode,
+            cook: thisCook > 0 ? thisCook : 300,
+            isCurrent: true
+          },
+          {
+            label: (longPeer.kitchenShortName || longPeer.name || 'PEER 1').slice(0, 18),
+            station: (getStationById(longPeer.primaryStationId) || { code: 'GRILL' }).code,
+            cook: Number(longPeer.targetCookSeconds) || 840,
+            isCurrent: false
+          },
+          {
+            label: (fastPeer.kitchenShortName || fastPeer.name || 'PEER 2').slice(0, 18),
+            station: (getStationById(fastPeer.primaryStationId) || { code: 'FRY' }).code,
+            cook: Number(fastPeer.targetCookSeconds) || 240,
+            isCurrent: false
+          }
+        ];
+
+        var maxCook = Math.max.apply(null, rows.map(function (r) { return r.cook; }).concat([60]));
+        var thisDelay = Math.max(0, maxCook - rows[0].cook);
+
+        if (thisCook <= 0) {
+          badge.className = 'tag tag-neutral';
+          badge.textContent = 'Enter cook seconds to simulate';
+        } else if (thisDelay === 0) {
+          badge.className = 'tag tag-success';
+          badge.textContent = 'Course Anchor (Fires Immediately)';
+        } else {
+          badge.className = 'tag tag-warning';
+          badge.textContent = 'Holds ' + fmtSeconds(thisDelay) + ' -> Syncs at ' + fmtSeconds(maxCook);
+        }
+
+        var w = 520;
+        var labelW = 160;
+        var trackW = 290;
+        var startX = labelW;
+        var rowH = 30;
+        var svgH = rows.length * rowH + 26;
+
+        var barsSvg = rows.map(function (r, idx) {
+          var y = 8 + idx * rowH;
+          var delay = Math.max(0, maxCook - r.cook);
+          var delayPx = (delay / maxCook) * trackW;
+          var cookPx = Math.max(12, (r.cook / maxCook) * trackW);
+          var barColor = r.isCurrent ? '#6854df' : (idx === 1 ? '#252840' : '#0d9468');
+          return (
+            '<g>' +
+              '<text x="0" y="' + (y + 15) + '" font-size="11" font-weight="' + (r.isCurrent ? '700' : '600') + '" fill="' + (r.isCurrent ? '#6854df' : '#172137') + '">' + esc(r.label) + '</text>' +
+              '<rect x="' + startX + '" y="' + (y + 3) + '" width="' + trackW + '" height="16" rx="5" fill="#e9ecf3" />' +
+              (delayPx > 2
+                ? '<rect x="' + startX + '" y="' + (y + 3) + '" width="' + delayPx.toFixed(1) + '" height="16" rx="5" fill="#fef4e6" stroke="#f8d49d" stroke-dasharray="3 2" />'
+                : '') +
+              '<rect x="' + (startX + delayPx).toFixed(1) + '" y="' + (y + 3) + '" width="' + cookPx.toFixed(1) + '" height="16" rx="5" fill="' + barColor + '" />' +
+              '<text x="' + (startX + trackW + 8) + '" y="' + (y + 15) + '" font-size="10.5" font-weight="700" fill="#6e798f">' + esc(r.station + ' ' + fmtClockMMSS(r.cook)) + '</text>' +
+            '</g>'
+          );
+        }).join('');
+
+        var expoX = startX + trackW;
+        container.innerHTML =
+          '<svg viewBox="0 0 ' + w + ' ' + svgH + '" width="100%" height="auto" style="display:block;overflow:visible;" role="img" aria-label="Synchronized course firing timeline">' +
+            barsSvg +
+            '<line x1="' + expoX + '" y1="4" x2="' + expoX + '" y2="' + (svgH - 16) + '" stroke="#0d9468" stroke-width="1.5" stroke-dasharray="3 3" />' +
+            '<text x="' + startX + '" y="' + (svgH - 3) + '" font-size="10" font-weight="600" fill="#6e798f">T+00:00 Fire Course</text>' +
+            '<text x="' + (expoX - 2) + '" y="' + (svgH - 3) + '" text-anchor="end" font-size="10" font-weight="700" fill="#0d9468">EXPO PASS ' + fmtClockMMSS(maxCook) + '</text>' +
+          '</svg>';
+
+        if (thisCook > 0) {
+          note.innerHTML = thisDelay === 0
+            ? '<strong>' + esc(thisLabel) + '</strong> sets the ' + esc(COURSE_LABELS[state.draft.defaultCourse] || 'course') + ' pace on <strong>' + esc(thisCode) + '</strong> (' + fmtSeconds(thisCook) + '). Shorter companions stay in <code>WAITING_TO_FIRE</code> until synchronized.'
+            : 'When paired with <strong>' + esc(longPeer.kitchenShortName || longPeer.name) + '</strong> (' + fmtSeconds(maxCook) + '), this dish holds in <code>WAITING_TO_FIRE</code> for <strong>' + fmtSeconds(thisDelay) + '</strong> before firing on <strong>' + esc(thisCode) + '</strong>.';
+        } else {
+          note.textContent = 'Enter targetCookSeconds above to calculate exact delayed-fire timing across stations.';
+        }
+      }
+
+      function renderAllergenSummaries() {
+        var declared = state.draft.allergens || [];
+        var badge = document.getElementById('allergenCountBadge');
+        badge.textContent = declared.length ? (declared.length + ' Declared') : 'None Declared';
+        badge.className = 'tag ' + (declared.length ? 'tag-danger' : 'tag-success');
+
+        // Roll up potential allergens from attached modifiers not already declared on base item
+        var declaredSet = new Set(declared);
+        var modAllergens = new Set();
+        (state.draft.modifierGroupIds || []).forEach(function (gid) {
+          var grp = getModifierById(gid);
+          if (!grp) return;
+          parseJsonSafe(grp.options, []).forEach(function (opt) {
+            (opt.allergens || []).forEach(function (a) {
+              if (!declaredSet.has(a)) modAllergens.add(a);
+            });
+          });
+        });
+
+        var bar = document.getElementById('inheritedAllergenBar');
+        if (modAllergens.size > 0) {
+          bar.classList.add('visible');
+          document.getElementById('inheritedAllergenText').innerHTML =
+            '<strong>Modifier-Conditional Allergens:</strong> Attached modifier options can introduce <strong>' +
+            esc(Array.from(modAllergens).join(', ')) +
+            '</strong> when selected by a guest (dynamically appended onto KDS tickets).';
+        } else {
+          bar.classList.remove('visible');
+        }
+
+        // Update modifier count badge
+        var mCount = (state.draft.modifierGroupIds || []).length;
+        document.getElementById('modifierCountBadge').textContent = mCount + ' Attached';
+      }
+
+      function renderDualLivePreview() {
+        var isBlankCreate = state.mode === 'create' && !state.draft.name.trim() && !(Number(state.draft.targetCookSeconds) > 0);
+        document.getElementById('previewEmptyWireframe').style.display = isBlankCreate ? 'flex' : 'none';
+        document.getElementById('dualPreviewWrapper').style.display = isBlankCreate ? 'none' : 'flex';
+        if (isBlankCreate) return;
+
+        renderGuestCardPreview();
+        renderKdsTicketPreview();
+      }
+
+      function renderGuestCardPreview() {
+        var body = document.getElementById('guestPreviewBody');
+        var d = state.draft;
+        var price = Number(d.basePrice) || 0;
+        var prod = getProductById(d.productId);
+        var desc = (d.description || (prod ? prod.description : '') || 'Freshly prepared to order by Ember & Harbor culinary team.').trim();
+        var is86 = d.availabilityStatus === 'EIGHTY_SIXED';
+        var isCountdown = d.availabilityStatus === 'COUNTDOWN';
+        var isBundle = d.categoryName === 'Prix-Fixe & Combos' || (prod && prod.productType === 'BUNDLE');
+
+        body.classList.toggle('is-86-dim', is86);
+
+        var channelBadge = state.previewChannel === 'DOORDASH'
+          ? '<span class="tag tag-rose">DoorDash Delivery</span>'
+          : (state.previewChannel === 'POS_DINE_IN'
+            ? '<span class="tag tag-info">Server POS Handheld</span>'
+            : '<span class="tag tag-primary">ComSite Tabletop QR</span>');
+
+        var availBadge = '';
+        if (is86) {
+          availBadge = '<span class="tag tag-danger">SOLD OUT &bull; 86\'d</span>';
+        } else if (isCountdown) {
+          var rem = Math.max(0, Number(d.remainingPortions) || 0);
+          availBadge = '<span class="tag tag-warning">Only ' + rem + ' left!</span>';
+        } else {
+          availBadge = '<span class="tag tag-success">Available Now</span>';
+        }
+
+        var allergensHtml = (d.allergens && d.allergens.length)
+          ? d.allergens.map(function (a) {
+            return '<span class="tag tag-danger" style="font-size:10px;">' + esc(a) + '</span>';
+          }).join('')
+          : '<span class="tag tag-success" style="font-size:10px;">No Top-14 Allergens</span>';
+
+        var attachedMods = (d.modifierGroupIds || []).map(getModifierById).filter(Boolean);
+        var modRowsHtml = attachedMods.length
+          ? attachedMods.map(function (g) {
+            var reqTag = g.selectionRule === 'OPTIONAL'
+              ? '<span class="tag tag-neutral" style="font-size:10px;">Optional (0–' + g.maxSelections + ')</span>'
+              : '<span class="tag tag-primary" style="font-size:10px;">Required (' + g.minSelections + (g.maxSelections > g.minSelections ? '–' + g.maxSelections : '') + ')</span>';
+            return '<div class="guest-mod-item"><span>' + esc(g.name) + '</span>' + reqTag + '</div>';
+          }).join('')
+          : '<div style="font-size:11.5px;color:var(--muted);">No modifier prompts required — single-tap add to check.</div>';
+
+        var displayPrice = state.previewChannel === 'DOORDASH' && price > 0
+          ? fmtMoney(price) + ' <span style="font-size:11px;font-weight:600;color:var(--muted);display:block;text-align:right;">18% 3P fee tracked</span>'
+          : fmtMoney(price);
+
+        body.innerHTML =
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">' +
+            '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+              channelBadge +
+              (isBundle ? '<span class="tag tag-primary">Prix-Fixe Bundle</span>' : '') +
+            '</div>' +
+            availBadge +
+          '</div>' +
+          '<div class="guest-dish-top">' +
+            '<div>' +
+              '<div class="guest-cat">' + esc(d.categoryName || 'Uncategorized') + ' &bull; ' + esc(d.sku || 'NEW-SKU') + '</div>' +
+              '<h3 class="guest-title">' + esc(d.name || 'Untitled Menu Item') + '</h3>' +
+            '</div>' +
+            '<div class="guest-price">' + displayPrice + '</div>' +
+          '</div>' +
+          '<p class="guest-desc">' + esc(desc) + '</p>' +
+          '<div class="guest-meta-pills">' +
+            '<span style="font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;">Allergens:</span>' +
+            allergensHtml +
+          '</div>' +
+          '<div class="guest-mod-preview">' +
+            '<div style="font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;">Guest Customizations (' + attachedMods.length + ')</div>' +
+            modRowsHtml +
+          '</div>' +
+          '<div class="guest-cta-mock' + (is86 ? ' locked' : '') + '">' +
+            '<span>' + (is86 ? 'Currently Unavailable (86\'d)' : (state.previewChannel === 'POS_DINE_IN' ? 'Ring to Check' : 'Add to Order')) + '</span>' +
+            '<span class="tabular">' + fmtMoney(price) + '</span>' +
+          '</div>';
+      }
+
+      function renderKdsTicketPreview() {
+        var card = document.getElementById('kdsPreviewCard');
+        var body = document.getElementById('kdsPreviewBody');
+        card.classList.toggle('daylight', state.kdsTheme === 'light');
+
+        var d = state.draft;
+        var stn = getStationById(d.primaryStationId) || { code: 'GRILL', name: 'Wood-Fire Grill', warningThresholdSeconds: 720, overdueThresholdSeconds: 960, fallbackStationId: null };
+        var fallback = stn.fallbackStationId ? getStationById(stn.fallbackStationId) : null;
+        var cookSec = Number(d.targetCookSeconds) || 0;
+        var shortName = (d.kitchenShortName || d.name || 'NEW ITEM').toUpperCase();
+        var is86 = d.availabilityStatus === 'EIGHTY_SIXED';
+        var headerClass = is86 ? 'locked' : (cookSec > (stn.warningThresholdSeconds || 720) ? 'warn' : '');
+
+        var attachedMods = (d.modifierGroupIds || []).map(getModifierById).filter(Boolean);
+        var forcedPrompts = attachedMods.map(function (g) {
+          var isForced = g.selectionRule !== 'OPTIONAL';
+          var prefixNote = g.allowPrefixes ? ' [NO/LIGHT/EXTRA/SIDE]' : '';
+          var sampleOpt = parseJsonSafe(g.options, []).find(function (o) { return !o.isEightySixed; });
+          if (isForced) {
+            return '<div>* ' + esc(g.name.toUpperCase()) + ' REQUIRED (' + g.minSelections + '..' + g.maxSelections + ')' + esc(prefixNote) + ' *</div>';
+          }
+          return '<div style="opacity:0.85;">+ OPT: ' + esc(g.name) + (sampleOpt ? ' (e.g., ' + esc(sampleOpt.label) + ')' : '') + '</div>';
+        }).join('');
+
+        var allergenStrip = (d.allergens && d.allergens.length)
+          ? '<div class="kds-allergen-strip">&#9888; ALLERGENS: ' + esc(d.allergens.join(' &bull; ')) + '</div>'
+          : '<div class="kds-allergen-strip safe">&#10003; NO DECLARED MAJOR ALLERGENS</div>';
+
+        var countdownChip = d.availabilityStatus === 'COUNTDOWN'
+          ? '<span class="tag tag-dark-warn">' + Math.max(0, Number(d.remainingPortions) || 0) + ' PORTIONS LEFT</span>'
+          : (is86 ? '<span class="tag tag-dark-danger">86 LOCKED</span>' : '<span class="tag tag-dark-success">IN STOCK</span>');
+
+        body.innerHTML =
+          '<div class="kds-ticket-shell">' +
+            '<div class="kds-ticket-header ' + headerClass + '">' +
+              '<span>[' + esc(stn.code) + ' &bull; ' + (cookSec > 0 ? fmtClockMMSS(cookSec) : '--:--') + ']</span>' +
+              '<span>' + esc(COURSE_LABELS[d.defaultCourse] || d.defaultCourse) + '</span>' +
+            '</div>' +
+            '<div class="kds-ticket-meta">' +
+              '<span>CHK-4092 &bull; TABLE 12 &bull; SEAT 1</span>' +
+              countdownChip +
+            '</div>' +
+            '<div class="kds-ticket-body">' +
+              '<div class="kds-item-line">' +
+                '<span class="kds-qty">1x</span>' +
+                '<span class="mono">' + esc(shortName) + '</span>' +
+              '</div>' +
+              (forcedPrompts ? '<div class="kds-mod-lines">' + forcedPrompts + '</div>' : '<div style="font-size:11.5px;opacity:0.7;">Standard line build — no forced modifiers attached</div>') +
+              allergenStrip +
+            '</div>' +
+            '<div class="kds-ticket-foot">' +
+              '<span>SLA Warn ' + Math.round((stn.warningThresholdSeconds || 600) / 60) + 'm / Over ' + Math.round((stn.overdueThresholdSeconds || 900) / 60) + 'm</span>' +
+              '<span>' + (fallback ? 'Failover &rarr; ' + esc(fallback.code) : 'Primary Line Station') + '</span>' +
+            '</div>' +
+          '</div>';
+      }
+
+      function renderReadinessChecklist() {
+        var d = state.draft;
+        var price = Number(d.basePrice);
+        var cookSec = Number(d.targetCookSeconds);
+        var checks = [
+          {
+            label: 'Identity, SKU & KDS Short Name',
+            ok: Boolean(d.name.trim() && d.sku.trim() && d.kitchenShortName.trim()),
+            detail: d.kitchenShortName.trim().length > 16 ? 'Long KDS label' : (d.sku || 'Missing')
+          },
+          {
+            label: 'Decimal128 Base Price Valid',
+            ok: d.basePrice !== '' && Number.isFinite(price) && price >= 0,
+            detail: d.basePrice !== '' && Number.isFinite(price) ? fmtMoney(price) : 'Required'
+          },
+          {
+            label: 'Station Routing & Cook SLA (> 0s)',
+            ok: Boolean(d.primaryStationId) && Number.isFinite(cookSec) && cookSec > 0,
+            detail: cookSec > 0 ? fmtSeconds(cookSec) : 'Set seconds'
+          },
+          {
+            label: 'Availability & Countdown Invariant',
+            ok: d.availabilityStatus !== 'COUNTDOWN' || (Number.isInteger(Number(d.remainingPortions)) && Number(d.remainingPortions) > 0),
+            detail: d.availabilityStatus === 'COUNTDOWN' ? ((Number(d.remainingPortions) || 0) + ' portions') : d.availabilityStatus
+          },
+          {
+            label: 'Allergen & Modifier Governance',
+            ok: true,
+            warn: (d.categoryName === 'Wood-Fired Mains' || d.categoryName === 'Burgers & Handhelds') && !(d.modifierGroupIds || []).some(function (id) {
+              var g = getModifierById(id);
+              return g && g.selectionRule === 'FORCED_EXACT';
+            }),
+            detail: (d.allergens || []).length + ' allergens · ' + (d.modifierGroupIds || []).length + ' mods'
+          }
+        ];
+
+        var passed = checks.filter(function (c) { return c.ok && !c.warn; }).length;
+        var badge = document.getElementById('readinessScoreBadge');
+        badge.textContent = passed + ' / ' + checks.length + ' Ready';
+        badge.className = 'tag ' + (passed === checks.length ? 'tag-success' : 'tag-warning');
+
+        document.getElementById('readinessChecklist').innerHTML = checks.map(function (c) {
+          var cls = !c.ok ? 'fail' : (c.warn ? 'warn' : 'pass');
+          var icon = !c.ok ? '!' : (c.warn ? '!' : '&#10003;');
+          return (
+            '<div class="check-row">' +
+              '<span class="check-left"><span class="check-dot ' + cls + '">' + icon + '</span><span>' + esc(c.label) + '</span></span>' +
+              '<span class="tabular" style="font-size:11.5px;font-weight:600;color:var(--muted);">' + esc(c.warn ? 'Consider Temp Mod' : c.detail) + '</span>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      /* =====================================================================
+         9. VALIDATION & ASYNC PERSISTENCE (Strict try / catch / finally Guard)
+         ===================================================================== */
+      function clearValidationUi() {
+        document.getElementById('validationBanner').classList.remove('visible');
+        document.querySelectorAll('.field.has-error').forEach(function (f) { f.classList.remove('has-error'); });
+      }
+
+      function validateForm() {
+        clearValidationUi();
+        var errors = [];
+        var d = state.draft;
+
+        if (!d.menuId) {
+          errors.push('Parent menu assignment is required.');
+          document.getElementById('fieldMenuId').classList.add('has-error');
+        }
+        if (!d.name || !d.name.trim()) {
+          errors.push('Guest dish name cannot be empty.');
+          document.getElementById('fieldName').classList.add('has-error');
+        }
+        if (!d.sku || !d.sku.trim()) {
+          errors.push('Item SKU is required.');
+          document.getElementById('fieldSku').classList.add('has-error');
+        }
+        if (!d.kitchenShortName || !d.kitchenShortName.trim()) {
+          errors.push('KDS kitchen short name is required.');
+          document.getElementById('fieldShortName').classList.add('has-error');
+        }
+        var price = Number(d.basePrice);
+        if (d.basePrice === '' || !Number.isFinite(price) || price < 0) {
+          errors.push('Base menu price must be a non-negative Decimal128 value.');
+          document.getElementById('fieldBasePrice').classList.add('has-error');
+        }
+        if (!d.primaryStationId) {
+          errors.push('Select a primary kitchen prep station.');
+          document.getElementById('fieldStation').classList.add('has-error');
+        }
+        var cookSec = Number(d.targetCookSeconds);
+        if (!Number.isFinite(cookSec) || cookSec <= 0) {
+          errors.push('Target cook time must be greater than 0 seconds.');
+          document.getElementById('fieldCookSeconds').classList.add('has-error');
+        }
+        if (d.availabilityStatus === 'COUNTDOWN') {
+          var rem = Number(d.remainingPortions);
+          if (!Number.isInteger(rem) || rem <= 0) {
+            errors.push('Portion Countdown requires remainingPortions > 0 (or switch to 86\'d).');
+            document.getElementById('fieldPortions').classList.add('has-error');
+          }
+        }
+
+        if (errors.length) {
+          var list = document.getElementById('validationErrorList');
+          list.innerHTML = errors.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('');
+          document.getElementById('validationBanner').classList.add('visible');
+          document.getElementById('validationBanner').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return false;
+        }
+        return true;
+      }
+
+      async function saveMenuItem(autoCloseAfterSave) {
+        if (state.isSaving) return;
+        if (!validateForm()) return;
+
+        state.isSaving = true;
+        var saveBtn = document.getElementById('btnSaveMenuItem');
+        var stayBtn = document.getElementById('btnSaveAndStay');
+        var saveLabel = document.getElementById('saveBtnLabel');
+        var origLabel = saveLabel.textContent;
+
+        saveBtn.disabled = true;
+        stayBtn.disabled = true;
+        saveLabel.textContent = state.mode === 'create' ? 'Creating...' : 'Saving...';
+
+        try {
+          var normalizedPrice = Number(Number(state.draft.basePrice).toFixed(2));
+          var normalizedCook = Math.round(Number(state.draft.targetCookSeconds));
+          var normalizedPortions = state.draft.availabilityStatus === 'EIGHTY_SIXED'
+            ? 0
+            : (state.draft.availabilityStatus === 'COUNTDOWN'
+              ? Math.max(1, Math.round(Number(state.draft.remainingPortions)))
+              : (state.draft.remainingPortions !== null && state.draft.remainingPortions !== undefined ? Math.round(Number(state.draft.remainingPortions)) : 40));
+
+          var payload = {
+            menuId: state.draft.menuId,
+            primaryStationId: state.draft.primaryStationId,
+            productId: state.draft.productId || null,
+            modifierGroupIds: (state.draft.modifierGroupIds || []).slice(),
+            sku: state.draft.sku.trim().toUpperCase(),
+            name: state.draft.name.trim(),
+            kitchenShortName: state.draft.kitchenShortName.trim().toUpperCase(),
+            categoryName: state.draft.categoryName,
+            defaultCourse: state.draft.defaultCourse,
+            basePrice: normalizedPrice,
+            targetCookSeconds: normalizedCook,
+            allergens: (state.draft.allergens || []).slice(),
+            availabilityStatus: state.draft.availabilityStatus,
+            remainingPortions: normalizedPortions,
+            status: state.draft.availabilityStatus === 'EIGHTY_SIXED' ? 'EIGHTY_SIXED' : 'ACTIVE',
+            version: state.mode === 'create' ? 1 : (Number(state.draft.version) || 1) + 1
+          };
+
+          var savedRecord = null;
+          if (window.rapiderApi && typeof window.rapiderApi.create === 'function' && typeof window.rapiderApi.updateById === 'function') {
+            if (state.mode === 'create') {
+              savedRecord = await window.rapiderApi.create('HspMenuItem', payload);
+            } else {
+              savedRecord = await window.rapiderApi.updateById('HspMenuItem', state.editingId, payload);
+            }
+            clearSwrCache();
+            if (typeof window.rapiderApi.broadcast === 'function') {
+              window.rapiderApi.broadcast('HSP_MENU_ITEM_SAVED', {
+                action: state.mode,
+                itemId: (savedRecord && savedRecord.id) || state.editingId,
+                menuId: payload.menuId,
+                sku: payload.sku,
+                availabilityStatus: payload.availabilityStatus
+              });
+            }
+          } else {
+            // Standalone preview optimistic update
+            await new Promise(function (resolve) { setTimeout(resolve, 260); });
+            if (state.mode === 'create') {
+              savedRecord = Object.assign({ id: 'item-custom-' + Date.now() }, payload);
+            } else {
+              savedRecord = Object.assign({ id: state.editingId }, payload);
+            }
+          }
+
+          var finalRec = Object.assign({}, payload, savedRecord || {});
+          if (!finalRec.id) finalRec.id = state.editingId || ('item-' + Date.now());
+          finalRec.description = state.draft.description;
+
+          // Optimistic local state array update
+          var existingIdx = state.items.findIndex(function (i) { return i.id === finalRec.id; });
+          if (existingIdx >= 0) {
+            state.items[existingIdx] = finalRec;
+          } else {
+            state.items.unshift(finalRec);
+          }
+
+          state.mode = 'edit';
+          state.editingId = finalRec.id;
+          state.draft = Object.assign({}, state.draft, {
+            sku: finalRec.sku,
+            name: finalRec.name,
+            kitchenShortName: finalRec.kitchenShortName,
+            basePrice: finalRec.basePrice,
+            targetCookSeconds: finalRec.targetCookSeconds,
+            remainingPortions: finalRec.remainingPortions,
+            version: finalRec.version
+          });
+          state.baselineSnapshot = JSON.stringify(state.draft);
+          state.isDirty = false;
+
+          renderItemSwitcher();
+          updateNavBadges();
+          renderAllViews();
+
+          var syncMsg = finalRec.availabilityStatus === 'EIGHTY_SIXED'
+            ? 'Saved "' + finalRec.name + '" as 86\'d — omnichannel lockout synced (<2s).'
+            : 'Saved "' + finalRec.name + '" (' + fmtMoney(finalRec.basePrice) + ' • ' + fmtSeconds(finalRec.targetCookSeconds) + ').';
+          showToast(syncMsg, 'success');
+
+          if (autoCloseAfterSave) {
+            if (window.rapiderApi && typeof window.rapiderApi.closeDrawer === 'function') {
+              setTimeout(function () { window.rapiderApi.closeDrawer(); }, 350);
+            } else if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+              setTimeout(function () { navigateRoute('menu-detail', finalRec.menuId); }, 450);
+            }
+          }
+        } catch (err) {
+          console.error('Failed to save HspMenuItem:', err);
+          showToast('Save failed: ' + (err && err.message ? err.message : 'Unexpected server error'), 'danger');
+        } finally {
+          state.isSaving = false;
+          saveBtn.disabled = false;
+          stayBtn.disabled = false;
+          saveLabel.textContent = state.mode === 'create' ? 'Create Menu Item' : origLabel;
+          if (state.mode === 'edit') saveLabel.textContent = 'Save Menu Item';
+        }
+      }
+
+      async function executeDeleteCurrentItem() {
+        if (!state.editingId) return;
+        var okBtn = document.getElementById('rapiderConfirmOkBtn');
+        okBtn.disabled = true;
+        okBtn.textContent = 'Deleting...';
+        try {
+          var targetName = state.draft.name || state.draft.sku;
+          var targetId = state.editingId;
+          if (window.rapiderApi && typeof window.rapiderApi.deleteById === 'function') {
+            await window.rapiderApi.deleteById('HspMenuItem', targetId);
+            clearSwrCache();
+          } else {
+            await new Promise(function (resolve) { setTimeout(resolve, 200); });
+          }
+          state.items = state.items.filter(function (i) { return i.id !== targetId; });
+          renderItemSwitcher();
+          updateNavBadges();
+          closeConfirmModal();
+          showToast('Deleted "' + targetName + '" from menu catalog.', 'warning');
+          if (state.items.length > 0) {
+            loadItemForEdit(state.items[0].id);
+          } else {
+            enterCreateMode();
+          }
+        } catch (err) {
+          showToast('Could not delete menu item: ' + (err && err.message ? err.message : 'Error'), 'danger');
+        } finally {
+          okBtn.disabled = false;
+          okBtn.textContent = 'Delete Item';
+        }
+      }
+
+      /* =====================================================================
+         10. CONFIRMATION MODAL & ASK RAPIDER GROUNDED AI ASSISTANT
+         ===================================================================== */
+      function openConfirmModal() {
+        if (!state.editingId) return;
+        document.getElementById('confirmModalTitle').textContent = 'Delete Menu Item';
+        document.getElementById('confirmModalMessage').innerHTML =
+          'Are you sure you want to delete <strong>' + esc(state.draft.name || state.draft.sku) +
+          '</strong>? It will be removed from its parent menu and live ordering channels. This action cannot be undone.';
+        var modal = document.getElementById('confirmModalBackdrop');
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeConfirmModal() {
+        var modal = document.getElementById('confirmModalBackdrop');
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+
+      function openAiDrawer() {
+        var drawer = document.getElementById('aiDrawerBackdrop');
+        drawer.classList.add('open');
+        drawer.setAttribute('aria-hidden', 'false');
+        document.getElementById('aiPromptInput').focus();
+      }
+
+      function closeAiDrawer() {
+        var drawer = document.getElementById('aiDrawerBackdrop');
+        drawer.classList.remove('open');
+        drawer.setAttribute('aria-hidden', 'true');
+      }
+
+      function handleAiPrompt(promptText) {
+        if (!promptText || !promptText.trim()) return;
+        var thread = document.getElementById('aiDrawerMessages');
+
+        var userMsg = document.createElement('div');
+        userMsg.className = 'ai-msg user';
+        userMsg.textContent = promptText;
+        thread.appendChild(userMsg);
+
+        if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+          window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+            appSlug: 'restaurant-management-and-kitchen-operations',
+            route: 'menu-item-drawer',
+            recordId: state.editingId,
+            draft: state.draft,
+            prompt: promptText
+          });
+        }
+
+        var lower = promptText.toLowerCase();
+        var replyHtml = '';
+        var applyPreset = null;
+
+        if (lower.indexOf('duck') !== -1) {
+          replyHtml =
+            '<strong>KDS &amp; Pacing Recommendation — Pan-Seared Duck Breast:</strong><br/>' +
+            '&bull; <code>kitchenShortName</code>: <strong>DUCK BREAST</strong> (11 chars — optimal KDS legibility)<br/>' +
+            '&bull; <code>primaryStation</code>: <strong>SAUTE</strong> (Warning 10m / Overdue 14m)<br/>' +
+            '&bull; <code>targetCookSeconds</code>: <strong>660s (11m 00s)</strong> — aligns with Pan-Seared Halibut (11m) and holds 3m behind 14m Ribeye on Course 2.<br/>' +
+            '&bull; Suggested Price: <strong>$44.00</strong> &bull; Suggested Allergens: <strong>DAIRY, SULFITES</strong> (cherry wine jus).';
+          applyPreset = 'DUCK';
+        } else if (lower.indexOf('caesar') !== -1 || lower.indexOf('allergen') !== -1) {
+          replyHtml =
+            '<strong>FDA / EU 1169/2011 Allergen Check — Classic Caesar Dressing:</strong><br/>' +
+            'A traditional Caesar dressing requires <strong>FISH</strong> (anchovy paste), <strong>EGGS</strong> (emulsified yolk), <strong>DAIRY</strong> (Parmigiano-Reggiano), and <strong>GLUTEN</strong> (croutons), matching sibling dish <code>EH-GM-402 Charred Little Gem Caesar</code>.<br/>' +
+            'Attach <strong>Salad Dressing &amp; Allergy Prep</strong> so servers can flag <code>No Anchovy / Shellfish-Safe</code> on KDS tickets.';
+          applyPreset = 'CAESAR_ALLERGENS';
+        } else {
+          var stn = getStationById(state.draft.primaryStationId);
+          var cook = Number(state.draft.targetCookSeconds) || 0;
+          var price = Number(state.draft.basePrice) || 0;
+          var prod = getProductById(state.draft.productId);
+          var fc = prod && price > 0 ? ((Number(prod.standardCost || 0) / price) * 100).toFixed(1) + '%' : 'unlinked';
+          replyHtml =
+            '<strong>Live Draft Audit (' + esc(state.draft.sku || 'Draft') + '):</strong><br/>' +
+            '&bull; <strong>Station &amp; SLA:</strong> Routed to <strong>' + esc(stn ? stn.code : 'Unassigned') + '</strong> at <strong>' + (cook > 0 ? fmtSeconds(cook) : 'unset') + '</strong>.<br/>' +
+            '&bull; <strong>Food Costing (#175):</strong> Current base price ' + fmtMoney(price) + ' yields food cost <strong>' + esc(fc) + '</strong> (target &le; 35%).<br/>' +
+            '&bull; <strong>Modifiers &amp; Allergens:</strong> ' + (state.draft.modifierGroupIds || []).length + ' modifier group(s) attached and ' + (state.draft.allergens || []).length + ' allergen flag(s) declared.';
+        }
+
+        var botMsg = document.createElement('div');
+        botMsg.className = 'ai-msg assistant';
+        botMsg.innerHTML = replyHtml + (applyPreset
+          ? '<div style="margin-top:8px;"><button type="button" class="btn xs primary" data-apply-ai="' + applyPreset + '" style="color:#ffffff !important;">Apply Recommendation to Form</button></div>'
+          : '');
+        thread.appendChild(botMsg);
+        thread.scrollTop = thread.scrollHeight;
+      }
+
+      /* =====================================================================
+         11. EVENT WIRING
+         ===================================================================== */
+      function bindEvents() {
+        // Sidebar & Route navigation interception for host-safe navigate()
+        document.querySelectorAll('a[data-nav]').forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+              e.preventDefault();
+              var route = link.dataset.nav;
+              var retId = link.dataset.menuReturnId || null;
+              navigateRoute(retId ? 'menu-detail' : route, retId);
+            }
+          });
+        });
+
+        // Mode Switcher
+        document.getElementById('btnModeEdit').addEventListener('click', function () {
+          if (state.items.length) {
+            loadItemForEdit(state.editingId || state.items[0].id);
+          } else {
+            showToast('No existing items yet — create the first dish below.', 'info');
+          }
+        });
+
+        document.getElementById('btnModeCreate').addEventListener('click', function () {
+          enterCreateMode();
+          document.getElementById('inputName').focus();
+        });
+
+        document.getElementById('itemSwitcherSelect').addEventListener('change', function (e) {
+          loadItemForEdit(e.target.value);
+        });
+
+        document.getElementById('btnCloseStudio').addEventListener('click', function () {
+          var menu = getMenuById(state.draft.menuId);
+          if (window.rapiderApi && typeof window.rapiderApi.closeDrawer === 'function') {
+            window.rapiderApi.closeDrawer();
+          } else {
+            navigateRoute('menu-detail', menu ? menu.id : null);
+          }
+        });
+
+        // Section 1 Form Inputs (Live Preview on Every Keystroke)
+        document.getElementById('inputMenuId').addEventListener('change', function (e) {
+          state.draft.menuId = e.target.value;
+          renderAllViews();
+        });
+
+        document.getElementById('inputProductId').addEventListener('change', function (e) {
+          state.draft.productId = e.target.value;
+          var prod = getProductById(e.target.value);
+          if (prod) {
+            if (!state.draft.description) {
+              state.draft.description = prod.description || '';
+              document.getElementById('inputGuestDesc').value = state.draft.description;
+            }
+            if (state.draft.basePrice === '' || Number(state.draft.basePrice) === 0) {
+              state.draft.basePrice = Number(prod.listPrice || 0);
+              document.getElementById('inputBasePrice').value = state.draft.basePrice.toFixed(2);
+            }
+          }
+          renderAllViews();
+        });
+
+        document.getElementById('inputName').addEventListener('input', function (e) {
+          state.draft.name = e.target.value;
+          document.getElementById('fieldName').classList.remove('has-error');
+          if (state.mode === 'create' && !document.getElementById('inputShortName').dataset.userTouched) {
+            var autoShort = e.target.value.toUpperCase().replace(/[^A-Z0-9\s&-]/g, '').trim().slice(0, 16);
+            state.draft.kitchenShortName = autoShort;
+            document.getElementById('inputShortName').value = autoShort;
+          }
+          renderAllViews();
+        });
+
+        document.getElementById('inputSku').addEventListener('input', function (e) {
+          state.draft.sku = e.target.value.toUpperCase();
+          document.getElementById('fieldSku').classList.remove('has-error');
+          renderAllViews();
+        });
+
+        document.getElementById('btnAutoSku').addEventListener('click', function () {
+          var stn = getStationById(state.draft.primaryStationId);
+          var prefix = stn ? stn.code.slice(0, 3) : 'MNU';
+          var num = 100 + state.items.length + Math.floor(Math.random() * 80);
+          state.draft.sku = 'EH-' + prefix + '-' + num;
+          document.getElementById('inputSku').value = state.draft.sku;
+          renderAllViews();
+        });
+
+        document.getElementById('inputShortName').addEventListener('input', function (e) {
+          e.target.dataset.userTouched = '1';
+          state.draft.kitchenShortName = e.target.value.toUpperCase();
+          document.getElementById('fieldShortName').classList.remove('has-error');
+          renderAllViews();
+        });
+
+        document.getElementById('inputCategory').addEventListener('change', function (e) {
+          state.draft.categoryName = e.target.value;
+          renderAllViews();
+        });
+
+        document.getElementById('inputBasePrice').addEventListener('input', function (e) {
+          state.draft.basePrice = e.target.value === '' ? '' : e.target.value;
+          document.getElementById('fieldBasePrice').classList.remove('has-error');
+          renderAllViews();
+        });
+
+        document.getElementById('inputGuestDesc').addEventListener('input', function (e) {
+          state.draft.description = e.target.value;
+          renderDualLivePreview();
+          markDirtyState();
+        });
+
+        // Course Pills
+        document.getElementById('coursePills').addEventListener('click', function (e) {
+          var btn = e.target.closest('.course-pill');
+          if (!btn) return;
+          state.draft.defaultCourse = btn.dataset.course;
+          renderAllViews();
+        });
+
+        // Section 2: Station Tiles & Cook Time Presets
+        document.getElementById('stationGrid').addEventListener('click', function (e) {
+          var tile = e.target.closest('.station-tile');
+          if (!tile) return;
+          state.draft.primaryStationId = tile.dataset.stationId;
+          document.getElementById('fieldStation').classList.remove('has-error');
+          renderAllViews();
+        });
+
+        document.getElementById('inputCookSeconds').addEventListener('input', function (e) {
+          state.draft.targetCookSeconds = e.target.value === '' ? '' : Number(e.target.value);
+          document.getElementById('fieldCookSeconds').classList.remove('has-error');
+          renderAllViews();
+        });
+
+        document.getElementById('cookPresetRow').addEventListener('click', function (e) {
+          var chip = e.target.closest('.preset-chip');
+          if (!chip) return;
+          state.draft.targetCookSeconds = Number(chip.dataset.sec);
+          document.getElementById('inputCookSeconds').value = state.draft.targetCookSeconds;
+          document.getElementById('fieldCookSeconds').classList.remove('has-error');
+          renderAllViews();
+        });
+
+        // Section 3: 14-Major Allergen Matrix
+        document.getElementById('allergenGrid').addEventListener('click', function (e) {
+          var chip = e.target.closest('.allergen-chip');
+          if (!chip) return;
+          var code = chip.dataset.allergen;
+          var idx = state.draft.allergens.indexOf(code);
+          if (idx >= 0) {
+            state.draft.allergens.splice(idx, 1);
+          } else {
+            state.draft.allergens.push(code);
+          }
+          renderAllViews();
+        });
+
+        document.getElementById('btnClearAllergens').addEventListener('click', function () {
+          state.draft.allergens = [];
+          renderAllViews();
+        });
+
+        // Section 4: Availability & Portion Countdown
+        document.getElementById('availGrid').addEventListener('click', function (e) {
+          var card = e.target.closest('.avail-card');
+          if (!card) return;
+          state.draft.availabilityStatus = card.dataset.avail;
+          if (state.draft.availabilityStatus === 'EIGHTY_SIXED') {
+            state.draft.remainingPortions = 0;
+            document.getElementById('inputRemainingPortions').value = 0;
+          } else if (state.draft.availabilityStatus === 'COUNTDOWN' && (!state.draft.remainingPortions || Number(state.draft.remainingPortions) <= 0)) {
+            state.draft.remainingPortions = 5;
+            document.getElementById('inputRemainingPortions').value = 5;
+          }
+          document.getElementById('fieldPortions').classList.remove('has-error');
+          renderAllViews();
+        });
+
+        document.getElementById('inputRemainingPortions').addEventListener('input', function (e) {
+          var val = e.target.value === '' ? 0 : Math.max(0, Math.round(Number(e.target.value)));
+          state.draft.remainingPortions = val;
+          if (val === 0 && state.draft.availabilityStatus === 'COUNTDOWN') {
+            state.draft.availabilityStatus = 'EIGHTY_SIXED';
+            showToast('Portion count hit 0 — atomically transitioned to EIGHTY_SIXED.', 'warning');
+          }
+          document.getElementById('fieldPortions').classList.remove('has-error');
+          renderAllViews();
+        });
+
+        document.getElementById('btnPortionMinus').addEventListener('click', function () {
+          var next = Math.max(0, (Number(state.draft.remainingPortions) || 0) - 1);
+          state.draft.remainingPortions = next;
+          document.getElementById('inputRemainingPortions').value = next;
+          if (next === 0) {
+            state.draft.availabilityStatus = 'EIGHTY_SIXED';
+            showToast('Portion count reached 0 — atomically locked as EIGHTY_SIXED.', 'warning');
+          }
+          renderAllViews();
+        });
+
+        document.getElementById('btnPortionPlus').addEventListener('click', function () {
+          var next = (Number(state.draft.remainingPortions) || 0) + 1;
+          state.draft.remainingPortions = next;
+          document.getElementById('inputRemainingPortions').value = next;
+          document.getElementById('fieldPortions').classList.remove('has-error');
+          renderAllViews();
+        });
+
+        document.getElementById('countdownBox').addEventListener('click', function (e) {
+          var chip = e.target.closest('[data-par]');
+          if (!chip) return;
+          state.draft.remainingPortions = Number(chip.dataset.par);
+          document.getElementById('inputRemainingPortions').value = state.draft.remainingPortions;
+          document.getElementById('fieldPortions').classList.remove('has-error');
+          renderAllViews();
+        });
+
+        // Section 5: Attached Modifier Checklist
+        document.getElementById('modifierChecklist').addEventListener('change', function (e) {
+          if (!e.target.classList.contains('modifier-checkbox')) return;
+          var gid = e.target.value;
+          var idx = state.draft.modifierGroupIds.indexOf(gid);
+          if (e.target.checked && idx < 0) {
+            state.draft.modifierGroupIds.push(gid);
+          } else if (!e.target.checked && idx >= 0) {
+            state.draft.modifierGroupIds.splice(idx, 1);
+          }
+          renderAllViews();
+        });
+
+        // Preview Tabs
+        document.querySelectorAll('.guest-preview-bar .mini-tab').forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            document.querySelectorAll('.guest-preview-bar .mini-tab').forEach(function (t) { t.classList.remove('active'); });
+            tab.classList.add('active');
+            state.previewChannel = tab.dataset.channel;
+            renderGuestCardPreview();
+          });
+        });
+
+        document.querySelectorAll('#kdsThemeTabs .mini-tab').forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            document.querySelectorAll('#kdsThemeTabs .mini-tab').forEach(function (t) { t.classList.remove('active'); });
+            tab.classList.add('active');
+            state.kdsTheme = tab.dataset.kdsTheme;
+            renderKdsTicketPreview();
+          });
+        });
+
+        // Create Mode Sample Template Button
+        document.getElementById('btnFillSampleTemplate').addEventListener('click', function () {
+          var saute = state.stations.find(function (s) { return s.code === 'SAUTE'; }) || state.stations[0];
+          var compSide = state.modifiers.find(function (m) { return m.name.indexOf('Companion') !== -1; });
+          state.draft.name = 'Pan-Seared Liberty Duck Breast';
+          state.draft.sku = 'EH-SAU-109';
+          state.draft.kitchenShortName = 'DUCK BREAST';
+          state.draft.categoryName = 'Wood-Fired Mains';
+          state.draft.defaultCourse = 'COURSE_2_MAINS';
+          state.draft.basePrice = 44.00;
+          state.draft.targetCookSeconds = 660;
+          state.draft.primaryStationId = saute ? saute.id : state.draft.primaryStationId;
+          state.draft.allergens = ['DAIRY', 'SULFITES'];
+          state.draft.availabilityStatus = 'COUNTDOWN';
+          state.draft.remainingPortions = 8;
+          state.draft.modifierGroupIds = compSide ? [compSide.id] : [];
+          state.draft.description = 'Crisp-skin Liberty duck breast, Bing cherry port gastrique, roasted sunchoke puree.';
+          syncFormFromDraft();
+          renderAllViews();
+          showToast('Loaded Duck Breast culinary draft into live preview.', 'info');
+        });
+
+        // Footer Actions
+        document.getElementById('menuItemForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          saveMenuItem(true);
+        });
+
+        document.getElementById('btnSaveAndStay').addEventListener('click', function () {
+          saveMenuItem(false);
+        });
+
+        document.getElementById('btnResetForm').addEventListener('click', function () {
+          if (state.mode === 'create') {
+            enterCreateMode();
+          } else {
+            loadItemForEdit(state.editingId);
+          }
+          showToast('Reverted unsaved changes.', 'info');
+        });
+
+        document.getElementById('btnCancelForm').addEventListener('click', function () {
+          var menu = getMenuById(state.draft.menuId);
+          if (window.rapiderApi && typeof window.rapiderApi.closeDrawer === 'function') {
+            window.rapiderApi.closeDrawer();
+          } else {
+            navigateRoute('menu-detail', menu ? menu.id : null);
+          }
+        });
+
+        document.getElementById('btnDeleteItem').addEventListener('click', openConfirmModal);
+        document.getElementById('btnCancelConfirm').addEventListener('click', closeConfirmModal);
+        document.getElementById('btnConfirmCancel').addEventListener('click', closeConfirmModal);
+        document.getElementById('rapiderConfirmOkBtn').addEventListener('click', executeDeleteCurrentItem);
+
+        // Ask Rapider AI Drawer
+        document.getElementById('btnAskRapider').addEventListener('click', openAiDrawer);
+        document.getElementById('btnCloseAiDrawer').addEventListener('click', closeAiDrawer);
+        document.getElementById('aiDrawerBackdrop').addEventListener('click', function (e) {
+          if (e.target === this) closeAiDrawer();
+        });
+        document.getElementById('aiDrawerMessages').addEventListener('click', function (e) {
+          var promptBtn = e.target.closest('.ai-prompt-btn');
+          if (promptBtn) {
+            handleAiPrompt(promptBtn.dataset.aiPrompt);
+            return;
+          }
+          var applyBtn = e.target.closest('[data-apply-ai]');
+          if (applyBtn) {
+            var key = applyBtn.dataset.applyAi;
+            if (key === 'DUCK') {
+              document.getElementById('btnFillSampleTemplate').click();
+              closeAiDrawer();
+            } else if (key === 'CAESAR_ALLERGENS') {
+              var needed = ['FISH', 'EGGS', 'DAIRY', 'GLUTEN'];
+              needed.forEach(function (a) {
+                if (state.draft.allergens.indexOf(a) < 0) state.draft.allergens.push(a);
+              });
+              renderAllViews();
+              showToast('Applied FDA Caesar allergens (FISH, EGGS, DAIRY, GLUTEN).', 'success');
+              closeAiDrawer();
+            }
+          }
+        });
+        document.getElementById('aiPromptForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var inp = document.getElementById('aiPromptInput');
+          if (!inp.value.trim()) return;
+          handleAiPrompt(inp.value.trim());
+          inp.value = '';
+        });
+
+        // Escape key closes overlays
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            closeAiDrawer();
+            closeConfirmModal();
+          }
+        });
+      }
+
+      /* =====================================================================
+         12. BOOTSTRAP
+         ===================================================================== */
+      bindEvents();
+      loadAllData();
+    })();
+  </script>
+</body>
+</html>
