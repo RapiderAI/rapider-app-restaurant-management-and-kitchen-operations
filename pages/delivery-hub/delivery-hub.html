@@ -1,0 +1,4256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delivery &amp; Online Throttle — Rapider Restaurant Management &amp; Kitchen Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --accent: #6854df;
+      --accent-hover: #5642ce;
+      --accent-soft: #f0edfc;
+      --accent-border: #d4cbfa;
+      --hero: #252840;
+      --hero-elevated: #2f3350;
+      --hero-border: rgba(255, 255, 255, 0.12);
+      --canvas: #f5f6fa;
+      --card: #ffffff;
+      --card-subtle: #fafbfe;
+      --ink: #172137;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d8deea;
+      --success: #0d9468;
+      --success-hover: #0a7b56;
+      --success-soft: #e6f7f1;
+      --success-border: #a7e6cf;
+      --warning: #c87408;
+      --warning-hover: #a86005;
+      --warning-soft: #fef4e6;
+      --warning-border: #f8d49d;
+      --danger: #d92d20;
+      --danger-hover: #b82318;
+      --danger-soft: #fef0ef;
+      --danger-border: #f7c4bf;
+      --info: #2563eb;
+      --info-soft: #eff4ff;
+      --info-border: #bfdbfe;
+      --dd-color: #d92d20;
+      --dd-soft: #fef0ef;
+      --ue-color: #0d9468;
+      --ue-soft: #e6f7f1;
+      --comsite-color: #6854df;
+      --comsite-soft: #f0edfc;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --radius-tag: 5px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Sidebar Navigation (Canonical Hospitality Suite 3x3) */
+    .sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 12px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 16px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--hero);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text { min-width: 0; }
+    .brand-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-section { margin-bottom: 16px; }
+    .nav-section-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 4px 10px 6px;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      text-decoration: none;
+      color: #364158;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover { background: var(--canvas); color: var(--ink); }
+    .nav-link.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .nav-link svg { width: 16px; height: 16px; flex-shrink: 0; opacity: 0.85; }
+    .nav-link.active svg { opacity: 1; }
+
+    .nav-pill {
+      margin-left: auto;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .nav-pill.danger { background: var(--danger-soft); color: var(--danger); }
+    .nav-pill.warn { background: var(--warning-soft); color: var(--warning); }
+    .nav-pill.accent { background: var(--accent-soft); color: var(--accent); }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 12px 10px 4px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .avatar-sm {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-user-name { font-size: 12px; font-weight: 600; color: var(--ink); line-height: 1.25; }
+    .sidebar-user-role { font-size: 11px; color: var(--muted); }
+
+    /* Main Content Container */
+    .page {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 22px 26px 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Editorial Page Header */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 3px rgba(13, 148, 104, 0.18);
+      display: inline-block;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Segmented View Switcher */
+    .view-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .view-switch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 32px;
+      padding: 5px 12px;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .view-switch-btn:hover { color: var(--ink); }
+    .view-switch-btn.active {
+      background: var(--hero);
+      color: #ffffff;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 38px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: #fafbfd; border-color: #c2ccde; }
+    .btn:active { transform: translateY(1px); }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff !important;
+    }
+    .btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+    .btn.danger:hover { background: var(--danger-hover); border-color: var(--danger-hover); }
+    .btn.success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff !important;
+    }
+    .btn.success:hover { background: var(--success-hover); border-color: var(--success-hover); }
+    .btn.subtle {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .btn.subtle:hover { background: #e5dffa; }
+    .btn.sm { min-height: 32px; padding: 5px 10px; font-size: 12px; border-radius: 7px; }
+    .btn.lg-touch { min-height: 44px; padding: 10px 16px; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* Semantic Tags (5px radius, non-wrapping) */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: var(--radius-tag);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tag-primary { background: var(--accent-soft); color: var(--accent); }
+    .tag-success { background: var(--success-soft); color: var(--success); }
+    .tag-warning { background: var(--warning-soft); color: var(--warning); }
+    .tag-danger { background: var(--danger-soft); color: var(--danger); }
+    .tag-info { background: var(--info-soft); color: var(--info); }
+    .tag-neutral { background: #eef1f7; color: #47546b; }
+    .tag-solid-danger { background: var(--danger); color: #ffffff; font-weight: 700; }
+
+    /* Zone 1: Editorial Dark Rush Throttle Command Bar (#252840) */
+    .throttle-hero {
+      background: var(--hero);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .throttle-hero::after {
+      content: '';
+      position: absolute;
+      right: -70px;
+      top: -70px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(104, 84, 223, 0.34) 0%, rgba(104, 84, 223, 0) 70%);
+      pointer-events: none;
+    }
+
+    .throttle-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .outlet-pills-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .outlet-select-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--hero-elevated);
+      border: 1px solid var(--hero-border);
+      border-radius: 10px;
+      padding: 6px 12px;
+    }
+
+    .outlet-select-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    .outlet-select {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+    .outlet-select option { background: #1d2036; color: #ffffff; }
+
+    .hero-sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--hero-border);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
+      white-space: nowrap;
+    }
+    .hero-sync-pill.sync-ok { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.35); color: #6ee7b7; }
+    .hero-sync-pill.sync-warn { background: rgba(245, 158, 11, 0.18); border-color: rgba(245, 158, 11, 0.38); color: #fcd34d; }
+    .hero-sync-pill.sync-danger { background: rgba(239, 68, 68, 0.22); border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
+
+    /* Interactive Throttle Deck Grid inside Hero */
+    .throttle-deck {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.35fr) auto;
+      gap: 16px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--hero-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .throttle-block-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: rgba(255, 255, 255, 0.65);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .throttle-mode-group {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .throttle-mode-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.78);
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+      min-height: 52px;
+    }
+
+    .throttle-mode-btn:hover { background: rgba(255, 255, 255, 0.1); color: #ffffff; }
+    .throttle-mode-btn .tm-title { font-size: 12px; font-weight: 700; letter-spacing: -0.01em; display: flex; align-items: center; gap: 6px; }
+    .throttle-mode-btn .tm-sub { font-size: 10.5px; opacity: 0.76; }
+
+    .throttle-mode-btn.active-normal {
+      background: rgba(13, 148, 104, 0.28);
+      border-color: #34d399;
+      color: #ffffff;
+      box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.4);
+    }
+    .throttle-mode-btn.active-extended {
+      background: rgba(200, 116, 8, 0.32);
+      border-color: #fbbf24;
+      color: #ffffff;
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.45);
+    }
+    .throttle-mode-btn.active-paused {
+      background: rgba(217, 45, 32, 0.34);
+      border-color: #f87171;
+      color: #ffffff;
+      box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.5);
+    }
+
+    .tm-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .tm-dot.normal { background: #34d399; }
+    .tm-dot.extended { background: #fbbf24; }
+    .tm-dot.paused { background: #f87171; }
+
+    /* Quote Time Slider */
+    .quote-slider-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .quote-readout-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .quote-big-val {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .quote-eta-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .eta-mini-chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.9);
+      font-variant-numeric: tabular-nums;
+    }
+    .eta-mini-chip.paused-strike {
+      background: rgba(239, 68, 68, 0.25);
+      color: #fca5a5;
+      text-decoration: line-through;
+    }
+
+    .quote-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .quote-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--accent);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+    }
+
+    .quote-range::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--accent);
+      cursor: pointer;
+    }
+
+    .slider-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.55);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .throttle-cta-col {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+      min-width: 174px;
+    }
+
+    .dirty-hint {
+      font-size: 11px;
+      color: #fcd34d;
+      text-align: center;
+      font-weight: 600;
+      min-height: 15px;
+    }
+
+    /* Outlet Multi-Venue Status Strip inside Hero */
+    .outlet-status-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .outlet-mini-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 9px;
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+      text-align: left;
+      color: #ffffff;
+      font-family: inherit;
+    }
+    .outlet-mini-card:hover { background: rgba(255, 255, 255, 0.11); }
+    .outlet-mini-card.selected {
+      background: rgba(104, 84, 223, 0.28);
+      border-color: rgba(167, 155, 255, 0.72);
+    }
+
+    .omc-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .omc-code { font-size: 10.5px; font-weight: 700; opacity: 0.7; letter-spacing: 0.04em; }
+    .omc-name { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+    .omc-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 5px; font-size: 11px; opacity: 0.85; font-variant-numeric: tabular-nums; }
+
+    /* 4-Card Compact Metric Strip */
+    .kpi-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-value.accent-text { color: var(--accent); }
+    .kpi-value.warn-text { color: var(--warning); }
+    .kpi-value.success-text { color: var(--success); }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* Zone 2A: Master-Detail Split-Pane Dispatch Workbench (40% / 60%) */
+    .dispatch-split {
+      display: grid;
+      grid-template-columns: minmax(320px, 40%) minmax(0, 60%);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .panel-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .panel-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Left Pane Queue Controls */
+    .queue-controls {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--card-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 0 11px;
+      min-height: 38px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(104, 84, 223, 0.12);
+    }
+
+    .search-box svg { color: var(--muted); flex-shrink: 0; }
+    .search-box input {
+      border: 0;
+      background: transparent;
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .channel-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .channel-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: #364158;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .channel-pill:hover { border-color: #b7c2d8; color: var(--ink); }
+    .channel-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .channel-pill .pill-cnt {
+      font-size: 11px;
+      opacity: 0.82;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Active Filter Tags Bar */
+    .active-filters-bar {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 8px 14px;
+      background: var(--accent-soft);
+      border-bottom: 1px solid var(--accent-border);
+    }
+    .active-filters-bar.visible { display: flex; }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: var(--card);
+      border: 1px solid var(--accent-border);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .filter-chip button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 12px;
+      line-height: 1;
+      font-weight: 700;
+    }
+    .filter-chip button:hover { color: var(--danger); }
+
+    .clear-all-link {
+      margin-left: auto;
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    .clear-all-link:hover { background: rgba(104, 84, 223, 0.12); }
+
+    /* Queue Order Cards List */
+    .queue-list {
+      display: flex;
+      flex-direction: column;
+      max-height: 680px;
+      overflow-y: auto;
+      divide-y: 1px solid var(--border);
+    }
+
+    .queue-card {
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--border);
+      background: var(--card);
+      cursor: pointer;
+      transition: background 0.14s ease, border-left-color 0.14s ease;
+      border-left: 3px solid transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      text-align: left;
+      width: 100%;
+      border-top: 0;
+      border-right: 0;
+      font-family: inherit;
+    }
+    .queue-card:last-child { border-bottom: 0; }
+    .queue-card:hover { background: #f8f9fd; }
+    .queue-card.selected {
+      background: #f5f3ff;
+      border-left-color: var(--accent);
+    }
+
+    .qc-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .qc-ref-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .qc-ext-ref {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .qc-check-code {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .qc-total {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .qc-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .qc-items-preview {
+      font-size: 12px;
+      color: #414d66;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .qc-allergy-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+      font-size: 11px;
+      font-weight: 700;
+      width: fit-content;
+    }
+
+    /* Right Pane Inspector Canvas */
+    .inspector-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .inspector-hero-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .inspector-title-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .inspector-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .check-route-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    .check-route-link:hover { background: #e6e0fb; text-decoration: underline; }
+
+    .inspector-meta-sub {
+      margin-top: 5px;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .allergy-alert-bar {
+      background: var(--danger-soft);
+      border: 1.5px solid var(--danger-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: #9e1c14;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    /* 4-Stage Courier Lifecycle Stepper */
+    .courier-stepper {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+    }
+
+    .step-node {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: relative;
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .step-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+      background: #e9ecf3;
+      color: var(--muted);
+    }
+    .step-node.done .step-circle { background: var(--success); color: #ffffff; }
+    .step-node.current .step-circle { background: var(--accent); color: #ffffff; box-shadow: 0 0 0 3px rgba(104, 84, 223, 0.22); }
+
+    .step-bar {
+      flex: 1;
+      height: 2px;
+      background: var(--border-strong);
+      border-radius: 2px;
+    }
+    .step-node.done .step-bar { background: var(--success); }
+    .step-node:last-child .step-bar { display: none; }
+
+    .step-label { font-size: 11.5px; font-weight: 700; color: var(--ink); }
+    .step-node:not(.done):not(.current) .step-label { color: var(--muted); font-weight: 500; }
+    .step-time { font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    /* Inspector 2-Column Sub-Grid (Items + Expo Checklist) */
+    .inspector-subgrid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 14px;
+    }
+
+    .subcard {
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .subcard-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .subcard-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .order-item-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .order-item-row:last-child { border-bottom: 0; padding-bottom: 2px; }
+
+    .oi-name { font-size: 13px; font-weight: 600; color: var(--ink); }
+    .oi-mods { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+    .mod-pill {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: #eef1f7;
+      color: #414d66;
+    }
+    .mod-pill.eco { background: var(--success-soft); color: var(--success); }
+    .mod-pill.allergy { background: var(--danger-soft); color: var(--danger); }
+
+    .totals-box {
+      border-top: 1px dashed var(--border-strong);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .totals-row {
+      display: flex;
+      justify-content: space-between;
+      font-variant-numeric: tabular-nums;
+    }
+    .totals-row.grand {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 3px;
+      padding-top: 5px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Expo Tamper-Seal Checklist (RKO-018) */
+    .checklist-progress {
+      height: 6px;
+      border-radius: 999px;
+      background: #e4e8f2;
+      overflow: hidden;
+    }
+    .checklist-progress-fill {
+      height: 100%;
+      background: var(--success);
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    .check-item-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .check-item-label:hover { border-color: var(--accent-border); }
+    .check-item-label.checked {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+    }
+    .check-item-label input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin: 1px 0 0;
+      accent-color: var(--success);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .ci-title { font-size: 12.5px; font-weight: 600; color: var(--ink); display: block; }
+    .ci-desc { font-size: 11px; color: var(--muted); display: block; margin-top: 1px; }
+
+    .seal-id-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .seal-input {
+      flex: 1;
+      min-height: 34px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      outline: none;
+    }
+    .seal-input:focus { border-color: var(--accent); }
+
+    /* Customer & Driver Phone / SMS Module (<rapider-phone-input>) */
+    .sms-module {
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .sms-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 12px;
+      align-items: end;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    .field-select, .field-input {
+      width: 100%;
+      min-height: 38px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    .field-select:focus, .field-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(104, 84, 223, 0.12);
+    }
+
+    /* Fallback Styling for <rapider-phone-input> when rendered outside host */
+    rapider-phone-input {
+      display: block;
+      width: 100%;
+    }
+    .rpi-wrap {
+      display: flex;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      min-height: 38px;
+      overflow: hidden;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .rpi-wrap:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(104, 84, 223, 0.12);
+    }
+    .rpi-country {
+      border: 0;
+      border-right: 1px solid var(--border);
+      background: #f8f9fc;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 0 8px;
+      min-height: 36px;
+      cursor: pointer;
+      outline: none;
+    }
+    .rpi-input {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 10px;
+      outline: none;
+      font-variant-numeric: tabular-nums;
+      min-width: 0;
+    }
+    .rpi-wrap.masked {
+      background: #f1f3f9;
+      border-style: dashed;
+    }
+
+    .sms-compose-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sms-preview-input {
+      flex: 1;
+      min-width: 220px;
+      min-height: 38px;
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+    }
+
+    .pii-policy-note {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Zone 2B: Customer / Courier Pickup Ready Board Preview (RKO-015) */
+    .pickup-board-wrap {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .pickup-board-wrap.active { display: flex; }
+
+    .pickup-monitor {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .pickup-monitor.wall-dark {
+      background: #141829;
+      border-color: #2c3554;
+      color: #ffffff;
+    }
+
+    .pickup-monitor-head {
+      background: var(--hero);
+      color: #ffffff;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .pickup-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      padding: 20px;
+    }
+
+    .pickup-col {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-subtle);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .pickup-monitor.wall-dark .pickup-col {
+      background: #1c2238;
+      border-color: #2f3a5c;
+    }
+
+    .pickup-col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+    }
+    .pickup-col-head.ready-head { border-bottom-color: var(--success); }
+    .pickup-col-head.prep-head { border-bottom-color: var(--warning); }
+
+    .pickup-col-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .pickup-col-head.ready-head .pickup-col-title { color: var(--success); }
+    .pickup-col-head.prep-head .pickup-col-title { color: var(--warning); }
+
+    .pickup-tile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1.5px solid var(--border-strong);
+    }
+    .pickup-monitor.wall-dark .pickup-tile {
+      background: #252d47;
+      border-color: #3a466b;
+      color: #ffffff;
+    }
+    .pickup-tile.ready-tile {
+      border-left: 5px solid var(--success);
+    }
+    .pickup-tile.prep-tile {
+      border-left: 5px solid var(--warning);
+    }
+
+    .pt-code {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .pt-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .pickup-monitor.wall-dark .pt-sub { color: #a7b4d1; }
+
+    /* Zone 3: 3P Marketplace Commission Accrual vs Direct ComSite Strip (FinSupplierBill) */
+    .commission-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: 14px;
+    }
+
+    .comm-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .comm-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .comm-vendor { font-size: 14px; font-weight: 700; color: var(--ink); }
+    .comm-bill-no { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; margin-top: 2px; }
+    .comm-amount { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .comm-note { font-size: 12px; color: var(--muted); line-height: 1.4; }
+    .comm-foot {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .comsite-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .comsite-pill-card {
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .csp-domain { font-size: 11.5px; font-weight: 700; color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .csp-meta { font-size: 10.5px; color: var(--muted); }
+
+    /* Empty State Card */
+    .empty-state {
+      padding: 40px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .empty-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Modals & Slide-Over Drawers */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 20, 36, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 24px 60px rgba(15, 20, 36, 0.28);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .modal-title { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+    .modal-sub { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); }
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 20, 36, 0.48);
+      display: none;
+      justify-content: flex-end;
+      z-index: 110;
+    }
+    .drawer-backdrop.open { display: flex; }
+
+    .drawer-sheet {
+      width: 100%;
+      max-width: 460px;
+      height: 100vh;
+      background: var(--card);
+      border-left: 1px solid var(--border);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+      box-shadow: -16px 0 42px rgba(15, 20, 36, 0.22);
+    }
+
+    .ai-prompt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card-subtle);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .ai-prompt-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+    .ai-bubble {
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .ai-bubble.user { background: var(--accent-soft); color: var(--ink); border: 1px solid var(--accent-border); }
+    .ai-bubble.assistant { background: var(--card-subtle); color: var(--ink); border: 1px solid var(--border); }
+
+    /* Non-blocking Toast Stack */
+    .toast-stack {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 150;
+      max-width: 380px;
+    }
+    .toast-item {
+      background: #172137;
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 12.5px;
+      font-weight: 500;
+      border-left: 4px solid var(--accent);
+      box-shadow: 0 12px 28px rgba(15, 20, 36, 0.26);
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+    .toast-item.success { border-left-color: #10b981; }
+    .toast-item.warning { border-left-color: #f59e0b; }
+    .toast-item.danger { border-left-color: #ef4444; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1260px) {
+      .throttle-deck { grid-template-columns: 1fr; }
+      .outlet-status-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .commission-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 1040px) {
+      .kpi-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dispatch-split { grid-template-columns: 1fr; }
+      .inspector-subgrid { grid-template-columns: 1fr; }
+      .pickup-columns { grid-template-columns: 1fr; }
+      .commission-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 900px) {
+      .shell { grid-template-columns: 1fr !important; }
+      .sidebar { display: none; }
+      .page { padding: 14px 14px 36px; }
+      .outlet-status-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .courier-stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sms-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <!-- Canonical Hospitality Suite Sidebar (3 Sections x 3 Visible Routes) -->
+    <aside class="sidebar" aria-label="Application navigation">
+      <a class="brand" href="#/dashboard" data-nav="dashboard">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a7 7 0 0 0-7 7v1h14v-1a7 7 0 0 0-7-7Z"/>
+            <path d="M3 14h18"/>
+            <path d="M12 3V2"/>
+            <path d="M5 14v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">Ember &amp; Harbor</div>
+          <div class="brand-sub">Kitchen &amp; Restaurant Ops</div>
+        </div>
+      </a>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Overview</div>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link" href="#/dashboard" data-nav="dashboard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+              <span>Restaurant Pulse</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/dining-checks" data-nav="dining-checks">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18l-3-2-3 2-2-2-2 2-3-2-3 2V3Z"/><path d="M8 8h8"/><path d="M8 12h6"/></svg>
+              <span>Open Checks</span>
+              <span class="nav-pill warn" id="navOpenChecksBadge">6</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/eighty-six-board" data-nav="eighty-six-board">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+              <span>Live 86 Control</span>
+              <span class="nav-pill danger" id="navEightySixBadge">2</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Kitchen &amp; Service</div>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link" href="#/kds-board" data-nav="kds-board">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/><path d="M6 8h4"/><path d="M6 12h6"/><path d="M15 8h3"/></svg>
+              <span>Kitchen Display</span>
+              <span class="nav-pill danger" id="navKdsOverdueBadge">1</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link active" href="#/delivery-hub" data-nav="delivery-hub" aria-current="page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+              <span>Delivery &amp; Throttle</span>
+              <span class="nav-pill accent" id="navDeliveryCountBadge">4</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/menus-modifiers" data-nav="menus-modifiers">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>
+              <span>Menus &amp; Modifiers</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Governance</div>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link" href="#/haccp-safety" data-nav="haccp-safety">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>
+              <span>HACCP &amp; Safety</span>
+              <span class="nav-pill danger">1</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/tip-pools-zread" data-nav="tip-pools-zread">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              <span>Z-Read &amp; Tip Pools</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/voids-speed-audit" data-nav="voids-speed-audit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              <span>Voids &amp; Speed Audit</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="avatar-sm">ER</div>
+        <div style="min-width:0">
+          <div class="sidebar-user-name">Elena Rostova</div>
+          <div class="sidebar-user-role">Floor Manager · Dispatch</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Delivery & Throttle Workspace -->
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+        <!-- Editorial Header -->
+        <header class="page-head">
+          <div>
+            <div class="eyebrow">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>KITCHEN &amp; SERVICE · OMNICHANNEL DISPATCH &amp; LOAD THROTTLE</span>
+            </div>
+            <h1 class="page-title">Delivery &amp; Online Throttle</h1>
+            <p class="subtitle">Tablet-free 1st-party ComSite &amp; 3rd-party delivery webhook dispatch, courier ETA tracking, Expo tamper-seal checklists, and dynamic kitchen prep-time throttling.</p>
+          </div>
+          <div class="head-actions">
+            <div class="view-switcher" role="tablist" aria-label="Delivery workspace view">
+              <button type="button" class="view-switch-btn active" id="btnViewWorkbench" role="tab" aria-selected="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="10" y1="4" x2="10" y2="20"/></svg>
+                <span>Dispatch Workbench</span>
+              </button>
+              <button type="button" class="view-switch-btn" id="btnViewPickupBoard" role="tab" aria-selected="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                <span>Pickup Board Preview</span>
+              </button>
+            </div>
+            <button type="button" class="btn" id="btnAskRapider">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+              <span>Ask Rapider</span>
+            </button>
+            <button type="button" class="btn primary" id="btnOpenIngestModal" style="color:#ffffff !important;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              <span>Simulate Webhook Order</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Zone 1: Dynamic Kitchen Load & Rush Throttle Command Bar (#252840) -->
+        <section class="throttle-hero" aria-label="Dynamic kitchen load and online rush throttle controls">
+          <div class="throttle-top-row">
+            <div class="outlet-pills-wrap">
+              <div class="outlet-select-wrap">
+                <span class="outlet-select-label">Queue Scope</span>
+                <select id="outletQueueFilter" class="outlet-select" aria-label="Filter delivery queue by outlet">
+                  <option value="ALL">All Outlets (5 Venues)</option>
+                </select>
+              </div>
+              <div class="outlet-select-wrap">
+                <span class="outlet-select-label">Throttle Target</span>
+                <select id="throttleOutletSelect" class="outlet-select" aria-label="Select outlet for rush throttle control">
+                </select>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="hero-sync-pill sync-ok" id="heroWebhookSyncPill">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>wf-hsp-omnichannel-86-and-throttle-sync · &lt;1.4s</span>
+              </span>
+              <a class="hero-sync-pill" href="#/eighty-six-board" data-nav="eighty-six-board" style="text-decoration:none;">
+                <span id="hero86SyncText">2 Items 86'd Across 3P</span>
+              </a>
+              <a class="hero-sync-pill sync-warn" href="#/kds-board" data-nav="kds-board" style="text-decoration:none;" id="heroKdsLoadPill">
+                <span id="heroKdsLoadText">KDS Backlog: 8 Active · 1 Overdue</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive Throttle Switcher + Dynamic Prep-Time Quote Slider -->
+          <div class="throttle-deck">
+            <div>
+              <div class="throttle-block-label">
+                <span>3-State Rush Throttle Mode</span>
+                <span id="throttleTargetBadge" class="tabular" style="color:#c8beff;">OUT-EH-01 · OPEN</span>
+              </div>
+              <div class="throttle-mode-group" role="radiogroup" aria-label="Kitchen throttle mode">
+                <button type="button" class="throttle-mode-btn" id="btnModeNormal" data-throttle-mode="NORMAL">
+                  <span class="tm-title"><span class="tm-dot normal"></span>NORMAL</span>
+                  <span class="tm-sub">All 1P &amp; 3P open</span>
+                </button>
+                <button type="button" class="throttle-mode-btn" id="btnModeExtended" data-throttle-mode="EXTENDED_PREP">
+                  <span class="tm-title"><span class="tm-dot extended"></span>EXTENDED (+15m)</span>
+                  <span class="tm-sub">Rush buffer active</span>
+                </button>
+                <button type="button" class="throttle-mode-btn" id="btnModePaused" data-throttle-mode="PAUSED_3P">
+                  <span class="tm-title"><span class="tm-dot paused"></span>PAUSED 3P</span>
+                  <span class="tm-sub">ComSite 1P stays open</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="quote-slider-panel">
+              <div class="throttle-block-label" style="margin-bottom:0;">
+                <span>Dynamic Prep-Time Quote Slider (RKO-017)</span>
+                <span id="quoteSyncDelta" style="color:#6ee7b7;font-weight:700;">Synced with live outlet</span>
+              </div>
+              <div class="quote-readout-row">
+                <div class="quote-big-val" id="quoteMinutesReadout">22 min</div>
+                <div class="quote-eta-chips" id="quoteEtaPreviewChips">
+                  <!-- Dynamically populated ComSite / DoorDash / Uber Eats ETA preview pills -->
+                </div>
+              </div>
+              <input type="range" id="prepQuoteSlider" class="quote-range" min="10" max="60" step="2" value="22" aria-label="Dynamic prep-time quote in minutes" />
+              <div class="slider-ticks">
+                <span>10m Express</span>
+                <span>22m Standard</span>
+                <span>35m Peak</span>
+                <span>45m Heavy Load</span>
+                <span>60m Max Cap</span>
+              </div>
+            </div>
+
+            <div class="throttle-cta-col">
+              <button type="button" class="btn primary lg-touch" id="btnApplyThrottleSync" style="color:#ffffff !important;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                <span>Apply &amp; Sync Channels</span>
+              </button>
+              <div class="dirty-hint" id="throttleDirtyHint"></div>
+            </div>
+          </div>
+
+          <!-- Multi-Outlet Live Throttle & Quote Matrix -->
+          <div class="outlet-status-strip" id="outletStatusStrip" aria-label="Outlet delivery throttle overview">
+            <!-- Dynamically hydrated via JS -->
+          </div>
+        </section>
+
+        <!-- 4-Card Live KPI Strip -->
+        <section class="kpi-grid-4" id="deliveryKpiStrip" aria-label="Delivery hub key metrics">
+          <!-- Dynamically hydrated via JS -->
+        </section>
+
+        <!-- Zone 2A: Master-Detail Split-Pane Dispatch Workbench -->
+        <section class="dispatch-split" id="workbenchSection" aria-label="Omnichannel delivery dispatch workbench">
+          <!-- Left Pane (40%): Omnichannel Order Queue -->
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Omnichannel Order Queue</h2>
+                <p class="panel-sub" id="queueSummarySub">Tablet-free 1st &amp; 3rd-party webhook feed</p>
+              </div>
+              <span class="tag tag-primary tabular" id="queueCountPill">4 Orders</span>
+            </div>
+
+            <div class="queue-controls">
+              <div class="search-box">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="search" id="queueSearchInput" placeholder="Search DD88412, CHK-4096, phone, dish, allergy..." aria-label="Search delivery and pickup orders" />
+              </div>
+              <div class="channel-pills" id="channelFilterPills" role="group" aria-label="Filter by delivery channel">
+                <!-- Dynamically hydrated via JS -->
+              </div>
+            </div>
+
+            <!-- #activeFilterTagsBar with dismissible chips + Clear all -->
+            <div class="active-filters-bar" id="activeFilterTagsBar" aria-live="polite">
+              <!-- Dynamically hydrated via JS -->
+            </div>
+
+            <!-- Scrollable Queue Order Cards -->
+            <div class="queue-list" id="orderQueueList" role="listbox" aria-label="Active delivery and online orders">
+              <!-- Dynamically hydrated via JS -->
+            </div>
+          </div>
+
+          <!-- Right Pane (60%): Rich Delivery Inspector, Contact & Expo Seal Canvas -->
+          <div class="panel" id="orderInspectorPanel" aria-live="polite">
+            <div id="orderInspectorContent">
+              <!-- Dynamically hydrated via JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Zone 2B: Customer / Courier Pickup Ready Board Preview (RKO-015) -->
+        <section class="pickup-board-wrap" id="pickupBoardSection" aria-label="Customer and courier pickup ready board preview">
+          <div class="pickup-monitor" id="pickupMonitorFrame">
+            <div class="pickup-monitor-head">
+              <div>
+                <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#a79bff;">WALL-MOUNTED PICKUP DISPLAY PREVIEW · RKO-015</div>
+                <h2 style="margin:3px 0 0;font-size:21px;font-weight:800;letter-spacing:-0.02em;" id="pickupMonitorOutletTitle">Ember &amp; Harbor Hospitality — Live Order Status</h2>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <span class="hero-sync-pill sync-ok" id="pickupMonitorQuotePill">Current Prep Quote: 22 min</span>
+                <span class="hero-sync-pill">Order Direct · 0% Fee: order.emberharbor.com</span>
+                <button type="button" class="btn sm" id="btnToggleWallDark" style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.22);color:#ffffff;">
+                  <span>Wall Dark Mode</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="pickup-columns">
+              <div class="pickup-col">
+                <div class="pickup-col-head prep-head">
+                  <h3 class="pickup-col-title">Now Preparing</h3>
+                  <span class="tag tag-warning tabular" id="pickupPrepCount">0</span>
+                </div>
+                <div id="pickupPrepList" style="display:flex;flex-direction:column;gap:10px;">
+                  <!-- Dynamically hydrated via JS -->
+                </div>
+              </div>
+              <div class="pickup-col">
+                <div class="pickup-col-head ready-head">
+                  <h3 class="pickup-col-title">Ready on Shelf / Courier Pickup</h3>
+                  <span class="tag tag-success tabular" id="pickupReadyCount">0</span>
+                </div>
+                <div id="pickupReadyList" style="display:flex;flex-direction:column;gap:10px;">
+                  <!-- Dynamically hydrated via JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Zone 3: 3P Marketplace Commission Accrual vs 1st-Party ComSite Direct Savings (FinSupplierBill) -->
+        <section aria-label="Third-party marketplace commission accruals and first-party direct ordering">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap;">
+            <div>
+              <h2 style="margin:0;font-size:16px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);">3P Marketplace Commission Accruals vs. 1st-Party ComSite Direct</h2>
+              <p style="margin:2px 0 0;font-size:12.5px;color:var(--muted);">Live weekly <code>FinSupplierBill</code> (<code>DELIVERY_COMMISSION_3P</code>) accruals reconciled into outlet Z-Read GL postings vs. commission-free <code>ComSite</code> channels.</p>
+            </div>
+            <a class="btn sm" href="#/tip-pools-zread" data-nav="tip-pools-zread">
+              <span>Inspect Outlet Z-Read GL</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+          <div class="commission-grid" id="commissionAccrualGrid">
+            <!-- Dynamically hydrated via JS -->
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Custom Confirmation Modal for PAUSED_3P Throttle Escalation (Zero native confirm/alert) -->
+  <div class="modal-backdrop" id="pauseConfirmModal" role="dialog" aria-modal="true" aria-labelledby="pauseModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <span class="tag tag-danger" style="margin-bottom:6px;">MANAGER ESCALATION · HOME WORKITEM</span>
+          <h3 class="modal-title" id="pauseModalTitle">Pause 3rd-Party Delivery Channels?</h3>
+          <p class="modal-sub" id="pauseModalSub">Pausing DoorDash &amp; Uber Eats will immediately block incoming 3P webhooks while keeping 1st-party ComSite ordering open.</p>
+        </div>
+        <button type="button" class="btn sm" id="btnClosePauseModal" aria-label="Close modal">✕</button>
+      </div>
+      <div style="background:var(--warning-soft);border:1px solid var(--warning-border);border-radius:10px;padding:12px 14px;font-size:12.5px;color:#8a4f04;">
+        <strong>Automated Governance Actions (RKO-017):</strong>
+        <ul style="margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px;">
+          <li>Broadcasts <code>PAUSED_3P</code> webhook pause to DoorDash &amp; Uber Eats via <code>wf-hsp-omnichannel-86-and-throttle-sync</code>.</li>
+          <li>Keeps direct commission-free <code>ComSite</code> ordering live at the configured prep quote.</li>
+          <li>Creates a Rapider Home <code>WorkItem</code> notifying the Restaurant GM to review kitchen load &amp; re-open within 45 mins.</li>
+        </ul>
+      </div>
+      <div>
+        <label class="field-label" for="pauseReasonInput">Throttle Reason (Logged to Shift Channel)</label>
+        <input type="text" id="pauseReasonInput" class="field-input" value="Peak dinner grill backlog (TKT-9044-GRL overdue) — protecting dine-in pacing" />
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" id="btnCancelPauseModal">Cancel</button>
+        <button type="button" class="btn danger" id="btnConfirmPause3P" style="color:#ffffff !important;">Pause 3P &amp; Notify GM</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simulate Tablet-Free Webhook Order Ingestion Modal (RKO-016) -->
+  <div class="modal-backdrop" id="ingestWebhookModal" role="dialog" aria-modal="true" aria-labelledby="ingestModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <span class="tag tag-primary" style="margin-bottom:6px;">TABLET-FREE WEBHOOK INGESTION · RKO-016</span>
+          <h3 class="modal-title" id="ingestModalTitle">Ingest Delivery / Online Order</h3>
+          <p class="modal-sub">Normalizes a 1st-party ComSite or 3rd-party marketplace payload directly into <code>HspDiningCheck</code> &amp; Expo KDS.</p>
+        </div>
+        <button type="button" class="btn sm" id="btnCloseIngestModal" aria-label="Close modal">✕</button>
+      </div>
+      <form id="ingestWebhookForm" style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div>
+            <label class="field-label" for="ingestChannelSelect">Channel Source</label>
+            <select id="ingestChannelSelect" class="field-select">
+              <option value="DOORDASH">DoorDash Webhook (3P)</option>
+              <option value="UBEREATS">Uber Eats Webhook (3P)</option>
+              <option value="COMSITE">ComSite Direct Takeout (0% Fee)</option>
+              <option value="QR_TABLE">ComSite Tabletop QR Append</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="ingestOutletSelect">Destination Outlet</label>
+            <select id="ingestOutletSelect" class="field-select"></select>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div>
+            <label class="field-label" for="ingestPhoneInput">Customer / Courier Phone</label>
+            <rapider-phone-input id="ingestPhoneInput" default-country="US"></rapider-phone-input>
+          </div>
+          <div>
+            <label class="field-label" for="ingestUtensilSelect">Utensil Preference</label>
+            <select id="ingestUtensilSelect" class="field-select">
+              <option value="Utensils: OPT-OUT">Opt-Out (Eco Pack)</option>
+              <option value="Utensils: INCLUDE">Include Utensils &amp; Napkins</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="field-label" for="ingestDishSelect">Primary Dish Bundle</label>
+          <select id="ingestDishSelect" class="field-select">
+            <option value="SMASH_FRIES">Double Wagyu Smash Burger + Crispy Black-Truffle Fries ($38.50)</option>
+            <option value="RIBEYE_BURRATA">14oz Dry-Aged Prime Ribeye + Heirloom Burrata ($85.00)</option>
+            <option value="FISH_CAESAR">Beer-Battered Pacific Cod Fish &amp; Chips + Little Gem Caesar ($45.00)</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="ingestAllergyInput">Allergy Sticker Banner (Optional)</label>
+          <input type="text" id="ingestAllergyInput" class="field-input" placeholder="e.g., SEVERE PEANUT ALLERGY or GLUTEN FREE BUN" />
+        </div>
+        <div id="ingestPausedWarning" style="display:none;background:var(--danger-soft);border:1px solid var(--danger-border);border-radius:8px;padding:9px 11px;font-size:12px;color:var(--danger);font-weight:600;">
+          Selected outlet is currently in PAUSED_3P mode — 3rd-party webhooks are rejected. Switch to ComSite Direct or resume 3P first.
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" id="btnCancelIngestModal">Cancel</button>
+          <button type="submit" class="btn primary" id="btnSubmitIngest" style="color:#ffffff !important;">Ingest &amp; Route to Expo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Grounded Ask Rapider Contextual AI Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="aiDrawerBackdrop" role="dialog" aria-modal="true" aria-labelledby="aiDrawerTitle">
+    <div class="drawer-sheet">
+      <div class="modal-head">
+        <div>
+          <span class="tag tag-primary" style="margin-bottom:5px;">GROUNDED AI DISPATCH ADVISOR</span>
+          <h3 class="modal-title" id="aiDrawerTitle">Ask Rapider — Delivery &amp; Throttle</h3>
+          <p class="modal-sub">Grounded in live outlet throttle state, KDS overdue ratios, active delivery checks, and W50 3P commission bills. Never pauses channels without human confirmation.</p>
+        </div>
+        <button type="button" class="btn sm" id="btnCloseAiDrawer" aria-label="Close AI drawer">✕</button>
+      </div>
+
+      <div id="aiContextSummary" style="background:var(--card-subtle);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:11.5px;color:var(--muted);">
+        <!-- Dynamically hydrated live context snapshot -->
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);">Suggested Dispatch Prompts</div>
+        <button type="button" class="ai-prompt-btn" data-ai-prompt="Should we switch Ember & Harbor Grill to EXTENDED_PREP based on current KDS backlog?">
+          Should we switch Ember &amp; Harbor Grill to EXTENDED_PREP based on current KDS backlog?
+        </button>
+        <button type="button" class="ai-prompt-btn" data-ai-prompt="Compare our DoorDash vs. ComSite direct order volume and commissions this week">
+          Compare our DoorDash vs. ComSite direct order volume and commissions this week
+        </button>
+        <button type="button" class="ai-prompt-btn" data-ai-prompt="Audit active delivery orders for allergy stickers, utensil opt-outs, and courier arrival risks">
+          Audit active delivery orders for allergy stickers, utensil opt-outs, and courier arrival risks
+        </button>
+      </div>
+
+      <div id="aiThreadMessages" style="display:flex;flex-direction:column;gap:10px;flex:1;overflow-y:auto;"></div>
+
+      <form id="aiPromptForm" style="display:flex;gap:8px;padding-top:10px;border-top:1px solid var(--border);">
+        <input type="text" id="aiCustomInput" class="field-input" placeholder="Ask about courier ETAs, throttle impact, or 3P fees..." />
+        <button type="submit" class="btn primary" id="btnSendAiPrompt" style="color:#ffffff !important;">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Non-Blocking Toast Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ------------------------------------------------------------------
+       * 1. Graceful <rapider-phone-input> Custom Element Polyfill
+       *    (Uses host rapider-components.js when present; renders full
+       *     international dial-code + mask widget in standalone Stage 1)
+       * ------------------------------------------------------------------ */
+      if (!customElements.get('rapider-phone-input')) {
+        class RapiderPhoneInputFallback extends HTMLElement {
+          constructor() {
+            super();
+            this._country = '+1';
+            this._raw = '';
+            this._masked = false;
+            this._built = false;
+          }
+          connectedCallback() {
+            if (this._built) return;
+            this._built = true;
+            const defaultCountry = (this.getAttribute('default-country') || 'US').toUpperCase();
+            this._country = defaultCountry === 'GB' ? '+44' : defaultCountry === 'MX' ? '+52' : '+1';
+
+            this.innerHTML =
+              '<div class="rpi-wrap">' +
+                '<select class="rpi-country" aria-label="Country dial code">' +
+                  '<option value="+1">US +1</option>' +
+                  '<option value="+1-CA">CA +1</option>' +
+                  '<option value="+44">UK +44</option>' +
+                  '<option value="+52">MX +52</option>' +
+                  '<option value="CUSTOM">Custom</option>' +
+                '</select>' +
+                '<input type="tel" class="rpi-input" placeholder="(415) 555-0199" aria-label="Customer or courier phone number" />' +
+              '</div>';
+
+            this._wrap = this.querySelector('.rpi-wrap');
+            this._sel = this.querySelector('.rpi-country');
+            this._inp = this.querySelector('.rpi-input');
+
+            if (defaultCountry === 'GB') this._sel.value = '+44';
+            else if (defaultCountry === 'MX') this._sel.value = '+52';
+
+            this._sel.addEventListener('change', () => {
+              this._country = this._sel.value === '+1-CA' ? '+1' : this._sel.value;
+              this.dispatchEvent(new Event('change', { bubbles: true }));
+            });
+
+            this._inp.addEventListener('input', () => {
+              if (this._masked) return;
+              this._raw = this._inp.value;
+              this.dispatchEvent(new Event('input', { bubbles: true }));
+            });
+
+            if (this._pendingValue) {
+              this.value = this._pendingValue;
+            }
+          }
+          get value() {
+            if (!this._inp) return this._pendingValue || '';
+            const txt = (this._inp.value || '').trim();
+            if (!txt) return '';
+            if (txt.startsWith('+')) return txt;
+            const digits = txt.replace(/\D/g, '');
+            if (this._country === 'CUSTOM') return txt;
+            return digits ? (this._country + digits) : '';
+          }
+          set value(val) {
+            this._pendingValue = val || '';
+            if (!this._inp) return;
+            const s = String(val || '').trim();
+            if (s.includes('•••')) {
+              this._masked = true;
+              this._wrap.classList.add('masked');
+              this._inp.readOnly = true;
+              this._sel.disabled = true;
+              this._inp.value = s;
+              return;
+            }
+            this._masked = false;
+            this._wrap.classList.remove('masked');
+            this._inp.readOnly = false;
+            this._sel.disabled = false;
+
+            let local = s;
+            if (s.startsWith('+44')) {
+              this._sel.value = '+44';
+              this._country = '+44';
+              local = s.slice(3);
+            } else if (s.startsWith('+52')) {
+              this._sel.value = '+52';
+              this._country = '+52';
+              local = s.slice(3);
+            } else if (s.startsWith('+1')) {
+              this._sel.value = '+1';
+              this._country = '+1';
+              const d = s.slice(2).replace(/\D/g, '');
+              local = d.length === 10 ? '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6) : d;
+            }
+            this._inp.value = local;
+          }
+        }
+        customElements.define('rapider-phone-input', RapiderPhoneInputFallback);
+      }
+
+      /* ------------------------------------------------------------------
+       * 2. Shared Safe Utilities (exposed on window per multi-script guard)
+       * ------------------------------------------------------------------ */
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function fmtMoney(val) {
+        const n = Number(val || 0);
+        return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function fmtDuration(sec) {
+        const s = Math.max(0, Math.round(Number(sec || 0)));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return m + 'm ' + String(r).padStart(2, '0') + 's';
+      }
+
+      function maskPhonePii(phone) {
+        const digits = String(phone || '').replace(/\D/g, '');
+        if (digits.length >= 10) {
+          const area = digits.slice(-10, -7);
+          const last3 = digits.slice(-3);
+          return '+1 (' + area + ') •••-•' + last3;
+        }
+        return '+1 (•••) •••-••••';
+      }
+
+      function toast(message, type) {
+        const t = type || 'info';
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          try {
+            window.rapiderApi.showNotification({ type: t === 'danger' ? 'error' : t, message: message });
+          } catch (_) {}
+        }
+        const stack = document.getElementById('toastStack');
+        if (!stack) return;
+        const el = document.createElement('div');
+        el.className = 'toast-item ' + t;
+        el.innerHTML = '<span>' + esc(message) + '</span>';
+        stack.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 3800);
+      }
+
+      function clearSwrCache() {
+        try {
+          const keys = Object.keys(sessionStorage);
+          keys.forEach((k) => {
+            if (k.startsWith('swr_find_') || k.startsWith('swr_count_')) {
+              sessionStorage.removeItem(k);
+            }
+          });
+        } catch (_) {}
+      }
+
+      function navigateRoute(route, entityId) {
+        const cleanRoute = String(route || '').replace(/^#?\/?/, '');
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          if (entityId) {
+            window.rapiderApi.navigate([cleanRoute, entityId]);
+          } else {
+            window.rapiderApi.navigate([cleanRoute]);
+          }
+          return;
+        }
+        window.location.hash = entityId ? ('#/' + cleanRoute + '/' + encodeURIComponent(entityId)) : ('#/' + cleanRoute);
+      }
+
+      window.esc = esc;
+      window.toast = toast;
+
+      /* ------------------------------------------------------------------
+       * 3. Authentic Preview Hydration Dataset (Aligned with sample-data.json;
+       *    non-zero preview IDs so zero 00000000- seed UUID literals appear)
+       * ------------------------------------------------------------------ */
+      const PREVIEW_DATA = {
+        outlets: [
+          {
+            id: 'prv-out-eh01',
+            code: 'OUT-EH-01',
+            name: 'Ember & Harbor Grill',
+            conceptType: 'FULL_SERVICE',
+            timezone: 'America/Los_Angeles',
+            currencyCode: 'USD',
+            defaultQuoteMinutes: 22,
+            throttleMode: 'NORMAL',
+            phone: '+14155550101',
+            status: 'OPEN',
+            version: 4,
+            isDeleted: false
+          },
+          {
+            id: 'prv-out-eh02',
+            code: 'OUT-EH-02',
+            name: 'Harborline Rooftop & Oyster Bar',
+            conceptType: 'BAR_LOUNGE',
+            timezone: 'America/Los_Angeles',
+            currencyCode: 'USD',
+            defaultQuoteMinutes: 16,
+            throttleMode: 'NORMAL',
+            phone: '+14155550102',
+            status: 'OPEN',
+            version: 3,
+            isDeleted: false
+          },
+          {
+            id: 'prv-out-eh03',
+            code: 'OUT-EH-03',
+            name: 'Ember Express Market & Rotisserie',
+            conceptType: 'QSR_FAST_CASUAL',
+            timezone: 'America/Los_Angeles',
+            currencyCode: 'USD',
+            defaultQuoteMinutes: 30,
+            throttleMode: 'EXTENDED_PREP',
+            phone: '+14155550103',
+            status: 'OPEN',
+            version: 2,
+            isDeleted: false
+          },
+          {
+            id: 'prv-out-eh04',
+            code: 'OUT-EH-04',
+            name: 'The Harborline Grand Hotel Dining Room',
+            conceptType: 'HOTEL_FB',
+            timezone: 'America/Los_Angeles',
+            currencyCode: 'USD',
+            defaultQuoteMinutes: 25,
+            throttleMode: 'NORMAL',
+            phone: '+14155550104',
+            status: 'OPEN',
+            version: 5,
+            isDeleted: false
+          },
+          {
+            id: 'prv-out-eh05',
+            code: 'OUT-EH-05',
+            name: 'Bayview Ghost Kitchen Collective',
+            conceptType: 'GHOST_KITCHEN',
+            timezone: 'America/Los_Angeles',
+            currencyCode: 'USD',
+            defaultQuoteMinutes: 40,
+            throttleMode: 'PAUSED_3P',
+            phone: '+14155550105',
+            status: 'CLOSED_SHIFT',
+            version: 2,
+            isDeleted: false
+          }
+        ],
+        checks: [
+          {
+            id: 'prv-chk-4096',
+            outletId: 'prv-out-eh01',
+            serverEmployeeId: 'prv-emp-1703',
+            checkNumber: 'CHK-4096',
+            serviceMode: 'DELIVERY_3P',
+            externalDeliveryRef: 'DOORDASH-DD88412',
+            tableLabel: 'DoorDash • Courier ETA 7m',
+            guestCount: 2,
+            guestPhone: '+14155550761',
+            allergyAlertBanner: 'GLUTEN FREE BUN REQUIRED',
+            lines: JSON.stringify([
+              { lineId: 'L4096-1', seatNo: 1, course: 'COURSE_2_MAINS', itemName: 'Double Wagyu Smash Burger', modifiers: ['Medium', 'Gluten-Free Brioche Bun', 'Aged Cheddar'], fireState: 'PLATING_EXPO', voidState: 'NONE', lineNetAmount: 28.5 },
+              { lineId: 'L4096-2', seatNo: 2, course: 'COURSE_2_MAINS', itemName: 'Beer-Battered Pacific Cod Fish & Chips', modifiers: [], fireState: 'READY_FOR_RUNNER', voidState: 'NONE', lineNetAmount: 28 },
+              { lineId: 'L4096-3', seatNo: 1, course: 'COURSE_2_MAINS', itemName: 'Crispy Black-Truffle Fries', modifiers: ['Utensils: OPT-OUT'], fireState: 'READY_FOR_RUNNER', voidState: 'NONE', lineNetAmount: 12 }
+            ]),
+            subtotalAmount: 68.5,
+            compTotalAmount: 0,
+            taxAmount: 5.91,
+            tipAmount: 10,
+            grandTotalAmount: 84.41,
+            status: 'COURSES_FIRING',
+            version: 3,
+            isDeleted: false
+          },
+          {
+            id: 'prv-chk-4097',
+            outletId: 'prv-out-eh03',
+            serverEmployeeId: 'prv-emp-1703',
+            checkNumber: 'CHK-4097',
+            serviceMode: 'DELIVERY_3P',
+            externalDeliveryRef: 'UBEREATS-UE51903',
+            tableLabel: 'Uber Eats • Courier Arrived',
+            guestCount: 2,
+            guestPhone: '+14155550882',
+            allergyAlertBanner: '',
+            lines: JSON.stringify([
+              { lineId: 'L4097-1', seatNo: 1, course: 'COURSE_1_APPS', itemName: 'Charred Little Gem Caesar', modifiers: ['Dressing On Side'], fireState: 'READY_FOR_RUNNER', voidState: 'NONE', lineNetAmount: 17 },
+              { lineId: 'L4097-2', seatNo: 2, course: 'COURSE_2_MAINS', itemName: 'Double Wagyu Smash Burger', modifiers: ['Medium Well', 'Applewood Smoked Bacon'], fireState: 'READY_FOR_RUNNER', voidState: 'NONE', lineNetAmount: 27.5 }
+            ]),
+            subtotalAmount: 44.5,
+            compTotalAmount: 0,
+            taxAmount: 3.84,
+            tipAmount: 7.5,
+            grandTotalAmount: 55.84,
+            status: 'CHECK_PRESENTED',
+            version: 4,
+            isDeleted: false
+          },
+          {
+            id: 'prv-chk-4098',
+            outletId: 'prv-out-eh01',
+            serverEmployeeId: 'prv-emp-1702',
+            checkNumber: 'CHK-4098',
+            serviceMode: 'TAKEOUT',
+            externalDeliveryRef: 'COMSITE-WEB-3044',
+            tableLabel: 'Pickup Shelf B • SMS Sent',
+            guestCount: 1,
+            guestPhone: '+14155550934',
+            allergyAlertBanner: '',
+            lines: JSON.stringify([
+              { lineId: 'L4098-1', seatNo: 1, course: 'COURSE_2_MAINS', itemName: '14oz Dry-Aged Prime Ribeye', modifiers: ['Medium Rare', 'Charred Broccolini'], fireState: 'READY_FOR_RUNNER', voidState: 'NONE', lineNetAmount: 64 },
+              { lineId: 'L4098-2', seatNo: 1, course: 'COURSE_1_APPS', itemName: 'Heirloom Tomato & Pugliese Burrata', modifiers: ['Tossed Lightly'], fireState: 'READY_FOR_RUNNER', voidState: 'NONE', lineNetAmount: 21 }
+            ]),
+            subtotalAmount: 85,
+            compTotalAmount: 0,
+            taxAmount: 7.33,
+            tipAmount: 12.75,
+            grandTotalAmount: 105.08,
+            status: 'PAID_CLOSED',
+            version: 5,
+            isDeleted: false
+          },
+          {
+            id: 'prv-chk-4094',
+            outletId: 'prv-out-eh02',
+            serverEmployeeId: 'prv-emp-1704',
+            checkNumber: 'CHK-4094',
+            serviceMode: 'QR_TABLE',
+            externalDeliveryRef: 'QR-PATIO-04',
+            tableLabel: 'Patio 04 (QR Synced)',
+            guestCount: 3,
+            guestPhone: '+14155550494',
+            allergyAlertBanner: 'TREE NUT ALLERGY (SEAT 2)',
+            lines: JSON.stringify([
+              { lineId: 'L4094-1', seatNo: 1, course: 'DRINKS', itemName: 'Smoked Maple Bourbon Old Fashioned', modifiers: ['King Cube', 'No Walnut Bitters'], fireState: 'DELIVERED_BUMPED', voidState: 'NONE', lineNetAmount: 18 },
+              { lineId: 'L4094-2', seatNo: 2, course: 'COURSE_1_APPS', itemName: 'Charred Little Gem Caesar', modifiers: ['Dressing On Side'], fireState: 'DELIVERED_BUMPED', voidState: 'NONE', lineNetAmount: 17 },
+              { lineId: 'L4094-3', seatNo: 3, course: 'COURSE_2_MAINS', itemName: 'Double Wagyu Smash Burger', modifiers: ['Medium', 'Aged Cheddar', 'QR Append'], fireState: 'PREPARING', voidState: 'NONE', lineNetAmount: 26.5 }
+            ]),
+            subtotalAmount: 61.5,
+            compTotalAmount: 0,
+            taxAmount: 5.3,
+            tipAmount: 12.3,
+            grandTotalAmount: 79.1,
+            status: 'PARTIALLY_PAID',
+            version: 3,
+            isDeleted: false
+          }
+        ],
+        tickets: [
+          { id: 'prv-tkt-9041', outletId: 'prv-out-eh01', diningCheckId: 'prv-chk-4092', ticketNumber: 'TKT-9041-GRL', actualCookSeconds: 510, slaState: 'ON_TIME', status: 'PREPARING', isRushRefire: false, isDeleted: false },
+          { id: 'prv-tkt-9042', outletId: 'prv-out-eh01', diningCheckId: 'prv-chk-4092', ticketNumber: 'TKT-9042-FRY', actualCookSeconds: 0, slaState: 'ON_TIME', status: 'WAITING_TO_FIRE', isRushRefire: false, isDeleted: false },
+          { id: 'prv-tkt-9043', outletId: 'prv-out-eh01', diningCheckId: 'prv-chk-4092', ticketNumber: 'TKT-9043-SAU', actualCookSeconds: 615, slaState: 'WARNING', status: 'PREPARING', isRushRefire: false, isDeleted: false },
+          { id: 'prv-tkt-9044', outletId: 'prv-out-eh01', diningCheckId: 'prv-chk-4093', ticketNumber: 'TKT-9044-GRL', actualCookSeconds: 1020, slaState: 'OVERDUE', status: 'PREPARING', isRushRefire: true, isDeleted: false },
+          { id: 'prv-tkt-9045', outletId: 'prv-out-eh01', diningCheckId: 'prv-chk-4093', ticketNumber: 'TKT-9045-EXP', actualCookSeconds: 860, slaState: 'WARNING', status: 'PLATING_EXPO', isRushRefire: false, isDeleted: false },
+          { id: 'prv-tkt-9046', outletId: 'prv-out-eh01', diningCheckId: 'prv-chk-4096', ticketNumber: 'TKT-9046-EXP', actualCookSeconds: 640, slaState: 'ON_TIME', status: 'PLATING_EXPO', isRushRefire: false, isDeleted: false },
+          { id: 'prv-tkt-9047', outletId: 'prv-out-eh03', diningCheckId: 'prv-chk-4097', ticketNumber: 'TKT-9047-EXP', actualCookSeconds: 510, slaState: 'ON_TIME', status: 'READY_FOR_RUNNER', isRushRefire: false, isDeleted: false },
+          { id: 'prv-tkt-9048', outletId: 'prv-out-eh01', diningCheckId: 'prv-chk-4098', ticketNumber: 'TKT-9048-EXP', actualCookSeconds: 730, slaState: 'ON_TIME', status: 'READY_FOR_RUNNER', isRushRefire: false, isDeleted: false },
+          { id: 'prv-tkt-9050', outletId: 'prv-out-eh02', diningCheckId: 'prv-chk-4094', ticketNumber: 'TKT-9050-GM', actualCookSeconds: 238, slaState: 'ON_TIME', status: 'PREPARING', isRushRefire: false, isDeleted: false }
+        ],
+        comSites: [
+          { id: 'prv-site-01', siteCode: 'SITE-EH-GRILL-QR', name: 'Ember & Harbor Grill — Tabletop QR & Direct Order', domains: ['order.emberharbor.com', 'qr.emberharbor.com'], status: 'PUBLISHED', themeTokens: { outletCode: 'OUT-EH-01' }, isDeleted: false },
+          { id: 'prv-site-02', siteCode: 'SITE-EH-ROOFTOP-QR', name: 'Harborline Rooftop — Patio QR Tab Append', domains: ['rooftop.emberharbor.com'], status: 'PUBLISHED', themeTokens: { outletCode: 'OUT-EH-02' }, isDeleted: false },
+          { id: 'prv-site-03', siteCode: 'SITE-EH-EXPRESS-WEB', name: 'Ember Express — Commission-Free Pickup & Delivery', domains: ['express.emberharbor.com'], status: 'PUBLISHED', themeTokens: { outletCode: 'OUT-EH-03' }, isDeleted: false },
+          { id: 'prv-site-04', siteCode: 'SITE-EH-HOTEL-IRD', name: 'Harborline Grand — In-Room Dining Digital Menu', domains: ['ird.harborlinegrand.com'], status: 'PUBLISHED', themeTokens: { outletCode: 'OUT-EH-04' }, isDeleted: false }
+        ],
+        supplierBills: [
+          {
+            id: 'prv-bill-dd',
+            billNumber: 'BILL-DD-2026-W50',
+            supplierId: 'SUP-DOORDASH',
+            poNumber: 'MKT-3P-DD-50',
+            billDate: '2026-12-15',
+            dueDate: '2026-12-30',
+            currency: 'USD',
+            subtotal: 1482.5,
+            totalAmount: 1482.5,
+            status: 'APPROVED',
+            paymentStatus: 'UNPAID',
+            category: 'DELIVERY_COMMISSION_3P',
+            notes: 'DoorDash 18% marketplace commission accrual across OUT-EH-01 & OUT-EH-03',
+            isDeleted: false
+          },
+          {
+            id: 'prv-bill-ue',
+            billNumber: 'BILL-UE-2026-W50',
+            supplierId: 'SUP-UBEREATS',
+            poNumber: 'MKT-3P-UE-50',
+            billDate: '2026-12-15',
+            dueDate: '2026-12-30',
+            currency: 'USD',
+            subtotal: 1126.4,
+            totalAmount: 1126.4,
+            status: 'APPROVED',
+            paymentStatus: 'UNPAID',
+            category: 'DELIVERY_COMMISSION_3P',
+            notes: 'Uber Eats marketplace commission & courier fee accrual',
+            isDeleted: false
+          }
+        ],
+        paymentIntents: [
+          { id: 'prv-pi-4096', providerId: 'DOORDASH_SETTLE', amount: 84.41, status: 'AUTHORIZED', sourceDocumentId: 'prv-chk-4096', providerRef: 'dd_pay_88412', isDeleted: false },
+          { id: 'prv-pi-4097', providerId: 'UBEREATS_SETTLE', amount: 55.84, status: 'AUTHORIZED', sourceDocumentId: 'prv-chk-4097', providerRef: 'ue_pay_51903', isDeleted: false },
+          { id: 'prv-pi-4098', providerId: 'STRIPE_WEB', amount: 105.08, status: 'SUCCEEDED', sourceDocumentId: 'prv-chk-4098', providerRef: 'pi_3Qx819Ember4098', isDeleted: false },
+          { id: 'prv-pi-4094', providerId: 'STRIPE_QR', amount: 39.55, status: 'SUCCEEDED', sourceDocumentId: 'prv-chk-4094', providerRef: 'pi_3Qx819QR4094', isDeleted: false }
+        ],
+        menuItems: [
+          { id: 'prv-mi-hal', sku: 'EH-SAU-102', name: 'Pan-Seared Pacific Halibut', availabilityStatus: 'EIGHTY_SIXED', remainingPortions: 0, isDeleted: false },
+          { id: 'prv-mi-lav', sku: 'EH-PAS-501', name: 'Valrhona Molten Chocolate Cake', availabilityStatus: 'EIGHTY_SIXED', remainingPortions: 0, isDeleted: false },
+          { id: 'prv-mi-wag', sku: 'EH-GRL-103', name: 'A5 Snake River Wagyu Strip', availabilityStatus: 'COUNTDOWN', remainingPortions: 2, isDeleted: false }
+        ],
+        employees: [
+          { id: 'prv-emp-1701', firstName: 'Claire', lastName: 'Beaumont', jobTitle: 'Lead Server' },
+          { id: 'prv-emp-1702', firstName: 'Mateo', lastName: 'Silva', jobTitle: 'Server' },
+          { id: 'prv-emp-1703', firstName: 'Priya', lastName: 'Nair', jobTitle: 'Server' },
+          { id: 'prv-emp-1704', firstName: 'Devon', lastName: 'Callahan', jobTitle: 'Head Bartender' },
+          { id: 'prv-emp-1706', firstName: 'Kenji', lastName: 'Takahashi', jobTitle: 'Line Cook / Expeditor' },
+          { id: 'prv-emp-1708', firstName: 'Elena', lastName: 'Rostova', jobTitle: 'Floor Manager' }
+        ]
+      };
+
+      /* ------------------------------------------------------------------
+       * 4. Application State
+       * ------------------------------------------------------------------ */
+      const state = {
+        outlets: [],
+        checks: [],
+        tickets: [],
+        comSites: [],
+        supplierBills: [],
+        paymentIntents: [],
+        menuItems: [],
+        employees: [],
+        queueOutletFilter: 'ALL',
+        throttleOutletId: null,
+        draftThrottleMode: 'NORMAL',
+        draftQuoteMinutes: 22,
+        channelFilter: 'ALL',
+        searchQuery: '',
+        selectedCheckId: null,
+        viewMode: 'workbench', // 'workbench' | 'pickup'
+        wallDarkMode: false,
+        // Per-check operational metadata (Expo checklist, SMS receipt, courier handoff)
+        expoMeta: {},
+        pendingPausePayload: null
+      };
+
+      /* ------------------------------------------------------------------
+       * 5. Domain Helpers
+       * ------------------------------------------------------------------ */
+      function parseLines(raw) {
+        if (Array.isArray(raw)) return raw;
+        if (typeof raw === 'string' && raw.trim()) {
+          try { return JSON.parse(raw); } catch (_) { return []; }
+        }
+        return [];
+      }
+
+      function getChannelInfo(check) {
+        const ref = String(check.externalDeliveryRef || '').toUpperCase();
+        const mode = String(check.serviceMode || '').toUpperCase();
+        if (ref.startsWith('DOORDASH')) {
+          return { key: 'DOORDASH', label: 'DoorDash', badgeClass: 'tag-danger', shortCode: ref.replace('DOORDASH-', ''), is3P: true, commissionPct: 18 };
+        }
+        if (ref.startsWith('UBEREATS')) {
+          return { key: 'UBEREATS', label: 'Uber Eats', badgeClass: 'tag-success', shortCode: ref.replace('UBEREATS-', ''), is3P: true, commissionPct: 20 };
+        }
+        if (mode === 'TAKEOUT' || ref.startsWith('COMSITE')) {
+          return { key: 'COMSITE', label: 'ComSite Direct', badgeClass: 'tag-primary', shortCode: ref.replace('COMSITE-', '') || check.checkNumber, is3P: false, commissionPct: 0 };
+        }
+        if (mode === 'QR_TABLE' || ref.startsWith('QR-')) {
+          return { key: 'QR_TABLE', label: 'ComSite QR', badgeClass: 'tag-info', shortCode: ref || check.tableLabel, is3P: false, commissionPct: 0 };
+        }
+        return { key: 'TAKEOUT', label: 'Takeout', badgeClass: 'tag-neutral', shortCode: check.checkNumber, is3P: false, commissionPct: 0 };
+      }
+
+      function isDeliveryHubCheck(check) {
+        if (!check || check.isDeleted === true) return false;
+        const m = String(check.serviceMode || '').toUpperCase();
+        return m === 'DELIVERY_3P' || m === 'TAKEOUT' || m === 'QR_TABLE';
+      }
+
+      function getOutletById(id) {
+        return state.outlets.find((o) => o.id === id) || null;
+      }
+
+      function getTicketForCheck(checkId) {
+        return state.tickets.find((t) => t.diningCheckId === checkId && t.isDeleted !== true) || null;
+      }
+
+      function getPaymentForCheck(checkId) {
+        return state.paymentIntents.find((p) => p.sourceDocumentId === checkId && p.isDeleted !== true) || null;
+      }
+
+      function getEmployeeName(empId) {
+        const e = state.employees.find((x) => x.id === empId);
+        return e ? (e.firstName + ' ' + e.lastName) : 'Shift Dispatch';
+      }
+
+      function ensureExpoMeta(check) {
+        if (state.expoMeta[check.id]) return state.expoMeta[check.id];
+        const lines = parseLines(check.lines);
+        const allMods = lines.flatMap((l) => Array.isArray(l.modifiers) ? l.modifiers : []);
+        const hasUtensilOptOut = allMods.some((m) => String(m).toUpperCase().includes('OPT-OUT'));
+        const ticket = getTicketForCheck(check.id);
+        const isReady = ticket && (ticket.status === 'READY_FOR_RUNNER' || ticket.status === 'DELIVERED_BUMPED');
+        const isHandedOff = ticket && ticket.status === 'DELIVERED_BUMPED';
+        const isSmsAlreadySent = String(check.tableLabel || '').toUpperCase().includes('SMS SENT');
+        const ch = getChannelInfo(check);
+
+        let shelf = 'Shelf C — 3P Couriers';
+        if (ch.key === 'COMSITE') shelf = 'Shelf B — ComSite Direct';
+        else if (ch.key === 'QR_TABLE') shelf = 'Patio Runner Pass';
+        else if (ch.key === 'DOORDASH') shelf = 'Shelf A — Hot Pass';
+
+        let courierEta = 'Preparing';
+        if (String(check.tableLabel || '').includes('ETA 7m')) courierEta = 'ETA 7m';
+        else if (String(check.tableLabel || '').includes('Courier Arrived')) courierEta = 'Courier Arrived';
+        else if (ch.key === 'COMSITE') courierEta = 'Guest Pickup · Shelf B';
+        else if (ch.key === 'QR_TABLE') courierEta = 'Tabletop QR · Patio 04';
+
+        const meta = {
+          allergyChecked: isReady || !check.allergyAlertBanner,
+          utensilChecked: isReady || hasUtensilOptOut,
+          utensilOptOut: hasUtensilOptOut,
+          condimentsChecked: isReady,
+          sealChecked: isReady,
+          sealId: 'SEAL-' + String(check.checkNumber || '4096').replace('CHK-', '') + '-' + ch.key.slice(0, 2),
+          bagCount: Math.max(1, Math.ceil(lines.length / 2)),
+          shelf: shelf,
+          courierEta: courierEta,
+          smsSentAt: isSmsAlreadySent ? '18:52 PST' : null,
+          handedOff: isHandedOff,
+          handedOffAt: isHandedOff ? '19:08 PST' : null,
+          piiMasked: isHandedOff
+        };
+        state.expoMeta[check.id] = meta;
+        return meta;
+      }
+
+      function getFilteredOrders() {
+        const q = state.searchQuery.trim().toLowerCase();
+        return state.checks.filter((chk) => {
+          if (!isDeliveryHubCheck(chk)) return false;
+          if (state.queueOutletFilter !== 'ALL' && chk.outletId !== state.queueOutletFilter) return false;
+          const ch = getChannelInfo(chk);
+          if (state.channelFilter === 'DOORDASH' && ch.key !== 'DOORDASH') return false;
+          if (state.channelFilter === 'UBEREATS' && ch.key !== 'UBEREATS') return false;
+          if (state.channelFilter === 'COMSITE' && ch.key !== 'COMSITE' && ch.key !== 'QR_TABLE') return false;
+          if (state.channelFilter === 'TAKEOUT' && String(chk.serviceMode).toUpperCase() !== 'TAKEOUT') return false;
+          if (q) {
+            const lines = parseLines(chk.lines);
+            const hay = [
+              chk.checkNumber,
+              chk.externalDeliveryRef,
+              chk.tableLabel,
+              chk.guestPhone,
+              chk.allergyAlertBanner,
+              ch.label,
+              ...lines.map((l) => l.itemName + ' ' + (l.modifiers || []).join(' '))
+            ].join(' ').toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      /* ------------------------------------------------------------------
+       * 6. Data Hydration (Live SWR + Authentic Preview Fallback)
+       * ------------------------------------------------------------------ */
+      async function safeFindSWR(model, fallback) {
+        if (window.rapiderApi && typeof window.rapiderApi.findSWR === 'function') {
+          try {
+            const res = await window.rapiderApi.findSWR(model, {});
+            if (Array.isArray(res)) {
+              const clean = res.filter((r) => r && r.isDeleted !== true);
+              if (clean.length > 0) return clean;
+            }
+          } catch (err) {
+            console.warn('[delivery-hub] findSWR fallback for', model, err);
+          }
+        }
+        return JSON.parse(JSON.stringify(fallback));
+      }
+
+      async function hydrateAllData() {
+        const [outlets, checks, tickets, comSites, supplierBills, paymentIntents, menuItems, employees] = await Promise.all([
+          safeFindSWR('HspRestaurantOutlet', PREVIEW_DATA.outlets),
+          safeFindSWR('HspDiningCheck', PREVIEW_DATA.checks),
+          safeFindSWR('HspKitchenTicket', PREVIEW_DATA.tickets),
+          safeFindSWR('ComSite', PREVIEW_DATA.comSites),
+          safeFindSWR('FinSupplierBill', PREVIEW_DATA.supplierBills),
+          safeFindSWR('FinPaymentIntent', PREVIEW_DATA.paymentIntents),
+          safeFindSWR('HspMenuItem', PREVIEW_DATA.menuItems),
+          safeFindSWR('HrEmployee', PREVIEW_DATA.employees)
+        ]);
+
+        state.outlets = outlets;
+        state.checks = checks;
+        state.tickets = tickets;
+        state.comSites = comSites;
+        state.supplierBills = supplierBills;
+        state.paymentIntents = paymentIntents;
+        state.menuItems = menuItems;
+        state.employees = employees;
+
+        if (!state.throttleOutletId && state.outlets.length) {
+          const grill = state.outlets.find((o) => o.code === 'OUT-EH-01') || state.outlets[0];
+          state.throttleOutletId = grill.id;
+          state.draftThrottleMode = grill.throttleMode || 'NORMAL';
+          state.draftQuoteMinutes = Number(grill.defaultQuoteMinutes || 22);
+        }
+
+        const hubChecks = state.checks.filter(isDeliveryHubCheck);
+        hubChecks.forEach(ensureExpoMeta);
+
+        if (!state.selectedCheckId || !hubChecks.some((c) => c.id === state.selectedCheckId)) {
+          const dd = hubChecks.find((c) => String(c.externalDeliveryRef || '').includes('DD88412')) || hubChecks[0];
+          state.selectedCheckId = dd ? dd.id : null;
+        }
+
+        populateOutletSelectors();
+        renderAll();
+      }
+
+      function populateOutletSelectors() {
+        const qSel = document.getElementById('outletQueueFilter');
+        const tSel = document.getElementById('throttleOutletSelect');
+        const iSel = document.getElementById('ingestOutletSelect');
+
+        if (qSel) {
+          qSel.innerHTML = '<option value="ALL">All Outlets (' + state.outlets.length + ' Venues)</option>' +
+            state.outlets.map((o) => '<option value="' + esc(o.id) + '">' + esc(o.code + ' · ' + o.name) + '</option>').join('');
+          qSel.value = state.queueOutletFilter;
+        }
+
+        const outletOpts = state.outlets.map((o) =>
+          '<option value="' + esc(o.id) + '">' + esc(o.code + ' · ' + o.name + ' (' + o.throttleMode + ')') + '</option>'
+        ).join('');
+
+        if (tSel) {
+          tSel.innerHTML = outletOpts;
+          if (state.throttleOutletId) tSel.value = state.throttleOutletId;
+        }
+        if (iSel) {
+          iSel.innerHTML = outletOpts;
+          if (state.throttleOutletId) iSel.value = state.throttleOutletId;
+        }
+      }
+
+      /* ------------------------------------------------------------------
+       * 7. Renderers
+       * ------------------------------------------------------------------ */
+      function renderAll() {
+        renderThrottleHero();
+        renderKpiStrip();
+        renderChannelFilterPills();
+        renderActiveFilterTagsBar();
+        renderOrderQueue();
+        renderInspector();
+        renderPickupBoard();
+        renderCommissionStrip();
+        updateNavBadges();
+      }
+
+      function updateNavBadges() {
+        const hubCount = state.checks.filter(isDeliveryHubCheck).length;
+        const badge = document.getElementById('navDeliveryCountBadge');
+        if (badge) badge.textContent = String(hubCount);
+
+        const eightySixCount = state.menuItems.filter((m) => m.availabilityStatus === 'EIGHTY_SIXED').length;
+        const b86 = document.getElementById('navEightySixBadge');
+        if (b86) b86.textContent = String(eightySixCount);
+
+        const overdueCount = state.tickets.filter((t) => t.slaState === 'OVERDUE' && t.status !== 'DELIVERED_BUMPED').length;
+        const bKds = document.getElementById('navKdsOverdueBadge');
+        if (bKds) bKds.textContent = String(overdueCount);
+      }
+
+      function renderThrottleHero() {
+        const targetOutlet = getOutletById(state.throttleOutletId) || state.outlets[0];
+        if (!targetOutlet) return;
+
+        // 86 & KDS telemetry pills
+        const eightySixItems = state.menuItems.filter((m) => m.availabilityStatus === 'EIGHTY_SIXED');
+        const h86 = document.getElementById('hero86SyncText');
+        if (h86) {
+          h86.textContent = eightySixItems.length + ' Items 86\'d Blocked on 3P';
+        }
+
+        const activeTickets = state.tickets.filter((t) => t.status !== 'DELIVERED_BUMPED' && t.status !== 'RECALLED');
+        const overdueTickets = activeTickets.filter((t) => t.slaState === 'OVERDUE');
+        const kdsTxt = document.getElementById('heroKdsLoadText');
+        if (kdsTxt) {
+          kdsTxt.textContent = 'KDS Load: ' + activeTickets.length + ' Active · ' + overdueTickets.length + ' Overdue';
+        }
+
+        // Target badge
+        const tb = document.getElementById('throttleTargetBadge');
+        if (tb) tb.textContent = targetOutlet.code + ' · ' + (targetOutlet.status || 'OPEN');
+
+        // 3-state mode buttons
+        const modes = [
+          { id: 'btnModeNormal', mode: 'NORMAL', cls: 'active-normal' },
+          { id: 'btnModeExtended', mode: 'EXTENDED_PREP', cls: 'active-extended' },
+          { id: 'btnModePaused', mode: 'PAUSED_3P', cls: 'active-paused' }
+        ];
+        modes.forEach((m) => {
+          const btn = document.getElementById(m.id);
+          if (!btn) return;
+          btn.classList.remove('active-normal', 'active-extended', 'active-paused');
+          if (state.draftThrottleMode === m.mode) btn.classList.add(m.cls);
+        });
+
+        // Quote slider & live ETA chips
+        const slider = document.getElementById('prepQuoteSlider');
+        if (slider) slider.value = String(state.draftQuoteMinutes);
+        const readout = document.getElementById('quoteMinutesReadout');
+        if (readout) readout.textContent = state.draftQuoteMinutes + ' min';
+
+        const q = Number(state.draftQuoteMinutes);
+        const paused = state.draftThrottleMode === 'PAUSED_3P';
+        const etaChips = document.getElementById('quoteEtaPreviewChips');
+        if (etaChips) {
+          etaChips.innerHTML =
+            '<span class="eta-mini-chip">ComSite Pickup: ' + q + 'm</span>' +
+            '<span class="eta-mini-chip ' + (paused ? 'paused-strike' : '') + '">DoorDash ETA: ' + (paused ? 'PAUSED' : (q + 12) + 'm') + '</span>' +
+            '<span class="eta-mini-chip ' + (paused ? 'paused-strike' : '') + '">Uber Eats ETA: ' + (paused ? 'PAUSED' : (q + 14) + 'm') + '</span>';
+        }
+
+        // Dirty indicator
+        const isDirty = (state.draftThrottleMode !== targetOutlet.throttleMode) ||
+          (Number(state.draftQuoteMinutes) !== Number(targetOutlet.defaultQuoteMinutes));
+        const dirtyEl = document.getElementById('throttleDirtyHint');
+        const syncDelta = document.getElementById('quoteSyncDelta');
+        if (dirtyEl) {
+          dirtyEl.textContent = isDirty ? 'Unsaved change — click Apply to sync' : 'Channels in sync';
+          dirtyEl.style.color = isDirty ? '#fcd34d' : '#6ee7b7';
+        }
+        if (syncDelta) {
+          const diff = Number(state.draftQuoteMinutes) - Number(targetOutlet.defaultQuoteMinutes || 22);
+          if (!isDirty) {
+            syncDelta.textContent = 'Synced · ' + targetOutlet.throttleMode;
+            syncDelta.style.color = '#6ee7b7';
+          } else {
+            syncDelta.textContent = 'Draft: ' + state.draftThrottleMode + (diff !== 0 ? ' (' + (diff > 0 ? '+' : '') + diff + 'm)' : '');
+            syncDelta.style.color = '#fcd34d';
+          }
+        }
+
+        // Multi-outlet status strip
+        const strip = document.getElementById('outletStatusStrip');
+        if (strip) {
+          strip.innerHTML = state.outlets.map((o) => {
+            const isSelected = o.id === targetOutlet.id;
+            const dotCls = o.throttleMode === 'PAUSED_3P' ? 'paused' : o.throttleMode === 'EXTENDED_PREP' ? 'extended' : 'normal';
+            const modeLabel = o.throttleMode === 'PAUSED_3P' ? 'PAUSED 3P' : o.throttleMode === 'EXTENDED_PREP' ? 'EXTENDED' : 'NORMAL';
+            const activeForOutlet = state.checks.filter((c) => isDeliveryHubCheck(c) && c.outletId === o.id).length;
+            return (
+              '<button type="button" class="outlet-mini-card ' + (isSelected ? 'selected' : '') + '" data-select-outlet="' + esc(o.id) + '">' +
+                '<div class="omc-top">' +
+                  '<span class="omc-code">' + esc(o.code) + '</span>' +
+                  '<span style="display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;"><span class="tm-dot ' + dotCls + '"></span>' + esc(modeLabel) + '</span>' +
+                '</div>' +
+                '<div class="omc-name">' + esc(o.name) + '</div>' +
+                '<div class="omc-meta">' +
+                  '<span>Quote: ' + esc(o.defaultQuoteMinutes) + 'm</span>' +
+                  '<span>' + activeForOutlet + ' active</span>' +
+                '</div>' +
+              '</button>'
+            );
+          }).join('');
+        }
+      }
+
+      function renderKpiStrip() {
+        const container = document.getElementById('deliveryKpiStrip');
+        if (!container) return;
+
+        const deliveryAndTakeout = state.checks.filter((c) => {
+          if (!c || c.isDeleted === true) return false;
+          const m = String(c.serviceMode || '').toUpperCase();
+          return m === 'DELIVERY_3P' || m === 'TAKEOUT';
+        });
+        const qrChecks = state.checks.filter((c) => c && c.isDeleted !== true && String(c.serviceMode || '').toUpperCase() === 'QR_TABLE');
+        const activeOrderValue = deliveryAndTakeout.reduce((acc, c) => acc + Number(c.grandTotalAmount || 0), 0);
+
+        const throttledOutlets = state.outlets.filter((o) => o.throttleMode === 'EXTENDED_PREP' || o.throttleMode === 'PAUSED_3P');
+        const commBills = state.supplierBills.filter((b) => b.category === 'DELIVERY_COMMISSION_3P' && b.isDeleted !== true);
+        const total3PComm = commBills.reduce((acc, b) => acc + Number(b.totalAmount || 0), 0);
+        const publishedSites = state.comSites.filter((s) => s.status === 'PUBLISHED' && s.isDeleted !== true);
+
+        container.innerHTML =
+          '<article class="kpi-card">' +
+            '<div class="kpi-label"><span>Active Delivery &amp; Takeout</span><span class="tag tag-primary">' + qrChecks.length + ' QR Tab</span></div>' +
+            '<div class="kpi-value accent-text">' + deliveryAndTakeout.length + ' Orders</div>' +
+            '<div class="kpi-sub">' + fmtMoney(activeOrderValue) + ' gross across DoorDash, Uber Eats &amp; ComSite</div>' +
+          '</article>' +
+          '<article class="kpi-card">' +
+            '<div class="kpi-label"><span>Throttled / Paused Outlets</span><span class="tag ' + (throttledOutlets.length > 0 ? 'tag-warning' : 'tag-success') + '">' + throttledOutlets.length + ' of ' + state.outlets.length + '</span></div>' +
+            '<div class="kpi-value ' + (throttledOutlets.length > 0 ? 'warn-text' : 'success-text') + '">' + throttledOutlets.length + ' Venues</div>' +
+            '<div class="kpi-sub">' + (throttledOutlets.length ? throttledOutlets.map((o) => o.code + ': ' + o.throttleMode + ' (' + o.defaultQuoteMinutes + 'm)').join(' · ') : 'All venues running at normal quote times') + '</div>' +
+          '</article>' +
+          '<article class="kpi-card">' +
+            '<div class="kpi-label"><span>Accrued 3P Commissions (W50)</span><span class="tag tag-neutral">FinSupplierBill</span></div>' +
+            '<div class="kpi-value">' + fmtMoney(total3PComm) + '</div>' +
+            '<div class="kpi-sub">DoorDash + Uber Eats approved weekly accrual vs. $0.00 on 1P</div>' +
+          '</article>' +
+          '<article class="kpi-card">' +
+            '<div class="kpi-label"><span>Direct ComSite Channels</span><span class="tag tag-success">0% Commission</span></div>' +
+            '<div class="kpi-value success-text">' + publishedSites.length + ' Published</div>' +
+            '<div class="kpi-sub">QR &amp; web ordering stays live even when 3P marketplaces pause</div>' +
+          '</article>';
+      }
+
+      function renderChannelFilterPills() {
+        const wrap = document.getElementById('channelFilterPills');
+        if (!wrap) return;
+        const base = state.checks.filter((c) => isDeliveryHubCheck(c) && (state.queueOutletFilter === 'ALL' || c.outletId === state.queueOutletFilter));
+
+        const counts = {
+          ALL: base.length,
+          DOORDASH: base.filter((c) => getChannelInfo(c).key === 'DOORDASH').length,
+          UBEREATS: base.filter((c) => getChannelInfo(c).key === 'UBEREATS').length,
+          COMSITE: base.filter((c) => { const k = getChannelInfo(c).key; return k === 'COMSITE' || k === 'QR_TABLE'; }).length,
+          TAKEOUT: base.filter((c) => String(c.serviceMode).toUpperCase() === 'TAKEOUT').length
+        };
+
+        const defs = [
+          { key: 'ALL', label: 'All Channels' },
+          { key: 'DOORDASH', label: 'DoorDash' },
+          { key: 'UBEREATS', label: 'Uber Eats' },
+          { key: 'COMSITE', label: 'ComSite Direct' },
+          { key: 'TAKEOUT', label: 'Takeout' }
+        ];
+
+        wrap.innerHTML = defs.map((d) =>
+          '<button type="button" class="channel-pill ' + (state.channelFilter === d.key ? 'active' : '') + '" data-channel-filter="' + d.key + '">' +
+            '<span>' + esc(d.label) + '</span>' +
+            '<span class="pill-cnt">(' + counts[d.key] + ')</span>' +
+          '</button>'
+        ).join('');
+      }
+
+      function renderActiveFilterTagsBar() {
+        const bar = document.getElementById('activeFilterTagsBar');
+        if (!bar) return;
+        const chips = [];
+        if (state.queueOutletFilter !== 'ALL') {
+          const o = getOutletById(state.queueOutletFilter);
+          chips.push({ type: 'outlet', label: 'Outlet: ' + (o ? o.code : state.queueOutletFilter) });
+        }
+        if (state.channelFilter !== 'ALL') {
+          chips.push({ type: 'channel', label: 'Channel: ' + state.channelFilter });
+        }
+        if (state.searchQuery.trim()) {
+          chips.push({ type: 'search', label: 'Search: "' + state.searchQuery.trim() + '"' });
+        }
+
+        if (!chips.length) {
+          bar.classList.remove('visible');
+          bar.innerHTML = '';
+          return;
+        }
+
+        bar.classList.add('visible');
+        bar.innerHTML = chips.map((c) =>
+          '<span class="filter-chip">' +
+            '<span>' + esc(c.label) + '</span>' +
+            '<button type="button" data-dismiss-filter="' + esc(c.type) + '" aria-label="Remove ' + esc(c.label) + '">✕</button>' +
+          '</span>'
+        ).join('') +
+        '<button type="button" class="clear-all-link" id="btnClearAllFilters">Clear all</button>';
+      }
+
+      function renderOrderQueue() {
+        const list = document.getElementById('orderQueueList');
+        const pill = document.getElementById('queueCountPill');
+        if (!list) return;
+
+        const orders = getFilteredOrders();
+        if (pill) pill.textContent = orders.length + (orders.length === 1 ? ' Order' : ' Orders');
+
+        if (!orders.length) {
+          const selOutlet = state.queueOutletFilter !== 'ALL' ? getOutletById(state.queueOutletFilter) : null;
+          const isPaused = selOutlet && selOutlet.throttleMode === 'PAUSED_3P';
+          list.innerHTML =
+            '<div class="empty-state">' +
+              '<div class="empty-icon">' +
+                '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>' +
+              '</div>' +
+              '<div style="font-size:14.5px;font-weight:700;color:var(--ink);">' + (isPaused ? '3rd-Party Delivery Queue Quiet' : 'No Orders Match Your Filters') + '</div>' +
+              '<div style="font-size:12.5px;color:var(--muted);max-width:280px;">' +
+                (isPaused
+                  ? esc(selOutlet.name) + ' currently has 3rd-party webhooks paused. Direct ComSite ordering remains open.'
+                  : 'Try clearing search or switching to All Outlets to view active DoorDash, Uber Eats, and ComSite orders.') +
+              '</div>' +
+              '<div style="display:flex;gap:8px;margin-top:4px;flex-wrap:wrap;justify-content:center;">' +
+                (isPaused
+                  ? '<button type="button" class="btn primary sm" data-resume-outlet="' + esc(selOutlet.id) + '" style="color:#ffffff !important;">Resume 3P Channels</button>'
+                  : '<button type="button" class="btn sm" id="btnEmptyResetQueue">Clear all filters</button>') +
+              '</div>' +
+            '</div>';
+          return;
+        }
+
+        if (!orders.some((o) => o.id === state.selectedCheckId)) {
+          state.selectedCheckId = orders[0].id;
+        }
+
+        list.innerHTML = orders.map((chk) => {
+          const ch = getChannelInfo(chk);
+          const ticket = getTicketForCheck(chk.id);
+          const meta = ensureExpoMeta(chk);
+          const lines = parseLines(chk.lines);
+          const outlet = getOutletById(chk.outletId);
+          const isSelected = chk.id === state.selectedCheckId;
+
+          let stageTag = '<span class="tag tag-warning">PREPARING</span>';
+          if (meta.handedOff || (ticket && ticket.status === 'DELIVERED_BUMPED')) {
+            stageTag = '<span class="tag tag-neutral">HANDED OFF</span>';
+          } else if (ticket && ticket.status === 'READY_FOR_RUNNER') {
+            stageTag = '<span class="tag tag-success">READY FOR PICKUP</span>';
+          } else if (ticket && ticket.status === 'PLATING_EXPO') {
+            stageTag = '<span class="tag tag-primary">PLATING EXPO</span>';
+          }
+
+          const itemsSummary = lines.map((l) => '1× ' + l.itemName).join(', ');
+
+          return (
+            '<button type="button" class="queue-card ' + (isSelected ? 'selected' : '') + '" role="option" aria-selected="' + isSelected + '" data-select-check="' + esc(chk.id) + '">' +
+              '<div class="qc-row-top">' +
+                '<div class="qc-ref-group">' +
+                  '<span class="tag ' + ch.badgeClass + '">' + esc(ch.label) + '</span>' +
+                  '<span class="qc-ext-ref">' + esc(ch.shortCode) + '</span>' +
+                  '<span class="qc-check-code">#' + esc(chk.checkNumber) + '</span>' +
+                '</div>' +
+                '<span class="qc-total">' + fmtMoney(chk.grandTotalAmount) + '</span>' +
+              '</div>' +
+              '<div class="qc-meta-row">' +
+                '<span>' + esc(meta.courierEta) + ' · ' + esc(outlet ? outlet.code : '') + ' · ' + meta.bagCount + (meta.bagCount === 1 ? ' bag' : ' bags') + '</span>' +
+                stageTag +
+              '</div>' +
+              '<div class="qc-items-preview">' + esc(itemsSummary) + '</div>' +
+              (chk.allergyAlertBanner
+                ? '<div class="qc-allergy-strip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>' + esc(chk.allergyAlertBanner) + '</span></div>'
+                : '') +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function renderInspector() {
+        const container = document.getElementById('orderInspectorContent');
+        if (!container) return;
+
+        const orders = getFilteredOrders();
+        const chk = orders.find((o) => o.id === state.selectedCheckId) || orders[0];
+
+        if (!chk) {
+          const selOutlet = state.queueOutletFilter !== 'ALL' ? getOutletById(state.queueOutletFilter) : null;
+          const isPaused = selOutlet && selOutlet.throttleMode === 'PAUSED_3P';
+          const directSite = state.comSites[0];
+          container.innerHTML =
+            '<div class="empty-state" style="padding:56px 28px;">' +
+              '<div class="empty-icon">' +
+                '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>' +
+              '</div>' +
+              '<h3 style="margin:0;font-size:17px;font-weight:700;color:var(--ink);">3rd-Party Delivery Queue Quiet</h3>' +
+              '<p style="margin:0;font-size:13px;color:var(--muted);max-width:420px;">' +
+                (isPaused
+                  ? esc(selOutlet.name) + ' is currently in PAUSED_3P mode. Guests can continue ordering commission-free on ' + esc(directSite ? directSite.domains[0] : 'order.emberharbor.com') + '.'
+                  : 'Select an order from the queue or simulate an incoming webhook payload to inspect courier ETA, Expo tamper-seal checklists, and SMS alerts.') +
+              '</p>' +
+              '<div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap;justify-content:center;">' +
+                (isPaused
+                  ? '<button type="button" class="btn primary" data-resume-outlet="' + esc(selOutlet.id) + '" style="color:#ffffff !important;">Resume 3P Channels</button>'
+                  : '<button type="button" class="btn primary" id="btnInspectorClearFilters" style="color:#ffffff !important;">Show All Active Orders</button>') +
+                '<a class="btn" href="#/kds-board" data-nav="kds-board">Open Expo KDS</a>' +
+              '</div>' +
+            '</div>';
+          return;
+        }
+
+        const ch = getChannelInfo(chk);
+        const ticket = getTicketForCheck(chk.id);
+        const payment = getPaymentForCheck(chk.id);
+        const outlet = getOutletById(chk.outletId);
+        const lines = parseLines(chk.lines);
+        const meta = ensureExpoMeta(chk);
+        const serverName = getEmployeeName(chk.serverEmployeeId);
+
+        // Stepper stage computation (1..4)
+        let stepIdx = 2;
+        if (meta.handedOff || (ticket && ticket.status === 'DELIVERED_BUMPED')) stepIdx = 4;
+        else if ((meta.allergyChecked && meta.utensilChecked && meta.condimentsChecked && meta.sealChecked) || (ticket && ticket.status === 'READY_FOR_RUNNER')) stepIdx = 3;
+        else if (ticket && ticket.status === 'PLATING_EXPO') stepIdx = 2;
+
+        const checklistItems = [
+          {
+            key: 'allergyChecked',
+            title: chk.allergyAlertBanner ? ('Allergy Sticker: ' + chk.allergyAlertBanner) : 'Allergy Label Verified (No Restricted Allergens)',
+            desc: chk.allergyAlertBanner ? 'High-contrast crimson sticker affixed to exterior bag & box' : 'Standard ingredient card verified on pass'
+          },
+          {
+            key: 'utensilChecked',
+            title: meta.utensilOptOut ? 'Utensils: OPT-OUT Honored (Eco Pack)' : 'Utensils & Napkins Included',
+            desc: meta.utensilOptOut ? 'Guest opted out of single-use cutlery' : 'Packed cutlery set & wet naps per guest request'
+          },
+          {
+            key: 'condimentsChecked',
+            title: 'Sauces, Sides & Hot/Cold Bag Separation',
+            desc: 'Dressings on side & cold items separated from wood-fire entrees'
+          },
+          {
+            key: 'sealChecked',
+            title: 'Tamper-Evident Bag Seal Locked',
+            desc: 'Exterior security seal logged before shelf staging or courier handoff'
+          }
+        ];
+
+        const doneChecks = checklistItems.filter((i) => !!meta[i.key]).length;
+        const pctChecks = Math.round((doneChecks / checklistItems.length) * 100);
+        const allVerified = doneChecks === checklistItems.length;
+
+        const handoffLabel = ch.is3P ? 'Mark Handed to Courier' : (ch.key === 'QR_TABLE' ? 'Confirm Runner Delivered' : 'Confirm Guest Pickup');
+        const defaultSmsText = ch.is3P
+          ? ('Ember & Harbor: Order ' + ch.shortCode + ' (#' + chk.checkNumber + ') is bagged & tamper-sealed on ' + meta.shelf + '. Ready for courier pickup.')
+          : ('Ember & Harbor: Your order #' + chk.checkNumber + ' is hot & ready on ' + meta.shelf + '. Show ref ' + ch.shortCode + ' at the pass.');
+
+        container.innerHTML =
+          '<div class="inspector-body">' +
+            '<!-- Inspector Header -->' +
+            '<div class="inspector-hero-head">' +
+              '<div>' +
+                '<div class="inspector-title-row">' +
+                  '<span class="tag ' + ch.badgeClass + '">' + esc(ch.label) + '</span>' +
+                  '<h2 class="inspector-title">' + esc(chk.externalDeliveryRef || chk.checkNumber) + '</h2>' +
+                  '<a class="check-route-link" href="#/check-detail/' + esc(chk.id) + '" data-nav-entity="check-detail" data-entity-id="' + esc(chk.id) + '">' +
+                    '<span>#' + esc(chk.checkNumber) + '</span>' +
+                    '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>' +
+                  '</a>' +
+                '</div>' +
+                '<div class="inspector-meta-sub">' +
+                  '<span><strong>' + esc(outlet ? outlet.name : 'Ember & Harbor') + '</strong></span>' +
+                  '<span>·</span>' +
+                  '<span>Coord: ' + esc(serverName) + '</span>' +
+                  '<span>·</span>' +
+                  '<span>KDS: <a href="#/kds-board" data-nav="kds-board" style="color:var(--accent);font-weight:600;text-decoration:none;">' + esc(ticket ? ticket.ticketNumber : 'EXPO-SYNC') + '</a> (' + esc(ticket ? fmtDuration(ticket.actualCookSeconds) : 'On Time') + ')</span>' +
+                '</div>' +
+              '</div>' +
+              '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+                (meta.handedOff
+                  ? '<span class="tag tag-success" style="padding:7px 12px;font-size:12px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Handed Off · ' + esc(meta.handedOffAt || 'Done') + '</span>'
+                  : '<button type="button" class="btn ' + (allVerified ? 'success' : 'primary') + ' lg-touch" id="btnMarkHandedOff" data-handoff-check="' + esc(chk.id) + '" style="color:#ffffff !important;">' +
+                      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>' +
+                      '<span>' + esc(handoffLabel) + '</span>' +
+                    '</button>') +
+              '</div>' +
+            '</div>' +
+
+            (chk.allergyAlertBanner
+              ? '<div class="allergy-alert-bar" role="alert">' +
+                  '<div style="display:flex;align-items:center;gap:8px;">' +
+                    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>' +
+                    '<span>ALLERGY PROTOCOL: ' + esc(chk.allergyAlertBanner) + '</span>' +
+                  '</div>' +
+                  '<span class="tag tag-solid-danger">FDA / EU 1169 STICKER REQUIRED</span>' +
+                '</div>'
+              : '') +
+
+            '<!-- 4-Step Courier & Kitchen Lifecycle Stepper -->' +
+            '<div class="courier-stepper" aria-label="Order fulfillment progress">' +
+              renderStepNode(1, 'Ingested', ch.is3P ? 'Webhook Synced' : 'ComSite Order', stepIdx) +
+              renderStepNode(2, 'Cooking / Expo', ticket ? ticket.status.replace(/_/g, ' ') : 'Preparing', stepIdx) +
+              renderStepNode(3, 'Bagged & Sealed', doneChecks + '/4 Expo Checks', stepIdx) +
+              renderStepNode(4, 'Handoff', meta.handedOff ? (meta.handedOffAt || 'Completed') : meta.courierEta, stepIdx) +
+            '</div>' +
+
+            '<!-- Split Sub-Grid: Itemized Order + Expo Packaging & Tamper-Seal Checklist (RKO-018) -->' +
+            '<div class="inspector-subgrid">' +
+              '<!-- Left: Itemized Lines & Payment Intent -->' +
+              '<div class="subcard">' +
+                '<div class="subcard-head">' +
+                  '<h3 class="subcard-title">Order Items (' + lines.length + ') · ' + meta.bagCount + (meta.bagCount === 1 ? ' Bag' : ' Bags') + '</h3>' +
+                  '<span class="tag tag-neutral">' + esc(chk.status) + '</span>' +
+                '</div>' +
+                '<div>' +
+                  lines.map((l) => {
+                    const mods = Array.isArray(l.modifiers) ? l.modifiers : [];
+                    return (
+                      '<div class="order-item-row">' +
+                        '<div style="min-width:0;">' +
+                          '<div class="oi-name">1× ' + esc(l.itemName) + '</div>' +
+                          (mods.length
+                            ? '<div class="oi-mods">' + mods.map((m) => {
+                                const up = String(m).toUpperCase();
+                                const cls = up.includes('OPT-OUT') ? 'eco' : (up.includes('GLUTEN') || up.includes('NO WALNUT') || up.includes('ALLERGY')) ? 'allergy' : '';
+                                return '<span class="mod-pill ' + cls + '">' + esc(m) + '</span>';
+                              }).join('') + '</div>'
+                            : '') +
+                        '</div>' +
+                        '<div style="text-align:right;flex-shrink:0;">' +
+                          '<div style="font-size:13px;font-weight:700;" class="tabular">' + fmtMoney(l.lineNetAmount) + '</div>' +
+                          '<div style="font-size:10.5px;color:var(--muted);">' + esc(String(l.fireState || '').replace(/_/g, ' ')) + '</div>' +
+                        '</div>' +
+                      '</div>'
+                    );
+                  }).join('') +
+                '</div>' +
+                '<div class="totals-box">' +
+                  '<div class="totals-row"><span>Subtotal</span><span>' + fmtMoney(chk.subtotalAmount) + '</span></div>' +
+                  '<div class="totals-row"><span>Tax</span><span>' + fmtMoney(chk.taxAmount) + '</span></div>' +
+                  '<div class="totals-row"><span>Tip / Courier Gratuity</span><span>' + fmtMoney(chk.tipAmount) + '</span></div>' +
+                  '<div class="totals-row grand"><span>Grand Total</span><span>' + fmtMoney(chk.grandTotalAmount) + '</span></div>' +
+                '</div>' +
+                '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px;border-top:1px solid var(--border);font-size:11.5px;color:var(--muted);flex-wrap:wrap;">' +
+                  '<span>Settlement: <strong>' + esc(payment ? payment.providerId : (ch.is3P ? '3P_SETTLE' : 'STRIPE_WEB')) + '</strong></span>' +
+                  '<span class="tag ' + (payment && payment.status === 'SUCCEEDED' ? 'tag-success' : 'tag-info') + '">' + esc(payment ? (payment.status + ' · ' + payment.providerRef) : 'AUTHORIZED') + '</span>' +
+                '</div>' +
+              '</div>' +
+
+              '<!-- Right: Expo Packaging & Tamper-Seal Checklist (RKO-018) -->' +
+              '<div class="subcard">' +
+                '<div class="subcard-head">' +
+                  '<h3 class="subcard-title">Expo Packaging &amp; Tamper-Seal Checklist</h3>' +
+                  '<span class="tag ' + (allVerified ? 'tag-success' : 'tag-warning') + ' tabular">' + doneChecks + '/4 Verified</span>' +
+                '</div>' +
+                '<div class="checklist-progress" aria-label="Expo checklist progress">' +
+                  '<div class="checklist-progress-fill" style="width:' + pctChecks + '%;"></div>' +
+                '</div>' +
+                '<div style="display:flex;flex-direction:column;gap:7px;">' +
+                  checklistItems.map((item) => {
+                    const checked = !!meta[item.key];
+                    return (
+                      '<label class="check-item-label ' + (checked ? 'checked' : '') + '">' +
+                        '<input type="checkbox" data-expo-check="' + esc(item.key) + '" data-check-id="' + esc(chk.id) + '" ' + (checked ? 'checked' : '') + ' />' +
+                        '<span>' +
+                          '<span class="ci-title">' + esc(item.title) + '</span>' +
+                          '<span class="ci-desc">' + esc(item.desc) + '</span>' +
+                        '</span>' +
+                      '</label>'
+                    );
+                  }).join('') +
+                '</div>' +
+                '<div class="seal-id-row">' +
+                  '<label for="tamperSealIdInput" style="font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap;">Seal ID:</label>' +
+                  '<input type="text" id="tamperSealIdInput" class="seal-input tabular" value="' + esc(meta.sealId) + '" data-seal-check-id="' + esc(chk.id) + '" />' +
+                  (!allVerified ? '<button type="button" class="btn subtle sm" id="btnVerifyAllExpo" data-verify-all="' + esc(chk.id) + '">Verify All</button>' : '<span class="tag tag-success">Sealed</span>') +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+
+            '<!-- Customer & Driver Lookup / SMS Ready Alert Module (<rapider-phone-input> — RKO-015, SHARED-08) -->' +
+            '<div class="sms-module">' +
+              '<div class="subcard-head">' +
+                '<h3 class="subcard-title">' +
+                  '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>' +
+                  '<span>Customer / Courier Phone &amp; SMS Ready Alert (RKO-015)</span>' +
+                '</h3>' +
+                (meta.smsSentAt
+                  ? '<span class="tag tag-success">SMS Delivered · ' + esc(meta.smsSentAt) + '</span>'
+                  : '<span class="tag tag-info">MktSmsMessage Ready</span>') +
+              '</div>' +
+              '<div class="sms-grid">' +
+                '<div>' +
+                  '<label class="field-label" for="deliveryPhoneInput">Customer / Courier Phone (<code>&lt;rapider-phone-input&gt;</code>)</label>' +
+                  '<rapider-phone-input id="deliveryPhoneInput" default-country="US"></rapider-phone-input>' +
+                '</div>' +
+                '<div>' +
+                  '<label class="field-label" for="pickupShelfSelect">Staging Shelf / Handoff Zone</label>' +
+                  '<select id="pickupShelfSelect" class="field-select" data-shelf-check-id="' + esc(chk.id) + '">' +
+                    '<option value="Shelf A — Hot Pass"' + (meta.shelf === 'Shelf A — Hot Pass' ? ' selected' : '') + '>Shelf A — Hot Pass</option>' +
+                    '<option value="Shelf B — ComSite Direct"' + (meta.shelf === 'Shelf B — ComSite Direct' ? ' selected' : '') + '>Shelf B — ComSite Direct</option>' +
+                    '<option value="Shelf C — 3P Couriers"' + (meta.shelf === 'Shelf C — 3P Couriers' ? ' selected' : '') + '>Shelf C — 3P Couriers</option>' +
+                    '<option value="Patio Runner Pass"' + (meta.shelf === 'Patio Runner Pass' ? ' selected' : '') + '>Patio Runner Pass</option>' +
+                  '</select>' +
+                '</div>' +
+              '</div>' +
+              '<div class="sms-compose-row">' +
+                '<input type="text" id="smsReadyMessageInput" class="sms-preview-input" value="' + esc(defaultSmsText) + '" aria-label="SMS order ready notification message" />' +
+                '<button type="button" class="btn primary" id="btnSendReadySms" data-sms-check-id="' + esc(chk.id) + '" ' + (meta.piiMasked ? 'disabled' : '') + ' style="color:#ffffff !important;">' +
+                  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>' +
+                  '<span>Send &ldquo;Order Ready&rdquo; SMS</span>' +
+                '</button>' +
+              '</div>' +
+              '<div class="pii-policy-note">' +
+                '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>' +
+                '<span>' +
+                  (meta.piiMasked
+                    ? 'PCI / Marketplace PII Masking Active: Phone number automatically masked after courier/guest handoff.'
+                    : 'PCI-DSS &amp; PII Minimization: Guest/driver phone is automatically masked immediately upon handoff completion.') +
+                '</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+
+        // Bind <rapider-phone-input> value cleanly after DOM insertion
+        const phoneEl = document.getElementById('deliveryPhoneInput');
+        if (phoneEl) {
+          phoneEl.value = meta.piiMasked ? maskPhonePii(chk.guestPhone) : (chk.guestPhone || '+14155550761');
+        }
+      }
+
+      function renderStepNode(num, label, sub, currentIdx) {
+        const cls = num < currentIdx ? 'done' : (num === currentIdx ? 'current' : '');
+        const icon = num < currentIdx
+          ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>'
+          : String(num);
+        return (
+          '<div class="step-node ' + cls + '">' +
+            '<div class="step-top">' +
+              '<div class="step-circle">' + icon + '</div>' +
+              '<div class="step-bar"></div>' +
+            '</div>' +
+            '<div class="step-label">' + esc(label) + '</div>' +
+            '<div class="step-time">' + esc(sub) + '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderPickupBoard() {
+        const prepList = document.getElementById('pickupPrepList');
+        const readyList = document.getElementById('pickupReadyList');
+        const prepCnt = document.getElementById('pickupPrepCount');
+        const readyCnt = document.getElementById('pickupReadyCount');
+        const quotePill = document.getElementById('pickupMonitorQuotePill');
+        const titleEl = document.getElementById('pickupMonitorOutletTitle');
+        if (!prepList || !readyList) return;
+
+        const targetOutlet = getOutletById(state.throttleOutletId) || state.outlets[0];
+        if (quotePill && targetOutlet) {
+          quotePill.textContent = 'Current Prep Quote: ' + targetOutlet.defaultQuoteMinutes + ' min (' + targetOutlet.throttleMode + ')';
+        }
+        if (titleEl) {
+          const scopeOutlet = state.queueOutletFilter !== 'ALL' ? getOutletById(state.queueOutletFilter) : null;
+          titleEl.textContent = (scopeOutlet ? scopeOutlet.name : 'Ember & Harbor Hospitality') + ' — Live Pickup & Courier Board';
+        }
+
+        const orders = getFilteredOrders();
+        const preparing = [];
+        const ready = [];
+
+        orders.forEach((chk) => {
+          const ticket = getTicketForCheck(chk.id);
+          const meta = ensureExpoMeta(chk);
+          if (meta.handedOff) return;
+          if (ticket && ticket.status === 'READY_FOR_RUNNER') {
+            ready.push(chk);
+          } else {
+            preparing.push(chk);
+          }
+        });
+
+        if (prepCnt) prepCnt.textContent = String(preparing.length);
+        if (readyCnt) readyCnt.textContent = String(ready.length);
+
+        prepList.innerHTML = preparing.length
+          ? preparing.map((chk) => {
+              const ch = getChannelInfo(chk);
+              const meta = ensureExpoMeta(chk);
+              return (
+                '<div class="pickup-tile prep-tile">' +
+                  '<div>' +
+                    '<div style="display:flex;align-items:center;gap:8px;">' +
+                      '<span class="pt-code">' + esc(ch.shortCode) + '</span>' +
+                      '<span class="tag ' + ch.badgeClass + '">' + esc(ch.label) + '</span>' +
+                    '</div>' +
+                    '<div class="pt-sub">Check #' + esc(chk.checkNumber) + ' · ' + esc(meta.courierEta) + ' · ' + meta.bagCount + ' bag(s)</div>' +
+                  '</div>' +
+                  '<button type="button" class="btn sm subtle" data-promote-ready="' + esc(chk.id) + '">Move to Ready</button>' +
+                '</div>'
+              );
+            }).join('')
+          : '<div style="padding:20px;text-align:center;color:var(--muted);font-size:13px;">No orders currently cooking in kitchen queue.</div>';
+
+        readyList.innerHTML = ready.length
+          ? ready.map((chk) => {
+              const ch = getChannelInfo(chk);
+              const meta = ensureExpoMeta(chk);
+              return (
+                '<div class="pickup-tile ready-tile">' +
+                  '<div>' +
+                    '<div style="display:flex;align-items:center;gap:8px;">' +
+                      '<span class="pt-code">' + esc(ch.shortCode) + '</span>' +
+                      '<span class="tag tag-success">' + esc(meta.shelf) + '</span>' +
+                    '</div>' +
+                    '<div class="pt-sub">Check #' + esc(chk.checkNumber) + ' · ' + esc(ch.label) + (meta.smsSentAt ? (' · SMS Sent ' + meta.smsSentAt) : '') + '</div>' +
+                  '</div>' +
+                  '<button type="button" class="btn sm success" data-handoff-check="' + esc(chk.id) + '" style="color:#ffffff !important;">Hand Off</button>' +
+                '</div>'
+              );
+            }).join('')
+          : '<div style="padding:20px;text-align:center;color:var(--muted);font-size:13px;">No orders waiting on pickup shelves.</div>';
+      }
+
+      function renderCommissionStrip() {
+        const grid = document.getElementById('commissionAccrualGrid');
+        if (!grid) return;
+
+        const ddBill = state.supplierBills.find((b) => String(b.supplierId || '').includes('DOORDASH')) || PREVIEW_DATA.supplierBills[0];
+        const ueBill = state.supplierBills.find((b) => String(b.supplierId || '').includes('UBEREATS')) || PREVIEW_DATA.supplierBills[1];
+        const total3P = Number(ddBill.totalAmount || 0) + Number(ueBill.totalAmount || 0);
+        const ddPct = total3P > 0 ? Math.round((Number(ddBill.totalAmount || 0) / total3P) * 100) : 57;
+        const uePct = 100 - ddPct;
+
+        grid.innerHTML =
+          '<article class="comm-card">' +
+            '<div class="comm-top">' +
+              '<div>' +
+                '<span class="tag tag-danger" style="margin-bottom:5px;">DOORDASH 3P · 18% FEE</span>' +
+                '<div class="comm-vendor">DoorDash Marketplace Accrual</div>' +
+                '<div class="comm-bill-no">' + esc(ddBill.billNumber) + ' · PO ' + esc(ddBill.poNumber) + '</div>' +
+              '</div>' +
+              '<div class="comm-amount">' + fmtMoney(ddBill.totalAmount) + '</div>' +
+            '</div>' +
+            '<div class="comm-note">' + esc(ddBill.notes) + '</div>' +
+            '<div class="comm-foot">' +
+              '<span class="tag tag-success">' + esc(ddBill.status) + ' / ' + esc(ddBill.paymentStatus) + '</span>' +
+              '<span class="tabular">Due ' + esc(ddBill.dueDate) + '</span>' +
+            '</div>' +
+          '</article>' +
+
+          '<article class="comm-card">' +
+            '<div class="comm-top">' +
+              '<div>' +
+                '<span class="tag tag-success" style="margin-bottom:5px;">UBER EATS 3P · MARKETPLACE</span>' +
+                '<div class="comm-vendor">Uber Eats Commission Accrual</div>' +
+                '<div class="comm-bill-no">' + esc(ueBill.billNumber) + ' · PO ' + esc(ueBill.poNumber) + '</div>' +
+              '</div>' +
+              '<div class="comm-amount">' + fmtMoney(ueBill.totalAmount) + '</div>' +
+            '</div>' +
+            '<div class="comm-note">' + esc(ueBill.notes) + '</div>' +
+            '<div class="comm-foot">' +
+              '<span class="tag tag-success">' + esc(ueBill.status) + ' / ' + esc(ueBill.paymentStatus) + '</span>' +
+              '<span class="tabular">Due ' + esc(ueBill.dueDate) + '</span>' +
+            '</div>' +
+          '</article>' +
+
+          '<article class="comm-card">' +
+            '<div class="comm-top">' +
+              '<div>' +
+                '<span class="tag tag-primary" style="margin-bottom:5px;">1ST-PARTY COMSITE · $0 COMMISSION</span>' +
+                '<div class="comm-vendor">Direct Web &amp; Tabletop QR Channels</div>' +
+                '<div class="comm-bill-no">' + state.comSites.length + ' Published Sites · Commission-Free Margin</div>' +
+              '</div>' +
+              '<div class="comm-amount" style="color:var(--success);">$0.00</div>' +
+            '</div>' +
+            '<!-- Inline SVG 3P Commission Share Bar -->' +
+            '<div>' +
+              '<div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px;">' +
+                '<span>W50 3P Commission Mix (' + fmtMoney(total3P) + ')</span>' +
+                '<span class="tabular">DoorDash ' + ddPct + '% · Uber Eats ' + uePct + '%</span>' +
+              '</div>' +
+              '<svg width="100%" height="10" viewBox="0 0 300 10" preserveAspectRatio="none" aria-label="Third-party commission split chart" style="border-radius:5px;overflow:hidden;display:block;">' +
+                '<rect x="0" y="0" width="' + (ddPct * 3) + '" height="10" fill="#d92d20"></rect>' +
+                '<rect x="' + (ddPct * 3) + '" y="0" width="' + (uePct * 3) + '" height="10" fill="#0d9468"></rect>' +
+              '</svg>' +
+            '</div>' +
+            '<div class="comsite-list">' +
+              state.comSites.slice(0, 4).map((s) =>
+                '<div class="comsite-pill-card">' +
+                  '<span class="csp-domain">' + esc((s.domains && s.domains[0]) || s.siteCode) + '</span>' +
+                  '<span class="csp-meta">' + esc(s.siteCode) + ' · ' + esc((s.themeTokens && s.themeTokens.outletCode) || 'HSP') + '</span>' +
+                '</div>'
+              ).join('') +
+            '</div>' +
+          '</article>';
+      }
+
+      /* ------------------------------------------------------------------
+       * 8. Mutations & Interactive Workflows (SWR-Clean + Optimistic)
+       * ------------------------------------------------------------------ */
+      async function applyThrottleSync(confirmedPauseReason) {
+        const outlet = getOutletById(state.throttleOutletId);
+        if (!outlet) return;
+
+        // Guard PAUSED_3P with explicit Manager Home WorkItem modal confirmation
+        if (state.draftThrottleMode === 'PAUSED_3P' && outlet.throttleMode !== 'PAUSED_3P' && !confirmedPauseReason) {
+          const sub = document.getElementById('pauseModalSub');
+          if (sub) {
+            sub.textContent = 'Pausing DoorDash & Uber Eats at ' + outlet.name + ' (' + outlet.code + ') will block incoming 3P webhooks while keeping 1st-party ComSite open at ' + state.draftQuoteMinutes + 'm quote.';
+          }
+          document.getElementById('pauseConfirmModal').classList.add('open');
+          return;
+        }
+
+        const btn = document.getElementById('btnApplyThrottleSync');
+        const prevHtml = btn ? btn.innerHTML : '';
+        if (btn) {
+          btn.disabled = true;
+          btn.innerHTML = '<span>Syncing Channels...</span>';
+        }
+
+        const nextMode = state.draftThrottleMode;
+        const nextQuote = Number(state.draftQuoteMinutes);
+        const nextVersion = Number(outlet.version || 1) + 1;
+
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function' && !String(outlet.id).startsWith('prv-')) {
+            await window.rapiderApi.updateById('HspRestaurantOutlet', outlet.id, {
+              throttleMode: nextMode,
+              defaultQuoteMinutes: nextQuote,
+              version: nextVersion
+            });
+          }
+          if (window.rapiderApi && typeof window.rapiderApi.startWorkflow === 'function') {
+            try {
+              await window.rapiderApi.startWorkflow('wf-hsp-omnichannel-86-and-throttle-sync', {
+                outletId: outlet.id,
+                outletCode: outlet.code,
+                throttleMode: nextMode,
+                defaultQuoteMinutes: nextQuote,
+                reason: confirmedPauseReason || 'Manual dispatch quote update'
+              });
+            } catch (_) {}
+          }
+
+          // Optimistic state update + SWR cache invalidation
+          outlet.throttleMode = nextMode;
+          outlet.defaultQuoteMinutes = nextQuote;
+          outlet.version = nextVersion;
+          clearSwrCache();
+          populateOutletSelectors();
+          renderAll();
+
+          if (nextMode === 'PAUSED_3P') {
+            toast('PAUSED_3P synced for ' + outlet.code + ' (' + nextQuote + 'm ComSite quote). GM Home WorkItem dispatched.', 'warning');
+          } else {
+            toast('Synced ' + outlet.code + ': ' + nextMode + ' · ' + nextQuote + 'm quote pushed to ComSite, DoorDash & Uber Eats.', 'success');
+          }
+        } catch (err) {
+          toast('Failed to sync throttle state: ' + (err && err.message ? err.message : 'Network error'), 'danger');
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = prevHtml;
+          }
+        }
+      }
+
+      async function handleSendReadySms(checkId) {
+        const chk = state.checks.find((c) => c.id === checkId);
+        if (!chk) return;
+        const meta = ensureExpoMeta(chk);
+        const phoneEl = document.getElementById('deliveryPhoneInput');
+        const msgInput = document.getElementById('smsReadyMessageInput');
+        const btn = document.getElementById('btnSendReadySms');
+        const phoneVal = phoneEl ? phoneEl.value : chk.guestPhone;
+
+        if (!phoneVal || phoneVal.replace(/\D/g, '').length < 7) {
+          toast('Enter a valid customer or courier phone number before sending SMS.', 'warning');
+          return;
+        }
+
+        const prevHtml = btn ? btn.innerHTML : '';
+        if (btn) {
+          btn.disabled = true;
+          btn.innerHTML = '<span>Sending SMS...</span>';
+        }
+
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+            window.rapiderApi.broadcast('HSP_DELIVERY_SMS_READY', {
+              checkId: chk.id,
+              checkNumber: chk.checkNumber,
+              phone: phoneVal,
+              shelf: meta.shelf,
+              message: msgInput ? msgInput.value : ''
+            });
+          }
+
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, '0');
+          const mm = String(now.getMinutes()).padStart(2, '0');
+          meta.smsSentAt = hh + ':' + mm + ' PST';
+          chk.guestPhone = phoneVal;
+
+          // Promote ticket to READY_FOR_RUNNER if still in PLATING_EXPO
+          const ticket = getTicketForCheck(chk.id);
+          if (ticket && ticket.status !== 'READY_FOR_RUNNER' && ticket.status !== 'DELIVERED_BUMPED') {
+            ticket.status = 'READY_FOR_RUNNER';
+          }
+
+          renderAll();
+          toast('Order Ready SMS dispatched to ' + phoneVal + ' (' + meta.shelf + ').', 'success');
+        } catch (err) {
+          toast('Could not dispatch SMS: ' + (err && err.message ? err.message : 'Error'), 'danger');
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = prevHtml;
+          }
+        }
+      }
+
+      async function handleCourierHandoff(checkId) {
+        const chk = state.checks.find((c) => c.id === checkId);
+        if (!chk) return;
+        const meta = ensureExpoMeta(chk);
+        const ticket = getTicketForCheck(chk.id);
+
+        if (!meta.allergyChecked || !meta.sealChecked) {
+          toast('Expo Guard: Verify Allergy Sticker and Tamper-Evident Bag Seal before handoff (auto-highlighted).', 'warning');
+          return;
+        }
+
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function' && ticket && !String(ticket.id).startsWith('prv-')) {
+            await window.rapiderApi.updateById('HspKitchenTicket', ticket.id, {
+              status: 'DELIVERED_BUMPED',
+              bumpedAt: new Date().toISOString()
+            });
+          }
+          if (ticket) ticket.status = 'DELIVERED_BUMPED';
+          meta.handedOff = true;
+          meta.piiMasked = true;
+          const now = new Date();
+          meta.handedOffAt = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0') + ' PST';
+          if (chk.status !== 'PAID_CLOSED') chk.status = 'PAID_CLOSED';
+
+          clearSwrCache();
+          renderAll();
+          toast('Order #' + chk.checkNumber + ' marked handed off. Customer/courier phone masked per PCI/PII policy.', 'success');
+        } catch (err) {
+          toast('Failed to complete handoff: ' + (err && err.message ? err.message : 'Error'), 'danger');
+        }
+      }
+
+      async function handlePromoteToReady(checkId) {
+        const chk = state.checks.find((c) => c.id === checkId);
+        if (!chk) return;
+        const ticket = getTicketForCheck(chk.id);
+        const meta = ensureExpoMeta(chk);
+        meta.allergyChecked = true;
+        meta.utensilChecked = true;
+        meta.condimentsChecked = true;
+        meta.sealChecked = true;
+        if (ticket) ticket.status = 'READY_FOR_RUNNER';
+        renderAll();
+        toast('Order #' + chk.checkNumber + ' staged on ' + meta.shelf + ' and moved to Ready for Pickup.', 'success');
+      }
+
+      async function handleIngestWebhookSubmit(ev) {
+        ev.preventDefault();
+        const chCode = document.getElementById('ingestChannelSelect').value;
+        const outletId = document.getElementById('ingestOutletSelect').value;
+        const phoneEl = document.getElementById('ingestPhoneInput');
+        const utensilPref = document.getElementById('ingestUtensilSelect').value;
+        const dishPreset = document.getElementById('ingestDishSelect').value;
+        const allergyText = document.getElementById('ingestAllergyInput').value.trim().toUpperCase();
+        const btn = document.getElementById('btnSubmitIngest');
+
+        const outlet = getOutletById(outletId);
+        if (outlet && outlet.throttleMode === 'PAUSED_3P' && (chCode === 'DOORDASH' || chCode === 'UBEREATS')) {
+          document.getElementById('ingestPausedWarning').style.display = 'block';
+          toast('Blocked: ' + outlet.code + ' has 3P channels paused. Use ComSite Direct or resume 3P.', 'warning');
+          return;
+        }
+
+        const prevText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Ingesting...';
+
+        const seq = 4100 + state.checks.length;
+        const randRef = String(Math.floor(10000 + Math.random() * 89999));
+        let serviceMode = 'DELIVERY_3P';
+        let extRef = 'DOORDASH-DD' + randRef;
+        let tableLabel = 'DoorDash • Courier ETA ' + (outlet ? outlet.defaultQuoteMinutes : 22) + 'm';
+        let providerId = 'DOORDASH_SETTLE';
+
+        if (chCode === 'UBEREATS') {
+          extRef = 'UBEREATS-UE' + randRef;
+          tableLabel = 'Uber Eats • Courier ETA ' + (outlet ? Number(outlet.defaultQuoteMinutes) + 4 : 26) + 'm';
+          providerId = 'UBEREATS_SETTLE';
+        } else if (chCode === 'COMSITE') {
+          serviceMode = 'TAKEOUT';
+          extRef = 'COMSITE-WEB-' + randRef.slice(0, 4);
+          tableLabel = 'Pickup Shelf B • Preparing';
+          providerId = 'STRIPE_WEB';
+        } else if (chCode === 'QR_TABLE') {
+          serviceMode = 'QR_TABLE';
+          extRef = 'QR-PATIO-09';
+          tableLabel = 'Patio 09 (QR Synced)';
+          providerId = 'STRIPE_QR';
+        }
+
+        let lines = [];
+        let sub = 38.5;
+        if (dishPreset === 'RIBEYE_BURRATA') {
+          sub = 85;
+          lines = [
+            { lineId: 'LN-1', seatNo: 1, course: 'COURSE_2_MAINS', itemName: '14oz Dry-Aged Prime Ribeye', modifiers: ['Medium Rare', utensilPref], fireState: 'PREPARING', voidState: 'NONE', lineNetAmount: 64 },
+            { lineId: 'LN-2', seatNo: 1, course: 'COURSE_1_APPS', itemName: 'Heirloom Tomato & Pugliese Burrata', modifiers: ['Dressing On Side'], fireState: 'PLATING_EXPO', voidState: 'NONE', lineNetAmount: 21 }
+          ];
+        } else if (dishPreset === 'FISH_CAESAR') {
+          sub = 45;
+          lines = [
+            { lineId: 'LN-1', seatNo: 1, course: 'COURSE_2_MAINS', itemName: 'Beer-Battered Pacific Cod Fish & Chips', modifiers: [utensilPref], fireState: 'PREPARING', voidState: 'NONE', lineNetAmount: 28 },
+            { lineId: 'LN-2', seatNo: 1, course: 'COURSE_1_APPS', itemName: 'Charred Little Gem Caesar', modifiers: ['Dressing On Side'], fireState: 'PLATING_EXPO', voidState: 'NONE', lineNetAmount: 17 }
+          ];
+        } else {
+          sub = 38.5;
+          lines = [
+            { lineId: 'LN-1', seatNo: 1, course: 'COURSE_2_MAINS', itemName: 'Double Wagyu Smash Burger', modifiers: ['Medium', 'Aged Cheddar', utensilPref], fireState: 'PREPARING', voidState: 'NONE', lineNetAmount: 26.5 },
+            { lineId: 'LN-2', seatNo: 1, course: 'COURSE_2_MAINS', itemName: 'Crispy Black-Truffle Fries', modifiers: [], fireState: 'PREPARING', voidState: 'NONE', lineNetAmount: 12 }
+          ];
+        }
+
+        const tax = Number((sub * 0.08625).toFixed(2));
+        const tip = Number((sub * 0.15).toFixed(2));
+        const grand = Number((sub + tax + tip).toFixed(2));
+        const phoneVal = (phoneEl && phoneEl.value) ? phoneEl.value : '+14155550199';
+
+        const newCheckPayload = {
+          outletId: outletId,
+          serverEmployeeId: state.employees[2] ? state.employees[2].id : 'prv-emp-1703',
+          checkNumber: 'CHK-' + seq,
+          serviceMode: serviceMode,
+          externalDeliveryRef: extRef,
+          tableLabel: tableLabel,
+          guestCount: 2,
+          guestPhone: phoneVal,
+          allergyAlertBanner: allergyText,
+          lines: JSON.stringify(lines),
+          lineNetAmount: sub,
+          subtotalAmount: sub,
+          compTotalAmount: 0,
+          taxAmount: tax,
+          tipAmount: tip,
+          grandTotalAmount: grand,
+          status: 'COURSES_FIRING',
+          version: 1,
+          isDeleted: false
+        };
+
+        try {
+          let created = Object.assign({ id: 'prv-chk-' + seq }, newCheckPayload);
+          if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+            try {
+              const apiRes = await window.rapiderApi.create('HspDiningCheck', newCheckPayload);
+              if (apiRes && apiRes.id) created = apiRes;
+            } catch (_) {}
+          }
+
+          state.checks.unshift(created);
+          state.tickets.unshift({
+            id: 'prv-tkt-' + (9055 + state.tickets.length),
+            outletId: outletId,
+            diningCheckId: created.id,
+            ticketNumber: 'TKT-' + (9055 + state.tickets.length) + '-EXP',
+            actualCookSeconds: 95,
+            slaState: 'ON_TIME',
+            status: 'PLATING_EXPO',
+            isRushRefire: false,
+            isDeleted: false
+          });
+          state.paymentIntents.unshift({
+            id: 'prv-pi-' + seq,
+            providerId: providerId,
+            amount: grand,
+            status: chCode === 'COMSITE' ? 'SUCCEEDED' : 'AUTHORIZED',
+            sourceDocumentId: created.id,
+            providerRef: 'wh_' + randRef,
+            isDeleted: false
+          });
+
+          state.selectedCheckId = created.id;
+          state.channelFilter = 'ALL';
+          state.queueOutletFilter = 'ALL';
+          clearSwrCache();
+          document.getElementById('ingestWebhookModal').classList.remove('open');
+          document.getElementById('ingestWebhookForm').reset();
+          renderAll();
+          toast('Ingested ' + extRef + ' (#' + created.checkNumber + ') directly to Expo KDS.', 'success');
+        } catch (err) {
+          toast('Failed to ingest webhook order: ' + (err && err.message ? err.message : 'Error'), 'danger');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = prevText;
+        }
+      }
+
+      /* ------------------------------------------------------------------
+       * 9. Grounded Ask Rapider AI Advisor
+       * ------------------------------------------------------------------ */
+      function buildAiContextSnapshot() {
+        const activeOut = getOutletById(state.throttleOutletId) || state.outlets[0];
+        const overdue = state.tickets.filter((t) => t.slaState === 'OVERDUE' && t.status !== 'DELIVERED_BUMPED');
+        const ddBill = state.supplierBills.find((b) => String(b.supplierId || '').includes('DOORDASH'));
+        const ueBill = state.supplierBills.find((b) => String(b.supplierId || '').includes('UBEREATS'));
+        return {
+          route: 'delivery-hub',
+          outletCode: activeOut ? activeOut.code : 'OUT-EH-01',
+          throttleMode: activeOut ? activeOut.throttleMode : 'NORMAL',
+          quoteMinutes: activeOut ? activeOut.defaultQuoteMinutes : 22,
+          overdueTickets: overdue.map((t) => t.ticketNumber),
+          activeOrders: state.checks.filter(isDeliveryHubCheck).map((c) => c.checkNumber + ' (' + c.externalDeliveryRef + ')'),
+          doorDashW50: ddBill ? ddBill.totalAmount : 1482.5,
+          uberEatsW50: ueBill ? ueBill.totalAmount : 1126.4
+        };
+      }
+
+      function generateGroundedAiResponse(prompt) {
+        const ctx = buildAiContextSnapshot();
+        const p = prompt.toLowerCase();
+        if (p.includes('extended') || p.includes('backlog') || p.includes('throttle')) {
+          return 'Based on live KDS telemetry at ' + ctx.outletCode + ' (currently ' + ctx.throttleMode + ' at ' + ctx.quoteMinutes + 'm), GRILL has 1 overdue Rush Refire ticket (' + (ctx.overdueTickets[0] || 'TKT-9044-GRL') + ', 17m 00s) and SAUTE is in WARNING state (TKT-9043-SAU). Recommendation: Switch ' + ctx.outletCode + ' to EXTENDED_PREP (+10m to 32m) for the next 30 minutes rather than full PAUSED_3P, preserving DoorDash order flow while protecting dine-in Table 12 pacing. Human confirmation required via Apply & Sync Channels.';
+        }
+        if (p.includes('commission') || p.includes('doordash') || p.includes('comsite')) {
+          const total = ctx.doorDashW50 + ctx.uberEatsW50;
+          return 'W50 3P marketplace accruals total ' + fmtMoney(total) + ' (' + fmtMoney(ctx.doorDashW50) + ' on BILL-DD-2026-W50 at 18% DoorDash + ' + fmtMoney(ctx.uberEatsW50) + ' on BILL-UE-2026-W50). Meanwhile, your 4 published ComSite direct channels (order.emberharbor.com, express.emberharbor.com) incurred $0.00 commission — e.g., CHK-4098 ($105.08) saved ~$18.91 in 3P fees compared to DoorDash.';
+        }
+        return 'Active dispatch audit across ' + ctx.activeOrders.length + ' omnichannel orders (' + ctx.activeOrders.join(', ') + '): CHK-4096 (DoorDash DD88412, ETA 7m) requires a red GLUTEN FREE BUN sticker and honors Utensils: OPT-OUT; CHK-4097 (Uber Eats UE51903) has courier arrived on Shelf C ready for immediate handoff; CHK-4098 (ComSite WEB-3044) is staged on Shelf B with SMS sent.';
+      }
+
+      function openAiDrawer() {
+        const ctx = buildAiContextSnapshot();
+        const snap = document.getElementById('aiContextSummary');
+        if (snap) {
+          snap.innerHTML =
+            '<strong>Live Context:</strong> ' + esc(ctx.outletCode) + ' (' + esc(ctx.throttleMode) + ' · ' + ctx.quoteMinutes + 'm) · ' +
+            'Overdue KDS: <strong>' + esc(ctx.overdueTickets.join(', ') || 'None') + '</strong> · ' +
+            'W50 3P Fees: <strong>' + fmtMoney(ctx.doorDashW50 + ctx.uberEatsW50) + '</strong>';
+        }
+        document.getElementById('aiDrawerBackdrop').classList.add('open');
+      }
+
+      function submitAiPrompt(text) {
+        const q = String(text || '').trim();
+        if (!q) return;
+        const thread = document.getElementById('aiThreadMessages');
+        if (!thread) return;
+
+        const userBubble = document.createElement('div');
+        userBubble.className = 'ai-bubble user';
+        userBubble.textContent = q;
+        thread.appendChild(userBubble);
+
+        if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+          try {
+            window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+              appSlug: 'restaurant-management-and-kitchen-operations',
+              route: 'delivery-hub',
+              context: buildAiContextSnapshot(),
+              prompt: q
+            });
+          } catch (_) {}
+        }
+
+        const replyBubble = document.createElement('div');
+        replyBubble.className = 'ai-bubble assistant';
+        replyBubble.textContent = generateGroundedAiResponse(q);
+        thread.appendChild(replyBubble);
+        thread.scrollTop = thread.scrollHeight;
+      }
+
+      /* ------------------------------------------------------------------
+       * 10. Event Binding
+       * ------------------------------------------------------------------ */
+      function bindEvents() {
+        // Host-safe entity & route navigation delegation
+        document.addEventListener('click', (ev) => {
+          const entityLink = ev.target.closest('[data-nav-entity]');
+          if (entityLink) {
+            ev.preventDefault();
+            navigateRoute(entityLink.getAttribute('data-nav-entity'), entityLink.getAttribute('data-entity-id'));
+            return;
+          }
+          const navLink = ev.target.closest('[data-nav]');
+          if (navLink) {
+            ev.preventDefault();
+            navigateRoute(navLink.getAttribute('data-nav'));
+            return;
+          }
+
+          // Outlet mini-card click in hero
+          const outletBtn = ev.target.closest('[data-select-outlet]');
+          if (outletBtn) {
+            const oid = outletBtn.getAttribute('data-select-outlet');
+            const out = getOutletById(oid);
+            if (out) {
+              state.throttleOutletId = out.id;
+              state.draftThrottleMode = out.throttleMode || 'NORMAL';
+              state.draftQuoteMinutes = Number(out.defaultQuoteMinutes || 22);
+              const tSel = document.getElementById('throttleOutletSelect');
+              if (tSel) tSel.value = out.id;
+              renderThrottleHero();
+              renderPickupBoard();
+            }
+            return;
+          }
+
+          // Throttle mode switcher
+          const modeBtn = ev.target.closest('[data-throttle-mode]');
+          if (modeBtn) {
+            const mode = modeBtn.getAttribute('data-throttle-mode');
+            state.draftThrottleMode = mode;
+            const out = getOutletById(state.throttleOutletId);
+            const baseQ = out ? Number(out.defaultQuoteMinutes || 22) : 22;
+            if (mode === 'EXTENDED_PREP' && state.draftQuoteMinutes < 30) {
+              state.draftQuoteMinutes = Math.min(60, baseQ + 14);
+            } else if (mode === 'NORMAL' && state.draftQuoteMinutes > 28) {
+              state.draftQuoteMinutes = 22;
+            }
+            renderThrottleHero();
+            return;
+          }
+
+          // Channel filter pills
+          const chBtn = ev.target.closest('[data-channel-filter]');
+          if (chBtn) {
+            state.channelFilter = chBtn.getAttribute('data-channel-filter');
+            renderAll();
+            return;
+          }
+
+          // Dismiss single filter chip
+          const dismissBtn = ev.target.closest('[data-dismiss-filter]');
+          if (dismissBtn) {
+            const t = dismissBtn.getAttribute('data-dismiss-filter');
+            if (t === 'outlet') {
+              state.queueOutletFilter = 'ALL';
+              const qSel = document.getElementById('outletQueueFilter');
+              if (qSel) qSel.value = 'ALL';
+            } else if (t === 'channel') {
+              state.channelFilter = 'ALL';
+            } else if (t === 'search') {
+              state.searchQuery = '';
+              const sInp = document.getElementById('queueSearchInput');
+              if (sInp) sInp.value = '';
+            }
+            renderAll();
+            return;
+          }
+
+          // Clear all filters
+          if (ev.target.closest('#btnClearAllFilters') || ev.target.closest('#btnEmptyResetQueue') || ev.target.closest('#btnInspectorClearFilters')) {
+            state.queueOutletFilter = 'ALL';
+            state.channelFilter = 'ALL';
+            state.searchQuery = '';
+            const qSel = document.getElementById('outletQueueFilter');
+            if (qSel) qSel.value = 'ALL';
+            const sInp = document.getElementById('queueSearchInput');
+            if (sInp) sInp.value = '';
+            renderAll();
+            return;
+          }
+
+          // Queue order selection
+          const qCard = ev.target.closest('[data-select-check]');
+          if (qCard) {
+            state.selectedCheckId = qCard.getAttribute('data-select-check');
+            renderOrderQueue();
+            renderInspector();
+            return;
+          }
+
+          // Resume 3P Channels quick CTA from empty state
+          const resumeBtn = ev.target.closest('[data-resume-outlet]');
+          if (resumeBtn) {
+            const oid = resumeBtn.getAttribute('data-resume-outlet');
+            state.throttleOutletId = oid;
+            state.draftThrottleMode = 'NORMAL';
+            state.draftQuoteMinutes = 22;
+            applyThrottleSync('Resumed 3P channels from dispatch workbench');
+            return;
+          }
+
+          // Verify all Expo checklist items
+          const verifyAllBtn = ev.target.closest('[data-verify-all]');
+          if (verifyAllBtn) {
+            const cid = verifyAllBtn.getAttribute('data-verify-all');
+            const chk = state.checks.find((c) => c.id === cid);
+            if (chk) {
+              const meta = ensureExpoMeta(chk);
+              meta.allergyChecked = true;
+              meta.utensilChecked = true;
+              meta.condimentsChecked = true;
+              meta.sealChecked = true;
+              renderInspector();
+              toast('All 4 Expo packaging & tamper-seal checks verified for #' + chk.checkNumber + '.', 'success');
+            }
+            return;
+          }
+
+          // Send Order Ready SMS
+          const smsBtn = ev.target.closest('[data-sms-check-id]');
+          if (smsBtn) {
+            handleSendReadySms(smsBtn.getAttribute('data-sms-check-id'));
+            return;
+          }
+
+          // Mark Handed to Courier / Guest Pickup
+          const handoffBtn = ev.target.closest('[data-handoff-check]');
+          if (handoffBtn) {
+            handleCourierHandoff(handoffBtn.getAttribute('data-handoff-check'));
+            return;
+          }
+
+          // Pickup Board Move to Ready
+          const promoteBtn = ev.target.closest('[data-promote-ready]');
+          if (promoteBtn) {
+            handlePromoteToReady(promoteBtn.getAttribute('data-promote-ready'));
+            return;
+          }
+
+          // AI Prompt preset click
+          const aiPreset = ev.target.closest('[data-ai-prompt]');
+          if (aiPreset) {
+            submitAiPrompt(aiPreset.getAttribute('data-ai-prompt'));
+            return;
+          }
+        });
+
+        // Expo checklist checkboxes & shelf / seal inputs
+        document.addEventListener('change', (ev) => {
+          const chkEl = ev.target.closest('[data-expo-check]');
+          if (chkEl) {
+            const key = chkEl.getAttribute('data-expo-check');
+            const cid = chkEl.getAttribute('data-check-id');
+            const chk = state.checks.find((c) => c.id === cid);
+            if (chk) {
+              const meta = ensureExpoMeta(chk);
+              meta[key] = chkEl.checked;
+              renderInspector();
+            }
+            return;
+          }
+
+          const shelfSel = ev.target.closest('[data-shelf-check-id]');
+          if (shelfSel) {
+            const cid = shelfSel.getAttribute('data-shelf-check-id');
+            const chk = state.checks.find((c) => c.id === cid);
+            if (chk) {
+              const meta = ensureExpoMeta(chk);
+              meta.shelf = shelfSel.value;
+              renderInspector();
+              renderPickupBoard();
+            }
+            return;
+          }
+        });
+
+        document.addEventListener('input', (ev) => {
+          const sealInp = ev.target.closest('[data-seal-check-id]');
+          if (sealInp) {
+            const cid = sealInp.getAttribute('data-seal-check-id');
+            const chk = state.checks.find((c) => c.id === cid);
+            if (chk) ensureExpoMeta(chk).sealId = sealInp.value;
+          }
+        });
+
+        // Outlet dropdowns & quote slider
+        document.getElementById('outletQueueFilter').addEventListener('change', (ev) => {
+          state.queueOutletFilter = ev.target.value;
+          if (ev.target.value !== 'ALL') {
+            const out = getOutletById(ev.target.value);
+            if (out) {
+              state.throttleOutletId = out.id;
+              state.draftThrottleMode = out.throttleMode || 'NORMAL';
+              state.draftQuoteMinutes = Number(out.defaultQuoteMinutes || 22);
+              document.getElementById('throttleOutletSelect').value = out.id;
+            }
+          }
+          renderAll();
+        });
+
+        document.getElementById('throttleOutletSelect').addEventListener('change', (ev) => {
+          const out = getOutletById(ev.target.value);
+          if (out) {
+            state.throttleOutletId = out.id;
+            state.draftThrottleMode = out.throttleMode || 'NORMAL';
+            state.draftQuoteMinutes = Number(out.defaultQuoteMinutes || 22);
+            renderThrottleHero();
+            renderPickupBoard();
+          }
+        });
+
+        document.getElementById('prepQuoteSlider').addEventListener('input', (ev) => {
+          state.draftQuoteMinutes = Number(ev.target.value);
+          renderThrottleHero();
+        });
+
+        document.getElementById('btnApplyThrottleSync').addEventListener('click', () => applyThrottleSync());
+
+        // Search box
+        document.getElementById('queueSearchInput').addEventListener('input', (ev) => {
+          state.searchQuery = ev.target.value || '';
+          renderActiveFilterTagsBar();
+          renderOrderQueue();
+          renderInspector();
+          renderPickupBoard();
+        });
+
+        // View Switcher (Dispatch Workbench vs Pickup Ready Board Preview)
+        document.getElementById('btnViewWorkbench').addEventListener('click', () => {
+          state.viewMode = 'workbench';
+          document.getElementById('btnViewWorkbench').classList.add('active');
+          document.getElementById('btnViewWorkbench').setAttribute('aria-selected', 'true');
+          document.getElementById('btnViewPickupBoard').classList.remove('active');
+          document.getElementById('btnViewPickupBoard').setAttribute('aria-selected', 'false');
+          document.getElementById('workbenchSection').style.display = 'grid';
+          document.getElementById('pickupBoardSection').classList.remove('active');
+        });
+
+        document.getElementById('btnViewPickupBoard').addEventListener('click', () => {
+          state.viewMode = 'pickup';
+          document.getElementById('btnViewPickupBoard').classList.add('active');
+          document.getElementById('btnViewPickupBoard').setAttribute('aria-selected', 'true');
+          document.getElementById('btnViewWorkbench').classList.remove('active');
+          document.getElementById('btnViewWorkbench').setAttribute('aria-selected', 'false');
+          document.getElementById('workbenchSection').style.display = 'none';
+          document.getElementById('pickupBoardSection').classList.add('active');
+          renderPickupBoard();
+        });
+
+        document.getElementById('btnToggleWallDark').addEventListener('click', () => {
+          state.wallDarkMode = !state.wallDarkMode;
+          document.getElementById('pickupMonitorFrame').classList.toggle('wall-dark', state.wallDarkMode);
+          document.getElementById('btnToggleWallDark').querySelector('span').textContent = state.wallDarkMode ? 'Wall Light Mode' : 'Wall Dark Mode';
+        });
+
+        // Pause 3P Modal Controls
+        const closePauseModal = () => document.getElementById('pauseConfirmModal').classList.remove('open');
+        document.getElementById('btnClosePauseModal').addEventListener('click', closePauseModal);
+        document.getElementById('btnCancelPauseModal').addEventListener('click', closePauseModal);
+        document.getElementById('btnConfirmPause3P').addEventListener('click', () => {
+          const reason = document.getElementById('pauseReasonInput').value.trim() || 'Manual 3P rush pause';
+          closePauseModal();
+          applyThrottleSync(reason);
+        });
+
+        // Ingest Webhook Modal Controls
+        const openIngestModal = () => {
+          document.getElementById('ingestPausedWarning').style.display = 'none';
+          const ph = document.getElementById('ingestPhoneInput');
+          if (ph && !ph.value) ph.value = '+14155550412';
+          document.getElementById('ingestWebhookModal').classList.add('open');
+        };
+        const closeIngestModal = () => document.getElementById('ingestWebhookModal').classList.remove('open');
+        document.getElementById('btnOpenIngestModal').addEventListener('click', openIngestModal);
+        document.getElementById('btnCloseIngestModal').addEventListener('click', closeIngestModal);
+        document.getElementById('btnCancelIngestModal').addEventListener('click', closeIngestModal);
+        document.getElementById('ingestWebhookForm').addEventListener('submit', handleIngestWebhookSubmit);
+
+        const checkIngestPauseState = () => {
+          const ch = document.getElementById('ingestChannelSelect').value;
+          const out = getOutletById(document.getElementById('ingestOutletSelect').value);
+          const warn = document.getElementById('ingestPausedWarning');
+          warn.style.display = (out && out.throttleMode === 'PAUSED_3P' && (ch === 'DOORDASH' || ch === 'UBEREATS')) ? 'block' : 'none';
+        };
+        document.getElementById('ingestChannelSelect').addEventListener('change', checkIngestPauseState);
+        document.getElementById('ingestOutletSelect').addEventListener('change', checkIngestPauseState);
+
+        // AI Drawer Controls
+        document.getElementById('btnAskRapider').addEventListener('click', openAiDrawer);
+        document.getElementById('btnCloseAiDrawer').addEventListener('click', () => {
+          document.getElementById('aiDrawerBackdrop').classList.remove('open');
+        });
+        document.getElementById('aiPromptForm').addEventListener('submit', (ev) => {
+          ev.preventDefault();
+          const inp = document.getElementById('aiCustomInput');
+          submitAiPrompt(inp.value);
+          inp.value = '';
+        });
+      }
+
+      /* ------------------------------------------------------------------
+       * 11. Boot
+       * ------------------------------------------------------------------ */
+      bindEvents();
+      hydrateAllData();
+    })();
+  </script>
+</body>
+</html>
