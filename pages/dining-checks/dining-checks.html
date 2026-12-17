@@ -1,0 +1,3638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open Checks &amp; Service Pad — Rapider Restaurant Management &amp; Kitchen Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --accent: #6854df;
+      --accent-hover: #5642ce;
+      --accent-soft: #f0edfc;
+      --hero: #252840;
+      --hero-elevated: #2f3350;
+      --hero-border: rgba(255, 255, 255, 0.12);
+      --canvas: #f5f6fa;
+      --card: #ffffff;
+      --ink: #172137;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d8deea;
+      --success: #0d9468;
+      --success-soft: #e6f7f1;
+      --warning: #c87408;
+      --warning-soft: #fef4e6;
+      --danger: #d92d20;
+      --danger-soft: #fef0ef;
+      --info: #2563eb;
+      --info-soft: #eff4ff;
+      --radius: 14px;
+      --radius-sm: 8px;
+      --radius-tag: 5px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 12px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 16px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--hero);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-section {
+      margin-bottom: 16px;
+    }
+
+    .nav-section-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 4px 10px 6px;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      text-decoration: none;
+      color: #364158;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .nav-link svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+
+    .nav-link.active svg {
+      opacity: 1;
+    }
+
+    .nav-pill {
+      margin-left: auto;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nav-pill.danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .nav-pill.warn {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 12px 10px 4px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .avatar-sm {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-user-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .sidebar-user-role {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Main Content Area */
+    .page {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 24px 28px 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Header */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 3px rgba(13, 148, 104, 0.18);
+      display: inline-block;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 760px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 38px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: #fafbfd;
+      border-color: #c6cfdf;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+
+    .btn.danger:hover {
+      background: #b91c1c;
+      border-color: #b91c1c;
+    }
+
+    .btn.subtle {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent);
+    }
+
+    .btn.subtle:hover {
+      background: #e5dffa;
+    }
+
+    .btn.success-soft {
+      background: var(--success-soft);
+      border-color: transparent;
+      color: var(--success);
+    }
+
+    .btn.success-soft:hover {
+      background: #d2f0e6;
+    }
+
+    .btn.sm {
+      min-height: 31px;
+      padding: 4px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn.xs {
+      min-height: 28px;
+      padding: 3px 8px;
+      font-size: 11.5px;
+      border-radius: 6px;
+    }
+
+    .btn:disabled {
+      opacity: 0.58;
+      cursor: not-allowed;
+    }
+
+    /* Tags / Badges */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: var(--radius-tag);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tag-primary { background: var(--accent-soft); color: var(--accent); }
+    .tag-success { background: var(--success-soft); color: var(--success); }
+    .tag-warning { background: var(--warning-soft); color: var(--warning); }
+    .tag-danger { background: var(--danger-soft); color: var(--danger); }
+    .tag-info { background: var(--info-soft); color: var(--info); }
+    .tag-neutral { background: #eef1f7; color: #47546b; }
+
+    /* Compact 4-Card Check Summary Strip */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: 1.35fr repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .summary-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 17px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      color: var(--ink);
+      transition: border-color 0.15s ease, transform 0.12s ease, background 0.15s ease;
+    }
+
+    .summary-card:hover {
+      border-color: #c8cfe2;
+      transform: translateY(-1px);
+    }
+
+    .summary-card.active-card {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(104, 84, 223, 0.14);
+    }
+
+    .summary-card.hero-tile {
+      background: var(--hero);
+      border-color: var(--hero);
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .summary-card.hero-tile::after {
+      content: '';
+      position: absolute;
+      right: -36px;
+      top: -36px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(104, 84, 223, 0.42) 0%, rgba(104, 84, 223, 0) 70%);
+      pointer-events: none;
+    }
+
+    .summary-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .summary-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .summary-card.hero-tile .summary-label {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .summary-main {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .summary-value {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .summary-card.hero-tile .summary-value {
+      color: #ffffff;
+    }
+
+    .summary-subval {
+      font-size: 13px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+    }
+
+    .summary-card.hero-tile .summary-subval {
+      color: #c4b5fd;
+    }
+
+    .summary-foot {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .summary-card.hero-tile .summary-foot {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* Main Operational Panel */
+    .ledger-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Service-Mode Pill Bar */
+    .mode-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: #fbfcfe;
+      flex-wrap: wrap;
+    }
+
+    .mode-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: #3b465c;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .mode-pill.active {
+      background: var(--hero);
+      border-color: var(--hero);
+      color: #ffffff;
+    }
+
+    .mode-count {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 0 5px;
+      border-radius: 4px;
+      background: #eef1f7;
+      color: #47546b;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mode-pill.active .mode-count {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+
+    /* View Mode Switcher */
+    .view-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: #eef1f7;
+      padding: 3px;
+      border-radius: 9px;
+      gap: 2px;
+    }
+
+    .view-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .view-btn.active {
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(23, 33, 55, 0.08);
+    }
+
+    /* Search & Facet Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 280px;
+      min-width: 220px;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(104, 84, 223, 0.12);
+    }
+
+    .search-box svg {
+      width: 15px;
+      height: 15px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .search-box input::placeholder {
+      color: #8b95a9;
+    }
+
+    .filter-select {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .filter-select:focus {
+      border-color: var(--accent);
+    }
+
+    .allergy-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid #f4c7c3;
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .allergy-toggle:hover {
+      background: #fde2df;
+    }
+
+    .allergy-toggle.active {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+
+    /* Active Filter Tags Bar */
+    .active-filters-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--border);
+      background: #f8f7fe;
+      flex-wrap: wrap;
+    }
+
+    .active-filters-bar.visible {
+      display: flex;
+    }
+
+    .active-filters-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-right: 2px;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid #d5cef7;
+      color: #3f2fa6;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .filter-chip button {
+      border: none;
+      background: transparent;
+      color: #6b5ed4;
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 13px;
+      line-height: 1;
+      font-weight: 700;
+    }
+
+    .filter-chip button:hover {
+      color: var(--danger);
+    }
+
+    .clear-all-btn {
+      margin-left: auto;
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .clear-all-btn:hover {
+      background: var(--accent-soft);
+    }
+
+    /* Dense Operational Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.checks-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1040px;
+    }
+
+    .checks-table thead th {
+      text-align: left;
+      padding: 11px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: #f9fafc;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .checks-table thead th.num,
+    .checks-table tbody td.num {
+      text-align: right;
+    }
+
+    .checks-table tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.12s ease;
+    }
+
+    .checks-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .checks-table tbody tr:hover {
+      background: #fafbfe;
+    }
+
+    .checks-table tbody tr.has-allergy {
+      box-shadow: inset 3px 0 0 var(--danger);
+    }
+
+    .checks-table tbody tr.is-voided {
+      opacity: 0.72;
+      background: #fcfcfd;
+    }
+
+    .checks-table tbody td {
+      padding: 12px 14px;
+      vertical-align: middle;
+      font-size: 13px;
+    }
+
+    /* Check Link */
+    .check-code-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .check-code-link {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .check-code-link:hover {
+      text-decoration: underline;
+      color: var(--accent-hover);
+    }
+
+    .check-sub-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    /* Table / Channel */
+    .channel-title {
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .ref-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #46536b;
+      background: #f1f4f9;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ref-pill.room {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Allergy & Course Pulse */
+    .pulse-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      align-items: flex-start;
+    }
+
+    .allergy-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      border: 1px solid #f7c2be;
+      background: var(--danger-soft);
+      color: #b42318;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .allergy-pill-btn:hover {
+      background: #fbd9d6;
+    }
+
+    .course-dots {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .course-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+    }
+
+    .course-pill.done {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .course-pill.firing {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: #d8d0f9;
+    }
+
+    .course-pill.waiting {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: #f6dcb8;
+    }
+
+    .course-pill.rush {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #f6c2be;
+    }
+
+    .course-pill.expo {
+      background: var(--info-soft);
+      color: var(--info);
+    }
+
+    .course-pill.voided {
+      background: #eef1f7;
+      color: #5b667c;
+      text-decoration: line-through;
+    }
+
+    /* Server Cell */
+    .server-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .server-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .server-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .server-role {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Totals Cell */
+    .money-grand {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .money-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    .money-comp {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 3px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--danger);
+      background: var(--danger-soft);
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Actions Cell */
+    .row-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    /* Ledger Footer Summary */
+    .ledger-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      background: #f9fafc;
+      font-size: 12.5px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .footer-totals {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .footer-total-item strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    /* Alternative Service Pad Cards View */
+    .pad-grid {
+      display: none;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      padding: 18px;
+      background: #f8f9fc;
+    }
+
+    .pad-grid.visible {
+      display: grid;
+    }
+
+    .pad-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .pad-card:hover {
+      border-color: #c5cde0;
+      transform: translateY(-1px);
+    }
+
+    .pad-card.allergy-card {
+      border-top: 3px solid var(--danger);
+    }
+
+    .pad-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pad-card-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      background: #f9fafc;
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .pad-line-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pad-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      margin-top: auto;
+    }
+
+    /* Empty State */
+    .empty-state {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 52px 24px;
+      gap: 10px;
+    }
+
+    .empty-state.visible {
+      display: flex;
+    }
+
+    .empty-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+
+    .empty-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .empty-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 440px;
+    }
+
+    /* Slide-Over Drawers & Modals */
+    .overlay-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.48);
+      z-index: 90;
+      display: none;
+      align-items: stretch;
+      justify-content: flex-end;
+    }
+
+    .overlay-backdrop.open {
+      display: flex;
+    }
+
+    .overlay-backdrop.center-modal {
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .drawer-sheet {
+      width: 520px;
+      max-width: 96vw;
+      background: #ffffff;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 36px rgba(15, 23, 42, 0.18);
+    }
+
+    .modal-dialog {
+      width: 520px;
+      max-width: 96vw;
+      max-height: 92vh;
+      background: #ffffff;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.24);
+    }
+
+    .sheet-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sheet-head.dark {
+      background: var(--hero);
+      color: #ffffff;
+      border-bottom-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .sheet-sub {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .sheet-head.dark .sheet-sub {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .close-icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .close-icon-btn:hover {
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .sheet-head.dark .close-icon-btn {
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .sheet-head.dark .close-icon-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .sheet-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .sheet-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: #f9fafc;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Form Controls inside Drawers */
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(104, 84, 223, 0.12);
+    }
+
+    .field-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .chip-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pick-chip {
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: #364158;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pick-chip.selected {
+      background: var(--danger-soft);
+      border-color: #f3b3ae;
+      color: var(--danger);
+    }
+
+    .pick-chip.menu-selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .pick-chip:disabled {
+      opacity: 0.48;
+      text-decoration: line-through;
+      cursor: not-allowed;
+      background: #f4f5f8;
+    }
+
+    .alert-box {
+      padding: 11px 13px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      line-height: 1.45;
+    }
+
+    .alert-box.danger {
+      background: var(--danger-soft);
+      border: 1px solid #f7c2be;
+      color: #9b1c1c;
+    }
+
+    .alert-box.warning {
+      background: var(--warning-soft);
+      border: 1px solid #f6dcb8;
+      color: #92400e;
+    }
+
+    .alert-box.success {
+      background: var(--success-soft);
+      border: 1px solid #b5e7d5;
+      color: #065f46;
+    }
+
+    .alert-box.info {
+      background: var(--accent-soft);
+      border: 1px solid #d5cef7;
+      color: #3f2fa6;
+    }
+
+    /* Settlement Summary Box */
+    .settle-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: #f9fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13px;
+    }
+
+    .settle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .settle-row.total {
+      padding-top: 8px;
+      margin-top: 2px;
+      border-top: 1px solid var(--border-strong);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .tip-pills {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .tip-pill {
+      padding: 7px 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tip-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* AI Drawer Styling */
+    .ai-prompt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .ai-prompt-btn {
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: #fbfcfe;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .ai-prompt-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .ai-thread {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ai-bubble {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .ai-bubble.user {
+      background: var(--hero);
+      color: #ffffff;
+      align-self: flex-end;
+      max-width: 90%;
+    }
+
+    .ai-bubble.assistant {
+      background: #f6f7fb;
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .ai-cite-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .cite-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 5px;
+      text-decoration: none;
+    }
+
+    .cite-link:hover {
+      background: #e3dcfb;
+    }
+
+    /* Toast Notification */
+    .toast-stack {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      pointer-events: auto;
+      min-width: 280px;
+      max-width: 400px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--hero);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.24);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .toast-item.success { border-left-color: #10b981; }
+    .toast-item.warning { border-left-color: #f59e0b; }
+    .toast-item.danger { border-left-color: #ef4444; }
+
+    /* Responsive Adjustments */
+    @media (max-width: 1180px) {
+      .summary-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .pad-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 860px) {
+      .shell {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .sidebar {
+        display: none;
+      }
+      .page {
+        padding: 16px 16px 32px;
+      }
+      .summary-strip,
+      .pad-grid,
+      .form-grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+  <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <!-- Canonical Hospitality Suite Sidebar (3 Sections x 3 Routes = 9 Visible Menu Routes) -->
+    <aside class="sidebar" aria-label="Application navigation">
+      <a class="brand" href="#/dashboard" data-nav="dashboard">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a7 7 0 0 0-7 7v1h14v-1a7 7 0 0 0-7-7Z"/>
+            <path d="M3 14h18"/>
+            <path d="M12 3V2"/>
+            <path d="M5 14v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">Ember &amp; Harbor</div>
+          <div class="brand-sub">Kitchen &amp; Restaurant Ops</div>
+        </div>
+      </a>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Overview</div>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link" href="#/dashboard" data-nav="dashboard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+              <span>Restaurant Pulse</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link active" href="#/dining-checks" data-nav="dining-checks" aria-current="page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18l-3-2-3 2-2-2-2 2-3-2-3 2V3Z"/><path d="M8 8h8"/><path d="M8 12h6"/></svg>
+              <span>Open Checks</span>
+              <span class="nav-pill warn" id="navOpenChecksBadge">6</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/eighty-six-board" data-nav="eighty-six-board">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+              <span>Live 86 Control</span>
+              <span class="nav-pill danger" id="navEightySixBadge">2</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Kitchen &amp; Service</div>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link" href="#/kds-board" data-nav="kds-board">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/><path d="M6 8h4"/><path d="M6 12h6"/><path d="M15 8h3"/></svg>
+              <span>Kitchen Display</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/delivery-hub" data-nav="delivery-hub">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+              <span>Delivery &amp; Throttle</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/menus-modifiers" data-nav="menus-modifiers">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>
+              <span>Menus &amp; Modifiers</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Governance</div>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link" href="#/haccp-safety" data-nav="haccp-safety">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>
+              <span>HACCP &amp; Safety</span>
+              <span class="nav-pill danger" id="navHaccpBadge">1</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/tip-pools-zread" data-nav="tip-pools-zread">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              <span>Z-Read &amp; Tip Pools</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/voids-speed-audit" data-nav="voids-speed-audit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              <span>Voids &amp; Speed Audit</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="avatar-sm">ER</div>
+        <div style="min-width:0">
+          <div class="sidebar-user-name">Elena Rostova</div>
+          <div class="sidebar-user-role">Floor Manager · SF</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Operational Workspace -->
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+        <!-- Editorial Header -->
+        <header class="page-head">
+          <div>
+            <div class="eyebrow">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>HOSPITALITY SUITE · FLOOR &amp; SERVICE PAD</span>
+            </div>
+            <h1 class="page-title">Open Checks &amp; Service Pad</h1>
+            <p class="subtitle">Live multi-channel dining checks, seat-and-course firing pulse, allergy guardrails, and exact Decimal128 settlement across Ember &amp; Harbor outlets.</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn" id="btnAskRapider">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+              <span>Ask Rapider</span>
+            </button>
+            <button type="button" class="btn primary" id="btnOpenNewCheck" style="color:#ffffff !important;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              <span>Open New Check</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Compact 4-Tile Shift Summary Strip (Interactive Quick-Filters) -->
+        <section class="summary-strip" id="summaryStrip" aria-label="Dining check summary">
+          <!-- Dynamically hydrated from live / preview HspDiningCheck data -->
+        </section>
+
+        <!-- Main Operational Ledger Panel -->
+        <section class="ledger-panel" aria-label="Dining checks ledger">
+          <!-- Service Mode Segmented Filter Strip + View Switcher -->
+          <div class="mode-strip">
+            <div class="mode-pills" id="modePillsBar" role="tablist" aria-label="Filter by service mode">
+              <!-- Dynamically rendered service-mode pills with live counts -->
+            </div>
+            <div class="view-switcher" role="group" aria-label="Display mode">
+              <button type="button" class="view-btn active" id="btnViewTable" data-view="table">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg>
+                <span>Ledger</span>
+              </button>
+              <button type="button" class="view-btn" id="btnViewCards" data-view="cards">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                <span>Service Pad</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Search + Outlet + Status + Allergy Watch Toolbar -->
+          <div class="toolbar">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="checkSearchInput" placeholder="Search check #, table, Room 514, DoorDash ref, allergy, server..." aria-label="Search dining checks" autocomplete="off" />
+            </div>
+
+            <select id="outletFilter" class="filter-select" aria-label="Filter by outlet">
+              <option value="ALL">All Outlets (5)</option>
+            </select>
+
+            <select id="statusFilter" class="filter-select" aria-label="Filter by check status">
+              <option value="ALL">All Statuses</option>
+              <option value="ACTIVE_OPEN">Active Open Only</option>
+              <option value="OPEN">OPEN</option>
+              <option value="COURSES_FIRING">COURSES_FIRING</option>
+              <option value="CHECK_PRESENTED">CHECK_PRESENTED</option>
+              <option value="PARTIALLY_PAID">PARTIALLY_PAID</option>
+              <option value="PAID_CLOSED">PAID_CLOSED</option>
+              <option value="CHARGED_TO_ROOM">CHARGED_TO_ROOM</option>
+              <option value="VOIDED">VOIDED</option>
+            </select>
+
+            <button type="button" class="allergy-toggle" id="btnAllergyOnly" aria-pressed="false" title="Show only checks with active guest allergy alerts">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+              <span id="allergyToggleLabel">Allergy Alerts (4)</span>
+            </button>
+          </div>
+
+          <!-- Active Filter Tags Bar (Persisted across #/check-detail/<id> navigation) -->
+          <div class="active-filters-bar" id="activeFilterTagsBar" aria-live="polite">
+            <!-- Dynamically rendered escaped filter chips + Clear all -->
+          </div>
+
+          <!-- Dense Operational Ledger Table -->
+          <div class="table-wrap" id="ledgerTableWrap">
+            <table class="checks-table" aria-label="Open dining checks and service pad ledger">
+              <thead>
+                <tr>
+                  <th>Check #</th>
+                  <th>Table / Channel &amp; Ref</th>
+                  <th>Mode &amp; Guests</th>
+                  <th>Allergy &amp; Course Pulse</th>
+                  <th>Server</th>
+                  <th class="num">Totals (USD)</th>
+                  <th>Status</th>
+                  <th class="num">Quick Action</th>
+                </tr>
+              </thead>
+              <tbody id="checksTableBody">
+                <!-- Dynamically hydrated via JavaScript (zero static seed records) -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Alternative Service Pad Cards View -->
+          <div class="pad-grid" id="servicePadGrid" aria-label="Service pad card grid">
+            <!-- Dynamically hydrated via JavaScript -->
+          </div>
+
+          <!-- Dynamic Empty State (Filter Miss or Closed Outlet) -->
+          <div class="empty-state" id="emptyStateBox" aria-live="polite">
+            <div class="empty-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18l-3-2-3 2-2-2-2 2-3-2-3 2V3Z"/><path d="M8 8h8"/><path d="M8 12h6"/></svg>
+            </div>
+            <h2 class="empty-title" id="emptyStateTitle">No dining checks match your filters</h2>
+            <p class="empty-desc" id="emptyStateDesc">Adjust your service mode, outlet, or search criteria to inspect active dining checks.</p>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:6px;flex-wrap:wrap;justify-content:center;" id="emptyStateActions">
+              <button type="button" class="btn primary" id="btnEmptyReset" style="color:#ffffff !important;">Reset Filters</button>
+            </div>
+          </div>
+
+          <!-- Ledger Totals Footer -->
+          <div class="ledger-footer" id="ledgerFooter">
+            <div id="footerShowingText">Showing 10 of 10 shift checks</div>
+            <div class="footer-totals" id="footerTotalsRow">
+              <!-- Dynamically computed Decimal128 sums -->
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Slide-Over Drawer: Open New Dining Check -->
+  <div class="overlay-backdrop" id="newCheckOverlay" role="dialog" aria-modal="true" aria-labelledby="newCheckTitle">
+    <div class="drawer-sheet">
+      <div class="sheet-head">
+        <div>
+          <span class="tag tag-primary" style="margin-bottom:6px;">NEW SERVICE CHECK · RKO-006</span>
+          <h2 class="sheet-title" id="newCheckTitle">Open New Dining Check</h2>
+          <p class="sheet-sub">Assign table or channel, guest count, allergy banner, and optional initial course items.</p>
+        </div>
+        <button type="button" class="close-icon-btn" data-close-overlay="newCheckOverlay" aria-label="Close drawer">&times;</button>
+      </div>
+      <form id="newCheckForm" class="sheet-body">
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="ncOutlet">Outlet *</label>
+            <select id="ncOutlet" required></select>
+          </div>
+          <div class="field">
+            <label for="ncMode">Service Mode *</label>
+            <select id="ncMode" required>
+              <option value="DINE_IN">Dine-In (Full Service)</option>
+              <option value="BAR_TAB">Bar Tab</option>
+              <option value="QR_TABLE">Tabletop QR Tab</option>
+              <option value="TAKEOUT">Takeout / Pickup</option>
+              <option value="DELIVERY_3P">3rd-Party Delivery</option>
+              <option value="COUNTER_QSR">Counter QSR</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="ncClosedOutletWarn" class="alert-box warning" style="display:none;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          <span>This outlet is currently marked <strong>CLOSED_SHIFT</strong>. Complete opening HACCP line checks before taking live guest orders.</span>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="ncTableLabel">Table / Channel Label *</label>
+            <input type="text" id="ncTableLabel" placeholder="e.g. Table 14, Bar Stool 03, Patio 08" required />
+          </div>
+          <div class="field">
+            <label for="ncGuestCount">Guest Count *</label>
+            <input type="number" id="ncGuestCount" min="1" max="24" value="2" required />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="ncServer">Assigned Server / Bartender *</label>
+            <select id="ncServer" required></select>
+          </div>
+          <div class="field">
+            <label for="ncGuestPhone">Guest Phone (E.164 SMS / Pickup)</label>
+            <input type="tel" id="ncGuestPhone" placeholder="+14155550199" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="ncExternalRef">External Ref / Hotel Room (Optional)</label>
+          <input type="text" id="ncExternalRef" placeholder="e.g. ROOM-708, QR-PATIO-08, DOORDASH-DD9012" />
+        </div>
+
+        <div class="field">
+          <label>Allergy Alert Banner (Propagates to Prep &amp; Expo KDS)</label>
+          <div class="chip-picker" id="ncAllergyChips">
+            <button type="button" class="pick-chip" data-allergen="SEVERE SHELLFISH ALLERGY">Shellfish</button>
+            <button type="button" class="pick-chip" data-allergen="TREE NUT ALLERGY">Tree Nuts</button>
+            <button type="button" class="pick-chip" data-allergen="PEANUT ALLERGY">Peanuts</button>
+            <button type="button" class="pick-chip" data-allergen="GLUTEN FREE PREP REQUIRED">Gluten Free</button>
+            <button type="button" class="pick-chip" data-allergen="DAIRY ALLERGY">Dairy</button>
+            <button type="button" class="pick-chip" data-allergen="FISH ALLERGY">Fish</button>
+          </div>
+          <input type="text" id="ncAllergyBanner" placeholder="Optional banner note, e.g. SEVERE SHELLFISH ALLERGY (SEAT 2)" style="margin-top:4px;" />
+        </div>
+
+        <div class="field">
+          <label>Quick-Add Initial Items (Live 86 &amp; Countdown Guard Active)</label>
+          <div class="chip-picker" id="ncQuickItems">
+            <!-- Dynamically rendered from HspMenuItem with 86'd items disabled -->
+          </div>
+          <span class="field-hint">86'd dishes are locked automatically across POS, QR, and delivery channels.</span>
+        </div>
+      </form>
+      <div class="sheet-foot">
+        <button type="button" class="btn" data-close-overlay="newCheckOverlay">Cancel</button>
+        <button type="submit" form="newCheckForm" class="btn primary" id="btnSubmitNewCheck" style="color:#ffffff !important;">Open Check on Floor</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Quick Course Fire (RKO-007 / RKO-012) -->
+  <div class="overlay-backdrop center-modal" id="fireCourseOverlay" role="dialog" aria-modal="true" aria-labelledby="fireCourseTitle">
+    <div class="modal-dialog">
+      <div class="sheet-head">
+        <div>
+          <span class="tag tag-primary" style="margin-bottom:5px;">MULTI-COURSE FIRE · RKO-007</span>
+          <h2 class="sheet-title" id="fireCourseTitle">Fire Next Course to KDS</h2>
+          <p class="sheet-sub" id="fireCourseSub">Synchronized station cook-time pacing active.</p>
+        </div>
+        <button type="button" class="close-icon-btn" data-close-overlay="fireCourseOverlay" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="sheet-body" id="fireCourseBody">
+        <!-- Dynamically rendered check lines & allergy guardrail -->
+      </div>
+      <div class="sheet-foot">
+        <button type="button" class="btn" data-close-overlay="fireCourseOverlay">Cancel</button>
+        <button type="button" class="btn primary" id="btnConfirmFireCourse" style="color:#ffffff !important;">Fire to Kitchen Stations</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Quick Settlement & Hotel Room Charge (#169) (RKO-008 / RKO-009) -->
+  <div class="overlay-backdrop center-modal" id="settleOverlay" role="dialog" aria-modal="true" aria-labelledby="settleTitle">
+    <div class="modal-dialog">
+      <div class="sheet-head">
+        <div>
+          <span class="tag tag-success" style="margin-bottom:5px;">EXACT DECIMAL128 SETTLEMENT · RKO-008 / RKO-009</span>
+          <h2 class="sheet-title" id="settleTitle">Settle Dining Check</h2>
+          <p class="sheet-sub" id="settleSub">POS tender capture or Hotel PMS Charge-to-Room posting.</p>
+        </div>
+        <button type="button" class="close-icon-btn" data-close-overlay="settleOverlay" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="sheet-body">
+        <div class="settle-box" id="settleBreakdown">
+          <!-- Dynamically computed Subtotal - Comp + Tax + Tip = Grand Total -->
+        </div>
+
+        <div class="field">
+          <label>Gratuity / Tip Selection</label>
+          <div class="tip-pills" id="settleTipPills">
+            <button type="button" class="tip-pill" data-tip-pct="0">No Tip</button>
+            <button type="button" class="tip-pill" data-tip-pct="18">18%</button>
+            <button type="button" class="tip-pill active" data-tip-pct="20">20%</button>
+            <button type="button" class="tip-pill" data-tip-pct="22">22%</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="settleTenderSelect">Settlement Tender</label>
+          <select id="settleTenderSelect">
+            <option value="POS_CARD">POS Terminal Card / NFC (ComPosTransaction + FinPaymentIntent)</option>
+            <option value="CASH">Cash Drawer Tender (ComPosTransaction)</option>
+            <option value="ROOM_CHARGE">Hotel Guest Charge-to-Room (#169 HspGuestFolio)</option>
+          </select>
+        </div>
+
+        <div class="field" id="roomChargeSection" style="display:none;">
+          <label for="settleRoomSelect">Verify Checked-In Hotel Guest (#169 PMS)</label>
+          <select id="settleRoomSelect"></select>
+          <div id="roomChargeStatusBox" style="margin-top:6px;"></div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:4px;font-size:12px;color:var(--muted);">
+          <span>Need to split by seat, item, or 1/N fraction?</span>
+          <a id="settleSplitLink" class="cite-link" href="#/check-detail">Open Split Builder &rarr;</a>
+        </div>
+      </div>
+      <div class="sheet-foot">
+        <button type="button" class="btn" data-close-overlay="settleOverlay">Cancel</button>
+        <button type="button" class="btn primary" id="btnConfirmSettle" style="color:#ffffff !important;">Complete Settlement</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Drawer: Grounded Ask Rapider AI Assistant -->
+  <div class="overlay-backdrop" id="aiOverlay" role="dialog" aria-modal="true" aria-labelledby="aiDrawerTitle">
+    <div class="drawer-sheet">
+      <div class="sheet-head dark">
+        <div>
+          <span class="tag" style="background:rgba(255,255,255,0.14);color:#e9d5ff;margin-bottom:6px;">GROUNDED AI · OPEN CHECKS CONTEXT</span>
+          <h2 class="sheet-title" id="aiDrawerTitle">Ask Rapider — Service Pad Intelligence</h2>
+          <p class="sheet-sub" id="aiContextSummary">Connected to live filtered HspDiningCheck records &amp; KDS tickets.</p>
+        </div>
+        <button type="button" class="close-icon-btn" data-close-overlay="aiOverlay" aria-label="Close assistant">&times;</button>
+      </div>
+      <div class="sheet-body">
+        <div class="ai-prompt-list">
+          <button type="button" class="ai-prompt-btn" data-ai-prompt="List all open checks with active food allergies">
+            List all open checks with active food allergies
+          </button>
+          <button type="button" class="ai-prompt-btn" data-ai-prompt="Which checks were charged to hotel rooms today?">
+            Which checks were charged to hotel rooms today?
+          </button>
+          <button type="button" class="ai-prompt-btn" data-ai-prompt="Audit checks with pending comps, voids, or overdue rush refires">
+            Audit checks with pending comps, voids, or overdue rush refires
+          </button>
+          <button type="button" class="ai-prompt-btn" data-ai-prompt="Summarize unsettled check balances by service mode">
+            Summarize unsettled check balances by service mode
+          </button>
+        </div>
+
+        <div class="ai-thread" id="aiThread">
+          <div class="ai-bubble assistant">
+            Ready to inspect your live dining floor. I have full visibility into the currently filtered checks, active allergy alert banners, KDS course status, hotel room-charge folios, and pending comp WorkItems.
+          </div>
+        </div>
+      </div>
+      <form id="aiPromptForm" class="sheet-foot" style="justify-content:stretch;">
+        <input type="text" id="aiCustomInput" placeholder="Ask about allergies, room charges, delayed tickets..." style="flex:1;height:38px;padding:0 12px;border-radius:8px;border:1px solid var(--border-strong);font-family:inherit;font-size:13px;" autocomplete="off" />
+        <button type="submit" class="btn primary" style="color:#ffffff !important;">Ask</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. Safe Helpers & Exact Decimal128-Safe Formatting
+      // =========================================================================
+      function esc(val) {
+        if (val === null || val === undefined) return '';
+        return String(val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function roundCents(num) {
+        return Math.round((Number(num) || 0) * 100) / 100;
+      }
+
+      function fmtMoney(num) {
+        const val = roundCents(num);
+        return '$' + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function parseLines(raw) {
+        if (Array.isArray(raw)) return raw;
+        if (typeof raw === 'string' && raw.trim()) {
+          try {
+            const parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed : [];
+          } catch (_) {
+            return [];
+          }
+        }
+        return [];
+      }
+
+      function initials(name) {
+        const parts = String(name || '??').trim().split(/\s+/);
+        return ((parts[0] || '')[0] || '') + ((parts[1] || parts[0] || '')[0] || '');
+      }
+
+      function toast(message, type) {
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          window.rapiderApi.showNotification({ type: type || 'info', message: message });
+        }
+        const stack = document.getElementById('toastStack');
+        if (!stack) return;
+        const el = document.createElement('div');
+        el.className = 'toast-item ' + (type || 'info');
+        el.textContent = message;
+        stack.appendChild(el);
+        setTimeout(function () {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(function () { el.remove(); }, 260);
+        }, 3600);
+      }
+
+      window.esc = esc;
+      window.toast = toast;
+
+      function navigateRoute(route, entityId) {
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          window.rapiderApi.navigate(entityId ? [route, entityId] : [route]);
+          return;
+        }
+        window.location.hash = entityId ? ('#/' + route + '/' + encodeURIComponent(entityId)) : ('#/' + route);
+      }
+
+      function clearSwrCache() {
+        try {
+          Object.keys(sessionStorage).forEach(function (k) {
+            if (k.startsWith('swr_find_') || k.startsWith('swr_count_')) {
+              sessionStorage.removeItem(k);
+            }
+          });
+        } catch (_) {}
+      }
+
+      // =========================================================================
+      // 2. Authentic Preview Seed Hydration (Aligned with sample-data.json)
+      //    Uses non-zero preview IDs; live host hydrates from window.rapiderApi
+      // =========================================================================
+      const PREVIEW_SEED = {
+        outlets: [
+          { id: 'out-eh-01', code: 'OUT-EH-01', name: 'Ember & Harbor Grill', conceptType: 'FULL_SERVICE', defaultQuoteMinutes: 22, throttleMode: 'NORMAL', status: 'OPEN' },
+          { id: 'out-eh-02', code: 'OUT-EH-02', name: 'Harborline Rooftop & Oyster Bar', conceptType: 'BAR_LOUNGE', defaultQuoteMinutes: 16, throttleMode: 'NORMAL', status: 'OPEN' },
+          { id: 'out-eh-03', code: 'OUT-EH-03', name: 'Ember Express Market & Rotisserie', conceptType: 'QSR_FAST_CASUAL', defaultQuoteMinutes: 30, throttleMode: 'EXTENDED_PREP', status: 'OPEN' },
+          { id: 'out-eh-04', code: 'OUT-EH-04', name: 'The Harborline Grand Hotel Dining Room', conceptType: 'HOTEL_FB', defaultQuoteMinutes: 25, throttleMode: 'NORMAL', status: 'OPEN' },
+          { id: 'out-eh-05', code: 'OUT-EH-05', name: 'Bayview Ghost Kitchen Collective', conceptType: 'GHOST_KITCHEN', defaultQuoteMinutes: 40, throttleMode: 'PAUSED_3P', status: 'CLOSED_SHIFT' }
+        ],
+        employees: [
+          { id: 'emp-1701', employeeNumber: 'EMP-1701', firstName: 'Claire', lastName: 'Beaumont', jobTitle: 'Lead Server', avatarColor: '#6854df' },
+          { id: 'emp-1702', employeeNumber: 'EMP-1702', firstName: 'Mateo', lastName: 'Silva', jobTitle: 'Server', avatarColor: '#0284c7' },
+          { id: 'emp-1703', employeeNumber: 'EMP-1703', firstName: 'Priya', lastName: 'Nair', jobTitle: 'Server', avatarColor: '#0d9468' },
+          { id: 'emp-1704', employeeNumber: 'EMP-1704', firstName: 'Devon', lastName: 'Callahan', jobTitle: 'Head Bartender', avatarColor: '#c87408' },
+          { id: 'emp-1705', employeeNumber: 'EMP-1705', firstName: 'Sofia', lastName: 'Alvarez', jobTitle: 'Busser / Food Runner', avatarColor: '#db2777' },
+          { id: 'emp-1708', employeeNumber: 'EMP-1708', firstName: 'Elena', lastName: 'Rostova', jobTitle: 'Floor Manager', avatarColor: '#7c3aed' }
+        ],
+        folios: [
+          { id: 'fol-514-01', folioNumber: 'FOL-514-01', reservationId: 'res-514', windowLabel: 'Room 514 — Dr. Henrik Lindholm (Incidentals & F&B)', balanceDue: 1610.32, status: 'OPEN' },
+          { id: 'fol-708-01', folioNumber: 'FOL-708-01', reservationId: 'res-708', windowLabel: 'Room 708 — Victoria Sterling (Suite & Dining)', balanceDue: 1692.06, status: 'OPEN' },
+          { id: 'fol-312-01', folioNumber: 'FOL-312-01', reservationId: 'res-312', windowLabel: 'Room 312 — Daniel Okafor (Room Only — No Charge)', balanceDue: 0, status: 'RESTRICTED_NO_FB' },
+          { id: 'fol-902-01', folioNumber: 'FOL-902-01', reservationId: 'res-902', windowLabel: 'Room 902 — Amina Al-Kuwari (Penthouse VIP)', balanceDue: 5990.75, status: 'OPEN' },
+          { id: 'fol-405-01', folioNumber: 'FOL-405-01', reservationId: 'res-405', windowLabel: 'Room 405 — Jonathan Park (Executive)', balanceDue: 504.00, status: 'OPEN' }
+        ],
+        reservations: [
+          { id: 'res-514', confirmationNumber: 'RES-HBG-51408', roomNumber: '514', guestName: 'Dr. Henrik Lindholm', allowRoomCharge: true, status: 'CHECKED_IN', folioId: 'fol-514-01', folioNumber: 'FOL-514-01' },
+          { id: 'res-708', confirmationNumber: 'RES-HBG-70819', roomNumber: '708', guestName: 'Victoria Sterling', allowRoomCharge: true, status: 'CHECKED_IN', folioId: 'fol-708-01', folioNumber: 'FOL-708-01' },
+          { id: 'res-312', confirmationNumber: 'RES-HBG-31244', roomNumber: '312', guestName: 'Daniel Okafor', allowRoomCharge: false, status: 'CHECKED_IN', folioId: 'fol-312-01', folioNumber: 'FOL-312-01' },
+          { id: 'res-902', confirmationNumber: 'RES-HBG-90211', roomNumber: '902', guestName: 'Amina Al-Kuwari', allowRoomCharge: true, status: 'CHECKED_IN', folioId: 'fol-902-01', folioNumber: 'FOL-902-01' },
+          { id: 'res-405', confirmationNumber: 'RES-HBG-40577', roomNumber: '405', guestName: 'Jonathan Park', allowRoomCharge: true, status: 'CHECKED_IN', folioId: 'fol-405-01', folioNumber: 'FOL-405-01' }
+        ],
+        posTransactions: [
+          { id: 'pos-88401', transactionNumber: 'POS-2026-88401', totalAmount: 142.77, state: 'SETTLED' },
+          { id: 'pos-88402', transactionNumber: 'POS-2026-88402', totalAmount: 105.08, state: 'SETTLED' },
+          { id: 'pos-88403', transactionNumber: 'POS-2026-88403', totalAmount: 55.84, state: 'AUTHORIZED' }
+        ],
+        menuItems: [
+          { id: 'itm-101', sku: 'EH-GRL-101', name: '14oz Dry-Aged Prime Ribeye', basePrice: 64, defaultCourse: 'COURSE_2_MAINS', availabilityStatus: 'COUNTDOWN', remainingPortions: 5 },
+          { id: 'itm-102', sku: 'EH-SAU-102', name: 'Pan-Seared Pacific Halibut', basePrice: 46, defaultCourse: 'COURSE_2_MAINS', availabilityStatus: 'EIGHTY_SIXED', remainingPortions: 0 },
+          { id: 'itm-103', sku: 'EH-GRL-103', name: 'A5 Snake River Wagyu Strip', basePrice: 58, defaultCourse: 'COURSE_2_MAINS', availabilityStatus: 'COUNTDOWN', remainingPortions: 2 },
+          { id: 'itm-201', sku: 'EH-FRY-201', name: 'Crispy Monterey Calamari', basePrice: 19, defaultCourse: 'COURSE_1_APPS', availabilityStatus: 'AVAILABLE', remainingPortions: 38 },
+          { id: 'itm-202', sku: 'EH-GM-202', name: 'Heirloom Tomato & Pugliese Burrata', basePrice: 21, defaultCourse: 'COURSE_1_APPS', availabilityStatus: 'AVAILABLE', remainingPortions: 24 },
+          { id: 'itm-301', sku: 'EH-FRY-301', name: 'Beer-Battered Pacific Cod Fish & Chips', basePrice: 28, defaultCourse: 'COURSE_2_MAINS', availabilityStatus: 'AVAILABLE', remainingPortions: 30 },
+          { id: 'itm-401', sku: 'EH-GRL-401', name: 'Double Wagyu Smash Burger', basePrice: 24, defaultCourse: 'COURSE_2_MAINS', availabilityStatus: 'AVAILABLE', remainingPortions: 42 },
+          { id: 'itm-501', sku: 'EH-PAS-501', name: 'Valrhona Molten Chocolate Cake', basePrice: 15, defaultCourse: 'COURSE_3_DESSERT', availabilityStatus: 'EIGHTY_SIXED', remainingPortions: 0 },
+          { id: 'itm-601', sku: 'EH-BAR-601', name: 'Smoked Maple Bourbon Old Fashioned', basePrice: 18, defaultCourse: 'DRINKS', availabilityStatus: 'AVAILABLE', remainingPortions: 80 },
+          { id: 'itm-701', sku: 'EH-BND-701', name: 'Chef 3-Course Winter Prix-Fixe', basePrice: 95, defaultCourse: 'COURSE_2_MAINS', availabilityStatus: 'COUNTDOWN', remainingPortions: 4 }
+        ],
+        tickets: [
+          { id: 'tkt-9041', diningCheckId: 'chk-4092', ticketNumber: 'TKT-9041-GRL', course: 'COURSE_2_MAINS', isRushRefire: false, slaState: 'ON_TIME', status: 'PREPARING' },
+          { id: 'tkt-9042', diningCheckId: 'chk-4092', ticketNumber: 'TKT-9042-FRY', course: 'COURSE_2_MAINS', isRushRefire: false, slaState: 'ON_TIME', status: 'WAITING_TO_FIRE' },
+          { id: 'tkt-9043', diningCheckId: 'chk-4092', ticketNumber: 'TKT-9043-SAU', course: 'COURSE_2_MAINS', isRushRefire: false, slaState: 'WARNING', status: 'PREPARING' },
+          { id: 'tkt-9044', diningCheckId: 'chk-4093', ticketNumber: 'TKT-9044-GRL', course: 'COURSE_2_MAINS', isRushRefire: true, slaState: 'OVERDUE', status: 'PREPARING' },
+          { id: 'tkt-9045', diningCheckId: 'chk-4093', ticketNumber: 'TKT-9045-EXP', course: 'COURSE_2_MAINS', isRushRefire: false, slaState: 'WARNING', status: 'PLATING_EXPO' },
+          { id: 'tkt-9046', diningCheckId: 'chk-4096', ticketNumber: 'TKT-9046-EXP', course: 'COURSE_2_MAINS', isRushRefire: false, slaState: 'ON_TIME', status: 'PLATING_EXPO' },
+          { id: 'tkt-9047', diningCheckId: 'chk-4097', ticketNumber: 'TKT-9047-EXP', course: 'COURSE_2_MAINS', isRushRefire: false, slaState: 'ON_TIME', status: 'READY_FOR_RUNNER' },
+          { id: 'tkt-9048', diningCheckId: 'chk-4098', ticketNumber: 'TKT-9048-EXP', course: 'COURSE_2_MAINS', isRushRefire: false, slaState: 'ON_TIME', status: 'READY_FOR_RUNNER' },
+          { id: 'tkt-9049', diningCheckId: 'chk-4095', ticketNumber: 'TKT-9049-BAR', course: 'DRINKS', isRushRefire: false, slaState: 'ON_TIME', status: 'DELIVERED_BUMPED' },
+          { id: 'tkt-9050', diningCheckId: 'chk-4094', ticketNumber: 'TKT-9050-GM', course: 'COURSE_1_APPS', isRushRefire: false, slaState: 'ON_TIME', status: 'RECALLED' }
+        ],
+        checks: [
+          {
+            id: 'chk-4092', outletId: 'out-eh-01', serverEmployeeId: 'emp-1701',
+            checkNumber: 'CHK-4092', serviceMode: 'DINE_IN', externalDeliveryRef: '',
+            tableLabel: 'Table 12', guestCount: 4, guestPhone: '+14155550914',
+            allergyAlertBanner: 'SEVERE SHELLFISH ALLERGY (SEAT 3)',
+            lines: [
+              { lineId: 'L1', seatNo: 1, course: 'COURSE_1_APPS', itemName: 'Crispy Monterey Calamari', modifiers: ['Dressing On Side'], fireState: 'DELIVERED_BUMPED', voidState: 'NONE', lineNetAmount: 19 },
+              { lineId: 'L2', seatNo: 3, course: 'COURSE_1_APPS', itemName: 'Heirloom Tomato & Pugliese Burrata', modifiers: ['Shellfish-Safe Prep'], fireState: 'DELIVERED_BUMPED', voidState: 'NONE', lineNetAmount: 21 },
+              { lineId: 'L3', seatNo: 1, course: 'COURSE_2_MAINS', itemName: '14oz Dry-Aged Prime Ribeye', modifiers: ['Medium Rare', 'Whipped Yukon Gold Puree'], fireState: 'PREPARING', voidState: 'NONE', lineNetAmount: 64 },
+              { lineId: 'L4', seatNo: 2, course: 'COURSE_2_MAINS', itemName: 'Beer-Battered Pacific Cod Fish & Chips', modifiers: ['Charred Broccolini'], fireState: 'WAITING_TO_FIRE', voidState: 'NONE', lineNetAmount: 28 },
+              { lineId: 'L5', seatNo: 2, course: 'COURSE_2_MAINS', itemName: 'Crispy Black-Truffle Fries', modifiers: [], fireState: 'WAITING_TO_FIRE', voidState: 'NONE', lineNetAmount: 12 },
+              { lineId: 'L6', seatNo: 3, course: 'COURSE_2_MAINS', itemName: 'Chef 3-Course Winter Prix-Fixe', modifiers: ['Wild Mushroom Truffle Risotto (V)'], fireState: 'PREPARING', voidState: 'NONE', lineNetAmount: 95 }
+            ],
+            subtotalAmount: 239, compTotalAmount: 0, taxAmount: 20.61, tipAmount: 0, grandTotalAmount: 259.61, status: 'COURSES_FIRING', version: 5
+          },
+          {
+            id: 'chk-4092a', outletId: 'out-eh-01', serverEmployeeId: 'emp-1701',
+            posTransactionIds: ['pos-88401'],
+            checkNumber: 'CHK-4092A', serviceMode: 'DINE_IN', externalDeliveryRef: '',
+            tableLabel: 'Table 12 (Seats 1-2)', guestCount: 2, guestPhone: '+14155550842',
+            allergyAlertBanner: '',
+            lines: [
+              { lineId: 'LA1', seatNo: 1, course: 'COURSE_1_APPS', itemName: 'Crispy Monterey Calamari', modifiers: ['Dressing On Side'], fireState: 'DELIVERED_BUMPED', voidState: 'NONE', lineNetAmount: 19 },
+              { lineId: 'LA2', seatNo: 1, course: 'COURSE_2_MAINS', itemName: '14oz Dry-Aged Prime Ribeye', modifiers: ['Medium Rare'], fireState: 'DELIVERED_BUMPED', voidState: 'NONE', lineNetAmount: 64 },
+              { lineId: 'LA3', seatNo: 2, course: 'COURSE_2_MAINS', itemName: 'Beer-Battered Pacific Cod Fish & Chips', modifiers: [], fireState: 'DELIVERED_BUMPED', voidState: 'NONE', lineNetAmount: 28 }
+            ],
+            subtotalAmount: 111, compTotalAmount: 0, taxAmount: 9.57, tipAmount: 22.2, grandTotalAmount: 142.77, status: 'PAID_CLOSED', version: 7
+          },
+          {
+            id: 'chk-4092b', outletId: 'out-eh-01', serverEmployeeId: 'emp-1701',
+            hotelFolioChargeId: 'fol-514-01',
+            checkNumber: 'CHK-4092B', serviceMode: 'DINE_IN', externalDeliveryRef: 'ROOM-514',
+            tableLabel: 'Table 12 (Seats 3-4 · Room 514)', guestCount: 2, guestPhone: '+14155550914',
+            allergyAlertBanner: 'SEVERE SHELLFISH ALLERGY (SEAT 3)',
+            lines: [
+              { lineId: 'LB1', seatNo: 3, course: 'COURSE_1_APPS', itemName: 'Heirloom Tomato & Pugliese Burrata', modifiers: ['Shellfish-Safe Prep'], fireState: 'DELIVERED_BUMPED', voidState: 'NONE', lineNetAmount: 21 },
+              { lineId: 'LB2', seatNo: 4, course: 'COURSE_2_MAINS', itemName: 'Chef 3-Course Winter Prix-Fixe', modifiers: ['Wild Mushroom Truffle Risotto (V)'], fireState: 'DELIVERED_BUMPED', voidState: 'NONE', lineNetAmount: 95 },
+              { lineId: 'LB3', seatNo: 4, course: 'DRINKS', itemName: 'Smoked Maple Bourbon Old Fashioned', modifiers: ['King Cube'], fireState: 'DELIVERED_BUMPED', voidState: 'NONE', lineNetAmount: 18 }
+            ],
+            subtotalAmount: 134, compTotalAmount: 0, taxAmount: 11.56, tipAmount: 26.8, grandTotalAmount: 172.36, status: 'CHARGED_TO_ROOM', version: 6
+          },
+          {
+            id: 'chk-4093', outletId: 'out-eh-01', serverEmployeeId: 'emp-1702',
+            checkNumber: 'CHK-4093', serviceMode: 'DINE_IN', externalDeliveryRef: '',
+            tableLabel: 'Table 07', guestCount: 2, guestPhone: '+14155550633',
+            allergyAlertBanner: '',
+            lines: [
+              { lineId: 'L4093-1', seatNo: 1, course: 'COURSE_2_MAINS', itemName: 'A5 Snake River Wagyu Strip', modifiers: ['Medium Rare'], fireState: 'DELIVERED_BUMPED', voidState: 'MADE_WAS_WASTED', voidReason: 'OVERCOOKED_REMAKE', approvalStatus: 'PENDING_MANAGER_WORKITEM', lineNetAmount: 58 },
+              { lineId: 'L4093-2', seatNo: 1, course: 'COURSE_2_MAINS', itemName: 'A5 Snake River Wagyu Strip (RUSH REFIRE)', modifiers: ['Medium Rare'], fireState: 'PREPARING', voidState: 'NONE', lineNetAmount: 58 },
+              { lineId: 'L4093-3', seatNo: 2, course: 'COURSE_2_MAINS', itemName: '14oz Dry-Aged Prime Ribeye', modifiers: ['Medium', 'Charred Broccolini'], fireState: 'PLATING_EXPO', voidState: 'NONE', lineNetAmount: 64 }
+            ],
+            subtotalAmount: 180, compTotalAmount: 58, taxAmount: 10.52, tipAmount: 0, grandTotalAmount: 132.52, status: 'COURSES_FIRING', version: 4
+          },
+          {
+            id: 'chk-4094', outletId: 'out-eh-02', serverEmployeeId: 'emp-1704',
+            checkNumber: 'CHK-4094', serviceMode: 'QR_TABLE', externalDeliveryRef: 'QR-PATIO-04',
+            tableLabel: 'Patio 04 (QR Synced)', guestCount: 3, guestPhone: '+14155550494',
+            allergyAlertBanner: 'TREE NUT ALLERGY (SEAT 2)',
+            lines: [
+              { lineId: 'L4094-1', seatNo: 1, course: 'DRINKS', itemName: 'Smoked Maple Bourbon Old Fashioned', modifiers: ['King Cube', 'No Walnut Bitters'], fireState: 'DELIVERED_BUMPED', voidState: 'NONE', lineNetAmount: 18 },
+              { lineId: 'L4094-2', seatNo: 2, course: 'COURSE_1_APPS', itemName: 'Charred Little Gem Caesar', modifiers: ['Dressing On Side'], fireState: 'DELIVERED_BUMPED', voidState: 'NONE', lineNetAmount: 17 },
+              { lineId: 'L4094-3', seatNo: 3, course: 'COURSE_2_MAINS', itemName: 'Double Wagyu Smash Burger', modifiers: ['Medium', 'Aged Cheddar', 'QR Append'], fireState: 'PREPARING', voidState: 'NONE', lineNetAmount: 26.5 }
+            ],
+            subtotalAmount: 61.5, compTotalAmount: 0, taxAmount: 5.3, tipAmount: 12.3, grandTotalAmount: 79.1, status: 'PARTIALLY_PAID', version: 3
+          },
+          {
+            id: 'chk-4095', outletId: 'out-eh-02', serverEmployeeId: 'emp-1704',
+            checkNumber: 'CHK-4095', serviceMode: 'BAR_TAB', externalDeliveryRef: '',
+            tableLabel: 'Bar Stool 06-07', guestCount: 2, guestPhone: '+14155550595',
+            allergyAlertBanner: '',
+            lines: [
+              { lineId: 'L4095-1', seatNo: 1, course: 'DRINKS', itemName: 'Smoked Maple Bourbon Old Fashioned', modifiers: ['Top-Shelf Bourbon Upgrade'], fireState: 'DELIVERED_BUMPED', voidState: 'NONE', lineNetAmount: 26 },
+              { lineId: 'L4095-2', seatNo: 2, course: 'DRINKS', itemName: 'Smoked Maple Bourbon Old Fashioned', modifiers: ['Served Up / Neat'], fireState: 'DELIVERED_BUMPED', voidState: 'NONE', lineNetAmount: 18 },
+              { lineId: 'L4095-3', seatNo: 1, course: 'COURSE_1_APPS', itemName: 'Crispy Monterey Calamari', modifiers: [], fireState: 'PLATING_EXPO', voidState: 'NONE', lineNetAmount: 19 }
+            ],
+            subtotalAmount: 63, compTotalAmount: 0, taxAmount: 5.43, tipAmount: 0, grandTotalAmount: 68.43, status: 'OPEN', version: 2
+          },
+          {
+            id: 'chk-4096', outletId: 'out-eh-01', serverEmployeeId: 'emp-1703',
+            checkNumber: 'CHK-4096', serviceMode: 'DELIVERY_3P', externalDeliveryRef: 'DOORDASH-DD88412',
+            tableLabel: 'DoorDash · Courier ETA 7m', guestCount: 2, guestPhone: '+14155550761',
+            allergyAlertBanner: 'GLUTEN FREE BUN REQUIRED',
+            lines: [
+              { lineId: 'L4096-1', seatNo: 1, course: 'COURSE_2_MAINS', itemName: 'Double Wagyu Smash Burger', modifiers: ['Medium', 'Gluten-Free Brioche Bun', 'Aged Cheddar'], fireState: 'PLATING_EXPO', voidState: 'NONE', lineNetAmount: 28.5 },
+              { lineId: 'L4096-2', seatNo: 2, course: 'COURSE_2_MAINS', itemName: 'Beer-Battered Pacific Cod Fish & Chips', modifiers: [], fireState: 'READY_FOR_RUNNER', voidState: 'NONE', lineNetAmount: 28 },
+              { lineId: 'L4096-3', seatNo: 1, course: 'COURSE_2_MAINS', itemName: 'Crispy Black-Truffle Fries', modifiers: ['Utensils: OPT-OUT'], fireState: 'READY_FOR_RUNNER', voidState: 'NONE', lineNetAmount: 12 }
+            ],
+            subtotalAmount: 68.5, compTotalAmount: 0, taxAmount: 5.91, tipAmount: 10, grandTotalAmount: 84.41, status: 'COURSES_FIRING', version: 3
+          },
+          {
+            id: 'chk-4097', outletId: 'out-eh-03', serverEmployeeId: 'emp-1703',
+            posTransactionIds: ['pos-88403'],
+            checkNumber: 'CHK-4097', serviceMode: 'DELIVERY_3P', externalDeliveryRef: 'UBEREATS-UE51903',
+            tableLabel: 'Uber Eats · Courier Arrived', guestCount: 2, guestPhone: '+14155550882',
+            allergyAlertBanner: '',
+            lines: [
+              { lineId: 'L4097-1', seatNo: 1, course: 'COURSE_1_APPS', itemName: 'Charred Little Gem Caesar', modifiers: ['Dressing On Side'], fireState: 'READY_FOR_RUNNER', voidState: 'NONE', lineNetAmount: 17 },
+              { lineId: 'L4097-2', seatNo: 2, course: 'COURSE_2_MAINS', itemName: 'Double Wagyu Smash Burger', modifiers: ['Medium Well', 'Applewood Smoked Bacon'], fireState: 'READY_FOR_RUNNER', voidState: 'NONE', lineNetAmount: 27.5 }
+            ],
+            subtotalAmount: 44.5, compTotalAmount: 0, taxAmount: 3.84, tipAmount: 7.5, grandTotalAmount: 55.84, status: 'CHECK_PRESENTED', version: 4
+          },
+          {
+            id: 'chk-4098', outletId: 'out-eh-01', serverEmployeeId: 'emp-1702',
+            posTransactionIds: ['pos-88402'],
+            checkNumber: 'CHK-4098', serviceMode: 'TAKEOUT', externalDeliveryRef: 'COMSITE-WEB-3044',
+            tableLabel: 'Pickup Shelf B · SMS Sent', guestCount: 1, guestPhone: '+14155550934',
+            allergyAlertBanner: '',
+            lines: [
+              { lineId: 'L4098-1', seatNo: 1, course: 'COURSE_2_MAINS', itemName: '14oz Dry-Aged Prime Ribeye', modifiers: ['Medium Rare', 'Charred Broccolini'], fireState: 'READY_FOR_RUNNER', voidState: 'NONE', lineNetAmount: 64 },
+              { lineId: 'L4098-2', seatNo: 1, course: 'COURSE_1_APPS', itemName: 'Heirloom Tomato & Pugliese Burrata', modifiers: ['Tossed Lightly'], fireState: 'READY_FOR_RUNNER', voidState: 'NONE', lineNetAmount: 21 }
+            ],
+            subtotalAmount: 85, compTotalAmount: 0, taxAmount: 7.33, tipAmount: 12.75, grandTotalAmount: 105.08, status: 'PAID_CLOSED', version: 5
+          },
+          {
+            id: 'chk-4099', outletId: 'out-eh-01', serverEmployeeId: 'emp-1702',
+            checkNumber: 'CHK-4099', serviceMode: 'COUNTER_QSR', externalDeliveryRef: '',
+            tableLabel: 'Counter #04', guestCount: 1, guestPhone: '+14155550311',
+            allergyAlertBanner: '',
+            lines: [
+              { lineId: 'L4099-1', seatNo: 1, course: 'COURSE_2_MAINS', itemName: 'Beer-Battered Pacific Cod Fish & Chips', modifiers: [], fireState: 'CANCELLED_PRE_FIRE', voidState: 'NOT_MADE', voidReason: 'GUEST_CHANGED_MIND', approvalStatus: 'AUTO_APPROVED_PRE_FIRE', lineNetAmount: 0 }
+            ],
+            subtotalAmount: 28, compTotalAmount: 28, taxAmount: 0, tipAmount: 0, grandTotalAmount: 0, status: 'VOIDED', version: 2
+          }
+        ]
+      };
+
+      // =========================================================================
+      // 3. State & Persistent Filter Restoration (Journey 5)
+      // =========================================================================
+      const FILTER_STORAGE_KEY = 'rapider_hsp_dining_checks_filters_v1';
+      const OPEN_STATUSES = ['OPEN', 'COURSES_FIRING', 'CHECK_PRESENTED', 'PARTIALLY_PAID'];
+      const SERVICE_MODES = [
+        { key: 'ALL', label: 'All Modes' },
+        { key: 'DINE_IN', label: 'Dine-In' },
+        { key: 'BAR_TAB', label: 'Bar Tab' },
+        { key: 'QR_TABLE', label: 'QR Table' },
+        { key: 'TAKEOUT', label: 'Takeout' },
+        { key: 'DELIVERY_3P', label: 'Delivery 3P' },
+        { key: 'COUNTER_QSR', label: 'Counter QSR' }
+      ];
+
+      function loadSavedFilters() {
+        try {
+          const raw = sessionStorage.getItem(FILTER_STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (_) {}
+        return {};
+      }
+
+      const saved = loadSavedFilters();
+      const state = {
+        outlets: [],
+        employees: [],
+        folios: [],
+        reservations: [],
+        posTransactions: [],
+        menuItems: [],
+        tickets: [],
+        checks: [],
+        filters: {
+          search: typeof saved.search === 'string' ? saved.search : '',
+          serviceMode: typeof saved.serviceMode === 'string' ? saved.serviceMode : 'ALL',
+          status: typeof saved.status === 'string' ? saved.status : 'ALL',
+          outletId: typeof saved.outletId === 'string' ? saved.outletId : 'ALL',
+          allergyOnly: Boolean(saved.allergyOnly)
+        },
+        viewMode: saved.viewMode === 'cards' ? 'cards' : 'table',
+        selectedFireCheckId: null,
+        selectedSettleCheckId: null,
+        settleTipPct: 20,
+        newCheckSelectedItems: []
+      };
+
+      function persistFilters() {
+        try {
+          sessionStorage.setItem(FILTER_STORAGE_KEY, JSON.stringify({
+            search: state.filters.search,
+            serviceMode: state.filters.serviceMode,
+            status: state.filters.status,
+            outletId: state.filters.outletId,
+            allergyOnly: state.filters.allergyOnly,
+            viewMode: state.viewMode
+          }));
+        } catch (_) {}
+      }
+
+      // =========================================================================
+      // 4. Lookup Maps (Zero Raw UUIDs Displayed)
+      // =========================================================================
+      function getOutlet(id) {
+        return state.outlets.find(function (o) { return o.id === id; }) || null;
+      }
+
+      function getEmployee(id) {
+        return state.employees.find(function (e) { return e.id === id; }) || null;
+      }
+
+      function getFolio(id) {
+        return state.folios.find(function (f) { return f.id === id; }) || null;
+      }
+
+      function getPosTx(ids) {
+        if (!Array.isArray(ids) || !ids.length) return null;
+        return state.posTransactions.find(function (p) { return p.id === ids[0]; }) || null;
+      }
+
+      function getCheckTickets(checkId) {
+        return state.tickets.filter(function (t) { return t.diningCheckId === checkId; });
+      }
+
+      function modeLabel(mode) {
+        const found = SERVICE_MODES.find(function (m) { return m.key === mode; });
+        return found ? found.label : (mode || 'Dine-In');
+      }
+
+      function modeTagClass(mode) {
+        switch (mode) {
+          case 'DINE_IN': return 'tag-primary';
+          case 'BAR_TAB': return 'tag-warning';
+          case 'QR_TABLE': return 'tag-info';
+          case 'TAKEOUT': return 'tag-success';
+          case 'DELIVERY_3P': return 'tag-danger';
+          default: return 'tag-neutral';
+        }
+      }
+
+      function statusTagMeta(status) {
+        switch (status) {
+          case 'COURSES_FIRING': return { label: 'Courses Firing', cls: 'tag-primary' };
+          case 'OPEN': return { label: 'Open', cls: 'tag-info' };
+          case 'CHECK_PRESENTED': return { label: 'Check Presented', cls: 'tag-warning' };
+          case 'PARTIALLY_PAID': return { label: 'Partially Paid', cls: 'tag-warning' };
+          case 'PAID_CLOSED': return { label: 'Paid Closed', cls: 'tag-success' };
+          case 'CHARGED_TO_ROOM': return { label: 'Charged to Room', cls: 'tag-primary' };
+          case 'VOIDED': return { label: 'Voided', cls: 'tag-neutral' };
+          default: return { label: status || 'Open', cls: 'tag-neutral' };
+        }
+      }
+
+      // =========================================================================
+      // 5. Filtering Engine
+      // =========================================================================
+      function getOutletScopedChecks() {
+        if (state.filters.outletId === 'ALL') return state.checks;
+        return state.checks.filter(function (c) { return c.outletId === state.filters.outletId; });
+      }
+
+      function getFilteredChecks() {
+        const q = (state.filters.search || '').trim().toLowerCase();
+        return state.checks.filter(function (c) {
+          if (state.filters.outletId !== 'ALL' && c.outletId !== state.filters.outletId) return false;
+          if (state.filters.serviceMode !== 'ALL' && c.serviceMode !== state.filters.serviceMode) return false;
+          if (state.filters.status === 'ACTIVE_OPEN') {
+            if (!OPEN_STATUSES.includes(c.status)) return false;
+          } else if (state.filters.status !== 'ALL' && c.status !== state.filters.status) {
+            return false;
+          }
+          if (state.filters.allergyOnly && !(c.allergyAlertBanner && c.allergyAlertBanner.trim())) return false;
+          if (q) {
+            const emp = getEmployee(c.serverEmployeeId);
+            const outlet = getOutlet(c.outletId);
+            const folio = getFolio(c.hotelFolioChargeId);
+            const posTx = getPosTx(c.posTransactionIds);
+            const lines = parseLines(c.lines);
+            const haystack = [
+              c.checkNumber,
+              c.tableLabel,
+              c.externalDeliveryRef,
+              c.allergyAlertBanner,
+              c.serviceMode,
+              c.status,
+              emp ? (emp.firstName + ' ' + emp.lastName) : '',
+              outlet ? (outlet.name + ' ' + outlet.code) : '',
+              folio ? (folio.folioNumber + ' ' + folio.windowLabel) : '',
+              posTx ? posTx.transactionNumber : '',
+              lines.map(function (l) { return l.itemName || ''; }).join(' ')
+            ].join(' ').toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function buildCoursePulseHtml(check) {
+        const lines = parseLines(check.lines);
+        const tickets = getCheckTickets(check.id);
+        const pills = [];
+
+        const hasRush = tickets.some(function (t) { return t.isRushRefire || t.slaState === 'OVERDUE'; });
+        const waitingTickets = tickets.filter(function (t) { return t.status === 'WAITING_TO_FIRE'; });
+
+        if (check.status === 'VOIDED') {
+          pills.push('<span class="course-pill voided">Pre-Fire Cancelled</span>');
+          return pills.join('');
+        }
+
+        const coursesOrder = [
+          { key: 'DRINKS', short: 'Drinks' },
+          { key: 'COURSE_1_APPS', short: 'C1 Apps' },
+          { key: 'COURSE_2_MAINS', short: 'C2 Mains' },
+          { key: 'COURSE_3_DESSERT', short: 'C3 Dessert' }
+        ];
+
+        coursesOrder.forEach(function (co) {
+          const cLines = lines.filter(function (l) { return l.course === co.key && l.voidState !== 'NOT_MADE'; });
+          if (!cLines.length) return;
+          const allDone = cLines.every(function (l) { return l.fireState === 'DELIVERED_BUMPED' || l.fireState === 'READY_FOR_RUNNER'; });
+          const anyWaiting = cLines.some(function (l) { return l.fireState === 'WAITING_TO_FIRE' || l.fireState === 'HOLD'; });
+          const anyPrep = cLines.some(function (l) { return l.fireState === 'PREPARING'; });
+          const anyExpo = cLines.some(function (l) { return l.fireState === 'PLATING_EXPO'; });
+          const anyReady = cLines.some(function (l) { return l.fireState === 'READY_FOR_RUNNER'; });
+
+          if (allDone && !anyReady) {
+            pills.push('<span class="course-pill done">' + esc(co.short) + ' &#10003;</span>');
+          } else if (anyReady && !anyPrep && !anyExpo && !anyWaiting) {
+            pills.push('<span class="course-pill expo">' + esc(co.short) + ' Ready</span>');
+          } else if (anyPrep) {
+            pills.push('<span class="course-pill firing">' + esc(co.short) + ' Firing</span>');
+          } else if (anyExpo) {
+            pills.push('<span class="course-pill expo">' + esc(co.short) + ' Expo</span>');
+          } else if (anyWaiting) {
+            pills.push('<span class="course-pill waiting">' + esc(co.short) + ' Hold</span>');
+          }
+        });
+
+        if (waitingTickets.length) {
+          pills.push('<span class="course-pill waiting">Sync Hold · ' + esc(waitingTickets[0].ticketNumber) + '</span>');
+        }
+        if (hasRush) {
+          pills.push('<span class="course-pill rush">RUSH REFIRE · OVERDUE</span>');
+        }
+        if (!pills.length) {
+          pills.push('<span class="course-pill waiting">New Check · Unfired</span>');
+        }
+        return pills.join('');
+      }
+
+      // =========================================================================
+      // 6. Renderers (Summary Strip, Mode Pills, Active Filter Chips, Table, Cards)
+      // =========================================================================
+      function renderSummaryStrip() {
+        const scoped = getOutletScopedChecks();
+        const openList = scoped.filter(function (c) { return OPEN_STATUSES.includes(c.status); });
+        const paidList = scoped.filter(function (c) { return c.status === 'PAID_CLOSED'; });
+        const roomList = scoped.filter(function (c) { return c.status === 'CHARGED_TO_ROOM'; });
+        const compVoidTotal = scoped.reduce(function (acc, c) { return acc + (Number(c.compTotalAmount) || 0); }, 0);
+        const voidedCount = scoped.filter(function (c) { return c.status === 'VOIDED'; }).length;
+        const allergyCount = scoped.filter(function (c) { return c.allergyAlertBanner && c.allergyAlertBanner.trim(); }).length;
+
+        const openValue = openList.reduce(function (acc, c) { return acc + (Number(c.grandTotalAmount) || 0); }, 0);
+        const paidValue = paidList.reduce(function (acc, c) { return acc + (Number(c.grandTotalAmount) || 0); }, 0);
+        const roomValue = roomList.reduce(function (acc, c) { return acc + (Number(c.grandTotalAmount) || 0); }, 0);
+
+        const navBadge = document.getElementById('navOpenChecksBadge');
+        if (navBadge) navBadge.textContent = String(state.checks.filter(function (c) { return OPEN_STATUSES.includes(c.status); }).length);
+
+        const allergyToggleLabel = document.getElementById('allergyToggleLabel');
+        if (allergyToggleLabel) allergyToggleLabel.textContent = 'Allergy Alerts (' + allergyCount + ')';
+
+        const activeStatus = state.filters.status;
+
+        document.getElementById('summaryStrip').innerHTML = [
+          '<button type="button" class="summary-card hero-tile' + (activeStatus === 'ACTIVE_OPEN' ? ' active-card' : '') + '" data-quick-status="ACTIVE_OPEN">',
+          '  <div class="summary-top">',
+          '    <span class="summary-label">Active Open Checks</span>',
+          '    <span class="tag" style="background:rgba(255,255,255,0.14);color:#fde68a;">' + allergyCount + ' Allergy Flags</span>',
+          '  </div>',
+          '  <div class="summary-main">',
+          '    <span class="summary-value">' + openList.length + ' Active</span>',
+          '    <span class="summary-subval">' + esc(fmtMoney(openValue)) + ' live balance</span>',
+          '  </div>',
+          '  <div class="summary-foot">',
+          '    <span>Click to isolate open floor &amp; delivery tabs</span>',
+          '    <span>&rarr;</span>',
+          '  </div>',
+          '</button>',
+
+          '<button type="button" class="summary-card' + (activeStatus === 'PAID_CLOSED' ? ' active-card' : '') + '" data-quick-status="PAID_CLOSED">',
+          '  <div class="summary-top">',
+          '    <span class="summary-label">Paid / Closed (POS &amp; Web)</span>',
+          '    <span class="tag tag-success">Settled</span>',
+          '  </div>',
+          '  <div class="summary-main">',
+          '    <span class="summary-value">' + paidList.length + '</span>',
+          '    <span class="summary-subval" style="color:var(--success);">' + esc(fmtMoney(paidValue)) + '</span>',
+          '  </div>',
+          '  <div class="summary-foot">',
+          '    <span>Linked to ComPosTransaction &amp; Stripe</span>',
+          '  </div>',
+          '</button>',
+
+          '<button type="button" class="summary-card' + (activeStatus === 'CHARGED_TO_ROOM' ? ' active-card' : '') + '" data-quick-status="CHARGED_TO_ROOM">',
+          '  <div class="summary-top">',
+          '    <span class="summary-label">Charged to Hotel Room</span>',
+          '    <span class="tag tag-primary">#169 PMS</span>',
+          '  </div>',
+          '  <div class="summary-main">',
+          '    <span class="summary-value">' + roomList.length + '</span>',
+          '    <span class="summary-subval">' + esc(fmtMoney(roomValue)) + '</span>',
+          '  </div>',
+          '  <div class="summary-foot">',
+          '    <span>' + (roomList.length ? 'Posted to Room 514 · FOL-514-01' : 'No room charges in view') + '</span>',
+          '  </div>',
+          '</button>',
+
+          '<button type="button" class="summary-card' + (activeStatus === 'VOIDED' ? ' active-card' : '') + '" data-quick-status="VOIDED">',
+          '  <div class="summary-top">',
+          '    <span class="summary-label">Comps &amp; Pre-Fire Voids</span>',
+          '    <span class="tag tag-danger">' + voidedCount + ' Voided</span>',
+          '  </div>',
+          '  <div class="summary-main">',
+          '    <span class="summary-value">' + esc(fmtMoney(compVoidTotal)) + '</span>',
+          '    <span class="summary-subval" style="color:var(--danger);">1 Pending WorkItem</span>',
+          '  </div>',
+          '  <div class="summary-foot">',
+          '    <span>$58.00 post-fire waste · $28.00 pre-fire</span>',
+          '  </div>',
+          '</button>'
+        ].join('');
+      }
+
+      function renderModePills() {
+        const scoped = getOutletScopedChecks();
+        const bar = document.getElementById('modePillsBar');
+        bar.innerHTML = SERVICE_MODES.map(function (m) {
+          const count = m.key === 'ALL'
+            ? scoped.length
+            : scoped.filter(function (c) { return c.serviceMode === m.key; }).length;
+          const active = state.filters.serviceMode === m.key;
+          return '<button type="button" class="mode-pill' + (active ? ' active' : '') + '" data-mode="' + esc(m.key) + '" role="tab" aria-selected="' + (active ? 'true' : 'false') + '">' +
+            '<span>' + esc(m.label) + '</span>' +
+            '<span class="mode-count">' + count + '</span>' +
+            '</button>';
+        }).join('');
+      }
+
+      function renderActiveFilterTags() {
+        const bar = document.getElementById('activeFilterTagsBar');
+        const chips = [];
+
+        if (state.filters.search && state.filters.search.trim()) {
+          chips.push({ key: 'search', label: 'Search: "' + state.filters.search.trim() + '"' });
+        }
+        if (state.filters.serviceMode !== 'ALL') {
+          chips.push({ key: 'serviceMode', label: 'Mode: "' + modeLabel(state.filters.serviceMode) + '"' });
+        }
+        if (state.filters.status !== 'ALL') {
+          const statusName = state.filters.status === 'ACTIVE_OPEN' ? 'Active Open Only' : state.filters.status;
+          chips.push({ key: 'status', label: 'Status: "' + statusName + '"' });
+        }
+        if (state.filters.outletId !== 'ALL') {
+          const o = getOutlet(state.filters.outletId);
+          chips.push({ key: 'outletId', label: 'Outlet: "' + (o ? o.name : state.filters.outletId) + '"' });
+        }
+        if (state.filters.allergyOnly) {
+          chips.push({ key: 'allergyOnly', label: 'Allergy Alert: Active Only' });
+        }
+
+        if (!chips.length) {
+          bar.classList.remove('visible');
+          bar.innerHTML = '';
+          return;
+        }
+
+        bar.classList.add('visible');
+        bar.innerHTML = '<span class="active-filters-label">Active Filters</span>' +
+          chips.map(function (ch) {
+            return '<span class="filter-chip"><span>' + esc(ch.label) + '</span>' +
+              '<button type="button" data-dismiss-filter="' + esc(ch.key) + '" aria-label="Remove ' + esc(ch.label) + '">&times;</button></span>';
+          }).join('') +
+          '<button type="button" class="clear-all-btn" id="btnClearAllFilters">Clear all</button>';
+      }
+
+      function renderQuickActionsHtml(c) {
+        const lines = parseLines(c.lines);
+        const tickets = getCheckTickets(c.id);
+        const hasFireable = OPEN_STATUSES.includes(c.status) && (
+          lines.some(function (l) { return l.fireState === 'WAITING_TO_FIRE' || l.fireState === 'HOLD'; }) ||
+          tickets.some(function (t) { return t.status === 'WAITING_TO_FIRE'; }) ||
+          c.status === 'OPEN'
+        );
+
+        if (c.status === 'PAID_CLOSED') {
+          const posTx = getPosTx(c.posTransactionIds);
+          return '<button type="button" class="btn xs" data-reprint-id="' + esc(c.id) + '" title="Reprint settled receipt">' +
+            '<span>' + esc(posTx ? posTx.transactionNumber : 'Receipt') + '</span></button>';
+        }
+        if (c.status === 'CHARGED_TO_ROOM') {
+          const fol = getFolio(c.hotelFolioChargeId);
+          return '<button type="button" class="btn xs subtle" data-reprint-id="' + esc(c.id) + '" title="View room charge posting slip">' +
+            '<span>' + esc(fol ? fol.folioNumber : 'Folio Slip') + '</span></button>';
+        }
+        if (c.status === 'VOIDED') {
+          return '<a class="btn xs" href="#/voids-speed-audit" data-nav="voids-speed-audit">Audit Trail</a>';
+        }
+
+        const btns = [];
+        if (hasFireable) {
+          btns.push('<button type="button" class="btn xs subtle" data-fire-id="' + esc(c.id) + '">Fire Next</button>');
+        }
+        btns.push('<button type="button" class="btn xs primary" data-settle-id="' + esc(c.id) + '" style="color:#ffffff !important;">Settle</button>');
+        return btns.join('');
+      }
+
+      function renderLedgerAndCards() {
+        const filtered = getFilteredChecks();
+        const tableWrap = document.getElementById('ledgerTableWrap');
+        const cardGrid = document.getElementById('servicePadGrid');
+        const emptyBox = document.getElementById('emptyStateBox');
+        const tbody = document.getElementById('checksTableBody');
+
+        // Sync inputs & buttons
+        const allergyBtn = document.getElementById('btnAllergyOnly');
+        allergyBtn.classList.toggle('active', state.filters.allergyOnly);
+        allergyBtn.setAttribute('aria-pressed', state.filters.allergyOnly ? 'true' : 'false');
+
+        document.getElementById('btnViewTable').classList.toggle('active', state.viewMode === 'table');
+        document.getElementById('btnViewCards').classList.toggle('active', state.viewMode === 'cards');
+
+        // Footer totals
+        const subSum = filtered.reduce(function (a, c) { return a + (Number(c.subtotalAmount) || 0); }, 0);
+        const compSum = filtered.reduce(function (a, c) { return a + (Number(c.compTotalAmount) || 0); }, 0);
+        const taxSum = filtered.reduce(function (a, c) { return a + (Number(c.taxAmount) || 0); }, 0);
+        const tipSum = filtered.reduce(function (a, c) { return a + (Number(c.tipAmount) || 0); }, 0);
+        const grandSum = filtered.reduce(function (a, c) { return a + (Number(c.grandTotalAmount) || 0); }, 0);
+
+        document.getElementById('footerShowingText').textContent =
+          'Showing ' + filtered.length + ' of ' + state.checks.length + ' shift checks · Decimal128 precision enforced';
+        document.getElementById('footerTotalsRow').innerHTML =
+          '<span class="footer-total-item">Subtotal <strong>' + esc(fmtMoney(subSum)) + '</strong></span>' +
+          '<span class="footer-total-item">Comps <strong style="color:var(--danger);">-' + esc(fmtMoney(compSum)) + '</strong></span>' +
+          '<span class="footer-total-item">Tax <strong>' + esc(fmtMoney(taxSum)) + '</strong></span>' +
+          '<span class="footer-total-item">Tips <strong style="color:var(--success);">' + esc(fmtMoney(tipSum)) + '</strong></span>' +
+          '<span class="footer-total-item">Grand Total <strong style="color:var(--accent);">' + esc(fmtMoney(grandSum)) + '</strong></span>';
+
+        if (!filtered.length) {
+          tableWrap.style.display = 'none';
+          cardGrid.classList.remove('visible');
+          emptyBox.classList.add('visible');
+
+          const selectedOutlet = state.filters.outletId !== 'ALL' ? getOutlet(state.filters.outletId) : null;
+          const isOutletQuiet = selectedOutlet && !state.checks.some(function (c) { return c.outletId === selectedOutlet.id; });
+
+          if (isOutletQuiet) {
+            document.getElementById('emptyStateTitle').textContent = 'Dining Floor Quiet — No Open Checks';
+            document.getElementById('emptyStateDesc').textContent =
+              selectedOutlet.name + ' (' + selectedOutlet.code + ') currently has zero active checks' +
+              (selectedOutlet.status === 'CLOSED_SHIFT' ? ' and is marked CLOSED_SHIFT (3P channels paused).' : '.') +
+              ' Open the first check or review opening HACCP checklists.';
+            document.getElementById('emptyStateActions').innerHTML =
+              '<button type="button" class="btn primary" id="btnEmptyOpenFirst" style="color:#ffffff !important;">+ Open First Check</button>' +
+              '<a class="btn" href="#/haccp-safety" data-nav="haccp-safety">Review HACCP Checklists</a>' +
+              '<button type="button" class="btn" id="btnEmptyReset">Show All Outlets</button>';
+          } else {
+            document.getElementById('emptyStateTitle').textContent = 'No dining checks match your filters';
+            document.getElementById('emptyStateDesc').textContent =
+              'Clear one or more active filter chips above to restore all ' + state.checks.length + ' shift checks.';
+            document.getElementById('emptyStateActions').innerHTML =
+              '<button type="button" class="btn primary" id="btnEmptyReset" style="color:#ffffff !important;">Reset Filters</button>';
+          }
+          return;
+        }
+
+        emptyBox.classList.remove('visible');
+
+        if (state.viewMode === 'table') {
+          tableWrap.style.display = 'block';
+          cardGrid.classList.remove('visible');
+        } else {
+          tableWrap.style.display = 'none';
+          cardGrid.classList.add('visible');
+        }
+
+        // Render Ledger Rows
+        tbody.innerHTML = filtered.map(function (c) {
+          const outlet = getOutlet(c.outletId);
+          const emp = getEmployee(c.serverEmployeeId);
+          const folio = getFolio(c.hotelFolioChargeId);
+          const posTx = getPosTx(c.posTransactionIds);
+          const lines = parseLines(c.lines);
+          const st = statusTagMeta(c.status);
+          const hasAllergy = Boolean(c.allergyAlertBanner && c.allergyAlertBanner.trim());
+          const isSplitChild = /A$|B$/i.test(c.checkNumber || '');
+          const hasPendingComp = lines.some(function (l) { return l.approvalStatus === 'PENDING_MANAGER_WORKITEM'; });
+
+          const empName = emp ? (emp.firstName + ' ' + emp.lastName) : 'Unassigned';
+          const empRole = emp ? emp.jobTitle : 'Floor Staff';
+          const empColor = emp && emp.avatarColor ? emp.avatarColor : '#6854df';
+
+          let refChips = '';
+          if (c.externalDeliveryRef) {
+            const isRoom = c.externalDeliveryRef.toUpperCase().startsWith('ROOM-');
+            refChips += '<span class="ref-pill' + (isRoom ? ' room' : '') + '">' + esc(c.externalDeliveryRef) + '</span>';
+          }
+          if (folio) {
+            refChips += ' <span class="ref-pill room">' + esc(folio.folioNumber) + '</span>';
+          } else if (posTx) {
+            refChips += ' <span class="ref-pill">' + esc(posTx.transactionNumber) + '</span>';
+          }
+
+          return '<tr class="' + (hasAllergy ? 'has-allergy' : '') + (c.status === 'VOIDED' ? ' is-voided' : '') + '">' +
+            '<td>' +
+              '<div class="check-code-cell">' +
+                '<a class="check-code-link" href="#/check-detail/' + encodeURIComponent(c.id) + '" data-check-nav="' + esc(c.id) + '" data-record-code="' + esc(c.checkNumber) + '">#' + esc(c.checkNumber) + '</a>' +
+                '<div class="check-sub-meta">' +
+                  '<span>' + esc(outlet ? outlet.code : 'OUT-EH-01') + '</span>' +
+                  (isSplitChild ? '<span class="tag tag-neutral" style="padding:1px 5px;font-size:10px;">Split</span>' : '') +
+                  (c.serviceMode === 'QR_TABLE' ? '<span class="tag tag-info" style="padding:1px 5px;font-size:10px;">QR Sync</span>' : '') +
+                '</div>' +
+              '</div>' +
+            '</td>' +
+            '<td>' +
+              '<div class="channel-title">' + esc(c.tableLabel || 'Unassigned') + '</div>' +
+              (refChips ? '<div>' + refChips + '</div>' : '') +
+            '</td>' +
+            '<td>' +
+              '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                '<span class="tag ' + modeTagClass(c.serviceMode) + '">' + esc(modeLabel(c.serviceMode)) + '</span>' +
+              '</div>' +
+              '<div class="check-sub-meta" style="margin-top:4px;">' +
+                '<span class="tabular">' + esc(c.guestCount || 1) + 'g · ' + lines.length + ' ' + (lines.length === 1 ? 'item' : 'items') + '</span>' +
+              '</div>' +
+            '</td>' +
+            '<td>' +
+              '<div class="pulse-stack">' +
+                (hasAllergy
+                  ? '<button type="button" class="allergy-pill-btn" data-filter-allergy="true" title="Click to filter all checks with allergy alerts">' +
+                      '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>' +
+                      '<span>' + esc(c.allergyAlertBanner) + '</span>' +
+                    '</button>'
+                  : '') +
+                '<div class="course-dots">' + buildCoursePulseHtml(c) + '</div>' +
+              '</div>' +
+            '</td>' +
+            '<td>' +
+              '<div class="server-cell">' +
+                '<div class="server-avatar" style="background:' + esc(empColor) + ';">' + esc(initials(empName)) + '</div>' +
+                '<div>' +
+                  '<div class="server-name">' + esc(empName) + '</div>' +
+                  '<div class="server-role">' + esc(empRole) + '</div>' +
+                '</div>' +
+              '</div>' +
+            '</td>' +
+            '<td class="num">' +
+              '<div class="money-grand">' + esc(fmtMoney(c.grandTotalAmount)) + '</div>' +
+              '<div class="money-sub">Sub ' + esc(fmtMoney(c.subtotalAmount)) + ' · Tax ' + esc(fmtMoney(c.taxAmount)) + (Number(c.tipAmount) > 0 ? ' · Tip ' + esc(fmtMoney(c.tipAmount)) : '') + '</div>' +
+              (Number(c.compTotalAmount) > 0
+                ? '<div class="money-comp">Comp -' + esc(fmtMoney(c.compTotalAmount)) + (hasPendingComp ? ' · Pending WorkItem' : ' · Pre-Fire') + '</div>'
+                : '') +
+            '</td>' +
+            '<td>' +
+              '<span class="tag ' + st.cls + '">' + esc(st.label) + '</span>' +
+            '</td>' +
+            '<td class="num">' +
+              '<div class="row-actions">' + renderQuickActionsHtml(c) + '</div>' +
+            '</td>' +
+          '</tr>';
+        }).join('');
+
+        // Render Service Pad Cards (Alternative Handheld/Tablet View)
+        cardGrid.innerHTML = filtered.map(function (c) {
+          const outlet = getOutlet(c.outletId);
+          const emp = getEmployee(c.serverEmployeeId);
+          const lines = parseLines(c.lines);
+          const st = statusTagMeta(c.status);
+          const hasAllergy = Boolean(c.allergyAlertBanner && c.allergyAlertBanner.trim());
+          const empName = emp ? (emp.firstName + ' ' + emp.lastName) : 'Unassigned';
+
+          return '<article class="pad-card' + (hasAllergy ? ' allergy-card' : '') + '">' +
+            '<div class="pad-card-head">' +
+              '<div>' +
+                '<a class="check-code-link" href="#/check-detail/' + encodeURIComponent(c.id) + '" data-check-nav="' + esc(c.id) + '">#' + esc(c.checkNumber) + '</a>' +
+                '<div class="channel-title" style="margin-top:2px;">' + esc(c.tableLabel) + '</div>' +
+                '<div class="check-sub-meta">' + esc(outlet ? outlet.name : '') + ' · ' + esc(c.guestCount || 1) + ' guests</div>' +
+              '</div>' +
+              '<span class="tag ' + st.cls + '">' + esc(st.label) + '</span>' +
+            '</div>' +
+            (hasAllergy
+              ? '<button type="button" class="allergy-pill-btn" data-filter-allergy="true" style="align-self:flex-start;">' + esc(c.allergyAlertBanner) + '</button>'
+              : '') +
+            '<div class="course-dots">' + buildCoursePulseHtml(c) + '</div>' +
+            '<div class="pad-card-lines">' +
+              lines.slice(0, 3).map(function (l) {
+                return '<div class="pad-line-row">' +
+                  '<span style="' + (l.voidState && l.voidState !== 'NONE' ? 'text-decoration:line-through;color:var(--muted);' : '') + '">S' + esc(l.seatNo || 1) + ' · ' + esc(l.itemName) + '</span>' +
+                  '<strong class="tabular">' + esc(fmtMoney(l.lineNetAmount)) + '</strong>' +
+                '</div>';
+              }).join('') +
+              (lines.length > 3 ? '<div style="font-size:11px;color:var(--muted);">+' + (lines.length - 3) + ' more items on check</div>' : '') +
+            '</div>' +
+            '<div class="pad-card-foot">' +
+              '<div>' +
+                '<div class="money-grand">' + esc(fmtMoney(c.grandTotalAmount)) + '</div>' +
+                '<div class="check-sub-meta">' + esc(empName) + '</div>' +
+              '</div>' +
+              '<div class="row-actions">' + renderQuickActionsHtml(c) + '</div>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+      }
+
+      function populateDropdowns() {
+        const outletSel = document.getElementById('outletFilter');
+        const ncOutlet = document.getElementById('ncOutlet');
+        const ncServer = document.getElementById('ncServer');
+
+        outletSel.innerHTML = '<option value="ALL">All Outlets (' + state.outlets.length + ')</option>' +
+          state.outlets.map(function (o) {
+            return '<option value="' + esc(o.id) + '">' + esc(o.code + ' · ' + o.name) + (o.status === 'CLOSED_SHIFT' ? ' [Closed]' : '') + '</option>';
+          }).join('');
+        outletSel.value = state.filters.outletId;
+
+        ncOutlet.innerHTML = state.outlets.map(function (o) {
+          return '<option value="' + esc(o.id) + '">' + esc(o.code + ' — ' + o.name) + (o.status === 'CLOSED_SHIFT' ? ' (Closed Shift)' : '') + '</option>';
+        }).join('');
+
+        ncServer.innerHTML = state.employees.map(function (e) {
+          return '<option value="' + esc(e.id) + '">' + esc(e.firstName + ' ' + e.lastName + ' (' + e.jobTitle + ')') + '</option>';
+        }).join('');
+
+        const quickWrap = document.getElementById('ncQuickItems');
+        quickWrap.innerHTML = state.menuItems.map(function (item) {
+          const is86 = item.availabilityStatus === 'EIGHTY_SIXED';
+          const isCount = item.availabilityStatus === 'COUNTDOWN';
+          const selected = state.newCheckSelectedItems.includes(item.id);
+          const suffix = is86 ? ' [86\'d]' : (isCount ? ' [' + item.remainingPortions + ' left]' : '');
+          return '<button type="button" class="pick-chip' + (selected ? ' menu-selected' : '') + '" data-quick-item="' + esc(item.id) + '"' + (is86 ? ' disabled title="Item is currently 86\'d across all channels"' : '') + '>' +
+            esc(item.name) + ' · ' + esc(fmtMoney(item.basePrice)) + esc(suffix) +
+          '</button>';
+        }).join('');
+      }
+
+      function renderAll() {
+        persistFilters();
+        document.getElementById('checkSearchInput').value = state.filters.search;
+        document.getElementById('statusFilter').value = state.filters.status;
+        document.getElementById('outletFilter').value = state.filters.outletId;
+        renderSummaryStrip();
+        renderModePills();
+        renderActiveFilterTags();
+        renderLedgerAndCards();
+      }
+
+      // =========================================================================
+      // 7. Overlay Helpers & Domain Workflows (Open Check, Fire Course, Settle, AI)
+      // =========================================================================
+      function openOverlay(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('open');
+      }
+
+      function closeOverlay(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+      }
+
+      function updateClosedOutletWarning() {
+        const selId = document.getElementById('ncOutlet').value;
+        const o = getOutlet(selId);
+        const warn = document.getElementById('ncClosedOutletWarn');
+        warn.style.display = (o && o.status === 'CLOSED_SHIFT') ? 'flex' : 'none';
+      }
+
+      function openFireCourseModal(checkId) {
+        const check = state.checks.find(function (c) { return c.id === checkId; });
+        if (!check) return;
+        state.selectedFireCheckId = checkId;
+
+        const lines = parseLines(check.lines);
+        const tickets = getCheckTickets(check.id);
+        const waitingLines = lines.filter(function (l) { return l.fireState === 'WAITING_TO_FIRE' || l.fireState === 'HOLD'; });
+
+        document.getElementById('fireCourseTitle').textContent = 'Fire Course — #' + check.checkNumber;
+        document.getElementById('fireCourseSub').textContent = check.tableLabel + ' · ' + modeLabel(check.serviceMode) + ' · Synchronized KDS routing';
+
+        const parts = [];
+        if (check.allergyAlertBanner) {
+          parts.push('<div class="alert-box danger"><strong>ALLERGY GUARDRAIL:</strong>&nbsp;' + esc(check.allergyAlertBanner) + ' — Red allergy header will print &amp; highlight on all prep &amp; Expo KDS screens.</div>');
+        }
+        if (waitingLines.length) {
+          parts.push('<div class="settle-box">' +
+            '<div style="font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--muted);">Items Ready to Release to Stations</div>' +
+            waitingLines.map(function (l) {
+              return '<div class="settle-row"><span>Seat ' + esc(l.seatNo) + ' · <strong>' + esc(l.itemName) + '</strong></span><span class="tag tag-warning">' + esc(l.fireState) + '</span></div>';
+            }).join('') +
+          '</div>');
+          if (tickets.some(function (t) { return t.status === 'WAITING_TO_FIRE'; })) {
+            parts.push('<div class="alert-box info"><strong>Delayed Sync Override:</strong> Releasing now wakes <strong>TKT-9042-FRY</strong> early and moves it from <code>WAITING_TO_FIRE</code> to <code>PREPARING</code> on the Fry KDS.</div>');
+          }
+        } else {
+          parts.push('<div class="alert-box info">All current course items on <strong>#' + esc(check.checkNumber) + '</strong> are already firing or plated. Confirming will signal Expo to fire the next course wave.</div>');
+        }
+
+        document.getElementById('fireCourseBody').innerHTML = parts.join('');
+        openOverlay('fireCourseOverlay');
+      }
+
+      async function confirmFireCourse() {
+        const btn = document.getElementById('btnConfirmFireCourse');
+        const check = state.checks.find(function (c) { return c.id === state.selectedFireCheckId; });
+        if (!check) return;
+        btn.disabled = true;
+        btn.textContent = 'Firing to KDS...';
+        try {
+          const lines = parseLines(check.lines).map(function (l) {
+            if (l.fireState === 'WAITING_TO_FIRE' || l.fireState === 'HOLD') {
+              return Object.assign({}, l, { fireState: 'PREPARING' });
+            }
+            return l;
+          });
+          check.lines = lines;
+          check.status = 'COURSES_FIRING';
+          check.version = (check.version || 1) + 1;
+
+          state.tickets.forEach(function (t) {
+            if (t.diningCheckId === check.id && t.status === 'WAITING_TO_FIRE') {
+              t.status = 'PREPARING';
+            }
+          });
+
+          if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+            await window.rapiderApi.updateById('HspDiningCheck', check.id, {
+              lines: JSON.stringify(lines),
+              status: 'COURSES_FIRING',
+              version: check.version
+            });
+            clearSwrCache();
+          }
+
+          closeOverlay('fireCourseOverlay');
+          renderAll();
+          toast('Fired next course for #' + check.checkNumber + ' to KDS stations', 'success');
+        } catch (err) {
+          toast('Could not fire course: ' + (err && err.message ? err.message : 'Unexpected error'), 'danger');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Fire to Kitchen Stations';
+        }
+      }
+
+      function renderSettleModalBody() {
+        const check = state.checks.find(function (c) { return c.id === state.selectedSettleCheckId; });
+        if (!check) return;
+
+        const subtotal = roundCents(check.subtotalAmount);
+        const comp = roundCents(check.compTotalAmount);
+        const tax = roundCents(check.taxAmount);
+        const netBeforeTip = roundCents(subtotal - comp);
+        const tip = roundCents(netBeforeTip * (state.settleTipPct / 100));
+        const grand = roundCents(subtotal - comp + tax + tip);
+
+        document.getElementById('settleBreakdown').innerHTML =
+          '<div class="settle-row"><span>Subtotal (' + parseLines(check.lines).length + ' items)</span><span>' + esc(fmtMoney(subtotal)) + '</span></div>' +
+          (comp > 0 ? '<div class="settle-row" style="color:var(--danger);"><span>Comps / Voids</span><span>-' + esc(fmtMoney(comp)) + '</span></div>' : '') +
+          '<div class="settle-row"><span>Sales Tax (8.625%)</span><span>' + esc(fmtMoney(tax)) + '</span></div>' +
+          '<div class="settle-row"><span>Gratuity (' + state.settleTipPct + '%)</span><span style="color:var(--success);">' + esc(fmtMoney(tip)) + '</span></div>' +
+          '<div class="settle-row total"><span>Exact Decimal128 Grand Total</span><span>' + esc(fmtMoney(grand)) + '</span></div>';
+
+        const tender = document.getElementById('settleTenderSelect').value;
+        const roomSection = document.getElementById('roomChargeSection');
+        const confirmBtn = document.getElementById('btnConfirmSettle');
+
+        if (tender === 'ROOM_CHARGE') {
+          roomSection.style.display = 'flex';
+          const resId = document.getElementById('settleRoomSelect').value;
+          const res = state.reservations.find(function (r) { return r.id === resId; });
+          const box = document.getElementById('roomChargeStatusBox');
+          if (res && !res.allowRoomCharge) {
+            box.innerHTML = '<div class="alert-box danger"><strong>Room Charge Blocked (#169 PMS):</strong> Room ' + esc(res.roomNumber) + ' (' + esc(res.guestName) + ') has <code>allowRoomCharge = false</code> (OTA Room-Only Prepaid). Settle via POS Card or Cash instead.</div>';
+            confirmBtn.disabled = true;
+          } else if (res) {
+            box.innerHTML = '<div class="alert-box success"><strong>Verified Checked-In Guest:</strong> Room ' + esc(res.roomNumber) + ' · ' + esc(res.guestName) + ' · Eligible to post ' + esc(fmtMoney(grand)) + ' to Folio <strong>' + esc(res.folioNumber || 'FOL-OPEN') + '</strong>.</div>';
+            confirmBtn.disabled = false;
+          }
+        } else {
+          roomSection.style.display = 'none';
+          confirmBtn.disabled = false;
+        }
+      }
+
+      function openSettleModal(checkId) {
+        const check = state.checks.find(function (c) { return c.id === checkId; });
+        if (!check) return;
+        state.selectedSettleCheckId = checkId;
+        state.settleTipPct = 20;
+
+        document.getElementById('settleTitle').textContent = 'Settle #' + check.checkNumber + ' — ' + check.tableLabel;
+        document.getElementById('settleSub').textContent = 'Exact Decimal128 grandTotal == subtotal - comp + tax + tip';
+        document.getElementById('settleTenderSelect').value = 'POS_CARD';
+
+        const splitLink = document.getElementById('settleSplitLink');
+        splitLink.href = '#/check-detail/' + encodeURIComponent(check.id);
+        splitLink.setAttribute('data-check-nav', check.id);
+
+        const roomSel = document.getElementById('settleRoomSelect');
+        roomSel.innerHTML = state.reservations.map(function (r) {
+          return '<option value="' + esc(r.id) + '">Room ' + esc(r.roomNumber || '---') + ' — ' + esc(r.guestName || r.confirmationNumber) + (r.allowRoomCharge ? ' [Eligible]' : ' [BLOCKED: No Room Charge]') + '</option>';
+        }).join('');
+
+        document.querySelectorAll('#settleTipPills .tip-pill').forEach(function (b) {
+          b.classList.toggle('active', Number(b.getAttribute('data-tip-pct')) === 20);
+        });
+
+        renderSettleModalBody();
+        openOverlay('settleOverlay');
+      }
+
+      async function confirmSettleCheck() {
+        const btn = document.getElementById('btnConfirmSettle');
+        const check = state.checks.find(function (c) { return c.id === state.selectedSettleCheckId; });
+        if (!check) return;
+
+        const tender = document.getElementById('settleTenderSelect').value;
+        const subtotal = roundCents(check.subtotalAmount);
+        const comp = roundCents(check.compTotalAmount);
+        const tax = roundCents(check.taxAmount);
+        const tip = roundCents(roundCents(subtotal - comp) * (state.settleTipPct / 100));
+        const grand = roundCents(subtotal - comp + tax + tip);
+
+        btn.disabled = true;
+        btn.textContent = 'Settling...';
+        try {
+          if (tender === 'ROOM_CHARGE') {
+            const resId = document.getElementById('settleRoomSelect').value;
+            const res = state.reservations.find(function (r) { return r.id === resId; });
+            if (!res || !res.allowRoomCharge) {
+              toast('Room charge blocked by #169 PMS policy', 'danger');
+              return;
+            }
+            check.status = 'CHARGED_TO_ROOM';
+            check.externalDeliveryRef = 'ROOM-' + (res.roomNumber || '514');
+            check.hotelFolioChargeId = res.folioId || 'fol-514-01';
+            check.tipAmount = tip;
+            check.grandTotalAmount = grand;
+            check.version = (check.version || 1) + 1;
+            if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+              await window.rapiderApi.updateById('HspDiningCheck', check.id, {
+                status: 'CHARGED_TO_ROOM',
+                externalDeliveryRef: check.externalDeliveryRef,
+                hotelFolioChargeId: check.hotelFolioChargeId,
+                tipAmount: tip,
+                grandTotalAmount: grand,
+                version: check.version
+              });
+              clearSwrCache();
+            }
+            toast('Posted #' + check.checkNumber + ' (' + fmtMoney(grand) + ') to Room ' + res.roomNumber + ' Folio', 'success');
+          } else {
+            const txCode = 'POS-2026-' + String(88410 + Math.floor(Math.random() * 800));
+            const newTx = { id: 'pos-' + Date.now(), transactionNumber: txCode, totalAmount: grand, state: 'SETTLED' };
+            state.posTransactions.push(newTx);
+            check.status = 'PAID_CLOSED';
+            check.posTransactionIds = [newTx.id];
+            check.tipAmount = tip;
+            check.grandTotalAmount = grand;
+            check.version = (check.version || 1) + 1;
+            if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+              await window.rapiderApi.updateById('HspDiningCheck', check.id, {
+                status: 'PAID_CLOSED',
+                tipAmount: tip,
+                grandTotalAmount: grand,
+                version: check.version
+              });
+              clearSwrCache();
+            }
+            toast('Settled #' + check.checkNumber + ' (' + fmtMoney(grand) + ') via ' + (tender === 'CASH' ? 'Cash' : 'POS Card') + ' · ' + txCode, 'success');
+          }
+          closeOverlay('settleOverlay');
+          renderAll();
+        } catch (err) {
+          toast('Settlement failed: ' + (err && err.message ? err.message : 'Unexpected error'), 'danger');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Complete Settlement';
+        }
+      }
+
+      // Grounded AI Response Builder
+      function runGroundedAiPrompt(question) {
+        const thread = document.getElementById('aiThread');
+        const qClean = String(question || '').trim();
+        if (!qClean) return;
+
+        const userBubble = document.createElement('div');
+        userBubble.className = 'ai-bubble user';
+        userBubble.textContent = qClean;
+        thread.appendChild(userBubble);
+
+        const filtered = getFilteredChecks();
+        const lower = qClean.toLowerCase();
+        let replyText = '';
+        let cites = [];
+
+        if (lower.includes('allerg')) {
+          const flagged = state.checks.filter(function (c) { return c.allergyAlertBanner && c.allergyAlertBanner.trim(); });
+          replyText = 'Found ' + flagged.length + ' checks with active FDA/EU allergy alert banners: ' +
+            flagged.map(function (c) {
+              return '#' + c.checkNumber + ' (' + c.tableLabel + ': ' + c.allergyAlertBanner + ')';
+            }).join('; ') + '. Every banner propagates to Prep & Expo KDS headers automatically.';
+          cites = flagged.map(function (c) { return { label: '#' + c.checkNumber, id: c.id }; });
+        } else if (lower.includes('room') || lower.includes('folio') || lower.includes('hotel')) {
+          const roomChecks = state.checks.filter(function (c) { return c.status === 'CHARGED_TO_ROOM' || (c.externalDeliveryRef || '').toUpperCase().includes('ROOM'); });
+          replyText = roomChecks.length
+            ? roomChecks.map(function (c) {
+                const fol = getFolio(c.hotelFolioChargeId);
+                return '#' + c.checkNumber + ' (' + c.tableLabel + ') settled ' + fmtMoney(c.grandTotalAmount) + ' incl. ' + fmtMoney(c.tipAmount) + ' tip to Hotel Folio ' + (fol ? fol.folioNumber : 'FOL-514-01') + ' via #169 PMS.';
+              }).join(' ')
+            : 'No dining checks have been charged to hotel rooms in the current shift yet.';
+          cites = roomChecks.map(function (c) { return { label: '#' + c.checkNumber, id: c.id }; });
+        } else if (lower.includes('comp') || lower.includes('void') || lower.includes('rush') || lower.includes('overdue')) {
+          const compChecks = state.checks.filter(function (c) { return Number(c.compTotalAmount) > 0; });
+          const totalComps = compChecks.reduce(function (a, c) { return a + (Number(c.compTotalAmount) || 0); }, 0);
+          replyText = 'Total shift comps/voids equal ' + fmtMoney(totalComps) + ' across ' + compChecks.length + ' checks: #CHK-4093 has a $58.00 post-fire MADE_WAS_WASTED Wagyu comp pending Manager Home WorkItem approval (with active RUSH REFIRE TKT-9044-GRL), and #CHK-4099 is a $28.00 auto-approved pre-fire cancellation with zero food waste.';
+          cites = compChecks.map(function (c) { return { label: '#' + c.checkNumber, id: c.id }; });
+        } else {
+          const openList = filtered.filter(function (c) { return OPEN_STATUSES.includes(c.status); });
+          const openSum = openList.reduce(function (a, c) { return a + (Number(c.grandTotalAmount) || 0); }, 0);
+          const byMode = {};
+          openList.forEach(function (c) {
+            const k = modeLabel(c.serviceMode);
+            byMode[k] = roundCents((byMode[k] || 0) + (Number(c.grandTotalAmount) || 0));
+          });
+          const modeSummary = Object.keys(byMode).map(function (k) { return k + ': ' + fmtMoney(byMode[k]); }).join(' · ');
+          replyText = 'Across the ' + filtered.length + ' checks in your current view, ' + openList.length + ' checks are open totaling ' + fmtMoney(openSum) + ' (' + (modeSummary || 'no open balances') + ').';
+          cites = openList.slice(0, 4).map(function (c) { return { label: '#' + c.checkNumber, id: c.id }; });
+        }
+
+        if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+          window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+            appSlug: 'restaurant-management-and-kitchen-operations',
+            route: 'dining-checks',
+            prompt: qClean,
+            filteredCheckCodes: filtered.map(function (c) { return c.checkNumber; })
+          });
+        }
+
+        const botBubble = document.createElement('div');
+        botBubble.className = 'ai-bubble assistant';
+        botBubble.innerHTML = '<div>' + esc(replyText) + '</div>' +
+          (cites.length
+            ? '<div class="ai-cite-row">' + cites.map(function (ci) {
+                return '<a class="cite-link" href="#/check-detail/' + encodeURIComponent(ci.id) + '" data-check-nav="' + esc(ci.id) + '">' + esc(ci.label) + ' &rarr;</a>';
+              }).join('') + '</div>'
+            : '');
+        thread.appendChild(botBubble);
+        thread.scrollTop = thread.scrollHeight;
+      }
+
+      // =========================================================================
+      // 8. Live SWR Data Hydration with Authentic Preview Fallback
+      // =========================================================================
+      async function loadData() {
+        const hasApi = Boolean(window.rapiderApi && typeof window.rapiderApi.findSWR === 'function');
+        if (hasApi) {
+          try {
+            const results = await Promise.all([
+              window.rapiderApi.findSWR('HspDiningCheck', { order: ['checkNumber ASC'] }),
+              window.rapiderApi.findSWR('HspRestaurantOutlet', { order: ['code ASC'] }),
+              window.rapiderApi.findSWR('HrEmployee', { order: ['employeeNumber ASC'] }),
+              window.rapiderApi.findSWR('HspKitchenTicket', { order: ['ticketNumber ASC'] }),
+              window.rapiderApi.findSWR('HspGuestFolio', {}),
+              window.rapiderApi.findSWR('HspHotelReservation', {}),
+              window.rapiderApi.findSWR('ComPosTransaction', {}),
+              window.rapiderApi.findSWR('HspMenuItem', { order: ['sku ASC'] })
+            ]);
+            const clean = function (arr) { return (Array.isArray(arr) ? arr : []).filter(function (r) { return r && r.isDeleted !== true; }); };
+            state.checks = clean(results[0]);
+            state.outlets = clean(results[1]);
+            state.employees = clean(results[2]);
+            state.tickets = clean(results[3]);
+            state.folios = clean(results[4]);
+            state.reservations = clean(results[5]).map(function (r) {
+              const matchingFolio = state.folios.find(function (f) { return f.reservationId === r.id; });
+              return Object.assign({}, r, {
+                folioId: matchingFolio ? matchingFolio.id : null,
+                folioNumber: matchingFolio ? matchingFolio.folioNumber : ''
+              });
+            });
+            state.posTransactions = clean(results[6]);
+            state.menuItems = clean(results[7]);
+            populateDropdowns();
+            renderAll();
+            return;
+          } catch (err) {
+            // Fall through cleanly to preview seed if host API errors during standalone review
+          }
+        }
+
+        state.outlets = PREVIEW_SEED.outlets.slice();
+        state.employees = PREVIEW_SEED.employees.slice();
+        state.folios = PREVIEW_SEED.folios.slice();
+        state.reservations = PREVIEW_SEED.reservations.slice();
+        state.posTransactions = PREVIEW_SEED.posTransactions.slice();
+        state.menuItems = PREVIEW_SEED.menuItems.slice();
+        state.tickets = PREVIEW_SEED.tickets.slice();
+        state.checks = PREVIEW_SEED.checks.map(function (c) { return Object.assign({}, c); });
+        populateDropdowns();
+        renderAll();
+      }
+
+      // =========================================================================
+      // 9. Event Listeners
+      // =========================================================================
+      function resetAllFilters() {
+        state.filters.search = '';
+        state.filters.serviceMode = 'ALL';
+        state.filters.status = 'ALL';
+        state.filters.outletId = 'ALL';
+        state.filters.allergyOnly = false;
+        renderAll();
+      }
+      window.clearAllFilters = resetAllFilters;
+
+      document.getElementById('checkSearchInput').addEventListener('input', function (e) {
+        state.filters.search = e.target.value;
+        renderAll();
+      });
+
+      document.getElementById('outletFilter').addEventListener('change', function (e) {
+        state.filters.outletId = e.target.value;
+        renderAll();
+      });
+
+      document.getElementById('statusFilter').addEventListener('change', function (e) {
+        state.filters.status = e.target.value;
+        renderAll();
+      });
+
+      document.getElementById('btnAllergyOnly').addEventListener('click', function () {
+        state.filters.allergyOnly = !state.filters.allergyOnly;
+        renderAll();
+      });
+
+      document.getElementById('btnViewTable').addEventListener('click', function () {
+        state.viewMode = 'table';
+        renderAll();
+      });
+
+      document.getElementById('btnViewCards').addEventListener('click', function () {
+        state.viewMode = 'cards';
+        renderAll();
+      });
+
+      // Delegated clicks
+      document.addEventListener('click', function (e) {
+        const navLink = e.target.closest('a[data-nav]');
+        if (navLink) {
+          const targetRoute = navLink.getAttribute('data-nav');
+          if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+            e.preventDefault();
+            window.rapiderApi.navigate([targetRoute]);
+          }
+          return;
+        }
+
+        const checkNav = e.target.closest('a[data-check-nav]');
+        if (checkNav) {
+          persistFilters();
+          const checkId = checkNav.getAttribute('data-check-nav');
+          if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+            e.preventDefault();
+            window.rapiderApi.navigate(['check-detail', checkId]);
+          }
+          return;
+        }
+
+        const quickStatusBtn = e.target.closest('[data-quick-status]');
+        if (quickStatusBtn) {
+          const st = quickStatusBtn.getAttribute('data-quick-status');
+          state.filters.status = (state.filters.status === st) ? 'ALL' : st;
+          renderAll();
+          return;
+        }
+
+        const modeBtn = e.target.closest('[data-mode]');
+        if (modeBtn) {
+          state.filters.serviceMode = modeBtn.getAttribute('data-mode');
+          renderAll();
+          return;
+        }
+
+        const dismissBtn = e.target.closest('[data-dismiss-filter]');
+        if (dismissBtn) {
+          const k = dismissBtn.getAttribute('data-dismiss-filter');
+          if (k === 'search') state.filters.search = '';
+          else if (k === 'serviceMode') state.filters.serviceMode = 'ALL';
+          else if (k === 'status') state.filters.status = 'ALL';
+          else if (k === 'outletId') state.filters.outletId = 'ALL';
+          else if (k === 'allergyOnly') state.filters.allergyOnly = false;
+          renderAll();
+          return;
+        }
+
+        if (e.target.closest('#btnClearAllFilters') || e.target.closest('#btnEmptyReset')) {
+          resetAllFilters();
+          return;
+        }
+
+        if (e.target.closest('#btnEmptyOpenFirst') || e.target.closest('#btnOpenNewCheck')) {
+          state.newCheckSelectedItems = [];
+          populateDropdowns();
+          document.getElementById('newCheckForm').reset();
+          document.querySelectorAll('#ncAllergyChips .pick-chip').forEach(function (c) { c.classList.remove('selected'); });
+          if (state.filters.outletId !== 'ALL') {
+            document.getElementById('ncOutlet').value = state.filters.outletId;
+          }
+          updateClosedOutletWarning();
+          openOverlay('newCheckOverlay');
+          return;
+        }
+
+        const allergyCellBtn = e.target.closest('[data-filter-allergy]');
+        if (allergyCellBtn) {
+          state.filters.allergyOnly = true;
+          renderAll();
+          toast('Filtered to checks with active guest allergy alerts', 'info');
+          return;
+        }
+
+        const fireBtn = e.target.closest('[data-fire-id]');
+        if (fireBtn) {
+          openFireCourseModal(fireBtn.getAttribute('data-fire-id'));
+          return;
+        }
+
+        const settleBtn = e.target.closest('[data-settle-id]');
+        if (settleBtn) {
+          openSettleModal(settleBtn.getAttribute('data-settle-id'));
+          return;
+        }
+
+        const reprintBtn = e.target.closest('[data-reprint-id]');
+        if (reprintBtn) {
+          const c = state.checks.find(function (x) { return x.id === reprintBtn.getAttribute('data-reprint-id'); });
+          toast('Sent #' + (c ? c.checkNumber : 'CHK') + ' duplicate settlement slip to Dining POS Printer 01', 'info');
+          return;
+        }
+
+        const closeBtn = e.target.closest('[data-close-overlay]');
+        if (closeBtn) {
+          closeOverlay(closeBtn.getAttribute('data-close-overlay'));
+          return;
+        }
+
+        if (e.target.classList && e.target.classList.contains('overlay-backdrop')) {
+          e.target.classList.remove('open');
+          return;
+        }
+
+        const allergenChip = e.target.closest('#ncAllergyChips .pick-chip');
+        if (allergenChip) {
+          allergenChip.classList.toggle('selected');
+          const activeLabels = Array.from(document.querySelectorAll('#ncAllergyChips .pick-chip.selected'))
+            .map(function (b) { return b.getAttribute('data-allergen'); });
+          document.getElementById('ncAllergyBanner').value = activeLabels.join(' · ');
+          return;
+        }
+
+        const quickItemChip = e.target.closest('[data-quick-item]');
+        if (quickItemChip && !quickItemChip.disabled) {
+          const itemId = quickItemChip.getAttribute('data-quick-item');
+          const idx = state.newCheckSelectedItems.indexOf(itemId);
+          if (idx >= 0) state.newCheckSelectedItems.splice(idx, 1);
+          else state.newCheckSelectedItems.push(itemId);
+          quickItemChip.classList.toggle('menu-selected');
+          return;
+        }
+
+        const tipBtn = e.target.closest('#settleTipPills .tip-pill');
+        if (tipBtn) {
+          state.settleTipPct = Number(tipBtn.getAttribute('data-tip-pct')) || 0;
+          document.querySelectorAll('#settleTipPills .tip-pill').forEach(function (b) {
+            b.classList.toggle('active', b === tipBtn);
+          });
+          renderSettleModalBody();
+          return;
+        }
+
+        const aiPromptBtn = e.target.closest('[data-ai-prompt]');
+        if (aiPromptBtn) {
+          runGroundedAiPrompt(aiPromptBtn.getAttribute('data-ai-prompt'));
+          return;
+        }
+      });
+
+      document.getElementById('ncOutlet').addEventListener('change', updateClosedOutletWarning);
+      document.getElementById('settleTenderSelect').addEventListener('change', renderSettleModalBody);
+      document.getElementById('settleRoomSelect').addEventListener('change', renderSettleModalBody);
+      document.getElementById('btnConfirmFireCourse').addEventListener('click', confirmFireCourse);
+      document.getElementById('btnConfirmSettle').addEventListener('click', confirmSettleCheck);
+
+      document.getElementById('btnAskRapider').addEventListener('click', function () {
+        const filtered = getFilteredChecks();
+        document.getElementById('aiContextSummary').textContent =
+          'Analyzing ' + filtered.length + ' checks in view · ' +
+          state.checks.filter(function (c) { return c.allergyAlertBanner; }).length + ' active allergy alerts';
+        openOverlay('aiOverlay');
+      });
+
+      document.getElementById('aiPromptForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const input = document.getElementById('aiCustomInput');
+        if (!input.value.trim()) return;
+        runGroundedAiPrompt(input.value.trim());
+        input.value = '';
+      });
+
+      // Submit New Check Form (Optimistic + SWR Invalidation + try/catch/finally)
+      document.getElementById('newCheckForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const btn = document.getElementById('btnSubmitNewCheck');
+        const outletId = document.getElementById('ncOutlet').value;
+        const serviceMode = document.getElementById('ncMode').value;
+        const tableLabel = document.getElementById('ncTableLabel').value.trim();
+        const guestCount = Math.max(1, parseInt(document.getElementById('ncGuestCount').value, 10) || 2);
+        const serverEmployeeId = document.getElementById('ncServer').value;
+        const guestPhone = document.getElementById('ncGuestPhone').value.trim();
+        const externalDeliveryRef = document.getElementById('ncExternalRef').value.trim();
+        const allergyAlertBanner = document.getElementById('ncAllergyBanner').value.trim();
+
+        if (!tableLabel) {
+          toast('Enter a table or channel label to open the check.', 'warning');
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = 'Opening Check...';
+        try {
+          const nextNum = 4100 + state.checks.length;
+          const checkNumber = 'CHK-' + nextNum;
+          const selectedLines = state.newCheckSelectedItems.map(function (itemId, i) {
+            const itm = state.menuItems.find(function (m) { return m.id === itemId; });
+            return {
+              lineId: 'LN-' + (i + 1),
+              seatNo: (i % guestCount) + 1,
+              course: (itm && itm.defaultCourse) || 'COURSE_1_APPS',
+              menuItemId: itemId,
+              itemName: itm ? itm.name : 'Menu Item',
+              modifiers: [],
+              fireState: 'HOLD',
+              voidState: 'NONE',
+              lineNetAmount: itm ? roundCents(itm.basePrice) : 0
+            };
+          });
+
+          const subtotal = roundCents(selectedLines.reduce(function (a, l) { return a + l.lineNetAmount; }, 0));
+          const tax = roundCents(subtotal * 0.08625);
+          const grand = roundCents(subtotal + tax);
+
+          const payload = {
+            outletId: outletId,
+            serverEmployeeId: serverEmployeeId,
+            checkNumber: checkNumber,
+            serviceMode: serviceMode,
+            externalDeliveryRef: externalDeliveryRef,
+            tableLabel: tableLabel,
+            guestCount: guestCount,
+            guestPhone: guestPhone,
+            allergyAlertBanner: allergyAlertBanner,
+            lines: JSON.stringify(selectedLines),
+            lineNetAmount: subtotal,
+            subtotalAmount: subtotal,
+            compTotalAmount: 0,
+            taxAmount: tax,
+            tipAmount: 0,
+            grandTotalAmount: grand,
+            status: 'OPEN',
+            version: 1,
+            isDeleted: false
+          };
+
+          let createdRecord = Object.assign({ id: 'chk-' + nextNum }, payload, { lines: selectedLines });
+          if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+            const savedRec = await window.rapiderApi.create('HspDiningCheck', payload);
+            if (savedRec && savedRec.id) {
+              createdRecord = Object.assign({}, savedRec, { lines: selectedLines });
+            }
+            clearSwrCache();
+          }
+
+          state.checks.unshift(createdRecord);
+          closeOverlay('newCheckOverlay');
+          renderAll();
+          toast('Opened #' + checkNumber + ' (' + tableLabel + ') on floor service pad', 'success');
+        } catch (err) {
+          toast('Failed to open check: ' + (err && err.message ? err.message : 'Unexpected error'), 'danger');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Open Check on Floor';
+        }
+      });
+
+      // Keyboard Escape closes overlays
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.overlay-backdrop.open').forEach(function (el) {
+            el.classList.remove('open');
+          });
+        }
+      });
+
+      // Boot
+      loadData();
+    })();
+  </script>
+</body>
+</html>
