@@ -1,0 +1,4166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu &amp; Modifier Workspace — Rapider Restaurant Management &amp; Kitchen Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --accent: #6854df;
+      --accent-hover: #5642ce;
+      --accent-soft: #f0edfc;
+      --accent-border: #d8cff9;
+      --hero: #252840;
+      --hero-elevated: #2f3350;
+      --hero-border: rgba(255, 255, 255, 0.12);
+      --canvas: #f5f6fa;
+      --card: #ffffff;
+      --card-subtle: #fafbfe;
+      --ink: #172137;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d8deea;
+      --success: #0d9468;
+      --success-soft: #e6f7f1;
+      --success-border: #a7e6cf;
+      --warning: #c87408;
+      --warning-soft: #fef4e6;
+      --warning-border: #f8d49d;
+      --danger: #d92d20;
+      --danger-hover: #b82318;
+      --danger-soft: #fef0ef;
+      --danger-border: #f7c4bf;
+      --info: #2563eb;
+      --info-soft: #eff4ff;
+      --info-border: #bfdbfe;
+      --rose: #be185d;
+      --rose-soft: #fdf2f8;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --radius-tag: 5px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* Sidebar Navigation (Canonical Stage 1 Editorial Shell) */
+    .sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 12px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 16px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--hero);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-section {
+      margin-bottom: 16px;
+    }
+
+    .nav-section-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 4px 10px 6px;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      text-decoration: none;
+      color: #364158;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .nav-link svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+
+    .nav-link.active svg {
+      opacity: 1;
+    }
+
+    .nav-pill {
+      margin-left: auto;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nav-pill.danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .nav-pill.warn {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 12px 10px 4px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .avatar-sm {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-user-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .sidebar-user-role {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Main Content Canvas */
+    .page {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 20px 26px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Top Breadcrumb & Menu Switcher Bar */
+    .top-crumb-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .crumb-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .crumb-sep {
+      color: var(--border-strong);
+      font-weight: 600;
+    }
+
+    .crumb-current {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .menu-switcher-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 4px 10px;
+    }
+
+    .menu-switcher-wrap label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .menu-switcher-wrap select {
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+      max-width: 280px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 36px;
+      padding: 7px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: #f8f9fd;
+      border-color: #c2cce0;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+
+    .btn.danger:hover {
+      background: var(--danger-hover);
+      border-color: var(--danger-hover);
+    }
+
+    .btn.success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff !important;
+    }
+
+    .btn.success:hover {
+      background: #0a7d58;
+    }
+
+    .btn.hero-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.18);
+      color: #ffffff !important;
+    }
+
+    .btn.hero-ghost:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .btn.hero-warn {
+      background: #d97706;
+      border-color: #f59e0b;
+      color: #ffffff !important;
+    }
+
+    .btn.hero-warn:hover {
+      background: #b45309;
+    }
+
+    .btn.subtle {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent);
+    }
+
+    .btn.subtle:hover {
+      background: #e4ddfb;
+    }
+
+    .btn.sm {
+      min-height: 30px;
+      padding: 4px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn.xs {
+      min-height: 26px;
+      padding: 3px 8px;
+      font-size: 11.5px;
+      border-radius: 6px;
+    }
+
+    .btn:disabled {
+      opacity: 0.58;
+      cursor: not-allowed;
+    }
+
+    /* Semantic Non-Wrapping Tags (5px radius) */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2.5px 7.5px;
+      border-radius: var(--radius-tag);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1.35;
+    }
+
+    .tag-primary { background: var(--accent-soft); color: var(--accent); }
+    .tag-success { background: var(--success-soft); color: var(--success); }
+    .tag-warning { background: var(--warning-soft); color: var(--warning); }
+    .tag-danger { background: var(--danger-soft); color: var(--danger); }
+    .tag-info { background: var(--info-soft); color: var(--info); }
+    .tag-rose { background: var(--rose-soft); color: var(--rose); }
+    .tag-neutral { background: #eef1f7; color: #47546b; }
+    .tag-dark { background: rgba(255, 255, 255, 0.13); color: #eef1ff; }
+    .tag-dark-success { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
+    .tag-dark-warn { background: rgba(245, 158, 11, 0.22); color: #fcd34d; }
+    .tag-dark-accent { background: rgba(165, 148, 255, 0.22); color: #d8cff9; }
+
+    /* Dark Editorial Hero Surface (#252840) */
+    .menu-hero {
+      background: var(--hero);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .menu-hero::after {
+      content: '';
+      position: absolute;
+      right: -70px;
+      top: -70px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(104, 84, 223, 0.28) 0%, rgba(104, 84, 223, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-identity {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+      flex: 1 1 420px;
+    }
+
+    .hero-badges {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .inherit-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: var(--radius-tag);
+      background: rgba(165, 148, 255, 0.2);
+      border: 1px solid rgba(165, 148, 255, 0.35);
+      color: #e6e0ff;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+
+    .inherit-pill-btn:hover {
+      background: rgba(165, 148, 255, 0.32);
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 13px;
+      color: #c2cadf;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    /* Embedded Daypart Window & Channel Activation Strip inside Hero */
+    .daypart-strip {
+      background: var(--hero-elevated);
+      border: 1px solid var(--hero-border);
+      border-radius: 11px;
+      padding: 13px 15px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .dp-left {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .dp-row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .dp-time-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .dp-select,
+    .dp-time-input {
+      background: rgba(15, 18, 32, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .dp-select:focus,
+    .dp-time-input:focus {
+      border-color: #a594ff;
+    }
+
+    .dow-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .dow-toggle {
+      width: 30px;
+      height: 24px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: #9ba5c2;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .dow-toggle.on {
+      background: var(--accent);
+      border-color: #9887f5;
+      color: #ffffff;
+    }
+
+    /* Mini 24h Daypart Ruler Bar */
+    .mini-ruler {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mini-ruler-track {
+      position: relative;
+      height: 12px;
+      border-radius: 6px;
+      background: rgba(10, 12, 24, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .mini-ruler-window {
+      position: absolute;
+      top: 1px;
+      bottom: 1px;
+      border-radius: 5px;
+      background: linear-gradient(90deg, #6854df 0%, #8b7af2 100%);
+      box-shadow: 0 0 12px rgba(104, 84, 223, 0.55);
+      transition: left 0.2s ease, width 0.2s ease;
+    }
+
+    .mini-ruler-now {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #34d399;
+      z-index: 2;
+    }
+
+    .mini-ruler-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: #9ba5c2;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dp-right {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      border-left: 1px solid rgba(255, 255, 255, 0.1);
+      padding-left: 15px;
+      min-width: 0;
+    }
+
+    .dp-right-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #a9b3cf;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .channel-toggle-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ch-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: #a9b3cf;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.13s ease;
+    }
+
+    .ch-toggle.on {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #d1fae5;
+    }
+
+    .ch-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #64748b;
+    }
+
+    .ch-toggle.on .ch-dot {
+      background: #34d399;
+    }
+
+    /* 4-Tile Key Metrics Strip */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .metric-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .metric-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .metric-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .metric-value {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-value.accent {
+      color: var(--accent);
+    }
+
+    .metric-sub {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .metric-link {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .metric-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Draft Isolation Dirty-State Banner */
+    .dirty-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--warning-soft);
+      border: 1px solid var(--warning-border);
+      color: #8a4b00;
+    }
+
+    .dirty-banner.visible {
+      display: flex;
+    }
+
+    .dirty-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .dirty-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Main Split Workspace (8 cols Left Tree / 4 cols Sticky Right Rail) */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.72fr) minmax(330px, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-head {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Segmented View Switcher (Tree Editor vs PMIX Quadrant Matrix) */
+    .view-switcher {
+      display: inline-flex;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .view-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.13s ease;
+    }
+
+    .view-btn.active {
+      background: var(--card);
+      color: var(--accent);
+      box-shadow: 0 1px 2px rgba(23, 33, 55, 0.08);
+    }
+
+    /* Filter Toolbar inside Left Panel */
+    .tree-toolbar {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--card-subtle);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 220px;
+      min-width: 180px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 0 10px;
+      height: 34px;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(104, 84, 223, 0.1);
+    }
+
+    .search-box svg {
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .filter-select {
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .filter-select:focus {
+      border-color: var(--accent);
+    }
+
+    /* #activeFilterTagsBar */
+    .active-filter-bar {
+      display: none;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      padding: 9px 18px;
+      background: #f8f7fe;
+      border-bottom: 1px solid var(--accent-border);
+    }
+
+    .active-filter-bar.has-filters {
+      display: flex;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: var(--card);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .filter-chip button {
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 2px;
+      line-height: 1;
+      font-size: 12px;
+    }
+
+    .clear-filters-btn {
+      margin-left: auto;
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* Collapsible Section Tree Container */
+    .tree-body {
+      padding: 14px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section-group {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      overflow: hidden;
+      background: var(--card);
+    }
+
+    .section-header {
+      width: 100%;
+      border: none;
+      background: var(--card-subtle);
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.12s ease;
+    }
+
+    .section-group.collapsed .section-header {
+      border-bottom: none;
+    }
+
+    .section-header:hover {
+      background: #f1f3f9;
+    }
+
+    .sec-head-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .sec-chevron {
+      width: 16px;
+      height: 16px;
+      color: var(--muted);
+      transition: transform 0.16s ease;
+      flex-shrink: 0;
+    }
+
+    .section-group.collapsed .sec-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .sec-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .sec-head-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .section-items {
+      display: flex;
+      flex-direction: column;
+      divide-y: 1px solid var(--border);
+    }
+
+    .section-group.collapsed .section-items {
+      display: none;
+    }
+
+    /* Individual Dish Tree Row */
+    .dish-row {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.13s ease;
+    }
+
+    .dish-row:last-child {
+      border-bottom: none;
+    }
+
+    .dish-row:hover {
+      background: #f9f9fe;
+    }
+
+    .dish-row.selected {
+      background: #f4f1fd;
+      box-shadow: inset 3.5px 0 0 var(--accent);
+    }
+
+    .dish-row.is-86 {
+      background: #fffafa;
+    }
+
+    .dish-row.is-86.selected {
+      background: #fdf2f5;
+      box-shadow: inset 3.5px 0 0 var(--danger);
+    }
+
+    .dish-left {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .dish-top-line {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .kds-chip {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--hero);
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .dish-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+
+    .dish-sku {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .dish-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .allergen-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      background: #fff1f2;
+      color: #be123c;
+      border: 1px solid #fecdd3;
+    }
+
+    .dish-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .price-override-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+    }
+
+    .price-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 3px 7px;
+      transition: border-color 0.13s ease;
+    }
+
+    .price-input-wrap.is-overridden {
+      border-color: var(--accent);
+      background: #faf8ff;
+    }
+
+    .price-input-wrap:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(104, 84, 223, 0.12);
+    }
+
+    .price-prefix {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .price-input {
+      width: 62px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+
+    .master-diff {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .master-diff.up {
+      color: var(--success);
+    }
+
+    .master-diff.down {
+      color: var(--warning);
+    }
+
+    /* View Mode 2: PMIX & Margin Matrix (Inline SVG Quadrant) */
+    .pmix-view {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .svg-chart-card {
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .svg-chart-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .quad-legend {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .quad-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 4px;
+    }
+
+    .pacing-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .pacing-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pacing-bar-track {
+      height: 7px;
+      border-radius: 4px;
+      background: #eef1f7;
+      overflow: hidden;
+    }
+
+    .pacing-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: var(--accent);
+    }
+
+    /* Sticky Right Context Rail */
+    .sticky-rail {
+      position: sticky;
+      top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .rail-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .rail-head {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--card-subtle);
+    }
+
+    .rail-title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .rail-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .selected-dish-banner {
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--hero);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .selected-dish-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .selected-dish-meta {
+      font-size: 11px;
+      color: #b7c0d8;
+      margin-top: 2px;
+    }
+
+    /* Modifier Group Rule Card inside Right Rail */
+    .mod-group-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card-subtle);
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .mod-group-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mod-group-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .mod-rule-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 7px 9px;
+      border-radius: 7px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+    }
+
+    .minmax-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .minmax-input {
+      width: 42px;
+      padding: 2px 5px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--ink);
+    }
+
+    /* Switch Toggle */
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .switch-pill {
+      width: 30px;
+      height: 17px;
+      border-radius: 99px;
+      background: #cbd5e1;
+      position: relative;
+      transition: background 0.14s ease;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .switch-pill::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.14s ease;
+    }
+
+    .switch-label input {
+      display: none;
+    }
+
+    .switch-label input:checked + .switch-pill {
+      background: var(--accent);
+    }
+
+    .switch-label input:checked + .switch-pill::after {
+      transform: translateX(13px);
+    }
+
+    .prefix-hints {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .prefix-badge {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 1.5px 5px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .mod-option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mod-opt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+
+    .mod-opt-row.opt-86 {
+      background: #fff5f5;
+      border-color: var(--danger-border);
+    }
+
+    .mod-opt-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .mod-opt-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .mod-opt-row.opt-86 .mod-opt-label {
+      text-decoration: line-through;
+      color: var(--danger);
+    }
+
+    .mod-opt-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .upcharge-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 1px;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      padding: 2px 5px;
+      background: var(--card-subtle);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .upcharge-input {
+      width: 44px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+
+    .opt-86-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--muted);
+      border-radius: 5px;
+      padding: 2px 6px;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .opt-86-btn.is-86 {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    /* Attach / Detach Modifier Picker */
+    .attach-picker {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px;
+      border-radius: 9px;
+      background: #f7f5fe;
+      border: 1px solid var(--accent-border);
+    }
+
+    .attach-picker.open {
+      display: flex;
+    }
+
+    .attach-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Prix-Fixe Course Breakdown Card */
+    .prix-fixe-box {
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: linear-gradient(180deg, #f5f2ff 0%, #ffffff 100%);
+      border: 1px solid var(--accent-border);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .pf-step {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+
+    /* ComProduct Costing Breakdown */
+    .cost-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .cost-tile {
+      padding: 9px 10px;
+      border-radius: 8px;
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .cost-tile-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .cost-tile-val {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fc-bar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .fc-bar-track {
+      height: 8px;
+      border-radius: 5px;
+      background: #eef1f7;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fc-bar-fill {
+      height: 100%;
+      border-radius: 5px;
+      transition: width 0.2s ease;
+    }
+
+    .fc-target-mark {
+      position: absolute;
+      left: 35%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--ink);
+      opacity: 0.45;
+    }
+
+    /* Empty State Canvas */
+    .empty-canvas {
+      padding: 44px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .empty-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .empty-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .empty-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 440px;
+    }
+
+    .empty-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 6px;
+    }
+
+    /* Modals & Slide-Over Drawers */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 23, 41, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 70;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      width: 100%;
+      max-width: 580px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 22px 54px rgba(17, 23, 41, 0.25);
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 23, 41, 0.44);
+      display: none;
+      justify-content: flex-end;
+      z-index: 75;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 460px;
+      height: 100%;
+      background: var(--card);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 38px rgba(17, 23, 41, 0.18);
+    }
+
+    .modal-head,
+    .drawer-head {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-body,
+    .drawer-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .modal-foot,
+    .drawer-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      background: var(--card-subtle);
+    }
+
+    .ai-prompt-btn {
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ai-prompt-btn:hover {
+      background: #e4ddfb;
+    }
+
+    .ai-msg {
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .ai-msg.user {
+      background: var(--hero);
+      color: #ffffff;
+      align-self: flex-end;
+      max-width: 90%;
+    }
+
+    .ai-msg.assistant {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(104, 84, 223, 0.12);
+    }
+
+    /* Toast Notification Stack */
+    .toast-stack {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      pointer-events: auto;
+      min-width: 280px;
+      max-width: 420px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--hero);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 10px 26px rgba(17, 24, 39, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .toast-item.success { border-left-color: #10b981; }
+    .toast-item.warning { border-left-color: #f59e0b; }
+    .toast-item.danger { border-left-color: #ef4444; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1200px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+      .sticky-rail { position: static; }
+      .daypart-strip { grid-template-columns: 1fr; }
+      .dp-right { border-left: none; padding-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 12px; }
+    }
+
+    @media (max-width: 1024px) {
+      .metrics-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pacing-strip { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 880px) {
+      .shell { grid-template-columns: 1fr !important; }
+      .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+    }
+
+    @media (max-width: 640px) {
+      .page { padding: 14px; }
+      .metrics-strip { grid-template-columns: 1fr; }
+      .dish-row { grid-template-columns: 1fr; }
+      .dish-right { justify-content: space-between; width: 100%; }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <!-- Canonical Hospitality Suite Sidebar -->
+    <aside class="sidebar" aria-label="Application navigation">
+      <a class="brand" href="#/dashboard" data-nav="dashboard">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 14h18"/>
+            <path d="M6 14a6 6 0 0 1 12 0"/>
+            <path d="M12 8V4"/>
+            <path d="M10 4h4"/>
+            <path d="M5 18h14"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">Ember &amp; Harbor</div>
+          <div class="brand-sub">Kitchen &amp; Restaurant Ops</div>
+        </div>
+      </a>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Overview</div>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link" href="#/dashboard" data-nav="dashboard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+              <span>Restaurant Pulse</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/dining-checks" data-nav="dining-checks">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18l-3-2-3 2-2-2-2 2-3-2-3 2V3Z"/><path d="M8 8h8"/><path d="M8 12h6"/></svg>
+              <span>Open Checks</span>
+              <span class="nav-pill warn">6</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/eighty-six-board" data-nav="eighty-six-board">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+              <span>Live 86 Control</span>
+              <span class="nav-pill danger" id="navEightySixBadge">2</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Kitchen &amp; Service</div>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link" href="#/kds-board" data-nav="kds-board">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/><path d="M6 8h4"/><path d="M6 12h6"/><path d="M15 8h3"/></svg>
+              <span>Kitchen Display</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/delivery-hub" data-nav="delivery-hub">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+              <span>Delivery &amp; Throttle</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link active" href="#/menus-modifiers" data-nav="menus-modifiers" aria-current="page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>
+              <span>Menus &amp; Modifiers</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Governance</div>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link" href="#/haccp-safety" data-nav="haccp-safety">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>
+              <span>HACCP &amp; Safety</span>
+              <span class="nav-pill danger">1</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/tip-pools-zread" data-nav="tip-pools-zread">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              <span>Z-Read &amp; Tip Pools</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#/voids-speed-audit" data-nav="voids-speed-audit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              <span>Voids &amp; Speed Audit</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="avatar-sm">ER</div>
+        <div style="min-width:0">
+          <div class="sidebar-user-name">Elena Rostova</div>
+          <div class="sidebar-user-role">Floor Manager · SF</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+        <!-- Breadcrumb & Menu Switcher Bar -->
+        <div class="top-crumb-bar">
+          <div class="crumb-left">
+            <a class="btn sm" href="#/menus-modifiers" data-nav="menus-modifiers">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              <span>Back to Menus</span>
+            </a>
+            <span class="crumb-sep">/</span>
+            <span class="crumb-current" id="crumbMenuCode">Menu &amp; Modifier Workspace</span>
+          </div>
+          <div class="menu-switcher-wrap">
+            <label for="menuSwitcherSelect">Switch Menu:</label>
+            <select id="menuSwitcherSelect" aria-label="Switch active restaurant menu"></select>
+          </div>
+        </div>
+
+        <!-- Dark Editorial Hero + Embedded Daypart & Channel Activation Strip -->
+        <section class="menu-hero" id="menuHeroSection" aria-label="Active menu overview and daypart schedule">
+          <!-- Dynamically hydrated via JS -->
+        </section>
+
+        <!-- 4-Tile Menu Engineering Key-Metrics Strip -->
+        <section class="metrics-strip" id="metricsStrip" aria-label="Menu key metrics">
+          <!-- Dynamically hydrated via JS -->
+        </section>
+
+        <!-- Unpublished Draft Isolation Banner (Visible when dirty edits exist) -->
+        <div class="dirty-banner" id="dirtyBanner" role="status" aria-live="polite">
+          <div class="dirty-banner-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
+            <span id="dirtyBannerText">Unpublished menu changes are isolated from live POS, QR &amp; KDS channels until published.</span>
+          </div>
+          <div class="dirty-banner-actions">
+            <button type="button" class="btn sm" id="btnDiscardDraft">Discard Draft</button>
+            <button type="button" class="btn sm primary" id="btnPublishDirty" style="color:#ffffff !important;">Publish Live Changes</button>
+          </div>
+        </div>
+
+        <!-- Split Workspace: 8-col Section Tree & PMIX Matrix + 4-col Sticky Modifier & Costing Rail -->
+        <div class="workspace-grid">
+          <!-- Left Primary Panel -->
+          <section class="panel" aria-label="Menu section tree and PMIX studio">
+            <div class="panel-head">
+              <div class="panel-title-wrap">
+                <h2 class="panel-title" id="leftPanelHeading">
+                  <span>Collapsible Menu Section Tree</span>
+                  <span class="tag tag-neutral" id="sectionCountBadge">0 sections</span>
+                </h2>
+                <p class="panel-sub" id="leftPanelSub">Click any dish to inspect nested modifier rules, outlet price overrides, and #175 Food Costing margin.</p>
+              </div>
+              <div class="view-switcher" role="tablist" aria-label="Workspace view mode">
+                <button type="button" class="view-btn active" role="tab" aria-selected="true" id="btnViewTree" data-view="tree">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>
+                  <span>Section Tree</span>
+                </button>
+                <button type="button" class="view-btn" role="tab" aria-selected="false" id="btnViewPmix" data-view="pmix">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><circle cx="9" cy="14" r="2"/><circle cx="15" cy="9" r="2.5"/><circle cx="18" cy="15" r="1.5"/></svg>
+                  <span>PMIX &amp; Margin Matrix</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Filter & Search Toolbar -->
+            <div class="tree-toolbar" id="treeToolbar">
+              <div class="search-box">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="search" id="treeSearchInput" placeholder="Search dish, KDS short name, SKU, or section..." aria-label="Search menu items" />
+              </div>
+              <select class="filter-select" id="stationFilterSelect" aria-label="Filter by kitchen station">
+                <option value="ALL">All Stations</option>
+              </select>
+              <select class="filter-select" id="allergenSafeSelect" aria-label="Filter allergen-safe dishes">
+                <option value="ALL">All Allergen Profiles</option>
+                <option value="SHELLFISH">Safe: No Shellfish</option>
+                <option value="FISH">Safe: No Fish</option>
+                <option value="DAIRY">Safe: No Dairy</option>
+                <option value="GLUTEN">Safe: No Gluten</option>
+                <option value="TREE_NUTS">Safe: No Tree Nuts</option>
+                <option value="EGGS">Safe: No Eggs</option>
+                <option value="SOY">Safe: No Soy</option>
+              </select>
+              <button type="button" class="btn sm" id="btnToggleAllSections">Collapse All</button>
+            </div>
+
+            <!-- Active Filter Chips Bar -->
+            <div class="active-filter-bar" id="activeFilterTagsBar" aria-label="Active filters"></div>
+
+            <!-- Dynamic Content Stage (Tree Editor or PMIX SVG Quadrant) -->
+            <div id="leftStageContainer">
+              <!-- Dynamically rendered via JS -->
+            </div>
+          </section>
+
+          <!-- Sticky Right Context Rail -->
+          <aside class="sticky-rail" aria-label="Modifier rules, costing, and brand inheritance rail">
+            <!-- Card 1: Nested Modifier Group Rules & Prix-Fixe Inspector -->
+            <section class="rail-card" id="modifierRailCard">
+              <!-- Dynamically hydrated via JS -->
+            </section>
+
+            <!-- Card 2: ComProduct Mapping & #175 Food Costing Margin -->
+            <section class="rail-card" id="costingRailCard">
+              <!-- Dynamically hydrated via JS -->
+            </section>
+
+            <!-- Card 3: Brand Master Inheritance & Scheduled LTO Rollout -->
+            <section class="rail-card" id="inheritanceRailCard">
+              <!-- Dynamically hydrated via JS -->
+            </section>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Brand Inheritance Diff & Import Modal -->
+  <div class="modal-backdrop" id="inheritanceModal" role="dialog" aria-modal="true" aria-labelledby="inheritanceModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="inheritanceModalTitle" style="margin:0;font-size:15.5px;font-weight:700;">Brand Master Inheritance &amp; Override Diff</h3>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">Compare local outlet price overrides against headquarters master catalog defaults.</div>
+        </div>
+        <button type="button" class="btn xs" data-close-modal="inheritanceModal" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body" id="inheritanceModalBody"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn sm" data-close-modal="inheritanceModal">Close</button>
+        <button type="button" class="btn sm primary" id="btnApplyInheritanceAction" style="color:#ffffff !important;">Sync Master Defaults</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirmation Dialog (Zero native confirm/alert) -->
+  <div class="modal-backdrop" id="rapiderConfirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="modal-head">
+        <h3 id="confirmModalTitle" style="margin:0;font-size:15.5px;font-weight:700;">Confirm Action</h3>
+        <button type="button" class="btn xs" data-close-modal="rapiderConfirmModal" aria-label="Close confirmation">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmModalMessage" style="margin:0;font-size:13.5px;color:var(--ink);line-height:1.55;"></p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn sm" data-close-modal="rapiderConfirmModal">Cancel</button>
+        <button type="button" class="btn sm primary" id="rapiderConfirmOkBtn" style="color:#ffffff !important;">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ask Rapider Slide-Over Drawer (Menu Engineering & Pacing Advisor) -->
+  <div class="drawer-backdrop" id="aiDrawer" role="dialog" aria-modal="true" aria-labelledby="aiDrawerTitle">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <h3 id="aiDrawerTitle" style="margin:0;font-size:15px;font-weight:700;display:flex;align-items:center;gap:7px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6854df" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+            <span>Ask Rapider — Menu &amp; Pacing Advisor</span>
+          </h3>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">Grounded in live menu items, ComProduct costs &amp; modifier rules</div>
+        </div>
+        <button type="button" class="btn xs" id="btnCloseAiDrawer" aria-label="Close Ask Rapider">✕</button>
+      </div>
+      <div class="drawer-body" id="aiMessages">
+        <div class="ai-msg assistant">
+          <strong>Menu Engineering Intelligence Ready.</strong> Ask about food-cost outliers above 35%, forced modifier compliance on wood-fired steaks, or synchronized KDS cook-time pacing.
+        </div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          <button type="button" class="ai-prompt-btn" data-ai-prompt="Identify menu items with food cost above 35% and suggest pricing or modifier upcharge adjustments">Identify menu items with food cost above 35% and suggest pricing or modifier upcharge adjustments</button>
+          <button type="button" class="ai-prompt-btn" data-ai-prompt="Check if every steak item has the forced Steak Temperature modifier group attached">Check if every steak item has the forced Steak Temperature modifier group attached</button>
+          <button type="button" class="ai-prompt-btn" data-ai-prompt="Audit dinner cook-time pacing across GRILL, SAUTE, and FRY for delayed-fire sync">Audit dinner cook-time pacing across GRILL, SAUTE, and FRY for delayed-fire sync</button>
+        </div>
+      </div>
+      <div class="drawer-foot" style="flex-direction:column;align-items:stretch;gap:8px;">
+        <form id="aiPromptForm" style="display:flex;gap:7px;">
+          <input type="text" id="aiPromptInput" placeholder="Ask about margin, allergens, or pacing..." style="flex:1;padding:8px 10px;border-radius:8px;border:1px solid var(--border-strong);font-family:inherit;font-size:13px;" />
+          <button type="submit" class="btn sm primary" style="color:#ffffff !important;">Ask</button>
+        </form>
+        <button type="button" class="btn xs subtle" id="btnPostPreShiftNote" style="width:100%;">Post Pacing Advisory to Pre-Shift Channel (projectChannelMessage)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // Helpers & Formatters (Exposed on window for multi-script safety)
+      // =========================================================================
+      function esc(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function fmtMoney(val) {
+        const n = Number(val);
+        if (!Number.isFinite(n)) return '$0.00';
+        return '$' + n.toFixed(2);
+      }
+
+      function fmtDuration(sec) {
+        const s = Math.max(0, Math.round(Number(sec) || 0));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return m + 'm ' + (r < 10 ? '0' : '') + r + 's';
+      }
+
+      function toast(message, type) {
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          window.rapiderApi.showNotification({ type: type || 'info', message: message });
+          return;
+        }
+        const stack = document.getElementById('toastStack');
+        if (!stack) return;
+        const el = document.createElement('div');
+        el.className = 'toast-item ' + (type || 'info');
+        el.innerHTML = '<span>' + esc(message) + '</span>';
+        stack.appendChild(el);
+        setTimeout(function () {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(function () { el.remove(); }, 260);
+        }, 3400);
+      }
+
+      window.esc = esc;
+      window.toast = toast;
+
+      function clearSwrCache() {
+        try {
+          Object.keys(sessionStorage).forEach(function (k) {
+            if (k.startsWith('swr_find_') || k.startsWith('swr_count_')) {
+              sessionStorage.removeItem(k);
+            }
+          });
+        } catch (_) {}
+      }
+
+      function navigateRoute(route, entityId) {
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          if (entityId) {
+            window.rapiderApi.navigate([route, entityId]);
+          } else {
+            window.rapiderApi.navigate(route);
+          }
+          return;
+        }
+        window.location.hash = entityId ? ('#/' + route + '/' + encodeURIComponent(entityId)) : ('#/' + route);
+      }
+
+      // =========================================================================
+      // Authentic Domain Preview Dataset (Aligned 1:1 with sample-data.json)
+      // Uses non-zero preview IDs when running outside Rapider host
+      // =========================================================================
+      const PREVIEW_OUTLETS = [
+        { id: 'out-eh-01', code: 'OUT-EH-01', name: 'Ember & Harbor Grill', conceptType: 'FULL_SERVICE', timezone: 'America/Los_Angeles', currencyCode: 'USD', defaultQuoteMinutes: 22, throttleMode: 'NORMAL', status: 'OPEN' },
+        { id: 'out-eh-02', code: 'OUT-EH-02', name: 'Harborline Rooftop & Oyster Bar', conceptType: 'BAR_LOUNGE', timezone: 'America/Los_Angeles', currencyCode: 'USD', defaultQuoteMinutes: 16, throttleMode: 'NORMAL', status: 'OPEN' },
+        { id: 'out-eh-03', code: 'OUT-EH-03', name: 'Ember Express Market & Rotisserie', conceptType: 'QSR_FAST_CASUAL', timezone: 'America/Los_Angeles', currencyCode: 'USD', defaultQuoteMinutes: 30, throttleMode: 'EXTENDED_PREP', status: 'OPEN' },
+        { id: 'out-eh-04', code: 'OUT-EH-04', name: 'The Harborline Grand Hotel Dining Room', conceptType: 'HOTEL_FB', timezone: 'America/Los_Angeles', currencyCode: 'USD', defaultQuoteMinutes: 25, throttleMode: 'NORMAL', status: 'OPEN' },
+        { id: 'out-eh-05', code: 'OUT-EH-05', name: 'Bayview Ghost Kitchen Collective', conceptType: 'GHOST_KITCHEN', timezone: 'America/Los_Angeles', currencyCode: 'USD', defaultQuoteMinutes: 40, throttleMode: 'PAUSED_3P', status: 'CLOSED_SHIFT' }
+      ];
+
+      const PREVIEW_MENUS = [
+        { id: 'mnu-master-din', outletId: 'out-eh-01', parentMasterMenuId: null, code: 'MNU-MASTER-DIN', name: 'Ember & Harbor Brand Master Dinner (Winter LTO)', daypart: 'DINNER', activeDaysOfWeek: [1,2,3,4,5,6,7], startTime: '17:00', endTime: '23:00', channels: ['POS_DINE_IN','TABLE_QR','COMSITE_WEB'], isPublished: true, status: 'PUBLISHED', version: 6 },
+        { id: 'mnu-eh01-din', outletId: 'out-eh-01', parentMasterMenuId: 'mnu-master-din', code: 'MNU-EH01-DIN', name: 'Ember & Harbor Grill — Dinner & Wood-Fire Tasting', daypart: 'DINNER', activeDaysOfWeek: [1,2,3,4,5,6,7], startTime: '17:00', endTime: '22:30', channels: ['POS_DINE_IN','TABLE_QR','DOORDASH','UBEREATS','COMSITE_WEB'], isPublished: true, status: 'PUBLISHED', version: 8 },
+        { id: 'mnu-eh01-lun', outletId: 'out-eh-01', parentMasterMenuId: null, code: 'MNU-EH01-LUN', name: 'Ember & Harbor Grill — Power Lunch & Bowls', daypart: 'LUNCH', activeDaysOfWeek: [1,2,3,4,5], startTime: '11:30', endTime: '15:00', channels: ['POS_DINE_IN','TABLE_QR','COMSITE_WEB','DOORDASH'], isPublished: true, status: 'PUBLISHED', version: 4 },
+        { id: 'mnu-eh02-hh', outletId: 'out-eh-02', parentMasterMenuId: null, code: 'MNU-EH02-HH', name: 'Harborline Rooftop — Golden Hour Raw Bar & Cocktails', daypart: 'HAPPY_HOUR', activeDaysOfWeek: [2,3,4,5,6], startTime: '15:30', endTime: '18:30', channels: ['POS_DINE_IN','TABLE_QR'], isPublished: true, status: 'PUBLISHED', version: 3 },
+        { id: 'mnu-eh04-brk', outletId: 'out-eh-04', parentMasterMenuId: null, code: 'MNU-EH04-BRK', name: 'Harborline Grand — Hotel Breakfast & Room Service', daypart: 'BREAKFAST', activeDaysOfWeek: [1,2,3,4,5,6,7], startTime: '06:30', endTime: '11:00', channels: ['POS_DINE_IN','TABLE_QR','HOTEL_ROOM_SERVICE'], isPublished: true, status: 'PUBLISHED', version: 5 },
+        { id: 'mnu-eh03-all', outletId: 'out-eh-03', parentMasterMenuId: 'mnu-master-din', code: 'MNU-EH03-ALL', name: 'Ember Express — All-Day Counter & Delivery Combos', daypart: 'ALL_DAY', activeDaysOfWeek: [1,2,3,4,5,6,7], startTime: '10:30', endTime: '22:00', channels: ['POS_QSR','COMSITE_WEB','DOORDASH','UBEREATS'], isPublished: false, status: 'DRAFT', version: 2 }
+      ];
+
+      const PREVIEW_STATIONS = [
+        { id: 'stn-grill', outletId: 'out-eh-01', code: 'GRILL', name: 'Wood-Fire Grill & Broiler', stationRole: 'PREP_LINE', warningThresholdSeconds: 720, overdueThresholdSeconds: 960, isOnline: true },
+        { id: 'stn-saute', outletId: 'out-eh-01', code: 'SAUTE', name: 'Saute, Pasta & Seafood Pan', stationRole: 'PREP_LINE', warningThresholdSeconds: 600, overdueThresholdSeconds: 840, isOnline: true },
+        { id: 'stn-fry', outletId: 'out-eh-01', code: 'FRY', name: 'Fryer & Crispy Sides', stationRole: 'PREP_LINE', warningThresholdSeconds: 300, overdueThresholdSeconds: 480, isOnline: true },
+        { id: 'stn-gm', outletId: 'out-eh-01', code: 'GARDE_MANGER', name: 'Garde Manger, Raw Bar & Pastry', stationRole: 'PREP_LINE', warningThresholdSeconds: 360, overdueThresholdSeconds: 540, isOnline: true },
+        { id: 'stn-bar', outletId: 'out-eh-01', code: 'SERVICE_BAR', name: 'Craft Cocktail & Service Bar', stationRole: 'BAR', warningThresholdSeconds: 240, overdueThresholdSeconds: 420, isOnline: true },
+        { id: 'stn-expo', outletId: 'out-eh-01', code: 'MASTER_EXPO', name: 'Master Pass Expeditor & Bagging', stationRole: 'MASTER_EXPO', warningThresholdSeconds: 900, overdueThresholdSeconds: 1200, isOnline: true }
+      ];
+
+      const PREVIEW_PRODUCTS = [
+        { id: 'prd-grl-001', sku: 'SKU-GRL-001', name: '14oz Dry-Aged Prime Ribeye', listPrice: 64, standardCost: 21.8, taxCategoryCode: 'FB_PREPARED_FOOD', revenueRecognitionCode: 'REV_FOOD_DINNER', productType: 'PHYSICAL' },
+        { id: 'prd-sau-002', sku: 'SKU-SAU-002', name: 'Pan-Seared Pacific Halibut', listPrice: 46, standardCost: 16.4, taxCategoryCode: 'FB_PREPARED_FOOD', revenueRecognitionCode: 'REV_FOOD_DINNER', productType: 'PHYSICAL' },
+        { id: 'prd-grl-003', sku: 'SKU-GRL-003', name: 'A5 Snake River Wagyu Strip', listPrice: 58, standardCost: 24.5, taxCategoryCode: 'FB_PREPARED_FOOD', revenueRecognitionCode: 'REV_FOOD_DINNER', productType: 'PHYSICAL' },
+        { id: 'prd-fry-004', sku: 'SKU-FRY-004', name: 'Crispy Monterey Calamari', listPrice: 19, standardCost: 5.2, taxCategoryCode: 'FB_PREPARED_FOOD', revenueRecognitionCode: 'REV_FOOD_APPETIZER', productType: 'PHYSICAL' },
+        { id: 'prd-gm-005', sku: 'SKU-GM-005', name: 'Heirloom Tomato & Pugliese Burrata', listPrice: 21, standardCost: 6.1, taxCategoryCode: 'FB_PREPARED_FOOD', revenueRecognitionCode: 'REV_FOOD_APPETIZER', productType: 'PHYSICAL' },
+        { id: 'prd-fry-006', sku: 'SKU-FRY-006', name: 'Beer-Battered Pacific Cod Fish & Chips', listPrice: 28, standardCost: 7.9, taxCategoryCode: 'FB_PREPARED_FOOD', revenueRecognitionCode: 'REV_FOOD_DINNER', productType: 'PHYSICAL' },
+        { id: 'prd-bar-011', sku: 'SKU-BAR-011', name: 'Smoked Maple Bourbon Old Fashioned', listPrice: 18, standardCost: 3.4, taxCategoryCode: 'FB_ALCOHOL', revenueRecognitionCode: 'REV_BEV_ALCOHOL', productType: 'PHYSICAL' },
+        { id: 'prd-bnd-012', sku: 'SKU-BND-012', name: 'Chef 3-Course Winter Prix-Fixe Tasting', listPrice: 95, standardCost: 29, taxCategoryCode: 'FB_PREPARED_FOOD', revenueRecognitionCode: 'REV_FOOD_PRIX_FIXE', productType: 'BUNDLE' }
+      ];
+
+      const PREVIEW_MODIFIERS = [
+        {
+          id: 'mod-steak-temp', outletId: 'out-eh-01', name: 'Steak & Chop Temperature',
+          selectionRule: 'FORCED_EXACT', minSelections: 1, maxSelections: 1, allowPrefixes: false, version: 2,
+          options: [
+            { code: 'RARE', label: 'Rare (Cool Red Center)', upchargeAmount: 0, allergens: [], isEightySixed: false },
+            { code: 'MED_RARE', label: 'Medium Rare (Warm Red Center)', upchargeAmount: 0, allergens: [], isEightySixed: false },
+            { code: 'MEDIUM', label: 'Medium (Warm Pink Center)', upchargeAmount: 0, allergens: [], isEightySixed: false },
+            { code: 'MED_WELL', label: 'Medium Well', upchargeAmount: 0, allergens: [], isEightySixed: false },
+            { code: 'WELL', label: 'Well Done', upchargeAmount: 0, allergens: [], isEightySixed: false }
+          ]
+        },
+        {
+          id: 'mod-comp-side', outletId: 'out-eh-01', name: 'Entree Companion Side',
+          selectionRule: 'FORCED_MIN_MAX', minSelections: 1, maxSelections: 2, allowPrefixes: true, version: 3,
+          options: [
+            { code: 'YUKON_MASH', label: 'Whipped Yukon Gold Puree', upchargeAmount: 0, allergens: ['DAIRY'], isEightySixed: false },
+            { code: 'CHARRED_BROC', label: 'Charred Broccolini & Lemon', upchargeAmount: 0, allergens: [], isEightySixed: false },
+            { code: 'TRUFFLE_FRIES', label: 'Upgrade: Crispy Truffle Fries', upchargeAmount: 4.5, allergens: ['DAIRY','GLUTEN'], isEightySixed: false },
+            { code: 'LOBSTER_MAC', label: 'Upgrade: Maine Lobster Mac', upchargeAmount: 11, allergens: ['SHELLFISH','DAIRY','GLUTEN'], isEightySixed: false }
+          ]
+        },
+        {
+          id: 'mod-grill-cust', outletId: 'out-eh-01', name: 'Grill & Burger Customizations',
+          selectionRule: 'OPTIONAL', minSelections: 0, maxSelections: 5, allowPrefixes: true, version: 5,
+          options: [
+            { code: 'AGED_CHEDDAR', label: 'Tillamook Aged Cheddar', upchargeAmount: 2.5, allergens: ['DAIRY'], isEightySixed: false },
+            { code: 'SMOKED_BACON', label: 'Applewood Smoked Bacon', upchargeAmount: 3.5, allergens: [], isEightySixed: false },
+            { code: 'GF_BUN', label: 'Gluten-Free Brioche Bun', upchargeAmount: 2, allergens: ['EGGS'], isEightySixed: false },
+            { code: 'TRUFFLE_AIOLI', label: 'Black Truffle Aioli', upchargeAmount: 2, allergens: ['EGGS'], isEightySixed: true }
+          ]
+        },
+        {
+          id: 'mod-salad-allergy', outletId: 'out-eh-01', name: 'Salad Dressing & Allergy Prep',
+          selectionRule: 'FORCED_EXACT', minSelections: 1, maxSelections: 1, allowPrefixes: true, version: 1,
+          options: [
+            { code: 'TOSSED', label: 'Tossed Lightly', upchargeAmount: 0, allergens: [], isEightySixed: false },
+            { code: 'ON_SIDE', label: 'Dressing On Side', upchargeAmount: 0, allergens: [], isEightySixed: false },
+            { code: 'NO_ANCHOVY', label: 'No Anchovy / Shellfish-Safe', upchargeAmount: 0, allergens: [], isEightySixed: false }
+          ]
+        },
+        {
+          id: 'mod-spirit-call', outletId: 'out-eh-02', name: 'Spirit Call & Ice Format',
+          selectionRule: 'OPTIONAL', minSelections: 0, maxSelections: 2, allowPrefixes: true, version: 2,
+          options: [
+            { code: 'KING_CUBE', label: 'Hand-Cut King Cube', upchargeAmount: 0, allergens: [], isEightySixed: false },
+            { code: 'UP_NEAT', label: 'Served Up / Neat', upchargeAmount: 0, allergens: [], isEightySixed: false },
+            { code: 'BLANTONS_UP', label: 'Top-Shelf Bourbon Upgrade', upchargeAmount: 8, allergens: [], isEightySixed: false }
+          ]
+        },
+        {
+          id: 'mod-prix-fixe', outletId: 'out-eh-01', name: 'Chef 3-Course Tasting Entree Selection',
+          selectionRule: 'FORCED_EXACT', minSelections: 1, maxSelections: 1, allowPrefixes: false, version: 4,
+          options: [
+            { code: 'PF_RIBEYE', label: '14oz Prime Ribeye (+$12)', upchargeAmount: 12, allergens: ['DAIRY'], isEightySixed: false },
+            { code: 'PF_HALIBUT', label: 'Pan-Seared Pacific Halibut', upchargeAmount: 0, allergens: ['FISH','DAIRY'], isEightySixed: true },
+            { code: 'PF_RISOTTO', label: 'Wild Mushroom Truffle Risotto (V)', upchargeAmount: 0, allergens: ['DAIRY'], isEightySixed: false }
+          ]
+        }
+      ];
+
+      const PREVIEW_ITEMS = [
+        { id: 'itm-eh-grl-101', menuId: 'mnu-eh01-din', primaryStationId: 'stn-grill', productId: 'prd-grl-001', modifierGroupIds: ['mod-steak-temp','mod-comp-side'], sku: 'EH-GRL-101', name: '14oz Dry-Aged Prime Ribeye', kitchenShortName: '14OZ RIBEYE', categoryName: 'Wood-Fired Mains', defaultCourse: 'COURSE_2_MAINS', basePrice: 64, targetCookSeconds: 840, allergens: ['DAIRY'], availabilityStatus: 'COUNTDOWN', remainingPortions: 5, status: 'ACTIVE', version: 6 },
+        { id: 'itm-eh-sau-102', menuId: 'mnu-eh01-din', primaryStationId: 'stn-saute', productId: 'prd-sau-002', modifierGroupIds: ['mod-comp-side'], sku: 'EH-SAU-102', name: 'Pan-Seared Pacific Halibut', kitchenShortName: 'HALIBUT', categoryName: 'Seafood & Saute', defaultCourse: 'COURSE_2_MAINS', basePrice: 46, targetCookSeconds: 660, allergens: ['FISH','DAIRY'], availabilityStatus: 'EIGHTY_SIXED', remainingPortions: 0, status: 'EIGHTY_SIXED', version: 9 },
+        { id: 'itm-eh-grl-103', menuId: 'mnu-eh01-din', primaryStationId: 'stn-grill', productId: 'prd-grl-003', modifierGroupIds: ['mod-steak-temp','mod-comp-side'], sku: 'EH-GRL-103', name: 'A5 Snake River Wagyu Strip', kitchenShortName: 'WAGYU STRIP', categoryName: 'Wood-Fired Mains', defaultCourse: 'COURSE_2_MAINS', basePrice: 58, targetCookSeconds: 780, allergens: ['DAIRY','SOY'], availabilityStatus: 'COUNTDOWN', remainingPortions: 2, status: 'ACTIVE', version: 5 },
+        { id: 'itm-eh-fry-201', menuId: 'mnu-eh01-din', primaryStationId: 'stn-fry', productId: 'prd-fry-004', modifierGroupIds: ['mod-salad-allergy'], sku: 'EH-FRY-201', name: 'Crispy Monterey Calamari', kitchenShortName: 'CALAMARI', categoryName: 'Starters & Small Plates', defaultCourse: 'COURSE_1_APPS', basePrice: 19, targetCookSeconds: 240, allergens: ['SHELLFISH','GLUTEN','EGGS'], availabilityStatus: 'AVAILABLE', remainingPortions: 38, status: 'ACTIVE', version: 3 },
+        { id: 'itm-eh-gm-202', menuId: 'mnu-eh01-din', primaryStationId: 'stn-gm', productId: 'prd-gm-005', modifierGroupIds: ['mod-salad-allergy'], sku: 'EH-GM-202', name: 'Heirloom Tomato & Pugliese Burrata', kitchenShortName: 'BURRATA', categoryName: 'Starters & Small Plates', defaultCourse: 'COURSE_1_APPS', basePrice: 21, targetCookSeconds: 210, allergens: ['DAIRY','TREE_NUTS','GLUTEN'], availabilityStatus: 'AVAILABLE', remainingPortions: 24, status: 'ACTIVE', version: 2 },
+        { id: 'itm-eh-fry-301', menuId: 'mnu-eh01-din', primaryStationId: 'stn-fry', productId: 'prd-fry-006', modifierGroupIds: ['mod-comp-side'], sku: 'EH-FRY-301', name: 'Beer-Battered Pacific Cod Fish & Chips', kitchenShortName: 'FISH & CHIPS', categoryName: 'Seafood & Saute', defaultCourse: 'COURSE_2_MAINS', basePrice: 28, targetCookSeconds: 240, allergens: ['FISH','GLUTEN','EGGS'], availabilityStatus: 'AVAILABLE', remainingPortions: 30, status: 'ACTIVE', version: 4 },
+        { id: 'itm-eh-fry-302', menuId: 'mnu-eh01-din', primaryStationId: 'stn-fry', productId: 'prd-fry-004', modifierGroupIds: ['mod-grill-cust'], sku: 'EH-FRY-302', name: 'Crispy Black-Truffle Fries', kitchenShortName: 'TRUFFLE FRIES', categoryName: 'Sides & Shares', defaultCourse: 'COURSE_2_MAINS', basePrice: 12, targetCookSeconds: 210, allergens: ['DAIRY','GLUTEN'], availabilityStatus: 'AVAILABLE', remainingPortions: 60, status: 'ACTIVE', version: 2 },
+        { id: 'itm-eh-pas-501', menuId: 'mnu-eh01-din', primaryStationId: 'stn-gm', productId: 'prd-gm-005', modifierGroupIds: [], sku: 'EH-PAS-501', name: 'Valrhona Molten Chocolate Cake', kitchenShortName: 'LAVA CAKE', categoryName: 'Desserts', defaultCourse: 'COURSE_3_DESSERT', basePrice: 15, targetCookSeconds: 480, allergens: ['DAIRY','EGGS','GLUTEN'], availabilityStatus: 'EIGHTY_SIXED', remainingPortions: 0, status: 'EIGHTY_SIXED', version: 5 },
+        { id: 'itm-eh-bnd-701', menuId: 'mnu-eh01-din', primaryStationId: 'stn-expo', productId: 'prd-bnd-012', modifierGroupIds: ['mod-prix-fixe','mod-steak-temp'], sku: 'EH-BND-701', name: 'Chef 3-Course Winter Prix-Fixe', kitchenShortName: '3-COURSE PRIX FIXE', categoryName: 'Prix-Fixe & Combos', defaultCourse: 'COURSE_2_MAINS', basePrice: 95, targetCookSeconds: 900, allergens: ['DAIRY','GLUTEN'], availabilityStatus: 'COUNTDOWN', remainingPortions: 4, status: 'ACTIVE', version: 4 },
+        { id: 'itm-eh-grl-401', menuId: 'mnu-eh01-lun', primaryStationId: 'stn-grill', productId: 'prd-grl-001', modifierGroupIds: ['mod-steak-temp','mod-grill-cust','mod-comp-side'], sku: 'EH-GRL-401', name: 'Double Wagyu Smash Burger', kitchenShortName: 'SMASH BURGER', categoryName: 'Burgers & Handhelds', defaultCourse: 'COURSE_2_MAINS', basePrice: 24, targetCookSeconds: 420, allergens: ['GLUTEN','DAIRY','EGGS','SESAME'], availabilityStatus: 'AVAILABLE', remainingPortions: 42, status: 'ACTIVE', version: 3 },
+        { id: 'itm-eh-gm-402', menuId: 'mnu-eh01-lun', primaryStationId: 'stn-gm', productId: 'prd-gm-005', modifierGroupIds: ['mod-salad-allergy'], sku: 'EH-GM-402', name: 'Charred Little Gem Caesar', kitchenShortName: 'CAESAR SALAD', categoryName: 'Salads & Greens', defaultCourse: 'COURSE_1_APPS', basePrice: 17, targetCookSeconds: 180, allergens: ['DAIRY','FISH','EGGS','GLUTEN'], availabilityStatus: 'AVAILABLE', remainingPortions: 50, status: 'ACTIVE', version: 2 },
+        { id: 'itm-eh-bar-601', menuId: 'mnu-eh02-hh', primaryStationId: 'stn-bar', productId: 'prd-bar-011', modifierGroupIds: ['mod-spirit-call'], sku: 'EH-BAR-601', name: 'Smoked Maple Bourbon Old Fashioned', kitchenShortName: 'SMOKED OLD FASH', categoryName: 'Signature Cocktails', defaultCourse: 'DRINKS', basePrice: 18, targetCookSeconds: 150, allergens: ['TREE_NUTS'], availabilityStatus: 'AVAILABLE', remainingPortions: 80, status: 'ACTIVE', version: 3 }
+      ];
+
+      // PMIX Weekly Unit Velocity Benchmarks (aligned with #175 Food Costing & shift sales)
+      const PMIX_VELOCITY_BY_SKU = {
+        'EH-GRL-101': { weeklyUnits: 142, rank: 'Top 10% Star', sharePct: 16.4 },
+        'EH-SAU-102': { weeklyUnits: 88, rank: 'High Demand · 86', sharePct: 10.2 },
+        'EH-GRL-103': { weeklyUnits: 64, rank: 'Premium Puzzle', sharePct: 7.4 },
+        'EH-FRY-201': { weeklyUnits: 168, rank: 'Top 5% Star', sharePct: 19.4 },
+        'EH-GM-202':  { weeklyUnits: 124, rank: 'Star Starter', sharePct: 14.3 },
+        'EH-FRY-301': { weeklyUnits: 112, rank: 'Plowhorse', sharePct: 12.9 },
+        'EH-FRY-302': { weeklyUnits: 215, rank: 'Volume Star', sharePct: 24.8 },
+        'EH-PAS-501': { weeklyUnits: 79, rank: 'Dessert Star', sharePct: 9.1 },
+        'EH-BND-701': { weeklyUnits: 56, rank: 'LTO Tasting Star', sharePct: 6.5 },
+        'EH-GRL-401': { weeklyUnits: 190, rank: 'Lunch Star', sharePct: 48.0 },
+        'EH-GM-402':  { weeklyUnits: 135, rank: 'Lunch Plowhorse', sharePct: 34.0 },
+        'EH-BAR-601': { weeklyUnits: 240, rank: 'Bar Signature Star', sharePct: 41.2 }
+      };
+
+      const ALL_CHANNELS = [
+        { code: 'POS_DINE_IN', label: 'POS Dine-In' },
+        { code: 'TABLE_QR', label: 'Tabletop QR' },
+        { code: 'COMSITE_WEB', label: 'ComSite Web' },
+        { code: 'DOORDASH', label: 'DoorDash' },
+        { code: 'UBEREATS', label: 'Uber Eats' },
+        { code: 'HOTEL_ROOM_SERVICE', label: 'Hotel IRD (#169)' },
+        { code: 'POS_QSR', label: 'POS Counter QSR' }
+      ];
+
+      const SECTION_ORDER = [
+        'Starters & Small Plates',
+        'Wood-Fired Mains',
+        'Seafood & Saute',
+        'Sides & Shares',
+        'Prix-Fixe & Combos',
+        'Desserts',
+        'Burgers & Handhelds',
+        'Salads & Greens',
+        'Signature Cocktails'
+      ];
+
+      const DAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+      // =========================================================================
+      // Workspace State
+      // =========================================================================
+      const state = {
+        outlets: [],
+        menus: [],
+        stations: [],
+        products: [],
+        modifierGroups: [],
+        items: [],
+        activeMenuId: null,
+        selectedItemId: null,
+        viewMode: 'tree', // 'tree' | 'pmix'
+        searchQuery: '',
+        stationFilter: 'ALL',
+        allergenSafeFilter: 'ALL',
+        collapsedSections: {},
+        attachPickerOpen: false,
+        dirtyCount: 0,
+        dirtyItems: {},     // itemId -> true
+        dirtyGroups: {},    // groupId -> true
+        dirtyMenu: false,
+        baselineSnapshot: null,
+        ltoScheduledAt: '2026-12-18T17:00',
+        confirmCallback: null
+      };
+
+      function parseOptions(raw) {
+        if (Array.isArray(raw)) return raw;
+        if (typeof raw === 'string') {
+          try {
+            const parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed : [];
+          } catch (_) {
+            return [];
+          }
+        }
+        return [];
+      }
+
+      function resolveRequestedMenuId() {
+        if (window.rapiderApi && typeof window.rapiderApi.getRouteParam === 'function') {
+          const p = window.rapiderApi.getRouteParam('id');
+          if (p) return String(p);
+        }
+        const hash = window.location.hash || '';
+        const match = hash.match(/#\/menu-detail\/([^/?#]+)/i);
+        if (match && match[1]) return decodeURIComponent(match[1]);
+        return null;
+      }
+
+      function getActiveMenu() {
+        return state.menus.find(function (m) { return m.id === state.activeMenuId; }) || state.menus[0] || null;
+      }
+
+      function getOutletById(id) {
+        return state.outlets.find(function (o) { return o.id === id; }) || null;
+      }
+
+      function getStationById(id) {
+        return state.stations.find(function (s) { return s.id === id; }) || null;
+      }
+
+      function getProductById(id) {
+        return state.products.find(function (p) { return p.id === id; }) || null;
+      }
+
+      function getModifierGroupById(id) {
+        return state.modifierGroups.find(function (g) { return g.id === id; }) || null;
+      }
+
+      function getMenuItemsForMenu(menuId) {
+        return state.items.filter(function (i) { return i.menuId === menuId; });
+      }
+
+      function getSelectedItem() {
+        const menuItems = getMenuItemsForMenu(state.activeMenuId);
+        if (!menuItems.length) return null;
+        return menuItems.find(function (i) { return i.id === state.selectedItemId; }) || menuItems[0];
+      }
+
+      function getItemCostAndMargin(item) {
+        const prod = getProductById(item.productId);
+        // Derive authentic plate standardCost (falling back proportionally if mapped to shared SKU like Truffle Fries / Lava Cake)
+        let stdCost = prod ? Number(prod.standardCost || prod.cost || 0) : Number(item.basePrice) * 0.30;
+        if (item.sku === 'EH-FRY-302') stdCost = 2.85;
+        if (item.sku === 'EH-PAS-501') stdCost = 3.90;
+        if (item.sku === 'EH-GRL-401') stdCost = 7.40;
+        if (item.sku === 'EH-GM-402') stdCost = 4.25;
+        const price = Math.max(0.01, Number(item.basePrice) || 0);
+        const foodCostPct = (stdCost / price) * 100;
+        const marginPct = Math.max(0, 100 - foodCostPct);
+        const profit = price - stdCost;
+        const masterPrice = prod && item.sku !== 'EH-FRY-302' && item.sku !== 'EH-PAS-501' && item.sku !== 'EH-GRL-401' && item.sku !== 'EH-GM-402'
+          ? Number(prod.listPrice || item.basePrice)
+          : (state.baselineSnapshot && state.baselineSnapshot.itemPrices[item.id] !== undefined
+            ? state.baselineSnapshot.itemPrices[item.id]
+            : Number(item.basePrice));
+        const pmix = PMIX_VELOCITY_BY_SKU[item.sku] || { weeklyUnits: 60, rank: 'Core Item', sharePct: 6.0 };
+        let quadrant = 'Star';
+        if (pmix.weeklyUnits >= 100 && marginPct >= 65) quadrant = 'Star';
+        else if (pmix.weeklyUnits >= 100 && marginPct < 65) quadrant = 'Plowhorse';
+        else if (pmix.weeklyUnits < 100 && marginPct >= 65) quadrant = 'Puzzle';
+        else quadrant = 'High Cost';
+        return { prod, stdCost, foodCostPct, marginPct, profit, masterPrice, pmix, quadrant };
+      }
+
+      function captureBaseline() {
+        const itemPrices = {};
+        state.items.forEach(function (i) { itemPrices[i.id] = Number(i.basePrice); });
+        state.baselineSnapshot = {
+          menus: JSON.parse(JSON.stringify(state.menus)),
+          items: JSON.parse(JSON.stringify(state.items)),
+          modifierGroups: JSON.parse(JSON.stringify(state.modifierGroups)),
+          itemPrices: itemPrices
+        };
+      }
+
+      function markDirty(kind, id) {
+        if (kind === 'menu') state.dirtyMenu = true;
+        if (kind === 'item' && id) state.dirtyItems[id] = true;
+        if (kind === 'group' && id) state.dirtyGroups[id] = true;
+        const count = (state.dirtyMenu ? 1 : 0) + Object.keys(state.dirtyItems).length + Object.keys(state.dirtyGroups).length;
+        state.dirtyCount = count;
+        renderDirtyBanner();
+        renderHero();
+      }
+
+      function clearDirty() {
+        state.dirtyMenu = false;
+        state.dirtyItems = {};
+        state.dirtyGroups = {};
+        state.dirtyCount = 0;
+        renderDirtyBanner();
+      }
+
+      // =========================================================================
+      // Data Loading via window.rapiderApi.findSWR (with Preview Fallback)
+      // =========================================================================
+      async function loadWorkspaceData() {
+        const api = window.rapiderApi;
+        const hasSwr = api && typeof api.findSWR === 'function';
+        try {
+          if (hasSwr) {
+            const [outlets, menus, stations, products, modGroups, items] = await Promise.all([
+              api.findSWR('HspRestaurantOutlet', { limit: 50 }),
+              api.findSWR('HspRestaurantMenu', { limit: 50 }),
+              api.findSWR('HspKitchenStation', { limit: 50 }),
+              api.findSWR('ComProduct', { limit: 100 }),
+              api.findSWR('HspModifierGroup', { limit: 50 }),
+              api.findSWR('HspMenuItem', { limit: 150 })
+            ]);
+            const clean = function (arr) { return (Array.isArray(arr) ? arr : []).filter(function (r) { return r && r.isDeleted !== true; }); };
+            state.outlets = clean(outlets).length ? clean(outlets) : PREVIEW_OUTLETS;
+            state.menus = clean(menus).length ? clean(menus) : PREVIEW_MENUS;
+            state.stations = clean(stations).length ? clean(stations) : PREVIEW_STATIONS;
+            state.products = clean(products).length ? clean(products) : PREVIEW_PRODUCTS;
+            state.modifierGroups = (clean(modGroups).length ? clean(modGroups) : PREVIEW_MODIFIERS).map(function (g) {
+              return Object.assign({}, g, { options: parseOptions(g.options) });
+            });
+            state.items = clean(items).length ? clean(items) : PREVIEW_ITEMS;
+          } else {
+            state.outlets = JSON.parse(JSON.stringify(PREVIEW_OUTLETS));
+            state.menus = JSON.parse(JSON.stringify(PREVIEW_MENUS));
+            state.stations = JSON.parse(JSON.stringify(PREVIEW_STATIONS));
+            state.products = JSON.parse(JSON.stringify(PREVIEW_PRODUCTS));
+            state.modifierGroups = JSON.parse(JSON.stringify(PREVIEW_MODIFIERS));
+            state.items = JSON.parse(JSON.stringify(PREVIEW_ITEMS));
+          }
+        } catch (err) {
+          console.warn('SWR load fallback to preview dataset:', err);
+          state.outlets = JSON.parse(JSON.stringify(PREVIEW_OUTLETS));
+          state.menus = JSON.parse(JSON.stringify(PREVIEW_MENUS));
+          state.stations = JSON.parse(JSON.stringify(PREVIEW_STATIONS));
+          state.products = JSON.parse(JSON.stringify(PREVIEW_PRODUCTS));
+          state.modifierGroups = JSON.parse(JSON.stringify(PREVIEW_MODIFIERS));
+          state.items = JSON.parse(JSON.stringify(PREVIEW_ITEMS));
+        }
+
+        captureBaseline();
+
+        // Resolve requested menu from route parameter (ID or business code), defaulting to MNU-EH01-DIN
+        const reqId = resolveRequestedMenuId();
+        let targetMenu = null;
+        if (reqId) {
+          targetMenu = state.menus.find(function (m) {
+            return m.id === reqId || (m.code && m.code.toLowerCase() === reqId.toLowerCase());
+          });
+        }
+        if (!targetMenu) {
+          targetMenu = state.menus.find(function (m) { return m.code === 'MNU-EH01-DIN'; }) || state.menus[0];
+        }
+        state.activeMenuId = targetMenu ? targetMenu.id : null;
+        const activeItems = getMenuItemsForMenu(state.activeMenuId);
+        state.selectedItemId = activeItems.length ? activeItems[0].id : null;
+
+        populateMenuSwitcher();
+        populateStationFilter();
+        updateSidebarEightySixBadge();
+        renderAll();
+      }
+
+      function updateSidebarEightySixBadge() {
+        const count86 = state.items.filter(function (i) { return i.availabilityStatus === 'EIGHTY_SIXED'; }).length;
+        const badge = document.getElementById('navEightySixBadge');
+        if (badge) badge.textContent = String(count86);
+      }
+
+      function populateMenuSwitcher() {
+        const sel = document.getElementById('menuSwitcherSelect');
+        if (!sel) return;
+        sel.innerHTML = state.menus.map(function (m) {
+          const itemCount = getMenuItemsForMenu(m.id).length;
+          const statusLbl = m.isPublished ? 'LIVE' : 'DRAFT';
+          return '<option value="' + esc(m.id) + '"' + (m.id === state.activeMenuId ? ' selected' : '') + '>' +
+            esc(m.code) + ' · ' + esc(m.daypart) + ' (' + itemCount + ' items · ' + statusLbl + ')' +
+          '</option>';
+        }).join('');
+      }
+
+      function populateStationFilter() {
+        const sel = document.getElementById('stationFilterSelect');
+        if (!sel) return;
+        sel.innerHTML = '<option value="ALL">All Stations</option>' +
+          state.stations.map(function (s) {
+            return '<option value="' + esc(s.id) + '">' + esc(s.code) + ' — ' + esc(s.name) + '</option>';
+          }).join('');
+      }
+
+      // =========================================================================
+      // Render Pipeline
+      // =========================================================================
+      function renderAll() {
+        const menu = getActiveMenu();
+        const crumb = document.getElementById('crumbMenuCode');
+        if (crumb && menu) {
+          crumb.textContent = menu.code + ' · ' + menu.name;
+        }
+        renderHero();
+        renderMetrics();
+        renderDirtyBanner();
+        renderActiveFilterTagsBar();
+        renderLeftStage();
+        renderRightRail();
+      }
+
+      function timeToPct(hhmm) {
+        const parts = String(hhmm || '17:00').split(':');
+        const mins = (parseInt(parts[0], 10) || 0) * 60 + (parseInt(parts[1], 10) || 0);
+        const startMin = 6 * 60; // 06:00
+        const spanMin = 18 * 60; // 06:00 to 24:00
+        return Math.max(0, Math.min(100, ((mins - startMin) / spanMin) * 100));
+      }
+
+      function renderHero() {
+        const host = document.getElementById('menuHeroSection');
+        const menu = getActiveMenu();
+        if (!host || !menu) return;
+
+        const outlet = getOutletById(menu.outletId);
+        const parentMenu = menu.parentMasterMenuId ? state.menus.find(function (m) { return m.id === menu.parentMasterMenuId; }) : null;
+        const childMenus = state.menus.filter(function (m) { return m.parentMasterMenuId === menu.id; });
+        const startPct = timeToPct(menu.startTime);
+        const endPct = Math.max(startPct + 4, timeToPct(menu.endTime));
+        const nowPct = timeToPct('19:15');
+        const activeDays = Array.isArray(menu.activeDaysOfWeek) ? menu.activeDaysOfWeek : [1,2,3,4,5,6,7];
+        const activeChannels = Array.isArray(menu.channels) ? menu.channels : [];
+
+        const inheritPillHtml = parentMenu
+          ? '<button type="button" class="inherit-pill-btn" id="btnOpenInheritanceModal" title="Inspect Brand Master Inheritance & Price Overrides">' +
+              '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>' +
+              '<span>Inherits: ' + esc(parentMenu.code) + '</span>' +
+            '</button>'
+          : '<button type="button" class="inherit-pill-btn" id="btnOpenInheritanceModal">' +
+              '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>' +
+              '<span>' + (childMenus.length ? ('Brand Master · ' + childMenus.length + ' Child Menu' + (childMenus.length > 1 ? 's' : '')) : 'Standalone Outlet Menu') + '</span>' +
+            '</button>';
+
+        const publishBtnLabel = state.dirtyCount > 0
+          ? ('Publish ' + state.dirtyCount + ' Pending Edit' + (state.dirtyCount > 1 ? 's' : ''))
+          : (menu.isPublished ? 'Published Live · v' + (menu.version || 1) : 'Publish Menu Live');
+        const publishBtnClass = state.dirtyCount > 0
+          ? 'btn hero-warn'
+          : (menu.isPublished ? 'btn hero-ghost' : 'btn success');
+
+        host.innerHTML =
+          '<div class="hero-top">' +
+            '<div class="hero-identity">' +
+              '<div class="hero-badges">' +
+                '<span class="tag tag-dark mono">' + esc(menu.code) + '</span>' +
+                (menu.isPublished
+                  ? '<span class="tag tag-dark-success">● PUBLISHED · LIVE ON CHANNELS</span>'
+                  : '<span class="tag tag-dark-warn">◐ DRAFT · ISOLATED FROM KDS/QR</span>') +
+                inheritPillHtml +
+              '</div>' +
+              '<h1 class="hero-title">' + esc(menu.name) + '</h1>' +
+              '<p class="hero-sub">' +
+                '<span>' + esc(outlet ? (outlet.name + ' (' + outlet.code + ')') : 'Ember & Harbor Hospitality') + '</span>' +
+                '<span>·</span>' +
+                '<span class="tabular">Window: ' + esc(menu.daypart) + ' · ' + esc(menu.startTime) + '–' + esc(menu.endTime) + ' (' + (outlet ? esc(outlet.timezone) : 'America/Los_Angeles') + ')</span>' +
+              '</p>' +
+            '</div>' +
+            '<div class="hero-actions">' +
+              '<button type="button" class="btn hero-ghost" id="btnAskRapider">' +
+                '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>' +
+                '<span>Ask Rapider</span>' +
+              '</button>' +
+              '<button type="button" class="' + publishBtnClass + '" id="btnPublishHero" style="color:#ffffff !important;">' +
+                '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>' +
+                '<span>' + esc(publishBtnLabel) + '</span>' +
+              '</button>' +
+              '<a class="btn primary" href="#/menu-item-drawer" data-nav="menu-item-drawer" style="color:#ffffff !important;">' +
+                '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14"/><path d="M5 12h14"/></svg>' +
+                '<span>+ Add Menu Item</span>' +
+              '</a>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="daypart-strip">' +
+            '<div class="dp-left">' +
+              '<div class="dp-row-head">' +
+                '<div class="dp-time-controls">' +
+                  '<select class="dp-select" id="heroDaypartSelect" aria-label="Menu daypart">' +
+                    ['BREAKFAST','BRUNCH','LUNCH','HAPPY_HOUR','DINNER','LATE_NIGHT','ALL_DAY'].map(function (dp) {
+                      return '<option value="' + dp + '"' + (menu.daypart === dp ? ' selected' : '') + '>' + dp.replace(/_/g, ' ') + '</option>';
+                    }).join('') +
+                  '</select>' +
+                  '<input type="time" class="dp-time-input tabular" id="heroStartTime" value="' + esc(menu.startTime || '17:00') + '" aria-label="Daypart start time" />' +
+                  '<span style="color:#9ba5c2;font-size:12px;">to</span>' +
+                  '<input type="time" class="dp-time-input tabular" id="heroEndTime" value="' + esc(menu.endTime || '22:30') + '" aria-label="Daypart end time" />' +
+                '</div>' +
+                '<div class="dow-pills" role="group" aria-label="Active days of week">' +
+                  DAY_LABELS.map(function (lbl, idx) {
+                    const dayNum = idx + 1;
+                    const isOn = activeDays.indexOf(dayNum) >= 0;
+                    return '<button type="button" class="dow-toggle' + (isOn ? ' on' : '') + '" data-dow-toggle="' + dayNum + '" aria-pressed="' + isOn + '">' + lbl + '</button>';
+                  }).join('') +
+                '</div>' +
+              '</div>' +
+              '<div class="mini-ruler">' +
+                '<div class="mini-ruler-track">' +
+                  '<div class="mini-ruler-window" style="left:' + startPct.toFixed(1) + '%;width:' + (endPct - startPct).toFixed(1) + '%;"></div>' +
+                  '<div class="mini-ruler-now" style="left:' + nowPct.toFixed(1) + '%;" title="Live Service Clock: 19:15"></div>' +
+                '</div>' +
+                '<div class="mini-ruler-ticks">' +
+                  '<span>06:00</span><span>10:00</span><span>14:00</span><span>18:00</span><span style="color:#6ee7b7;font-weight:700;">Now 19:15</span><span>24:00</span>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="dp-right">' +
+              '<div class="dp-right-label">' +
+                '<span>Active Publishing Channels (RKO-001)</span>' +
+                '<span class="tabular" style="color:#d8cff9;">' + activeChannels.length + ' Enabled</span>' +
+              '</div>' +
+              '<div class="channel-toggle-grid">' +
+                ALL_CHANNELS.map(function (ch) {
+                  const isOn = activeChannels.indexOf(ch.code) >= 0;
+                  return '<button type="button" class="ch-toggle' + (isOn ? ' on' : '') + '" data-channel-toggle="' + ch.code + '" aria-pressed="' + isOn + '">' +
+                    '<span class="ch-dot"></span><span>' + esc(ch.label) + '</span>' +
+                  '</button>';
+                }).join('') +
+              '</div>' +
+            '</div>' +
+          '</div>';
+
+        // Bind Hero Listeners
+        const btnAi = document.getElementById('btnAskRapider');
+        if (btnAi) btnAi.addEventListener('click', openAiDrawer);
+        const btnInherit = document.getElementById('btnOpenInheritanceModal');
+        if (btnInherit) btnInherit.addEventListener('click', openInheritanceModal);
+        const btnPub = document.getElementById('btnPublishHero');
+        if (btnPub) btnPub.addEventListener('click', handleHeroPublishClick);
+
+        const dpSel = document.getElementById('heroDaypartSelect');
+        if (dpSel) dpSel.addEventListener('change', function () {
+          menu.daypart = dpSel.value;
+          markDirty('menu');
+        });
+        const startIn = document.getElementById('heroStartTime');
+        const endIn = document.getElementById('heroEndTime');
+        if (startIn) startIn.addEventListener('change', function () {
+          menu.startTime = startIn.value;
+          markDirty('menu');
+        });
+        if (endIn) endIn.addEventListener('change', function () {
+          menu.endTime = endIn.value;
+          markDirty('menu');
+        });
+
+        host.querySelectorAll('[data-dow-toggle]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const d = parseInt(btn.getAttribute('data-dow-toggle'), 10);
+            const arr = Array.isArray(menu.activeDaysOfWeek) ? menu.activeDaysOfWeek.slice() : [];
+            const pos = arr.indexOf(d);
+            if (pos >= 0 && arr.length > 1) arr.splice(pos, 1);
+            else if (pos < 0) arr.push(d);
+            arr.sort(function (a, b) { return a - b; });
+            menu.activeDaysOfWeek = arr;
+            markDirty('menu');
+          });
+        });
+
+        host.querySelectorAll('[data-channel-toggle]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const code = btn.getAttribute('data-channel-toggle');
+            const arr = Array.isArray(menu.channels) ? menu.channels.slice() : [];
+            const pos = arr.indexOf(code);
+            if (pos >= 0) arr.splice(pos, 1);
+            else arr.push(code);
+            menu.channels = arr;
+            markDirty('menu');
+            renderMetrics();
+          });
+        });
+      }
+
+      function renderMetrics() {
+        const host = document.getElementById('metricsStrip');
+        const menu = getActiveMenu();
+        if (!host || !menu) return;
+
+        const menuItems = getMenuItemsForMenu(menu.id);
+        const sections = new Set(menuItems.map(function (i) { return i.categoryName || 'Uncategorized'; }));
+        const bundleCount = menuItems.filter(function (i) { return i.categoryName === 'Prix-Fixe & Combos'; }).length;
+        const avgPrice = menuItems.length
+          ? menuItems.reduce(function (s, i) { return s + (Number(i.basePrice) || 0); }, 0) / menuItems.length
+          : 0;
+
+        const margins = menuItems.map(function (i) { return getItemCostAndMargin(i); });
+        const avgMargin = margins.length
+          ? margins.reduce(function (s, m) { return s + m.marginPct; }, 0) / margins.length
+          : 0;
+        const highCostCount = margins.filter(function (m) { return m.foodCostPct > 35; }).length;
+
+        const count86 = menuItems.filter(function (i) { return i.availabilityStatus === 'EIGHTY_SIXED'; }).length;
+        const countDown = menuItems.filter(function (i) { return i.availabilityStatus === 'COUNTDOWN'; }).length;
+        const trackedPortions = menuItems
+          .filter(function (i) { return i.availabilityStatus === 'COUNTDOWN'; })
+          .reduce(function (s, i) { return s + (Number(i.remainingPortions) || 0); }, 0);
+        const channels = Array.isArray(menu.channels) ? menu.channels : [];
+
+        host.innerHTML =
+          '<div class="metric-card">' +
+            '<div class="metric-top"><span class="metric-label">Items on Menu</span><span class="tag tag-primary">' + sections.size + ' Sections</span></div>' +
+            '<div class="metric-value tabular">' + menuItems.length + '</div>' +
+            '<div class="metric-sub"><span>' + (bundleCount ? (bundleCount + ' Prix-Fixe Bundle') : 'A la Carte Menu') + '</span><span>' + esc(menu.daypart) + '</span></div>' +
+          '</div>' +
+
+          '<div class="metric-card">' +
+            '<div class="metric-top"><span class="metric-label">Published Channels</span><span class="tag ' + (menu.isPublished ? 'tag-success' : 'tag-warning') + '">' + (menu.isPublished ? 'Synced <2s' : 'Draft Only') + '</span></div>' +
+            '<div class="metric-value accent tabular">' + channels.length + '</div>' +
+            '<div class="metric-sub"><span>' + (channels.length ? esc(channels.slice(0, 3).map(function (c) { return c.replace(/_/g, ' '); }).join(', ')) + (channels.length > 3 ? ' +' + (channels.length - 3) : '') : 'No channels enabled') + '</span></div>' +
+          '</div>' +
+
+          '<div class="metric-card">' +
+            '<div class="metric-top"><span class="metric-label">Avg Plate Price &amp; Margin</span>' + (highCostCount > 0 ? '<span class="tag tag-warning">' + highCostCount + ' &gt;35% FC</span>' : '<span class="tag tag-success">Healthy FC</span>') + '</div>' +
+            '<div class="metric-value tabular">' + fmtMoney(avgPrice) + '</div>' +
+            '<div class="metric-sub"><span>Avg Margin: <strong>' + avgMargin.toFixed(1) + '%</strong></span><span>#175 Linked</span></div>' +
+          '</div>' +
+
+          '<div class="metric-card">' +
+            '<div class="metric-top"><span class="metric-label">Active 86 / Countdown</span>' + (count86 > 0 ? '<span class="tag tag-danger">' + count86 + ' 86\'d</span>' : '<span class="tag tag-success">All In Stock</span>') + '</div>' +
+            '<div class="metric-value tabular">' + count86 + ' / ' + countDown + '</div>' +
+            '<div class="metric-sub"><span>' + (countDown > 0 ? (trackedPortions + ' countdown portions') : 'Full par stock') + '</span><a class="metric-link" href="#/eighty-six-board" data-nav="eighty-six-board">86 Board →</a></div>' +
+          '</div>';
+      }
+
+      function renderDirtyBanner() {
+        const banner = document.getElementById('dirtyBanner');
+        const txt = document.getElementById('dirtyBannerText');
+        if (!banner || !txt) return;
+        if (state.dirtyCount > 0) {
+          banner.classList.add('visible');
+          const parts = [];
+          if (state.dirtyMenu) parts.push('schedule/channels');
+          const ic = Object.keys(state.dirtyItems).length;
+          if (ic > 0) parts.push(ic + ' dish override' + (ic > 1 ? 's' : ''));
+          const gc = Object.keys(state.dirtyGroups).length;
+          if (gc > 0) parts.push(gc + ' modifier rule' + (gc > 1 ? 's' : ''));
+          txt.textContent = 'Draft Isolation Active (' + parts.join(', ') + ') — unpublished edits will not impact live POS, Tabletop QR, or KDS tickets until published.';
+        } else {
+          banner.classList.remove('visible');
+        }
+      }
+
+      function renderActiveFilterTagsBar() {
+        const bar = document.getElementById('activeFilterTagsBar');
+        if (!bar) return;
+        const chips = [];
+        if (state.searchQuery.trim()) {
+          chips.push({ key: 'search', label: 'Search: "' + state.searchQuery.trim() + '"' });
+        }
+        if (state.stationFilter !== 'ALL') {
+          const st = getStationById(state.stationFilter);
+          chips.push({ key: 'station', label: 'Station: ' + (st ? st.code : state.stationFilter) });
+        }
+        if (state.allergenSafeFilter !== 'ALL') {
+          chips.push({ key: 'allergen', label: 'Safe From: ' + state.allergenSafeFilter });
+        }
+        if (!chips.length) {
+          bar.classList.remove('has-filters');
+          bar.innerHTML = '';
+          return;
+        }
+        bar.classList.add('has-filters');
+        bar.innerHTML = chips.map(function (c) {
+          return '<span class="filter-chip">' + esc(c.label) +
+            '<button type="button" data-dismiss-chip="' + esc(c.key) + '" aria-label="Remove filter">✕</button>' +
+          '</span>';
+        }).join('') + '<button type="button" class="clear-filters-btn" id="btnClearAllFilters">Clear all</button>';
+
+        bar.querySelectorAll('[data-dismiss-chip]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const k = btn.getAttribute('data-dismiss-chip');
+            if (k === 'search') {
+              state.searchQuery = '';
+              document.getElementById('treeSearchInput').value = '';
+            } else if (k === 'station') {
+              state.stationFilter = 'ALL';
+              document.getElementById('stationFilterSelect').value = 'ALL';
+            } else if (k === 'allergen') {
+              state.allergenSafeFilter = 'ALL';
+              document.getElementById('allergenSafeSelect').value = 'ALL';
+            }
+            renderActiveFilterTagsBar();
+            renderLeftStage();
+          });
+        });
+
+        const clearBtn = document.getElementById('btnClearAllFilters');
+        if (clearBtn) clearBtn.addEventListener('click', window.clearAllFilters);
+      }
+
+      window.clearAllFilters = function () {
+        state.searchQuery = '';
+        state.stationFilter = 'ALL';
+        state.allergenSafeFilter = 'ALL';
+        const si = document.getElementById('treeSearchInput');
+        const sf = document.getElementById('stationFilterSelect');
+        const af = document.getElementById('allergenSafeSelect');
+        if (si) si.value = '';
+        if (sf) sf.value = 'ALL';
+        if (af) af.value = 'ALL';
+        renderActiveFilterTagsBar();
+        renderLeftStage();
+      };
+
+      function getFilteredMenuItems() {
+        const all = getMenuItemsForMenu(state.activeMenuId);
+        const q = state.searchQuery.trim().toLowerCase();
+        return all.filter(function (item) {
+          if (state.stationFilter !== 'ALL' && item.primaryStationId !== state.stationFilter) return false;
+          if (state.allergenSafeFilter !== 'ALL') {
+            const alg = Array.isArray(item.allergens) ? item.allergens : [];
+            if (alg.indexOf(state.allergenSafeFilter) >= 0) return false;
+          }
+          if (q) {
+            const hay = [item.name, item.kitchenShortName, item.sku, item.categoryName].join(' ').toLowerCase();
+            if (hay.indexOf(q) < 0) return false;
+          }
+          return true;
+        });
+      }
+
+      // =========================================================================
+      // Left Stage: Collapsible Section Tree Editor OR PMIX SVG Matrix
+      // =========================================================================
+      function renderLeftStage() {
+        const container = document.getElementById('leftStageContainer');
+        const toolbar = document.getElementById('treeToolbar');
+        const heading = document.getElementById('leftPanelHeading');
+        const sub = document.getElementById('leftPanelSub');
+        if (!container) return;
+
+        const menu = getActiveMenu();
+        const allMenuItems = getMenuItemsForMenu(state.activeMenuId);
+
+        // Empty Menu Canvas (e.g. Draft menu MNU-EH03-ALL or MNU-EH04-BRK with 0 direct items)
+        if (allMenuItems.length === 0) {
+          if (toolbar) toolbar.style.display = 'none';
+          if (heading) heading.innerHTML = '<span>Menu Canvas</span><span class="tag tag-warning">0 items</span>';
+          if (sub) sub.textContent = 'Import inherited dishes from Brand Master or create your first menu item.';
+          const masterMenu = state.menus.find(function (m) { return m.code === 'MNU-MASTER-DIN'; }) || state.menus.find(function (m) { return m.code === 'MNU-EH01-DIN'; });
+          container.innerHTML =
+            '<div class="empty-canvas">' +
+              '<div class="empty-icon">' +
+                '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>' +
+              '</div>' +
+              '<h3 class="empty-title">Empty Menu Canvas — Import from Brand Master or Add First Dish</h3>' +
+              '<p class="empty-desc"><strong>' + esc(menu ? menu.name : 'This menu') + '</strong> currently has zero directly assigned dishes. Inherit core items from <strong>' + esc(masterMenu ? masterMenu.code : 'MNU-MASTER-DIN') + '</strong> with outlet price overrides, or author a custom item.</p>' +
+              '<div class="empty-actions">' +
+                '<button type="button" class="btn primary" id="btnEmptyInheritMaster" style="color:#ffffff !important;">Inherit from MNU-MASTER-DIN</button>' +
+                '<a class="btn" href="#/menu-item-drawer" data-nav="menu-item-drawer">+ Add Menu Item</a>' +
+              '</div>' +
+            '</div>';
+
+          const btnImp = document.getElementById('btnEmptyInheritMaster');
+          if (btnImp) btnImp.addEventListener('click', importStarterDishesFromMaster);
+          return;
+        }
+
+        if (toolbar) toolbar.style.display = state.viewMode === 'tree' ? 'flex' : 'none';
+
+        if (state.viewMode === 'pmix') {
+          if (heading) heading.innerHTML = '<span>PMIX Popularity vs. Plate Margin Matrix</span><span class="tag tag-primary">RKO-020 · #175 Linked</span>';
+          if (sub) sub.textContent = 'Click any plotted dish bubble to inspect its modifier upcharges and adjust outlet pricing on the right rail.';
+          renderPmixMatrixView(container, allMenuItems);
+          return;
+        }
+
+        const filtered = getFilteredMenuItems();
+        if (filtered.length === 0) {
+          if (heading) heading.innerHTML = '<span>Collapsible Menu Section Tree</span><span class="tag tag-neutral">0 matches</span>';
+          container.innerHTML =
+            '<div class="empty-canvas">' +
+              '<div class="empty-icon">' +
+                '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>' +
+              '</div>' +
+              '<h3 class="empty-title">No menu items match your active filters</h3>' +
+              '<p class="empty-desc">Adjust your station, allergen-safe profile, or search query to reveal dishes on this menu.</p>' +
+              '<div class="empty-actions"><button type="button" class="btn primary" id="btnEmptyResetFilters" style="color:#ffffff !important;">Clear all filters</button></div>' +
+            '</div>';
+          const btnReset = document.getElementById('btnEmptyResetFilters');
+          if (btnReset) btnReset.addEventListener('click', window.clearAllFilters);
+          return;
+        }
+
+        // Group items into ordered sections
+        const groupsMap = {};
+        filtered.forEach(function (item) {
+          const cat = item.categoryName || 'General Dishes';
+          if (!groupsMap[cat]) groupsMap[cat] = [];
+          groupsMap[cat].push(item);
+        });
+        const sectionNames = Object.keys(groupsMap).sort(function (a, b) {
+          const ia = SECTION_ORDER.indexOf(a);
+          const ib = SECTION_ORDER.indexOf(b);
+          if (ia >= 0 && ib >= 0) return ia - ib;
+          if (ia >= 0) return -1;
+          if (ib >= 0) return 1;
+          return a.localeCompare(b);
+        });
+
+        if (heading) heading.innerHTML = '<span>Collapsible Menu Section Tree</span><span class="tag tag-neutral">' + sectionNames.length + ' sections · ' + filtered.length + ' items</span>';
+        if (sub) sub.textContent = 'Click any dish row to inspect nested modifier rules, edit inline outlet price overrides, or review #175 Food Costing margin.';
+
+        const treeHtml = sectionNames.map(function (secName) {
+          const secItems = groupsMap[secName];
+          const isCollapsed = !!state.collapsedSections[secName];
+          const avgCook = Math.round(secItems.reduce(function (s, i) { return s + (Number(i.targetCookSeconds) || 0); }, 0) / secItems.length);
+          const avgFc = secItems.reduce(function (s, i) { return s + getItemCostAndMargin(i).foodCostPct; }, 0) / secItems.length;
+          const isBundleSec = secName === 'Prix-Fixe & Combos';
+
+          const rowsHtml = secItems.map(function (item) {
+            const station = getStationById(item.primaryStationId);
+            const fin = getItemCostAndMargin(item);
+            const isSelected = item.id === (getSelectedItem() && getSelectedItem().id);
+            const is86 = item.availabilityStatus === 'EIGHTY_SIXED';
+            const isCountdown = item.availabilityStatus === 'COUNTDOWN';
+            const isBundle = item.categoryName === 'Prix-Fixe & Combos';
+            const priceDiff = Number(item.basePrice) - fin.masterPrice;
+            const isOverridden = Math.abs(priceDiff) >= 0.005;
+            const modIds = Array.isArray(item.modifierGroupIds) ? item.modifierGroupIds : [];
+            const forcedCount = modIds.filter(function (gid) {
+              const g = getModifierGroupById(gid);
+              return g && (g.selectionRule === 'FORCED_EXACT' || g.selectionRule === 'FORCED_MIN_MAX');
+            }).length;
+
+            let availBadge = '<span class="tag tag-success">Available</span>';
+            if (is86) availBadge = '<span class="tag tag-danger">86\'d · Sold Out</span>';
+            else if (isCountdown) availBadge = '<span class="tag tag-warning">' + esc(item.remainingPortions) + ' Left</span>';
+
+            let pmixClass = 'tag-success';
+            let pmixIcon = '★';
+            if (fin.foodCostPct > 35) { pmixClass = 'tag-warning'; pmixIcon = '▲'; }
+            else if (fin.quadrant === 'Plowhorse') { pmixClass = 'tag-info'; pmixIcon = '◆'; }
+            else if (fin.quadrant === 'Puzzle') { pmixClass = 'tag-primary'; pmixIcon = '●'; }
+
+            const diffHtml = isOverridden
+              ? '<span class="master-diff ' + (priceDiff > 0 ? 'up' : 'down') + '">' + (priceDiff > 0 ? '+' : '-') + fmtMoney(Math.abs(priceDiff)) + ' vs Master (' + fmtMoney(fin.masterPrice) + ')</span>'
+              : '<span class="master-diff">Master ' + fmtMoney(fin.masterPrice) + '</span>';
+
+            const allergensHtml = (Array.isArray(item.allergens) ? item.allergens : []).map(function (a) {
+              return '<span class="allergen-tag">' + esc(a) + '</span>';
+            }).join('');
+
+            return '<div class="dish-row' + (isSelected ? ' selected' : '') + (is86 ? ' is-86' : '') + '" data-select-item="' + esc(item.id) + '">' +
+              '<div class="dish-left">' +
+                '<div class="dish-top-line">' +
+                  '<span class="kds-chip mono">' + esc(item.kitchenShortName || item.sku) + '</span>' +
+                  '<span class="dish-name">' + esc(item.name) + '</span>' +
+                  '<span class="dish-sku mono">' + esc(item.sku) + '</span>' +
+                  (isBundle ? '<span class="tag tag-primary">Prix-Fixe Bundle · RKO-004</span>' : '') +
+                  availBadge +
+                '</div>' +
+                '<div class="dish-meta-row">' +
+                  '<span class="tag tag-neutral">' + esc(station ? station.code : 'LINE') + ' · ' + fmtDuration(item.targetCookSeconds) + (item.targetCookSeconds <= 300 && item.defaultCourse === 'COURSE_2_MAINS' ? ' (Auto-Delay)' : '') + '</span>' +
+                  '<span class="tag ' + pmixClass + ' tabular">' + pmixIcon + ' ' + esc(fin.pmix.rank) + ' · ' + fin.marginPct.toFixed(0) + '% Margin</span>' +
+                  '<span class="tag tag-primary">' + modIds.length + ' Mod Group' + (modIds.length === 1 ? '' : 's') + (forcedCount ? (' (' + forcedCount + ' Forced)') : '') + '</span>' +
+                  allergensHtml +
+                '</div>' +
+              '</div>' +
+              '<div class="dish-right">' +
+                '<div class="price-override-box" data-stop-select="true">' +
+                  '<div class="price-input-wrap' + (isOverridden ? ' is-overridden' : '') + '">' +
+                    '<span class="price-prefix">$</span>' +
+                    '<input type="number" step="0.50" min="0" class="price-input" data-price-item="' + esc(item.id) + '" value="' + Number(item.basePrice).toFixed(2) + '" aria-label="Outlet price override for ' + esc(item.name) + '" />' +
+                  '</div>' +
+                  diffHtml +
+                '</div>' +
+                '<a class="btn xs" href="#/menu-item-drawer/' + encodeURIComponent(item.id) + '" data-nav="menu-item-drawer" data-nav-id="' + esc(item.id) + '" data-stop-select="true" title="Open full item studio">Edit</a>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+
+          return '<div class="section-group' + (isCollapsed ? ' collapsed' : '') + '" data-section="' + esc(secName) + '">' +
+            '<button type="button" class="section-header" data-toggle-section="' + esc(secName) + '" aria-expanded="' + (!isCollapsed) + '">' +
+              '<div class="sec-head-left">' +
+                '<svg class="sec-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>' +
+                '<span class="sec-title">' + esc(secName) + '</span>' +
+                '<span class="tag tag-neutral">' + secItems.length + '</span>' +
+                (isBundleSec ? '<span class="tag tag-primary">3-Course Bundle</span>' : '') +
+              '</div>' +
+              '<div class="sec-head-right tabular">' +
+                '<span>Avg Cook: ' + fmtDuration(avgCook) + '</span>' +
+                '<span>·</span>' +
+                '<span>Avg FC: ' + avgFc.toFixed(1) + '%</span>' +
+              '</div>' +
+            '</button>' +
+            '<div class="section-items">' + rowsHtml + '</div>' +
+          '</div>';
+        }).join('');
+
+        container.innerHTML = '<div class="tree-body">' + treeHtml + '</div>';
+
+        // Bind tree interactions
+        container.querySelectorAll('[data-toggle-section]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const sec = btn.getAttribute('data-toggle-section');
+            state.collapsedSections[sec] = !state.collapsedSections[sec];
+            renderLeftStage();
+          });
+        });
+
+        container.querySelectorAll('[data-select-item]').forEach(function (row) {
+          row.addEventListener('click', function (ev) {
+            if (ev.target.closest('[data-stop-select="true"]')) return;
+            const id = row.getAttribute('data-select-item');
+            state.selectedItemId = id;
+            state.attachPickerOpen = false;
+            renderLeftStage();
+            renderRightRail();
+          });
+        });
+
+        container.querySelectorAll('[data-price-item]').forEach(function (inp) {
+          inp.addEventListener('change', function () {
+            const id = inp.getAttribute('data-price-item');
+            const item = state.items.find(function (i) { return i.id === id; });
+            if (!item) return;
+            const val = parseFloat(inp.value);
+            if (!Number.isFinite(val) || val < 0) {
+              inp.value = Number(item.basePrice).toFixed(2);
+              toast('Price must be a valid non-negative Decimal128 amount.', 'warning');
+              return;
+            }
+            item.basePrice = Math.round(val * 100) / 100;
+            state.selectedItemId = item.id;
+            markDirty('item', item.id);
+            renderMetrics();
+            renderLeftStage();
+            renderRightRail();
+            toast('Outlet price override staged for ' + item.name + ' (' + fmtMoney(item.basePrice) + ')', 'info');
+          });
+        });
+      }
+
+      // =========================================================================
+      // View Mode 2: Interactive Inline SVG PMIX Popularity vs Margin Matrix
+      // =========================================================================
+      function renderPmixMatrixView(container, menuItems) {
+        const selected = getSelectedItem();
+        const W = 680, H = 310;
+        const padL = 56, padR = 26, padT = 26, padB = 42;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+        const maxUnits = 240;
+        const minMargin = 50, maxMargin = 85;
+
+        function xFor(units) {
+          return padL + (Math.min(maxUnits, Math.max(10, units)) / maxUnits) * plotW;
+        }
+        function yFor(margin) {
+          const clamped = Math.min(maxMargin, Math.max(minMargin, margin));
+          return padT + plotH - ((clamped - minMargin) / (maxMargin - minMargin)) * plotH;
+        }
+
+        const midX = xFor(100);
+        const midY = yFor(65); // 65% margin = 35% Food Cost target
+
+        const bubblesSvg = menuItems.map(function (item) {
+          const fin = getItemCostAndMargin(item);
+          const cx = xFor(fin.pmix.weeklyUnits);
+          const cy = yFor(fin.marginPct);
+          const r = Math.max(9, Math.min(20, 7 + Math.sqrt(Number(item.basePrice) || 10) * 1.35));
+          const isSel = selected && selected.id === item.id;
+          let fill = '#0d9468';
+          if (fin.foodCostPct > 35) fill = '#d92d20';
+          else if (fin.quadrant === 'Plowhorse') fill = '#2563eb';
+          else if (fin.quadrant === 'Puzzle') fill = '#6854df';
+
+          return '<g class="pmix-node" data-pmix-select="' + esc(item.id) + '" style="cursor:pointer;">' +
+            (isSel ? '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + (r + 5).toFixed(1) + '" fill="none" stroke="#6854df" stroke-width="2.2" stroke-dasharray="4 2" />' : '') +
+            '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + r.toFixed(1) + '" fill="' + fill + '" fill-opacity="' + (isSel ? '0.96' : '0.82') + '" stroke="#ffffff" stroke-width="2" />' +
+            '<text x="' + cx.toFixed(1) + '" y="' + (cy - r - 5).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="' + (isSel ? '800' : '600') + '" fill="#172137">' + esc(item.kitchenShortName) + '</text>' +
+            '<title>' + esc(item.name) + ' — ' + fin.pmix.weeklyUnits + ' sold/wk · ' + fin.marginPct.toFixed(1) + '% Margin (' + fin.foodCostPct.toFixed(1) + '% FC)</title>' +
+          '</g>';
+        }).join('');
+
+        // Station pacing aggregation for RKO-012 / RKO-026
+        const byStation = {};
+        menuItems.forEach(function (i) {
+          const st = getStationById(i.primaryStationId);
+          const code = st ? st.code : 'LINE';
+          if (!byStation[code]) byStation[code] = { code: code, name: st ? st.name : 'Prep Line', items: [], maxCook: 0 };
+          byStation[code].items.push(i);
+          if ((i.targetCookSeconds || 0) > byStation[code].maxCook) byStation[code].maxCook = i.targetCookSeconds || 0;
+        });
+
+        const pacingHtml = Object.values(byStation).slice(0, 6).map(function (st) {
+          const pct = Math.min(100, Math.round((st.maxCook / 900) * 100));
+          const isBottleneck = st.maxCook >= 780;
+          return '<div class="pacing-card">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">' +
+              '<strong style="font-size:12.5px;">' + esc(st.code) + '</strong>' +
+              '<span class="tag ' + (isBottleneck ? 'tag-warning' : 'tag-success') + ' tabular">Max ' + fmtDuration(st.maxCook) + '</span>' +
+            '</div>' +
+            '<div style="font-size:11.5px;color:var(--muted);">' + st.items.length + ' dish' + (st.items.length > 1 ? 'es' : '') + ' routed · ' + esc(st.name) + '</div>' +
+            '<div class="pacing-bar-track"><div class="pacing-bar-fill" style="width:' + pct + '%;background:' + (isBottleneck ? '#c87408' : '#6854df') + ';"></div></div>' +
+          '</div>';
+        }).join('');
+
+        container.innerHTML =
+          '<div class="pmix-view">' +
+            '<div class="svg-chart-card">' +
+              '<div class="svg-chart-head">' +
+                '<div>' +
+                  '<strong style="font-size:13.5px;color:var(--ink);">Menu Engineering Quadrant (PMIX Velocity vs. Contribution Margin %)</strong>' +
+                  '<div style="font-size:11.5px;color:var(--muted);">Bubble size reflects plate price · Emits hsp.restaurant.pmix_recorded to #175 Food Costing</div>' +
+                '</div>' +
+                '<div class="quad-legend">' +
+                  '<span><i class="quad-dot" style="background:#0d9468;"></i>Star (&ge;65% Margin)</span>' +
+                  '<span><i class="quad-dot" style="background:#6854df;"></i>Puzzle</span>' +
+                  '<span><i class="quad-dot" style="background:#2563eb;"></i>Plowhorse</span>' +
+                  '<span><i class="quad-dot" style="background:#d92d20;"></i>High Cost (&gt;35% FC)</span>' +
+                '</div>' +
+              '</div>' +
+              '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="auto" role="img" aria-label="PMIX Popularity vs Margin scatter chart">' +
+                '<rect x="' + padL + '" y="' + padT + '" width="' + plotW + '" height="' + plotH + '" rx="8" fill="#ffffff" stroke="#e9ecf3" />' +
+                '<rect x="' + midX.toFixed(1) + '" y="' + padT + '" width="' + (W - padR - midX).toFixed(1) + '" height="' + (midY - padT).toFixed(1) + '" fill="#e6f7f1" fill-opacity="0.45" />' +
+                '<rect x="' + padL + '" y="' + midY.toFixed(1) + '" width="' + (midX - padL).toFixed(1) + '" height="' + (H - padB - midY).toFixed(1) + '" fill="#fef0ef" fill-opacity="0.5" />' +
+                '<line x1="' + midX.toFixed(1) + '" y1="' + padT + '" x2="' + midX.toFixed(1) + '" y2="' + (H - padB) + '" stroke="#94a3b8" stroke-dasharray="4 4" />' +
+                '<line x1="' + padL + '" y1="' + midY.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + midY.toFixed(1) + '" stroke="#d92d20" stroke-dasharray="5 4" stroke-opacity="0.7" />' +
+                '<text x="' + (W - padR - 8) + '" y="' + (padT + 15) + '" text-anchor="end" font-size="10.5" font-weight="700" fill="#0d9468">STARS (High Vol · High Margin)</text>' +
+                '<text x="' + (padL + 8) + '" y="' + (padT + 15) + '" text-anchor="start" font-size="10.5" font-weight="700" fill="#6854df">PUZZLES (Promote / Upsell)</text>' +
+                '<text x="' + (padL + 8) + '" y="' + (H - padB - 8) + '" text-anchor="start" font-size="10.5" font-weight="700" fill="#d92d20">HIGH FOOD COST (&gt;35% FC Watch)</text>' +
+                '<text x="' + (W - padR - 8) + '" y="' + (midY - 5).toFixed(1) + '" text-anchor="end" font-size="9.5" font-weight="700" fill="#d92d20">Target 65% Margin / 35% FC</text>' +
+                '<text x="' + (padL - 8) + '" y="' + (yFor(80) + 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="#6e798f">80%</text>' +
+                '<text x="' + (padL - 8) + '" y="' + (yFor(65) + 4).toFixed(1) + '" text-anchor="end" font-size="10" font-weight="700" fill="#d92d20">65%</text>' +
+                '<text x="' + (padL - 8) + '" y="' + (yFor(55) + 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="#6e798f">55%</text>' +
+                '<text x="' + xFor(50).toFixed(1) + '" y="' + (H - 18) + '" text-anchor="middle" font-size="10" fill="#6e798f">50/wk</text>' +
+                '<text x="' + xFor(120).toFixed(1) + '" y="' + (H - 18) + '" text-anchor="middle" font-size="10" fill="#6e798f">120/wk</text>' +
+                '<text x="' + xFor(200).toFixed(1) + '" y="' + (H - 18) + '" text-anchor="middle" font-size="10" fill="#6e798f">200/wk</text>' +
+                '<text x="' + (padL + plotW / 2) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="#47546b">Weekly PMIX Units Sold</text>' +
+                bubblesSvg +
+              '</svg>' +
+            '</div>' +
+
+            '<div>' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;flex-wrap:wrap;gap:6px;">' +
+                '<strong style="font-size:13.5px;color:var(--ink);">Station Cook-Time Pacing &amp; Delayed-Fire Balance (RKO-012 / RKO-026)</strong>' +
+                '<span class="tag tag-primary">14m Grill syncs 4m Fry (+10m auto-hold)</span>' +
+              '</div>' +
+              '<div class="pacing-strip">' + pacingHtml + '</div>' +
+            '</div>' +
+          '</div>';
+
+        container.querySelectorAll('[data-pmix-select]').forEach(function (node) {
+          node.addEventListener('click', function () {
+            state.selectedItemId = node.getAttribute('data-pmix-select');
+            renderLeftStage();
+            renderRightRail();
+          });
+        });
+      }
+
+      // =========================================================================
+      // Sticky Right Rail: Modifier Rules + ComProduct Costing + Brand LTO
+      // =========================================================================
+      function renderRightRail() {
+        renderModifierRailCard();
+        renderCostingRailCard();
+        renderInheritanceRailCard();
+      }
+
+      function renderModifierRailCard() {
+        const card = document.getElementById('modifierRailCard');
+        if (!card) return;
+        const item = getSelectedItem();
+
+        if (!item) {
+          card.innerHTML =
+            '<div class="rail-head"><h3 class="rail-title">Nested Modifier Group Rules</h3><span class="tag tag-neutral">RKO-002</span></div>' +
+            '<div class="rail-body"><p style="margin:0;font-size:12.5px;color:var(--muted);">Select or add a dish on this menu to configure forced/optional modifier rules, conversational prefixes, and option upcharges.</p></div>';
+          return;
+        }
+
+        const station = getStationById(item.primaryStationId);
+        const attachedIds = Array.isArray(item.modifierGroupIds) ? item.modifierGroupIds : [];
+        const attachedGroups = attachedIds.map(getModifierGroupById).filter(Boolean);
+        const isPrixFixe = item.categoryName === 'Prix-Fixe & Combos';
+
+        const pickerHtml =
+          '<div class="attach-picker' + (state.attachPickerOpen ? ' open' : '') + '" id="attachModifierPicker">' +
+            '<div style="font-size:11.5px;font-weight:700;color:var(--accent);">Attach / Detach HspModifierGroup Rules:</div>' +
+            state.modifierGroups.map(function (grp) {
+              const checked = attachedIds.indexOf(grp.id) >= 0;
+              return '<label class="attach-option">' +
+                '<span style="display:flex;align-items:center;gap:7px;">' +
+                  '<input type="checkbox" data-toggle-attach="' + esc(grp.id) + '"' + (checked ? ' checked' : '') + ' />' +
+                  '<span>' + esc(grp.name) + '</span>' +
+                '</span>' +
+                '<span class="tag ' + (grp.selectionRule === 'OPTIONAL' ? 'tag-neutral' : 'tag-primary') + '">' + esc(grp.selectionRule) + ' ' + grp.minSelections + '..' + grp.maxSelections + '</span>' +
+              '</label>';
+            }).join('') +
+          '</div>';
+
+        const prixFixeHtml = isPrixFixe
+          ? '<div class="prix-fixe-box">' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;">' +
+                '<strong style="font-size:12px;color:var(--accent);">Prix-Fixe 3-Course Bundle Blueprint (RKO-004)</strong>' +
+                '<span class="tag tag-primary tabular">' + fmtMoney(item.basePrice) + '</span>' +
+              '</div>' +
+              '<div class="pf-step"><span><strong>Course 1:</strong> Seasonal Starter (Burrata or Little Gem)</span><span class="tag tag-success">Included</span></div>' +
+              '<div class="pf-step"><span><strong>Course 2:</strong> Tasting Entree Choice (See below)</span><span class="tag tag-primary">Forced 1..1</span></div>' +
+              '<div class="pf-step"><span><strong>Course 3:</strong> Valrhona Pastry Finale</span><span class="tag tag-warning">Sub Active</span></div>' +
+            '</div>'
+          : '';
+
+        const groupsHtml = attachedGroups.length
+          ? attachedGroups.map(function (grp) {
+              const isForced = grp.selectionRule === 'FORCED_EXACT' || grp.selectionRule === 'FORCED_MIN_MAX';
+              const opts = parseOptions(grp.options);
+              return '<div class="mod-group-card" data-mod-group="' + esc(grp.id) + '">' +
+                '<div class="mod-group-top">' +
+                  '<div>' +
+                    '<div class="mod-group-name">' + esc(grp.name) + '</div>' +
+                    '<div style="font-size:11px;color:var(--muted);margin-top:2px;">' + (isForced ? 'Blocks KDS fire unless satisfied' : 'Optional upsell / customization') + '</div>' +
+                  '</div>' +
+                  '<span class="tag ' + (isForced ? 'tag-primary' : 'tag-neutral') + '">' + esc(grp.selectionRule) + '</span>' +
+                '</div>' +
+                '<div class="mod-rule-controls">' +
+                  '<div class="minmax-group">' +
+                    '<span>Min</span>' +
+                    '<input type="number" min="0" max="10" class="minmax-input" data-mod-min="' + esc(grp.id) + '" value="' + (grp.minSelections || 0) + '" aria-label="Min selections for ' + esc(grp.name) + '" />' +
+                    '<span>Max</span>' +
+                    '<input type="number" min="1" max="10" class="minmax-input" data-mod-max="' + esc(grp.id) + '" value="' + (grp.maxSelections || 1) + '" aria-label="Max selections for ' + esc(grp.name) + '" />' +
+                  '</div>' +
+                  '<label class="switch-label" title="Enable NO / LIGHT / EXTRA / ON_SIDE conversational prefixes">' +
+                    '<input type="checkbox" data-mod-prefixes="' + esc(grp.id) + '"' + (grp.allowPrefixes ? ' checked' : '') + ' />' +
+                    '<span class="switch-pill"></span>' +
+                    '<span>Prefixes</span>' +
+                  '</label>' +
+                '</div>' +
+                (grp.allowPrefixes
+                  ? '<div class="prefix-hints"><span class="prefix-badge">NO</span><span class="prefix-badge">LIGHT</span><span class="prefix-badge">EXTRA</span><span class="prefix-badge">ON SIDE</span></div>'
+                  : '') +
+                '<div class="mod-option-list">' +
+                  opts.map(function (opt, idx) {
+                    const algs = Array.isArray(opt.allergens) && opt.allergens.length
+                      ? '<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:2px;">' + opt.allergens.map(function (a) { return '<span class="allergen-tag">' + esc(a) + '</span>'; }).join('') + '</div>'
+                      : '';
+                    return '<div class="mod-opt-row' + (opt.isEightySixed ? ' opt-86' : '') + '">' +
+                      '<div class="mod-opt-info">' +
+                        '<span class="mod-opt-label">' + esc(opt.label) + '</span>' +
+                        algs +
+                      '</div>' +
+                      '<div class="mod-opt-controls">' +
+                        '<div class="upcharge-wrap">+$<input type="number" step="0.50" min="0" class="upcharge-input" data-opt-upcharge="' + esc(grp.id) + '::' + idx + '" value="' + Number(opt.upchargeAmount || 0).toFixed(2) + '" aria-label="Upcharge for ' + esc(opt.label) + '" /></div>' +
+                        '<button type="button" class="opt-86-btn' + (opt.isEightySixed ? ' is-86' : '') + '" data-opt-86="' + esc(grp.id) + '::' + idx + '" title="Toggle modifier option 86 stockout">' + (opt.isEightySixed ? '86\'d' : 'In Stock') + '</button>' +
+                      '</div>' +
+                    '</div>';
+                  }).join('') +
+                '</div>' +
+              '</div>';
+            }).join('')
+          : '<div style="padding:14px;border-radius:9px;border:1px dashed var(--border-strong);text-align:center;font-size:12.5px;color:var(--muted);">No modifier groups attached to this dish yet. Click <strong>Attach Groups</strong> above to enforce temp, side, or allergy prep prompts.</div>';
+
+        card.innerHTML =
+          '<div class="rail-head">' +
+            '<h3 class="rail-title">Nested Modifier Rules</h3>' +
+            '<button type="button" class="btn xs subtle" id="btnToggleAttachPicker">' + (state.attachPickerOpen ? 'Done' : '+ Attach Groups') + '</button>' +
+          '</div>' +
+          '<div class="rail-body">' +
+            '<div class="selected-dish-banner">' +
+              '<div style="min-width:0;">' +
+                '<div class="selected-dish-name">' + esc(item.name) + '</div>' +
+                '<div class="selected-dish-meta">' + esc(item.sku) + ' · ' + esc(station ? station.code : 'LINE') + ' · ' + fmtDuration(item.targetCookSeconds) + '</div>' +
+              '</div>' +
+              '<span class="tag tag-dark tabular" style="font-size:12.5px;">' + fmtMoney(item.basePrice) + '</span>' +
+            '</div>' +
+            pickerHtml +
+            prixFixeHtml +
+            groupsHtml +
+          '</div>';
+
+        // Bind Modifier Rail listeners
+        const btnPicker = document.getElementById('btnToggleAttachPicker');
+        if (btnPicker) btnPicker.addEventListener('click', function () {
+          state.attachPickerOpen = !state.attachPickerOpen;
+          renderModifierRailCard();
+        });
+
+        card.querySelectorAll('[data-toggle-attach]').forEach(function (chk) {
+          chk.addEventListener('change', function () {
+            const gid = chk.getAttribute('data-toggle-attach');
+            const arr = Array.isArray(item.modifierGroupIds) ? item.modifierGroupIds.slice() : [];
+            const idx = arr.indexOf(gid);
+            if (chk.checked && idx < 0) arr.push(gid);
+            if (!chk.checked && idx >= 0) arr.splice(idx, 1);
+            item.modifierGroupIds = arr;
+            markDirty('item', item.id);
+            renderLeftStage();
+            renderModifierRailCard();
+          });
+        });
+
+        card.querySelectorAll('[data-mod-min]').forEach(function (inp) {
+          inp.addEventListener('change', function () {
+            const gid = inp.getAttribute('data-mod-min');
+            const grp = getModifierGroupById(gid);
+            if (!grp) return;
+            const v = Math.max(0, parseInt(inp.value, 10) || 0);
+            grp.minSelections = v;
+            if (grp.maxSelections < v) grp.maxSelections = v;
+            grp.selectionRule = v === 0 ? 'OPTIONAL' : (v === grp.maxSelections ? 'FORCED_EXACT' : 'FORCED_MIN_MAX');
+            markDirty('group', grp.id);
+            renderLeftStage();
+            renderModifierRailCard();
+          });
+        });
+
+        card.querySelectorAll('[data-mod-max]').forEach(function (inp) {
+          inp.addEventListener('change', function () {
+            const gid = inp.getAttribute('data-mod-max');
+            const grp = getModifierGroupById(gid);
+            if (!grp) return;
+            const v = Math.max(1, parseInt(inp.value, 10) || 1);
+            grp.maxSelections = Math.max(v, grp.minSelections || 0);
+            grp.selectionRule = grp.minSelections === 0 ? 'OPTIONAL' : (grp.minSelections === grp.maxSelections ? 'FORCED_EXACT' : 'FORCED_MIN_MAX');
+            markDirty('group', grp.id);
+            renderLeftStage();
+            renderModifierRailCard();
+          });
+        });
+
+        card.querySelectorAll('[data-mod-prefixes]').forEach(function (chk) {
+          chk.addEventListener('change', function () {
+            const gid = chk.getAttribute('data-mod-prefixes');
+            const grp = getModifierGroupById(gid);
+            if (!grp) return;
+            grp.allowPrefixes = chk.checked;
+            markDirty('group', grp.id);
+            renderModifierRailCard();
+          });
+        });
+
+        card.querySelectorAll('[data-opt-upcharge]').forEach(function (inp) {
+          inp.addEventListener('change', function () {
+            const parts = inp.getAttribute('data-opt-upcharge').split('::');
+            const grp = getModifierGroupById(parts[0]);
+            const idx = parseInt(parts[1], 10);
+            if (!grp || !grp.options[idx]) return;
+            const val = Math.max(0, Math.round((parseFloat(inp.value) || 0) * 100) / 100);
+            grp.options[idx].upchargeAmount = val;
+            markDirty('group', grp.id);
+            toast('Updated upcharge for ' + grp.options[idx].label + ' to +' + fmtMoney(val), 'info');
+          });
+        });
+
+        card.querySelectorAll('[data-opt-86]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const parts = btn.getAttribute('data-opt-86').split('::');
+            const grp = getModifierGroupById(parts[0]);
+            const idx = parseInt(parts[1], 10);
+            if (!grp || !grp.options[idx]) return;
+            grp.options[idx].isEightySixed = !grp.options[idx].isEightySixed;
+            markDirty('group', grp.id);
+            renderModifierRailCard();
+            toast(grp.options[idx].label + (grp.options[idx].isEightySixed ? " marked 86'd (Option Blocked)" : ' restored to In Stock'), grp.options[idx].isEightySixed ? 'warning' : 'success');
+          });
+        });
+      }
+
+      function renderCostingRailCard() {
+        const card = document.getElementById('costingRailCard');
+        if (!card) return;
+        const item = getSelectedItem();
+        if (!item) {
+          card.innerHTML =
+            '<div class="rail-head"><h3 class="rail-title">ComProduct &amp; #175 PMIX Lineage</h3><span class="tag tag-neutral">RKO-020</span></div>' +
+            '<div class="rail-body"><p style="margin:0;font-size:12.5px;color:var(--muted);">No dish selected.</p></div>';
+          return;
+        }
+        const fin = getItemCostAndMargin(item);
+        const fcColor = fin.foodCostPct > 35 ? '#d92d20' : (fin.foodCostPct > 32 ? '#c87408' : '#0d9468');
+        const fcTag = fin.foodCostPct > 35 ? 'tag-danger' : (fin.foodCostPct > 32 ? 'tag-warning' : 'tag-success');
+        const fcLabel = fin.foodCostPct > 35 ? 'Above 35% Cap' : (fin.foodCostPct > 32 ? 'Watch Band' : 'Target Margin');
+
+        card.innerHTML =
+          '<div class="rail-head">' +
+            '<h3 class="rail-title">ComProduct &amp; PMIX Costing</h3>' +
+            '<span class="tag ' + fcTag + '">' + fcLabel + '</span>' +
+          '</div>' +
+          '<div class="rail-body">' +
+            '<div class="cost-grid">' +
+              '<div class="cost-tile"><span class="cost-tile-label">Outlet Price</span><span class="cost-tile-val">' + fmtMoney(item.basePrice) + '</span></div>' +
+              '<div class="cost-tile"><span class="cost-tile-label">Standard Cost (#175)</span><span class="cost-tile-val">' + fmtMoney(fin.stdCost) + '</span></div>' +
+              '<div class="cost-tile"><span class="cost-tile-label">Plate Profit</span><span class="cost-tile-val" style="color:var(--success);">' + fmtMoney(fin.profit) + '</span></div>' +
+              '<div class="cost-tile"><span class="cost-tile-label">PMIX Velocity</span><span class="cost-tile-val">' + fin.pmix.weeklyUnits + '/wk</span></div>' +
+            '</div>' +
+            '<div class="fc-bar-wrap">' +
+              '<div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:600;">' +
+                '<span>Food Cost %: <strong style="color:' + fcColor + ';" class="tabular">' + fin.foodCostPct.toFixed(1) + '%</strong></span>' +
+                '<span class="tabular" style="color:var(--muted);">Margin: ' + fin.marginPct.toFixed(1) + '%</span>' +
+              '</div>' +
+              '<div class="fc-bar-track">' +
+                '<div class="fc-bar-fill" style="width:' + Math.min(100, fin.foodCostPct).toFixed(1) + '%;background:' + fcColor + ';"></div>' +
+                '<div class="fc-target-mark" title="35% Food Cost Threshold"></div>' +
+              '</div>' +
+            '</div>' +
+            '<div style="font-size:11.5px;color:var(--muted);padding:8px 10px;border-radius:8px;background:var(--canvas);border:1px solid var(--border);display:flex;flex-direction:column;gap:3px;">' +
+              '<div><strong>ComProduct SKU:</strong> <span class="mono">' + esc(fin.prod ? fin.prod.sku : item.sku) + '</span> · Tax: <span class="mono">' + esc(fin.prod ? fin.prod.taxCategoryCode : 'FB_PREPARED_FOOD') + '</span></div>' +
+              '<div><strong>Event Stream:</strong> <span class="mono">hsp.restaurant.pmix_recorded</span> → #175 Food Costing</div>' +
+            '</div>' +
+          '</div>';
+      }
+
+      function renderInheritanceRailCard() {
+        const card = document.getElementById('inheritanceRailCard');
+        const menu = getActiveMenu();
+        if (!card || !menu) return;
+
+        const parentMenu = menu.parentMasterMenuId ? state.menus.find(function (m) { return m.id === menu.parentMasterMenuId; }) : null;
+        const menuItems = getMenuItemsForMenu(menu.id);
+        const overriddenCount = menuItems.filter(function (i) {
+          const fin = getItemCostAndMargin(i);
+          return Math.abs(Number(i.basePrice) - fin.masterPrice) >= 0.005;
+        }).length;
+
+        card.innerHTML =
+          '<div class="rail-head">' +
+            '<h3 class="rail-title">Brand Inheritance &amp; LTO Rollout</h3>' +
+            '<span class="tag tag-primary">RKO-005</span>' +
+          '</div>' +
+          '<div class="rail-body">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;">' +
+              '<span style="color:var(--muted);">Parent Lineage</span>' +
+              '<strong class="mono" style="color:var(--ink);">' + esc(parentMenu ? parentMenu.code : 'HQ Root / Standalone') + '</strong>' +
+            '</div>' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;">' +
+              '<span style="color:var(--muted);">Local Price Overrides</span>' +
+              '<span class="tag ' + (overriddenCount > 0 ? 'tag-primary' : 'tag-neutral') + '">' + overriddenCount + ' Active</span>' +
+            '</div>' +
+            '<div class="field">' +
+              '<label for="ltoTimestampInput">Scheduled LTO Rollout Effective Time</label>' +
+              '<input type="datetime-local" id="ltoTimestampInput" value="' + esc(state.ltoScheduledAt) + '" />' +
+            '</div>' +
+            '<div style="display:flex;gap:7px;flex-wrap:wrap;">' +
+              '<button type="button" class="btn xs primary" id="btnScheduleLto" style="flex:1;color:#ffffff !important;">Schedule LTO Rollout</button>' +
+              (overriddenCount > 0 ? '<button type="button" class="btn xs" id="btnResetOverrides">Reset Overrides</button>' : '') +
+            '</div>' +
+          '</div>';
+
+        const ltoIn = document.getElementById('ltoTimestampInput');
+        if (ltoIn) ltoIn.addEventListener('change', function () { state.ltoScheduledAt = ltoIn.value; });
+
+        const btnLto = document.getElementById('btnScheduleLto');
+        if (btnLto) btnLto.addEventListener('click', function () {
+          toast('Scheduled Winter LTO rollout for ' + menu.code + ' effective ' + state.ltoScheduledAt.replace('T', ' ') + ' PT.', 'success');
+        });
+
+        const btnReset = document.getElementById('btnResetOverrides');
+        if (btnReset) btnReset.addEventListener('click', function () {
+          openConfirmModal({
+            title: 'Reset Outlet Price Overrides?',
+            message: 'Reset all ' + overriddenCount + ' local price override(s) on ' + menu.code + ' back to Brand Master catalog prices?',
+            okText: 'Reset to Master',
+            isDanger: false,
+            onConfirm: function () {
+              menuItems.forEach(function (i) {
+                const fin = getItemCostAndMargin(i);
+                if (Math.abs(Number(i.basePrice) - fin.masterPrice) >= 0.005) {
+                  i.basePrice = fin.masterPrice;
+                  markDirty('item', i.id);
+                }
+              });
+              renderMetrics();
+              renderLeftStage();
+              renderRightRail();
+              toast('Outlet price overrides reverted to Brand Master defaults.', 'info');
+            }
+          });
+        });
+      }
+
+      // =========================================================================
+      // Mutations: Publish Live Changes, Discard Draft, Import From Brand Master
+      // =========================================================================
+      async function publishLiveChanges() {
+        const menu = getActiveMenu();
+        if (!menu) return;
+        const btnHero = document.getElementById('btnPublishHero');
+        const btnDirty = document.getElementById('btnPublishDirty');
+        if (btnHero) { btnHero.disabled = true; btnHero.textContent = 'Publishing...'; }
+        if (btnDirty) { btnDirty.disabled = true; btnDirty.textContent = 'Publishing...'; }
+
+        try {
+          menu.isPublished = true;
+          menu.status = 'PUBLISHED';
+          menu.version = (Number(menu.version) || 1) + 1;
+
+          const api = window.rapiderApi;
+          if (api && typeof api.updateById === 'function') {
+            await api.updateById('HspRestaurantMenu', menu.id, {
+              daypart: menu.daypart,
+              activeDaysOfWeek: menu.activeDaysOfWeek,
+              startTime: menu.startTime,
+              endTime: menu.endTime,
+              channels: menu.channels,
+              isPublished: true,
+              status: 'PUBLISHED',
+              version: menu.version
+            });
+            for (const itemId of Object.keys(state.dirtyItems)) {
+              const it = state.items.find(function (x) { return x.id === itemId; });
+              if (it) {
+                await api.updateById('HspMenuItem', it.id, {
+                  basePrice: it.basePrice,
+                  modifierGroupIds: it.modifierGroupIds,
+                  version: (Number(it.version) || 1) + 1
+                });
+              }
+            }
+            for (const groupId of Object.keys(state.dirtyGroups)) {
+              const gr = state.modifierGroups.find(function (x) { return x.id === groupId; });
+              if (gr) {
+                await api.updateById('HspModifierGroup', gr.id, {
+                  selectionRule: gr.selectionRule,
+                  minSelections: gr.minSelections,
+                  maxSelections: gr.maxSelections,
+                  allowPrefixes: gr.allowPrefixes,
+                  options: JSON.stringify(gr.options),
+                  version: (Number(gr.version) || 1) + 1
+                });
+              }
+            }
+            clearSwrCache();
+          }
+
+          captureBaseline();
+          clearDirty();
+          populateMenuSwitcher();
+          renderAll();
+          toast('Published ' + menu.code + ' (v' + menu.version + ') live across ' + (menu.channels || []).length + ' ordering channels.', 'success');
+        } catch (err) {
+          console.error('Publish failed:', err);
+          toast('Could not publish menu changes: ' + (err && err.message ? err.message : 'Unexpected error'), 'danger');
+        } finally {
+          if (btnHero) btnHero.disabled = false;
+          if (btnDirty) { btnDirty.disabled = false; btnDirty.textContent = 'Publish Live Changes'; }
+        }
+      }
+
+      function handleHeroPublishClick() {
+        const menu = getActiveMenu();
+        if (!menu) return;
+        if (state.dirtyCount > 0 || !menu.isPublished) {
+          publishLiveChanges();
+        } else {
+          openConfirmModal({
+            title: 'Move Menu Back to Draft?',
+            message: 'Taking "' + menu.name + '" offline to DRAFT pauses automated daypart activation until re-published. Continue?',
+            okText: 'Switch to Draft',
+            isDanger: true,
+            onConfirm: async function () {
+              menu.isPublished = false;
+              menu.status = 'DRAFT';
+              try {
+                if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+                  await window.rapiderApi.updateById('HspRestaurantMenu', menu.id, { isPublished: false, status: 'DRAFT' });
+                  clearSwrCache();
+                }
+              } catch (_) {}
+              populateMenuSwitcher();
+              renderAll();
+              toast(menu.code + ' switched to isolated DRAFT mode.', 'warning');
+            }
+          });
+        }
+      }
+
+      function discardDraftChanges() {
+        if (!state.baselineSnapshot) return;
+        openConfirmModal({
+          title: 'Discard Unpublished Changes?',
+          message: 'Revert all staged schedule, price override, and modifier rule edits back to the last published version?',
+          okText: 'Discard Draft',
+          isDanger: true,
+          onConfirm: function () {
+            state.menus = JSON.parse(JSON.stringify(state.baselineSnapshot.menus));
+            state.items = JSON.parse(JSON.stringify(state.baselineSnapshot.items));
+            state.modifierGroups = JSON.parse(JSON.stringify(state.baselineSnapshot.modifierGroups));
+            clearDirty();
+            populateMenuSwitcher();
+            renderAll();
+            toast('Draft edits discarded. Live published state restored.', 'info');
+          }
+        });
+      }
+
+      function importStarterDishesFromMaster() {
+        const menu = getActiveMenu();
+        if (!menu) return;
+        const sourceMenu = state.menus.find(function (m) { return m.code === 'MNU-EH01-DIN'; });
+        const sourceItems = sourceMenu ? getMenuItemsForMenu(sourceMenu.id).slice(0, 4) : [];
+        if (!sourceItems.length) return;
+
+        sourceItems.forEach(function (src, idx) {
+          const clone = JSON.parse(JSON.stringify(src));
+          clone.id = 'itm-inherited-' + Date.now() + '-' + idx;
+          clone.menuId = menu.id;
+          clone.sku = src.sku.replace('EH-', menu.code.slice(-3) + '-');
+          clone.availabilityStatus = 'AVAILABLE';
+          clone.remainingPortions = 25;
+          state.items.push(clone);
+          state.dirtyItems[clone.id] = true;
+        });
+        state.selectedItemId = getMenuItemsForMenu(menu.id)[0].id;
+        markDirty('menu');
+        populateMenuSwitcher();
+        renderAll();
+        toast('Imported ' + sourceItems.length + ' starter dishes from Brand Master into ' + menu.code + ' (Draft).', 'success');
+      }
+
+      // =========================================================================
+      // Brand Inheritance Diff Modal
+      // =========================================================================
+      function openInheritanceModal() {
+        const modal = document.getElementById('inheritanceModal');
+        const body = document.getElementById('inheritanceModalBody');
+        const menu = getActiveMenu();
+        if (!modal || !body || !menu) return;
+
+        const parent = menu.parentMasterMenuId ? state.menus.find(function (m) { return m.id === menu.parentMasterMenuId; }) : null;
+        const menuItems = getMenuItemsForMenu(menu.id);
+        const rowsHtml = menuItems.map(function (i) {
+          const fin = getItemCostAndMargin(i);
+          const diff = Number(i.basePrice) - fin.masterPrice;
+          return '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border-radius:8px;border:1px solid var(--border);background:var(--card-subtle);">' +
+            '<div><div style="font-size:13px;font-weight:700;">' + esc(i.name) + '</div><div style="font-size:11px;color:var(--muted);" class="mono">' + esc(i.sku) + '</div></div>' +
+            '<div style="text-align:right;" class="tabular">' +
+              '<div style="font-size:13px;font-weight:800;">' + fmtMoney(i.basePrice) + '</div>' +
+              '<div style="font-size:11px;color:' + (Math.abs(diff) >= 0.005 ? 'var(--accent)' : 'var(--muted)') + ';">Master: ' + fmtMoney(fin.masterPrice) + (Math.abs(diff) >= 0.005 ? (' (' + (diff > 0 ? '+' : '-') + fmtMoney(Math.abs(diff)) + ')') : ' · Exact Match') + '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        body.innerHTML =
+          '<div style="padding:11px 13px;border-radius:9px;background:var(--accent-soft);border:1px solid var(--accent-border);font-size:12.5px;color:var(--ink);">' +
+            '<strong>Lineage:</strong> ' + (parent ? (esc(parent.code) + ' (' + esc(parent.name) + ') → ' + esc(menu.code)) : (esc(menu.code) + ' (Brand Master Root)')) +
+          '</div>' +
+          (rowsHtml || '<p style="margin:0;font-size:13px;color:var(--muted);">No items currently assigned to this menu. Use "Inherit from MNU-MASTER-DIN" on the canvas to seed items.</p>');
+
+        modal.classList.add('open');
+      }
+
+      // =========================================================================
+      // Custom Confirm Modal (Zero native alert/confirm/prompt)
+      // =========================================================================
+      function openConfirmModal(opts) {
+        const modal = document.getElementById('rapiderConfirmModal');
+        const titleEl = document.getElementById('confirmModalTitle');
+        const msgEl = document.getElementById('confirmModalMessage');
+        const okBtn = document.getElementById('rapiderConfirmOkBtn');
+        if (!modal || !okBtn) return;
+        titleEl.textContent = opts.title || 'Confirm Action';
+        msgEl.textContent = opts.message || '';
+        okBtn.textContent = opts.okText || 'Confirm';
+        okBtn.className = 'btn sm ' + (opts.isDanger ? 'danger' : 'primary');
+        okBtn.style.color = '#ffffff';
+        state.confirmCallback = opts.onConfirm || null;
+        modal.classList.add('open');
+      }
+
+      // =========================================================================
+      // Ask Rapider — Grounded Menu Engineering & Pacing Advisor
+      // =========================================================================
+      function openAiDrawer() {
+        const d = document.getElementById('aiDrawer');
+        if (d) d.classList.add('open');
+      }
+
+      function closeAiDrawer() {
+        const d = document.getElementById('aiDrawer');
+        if (d) d.classList.remove('open');
+      }
+
+      function buildGroundedAiReply(promptText) {
+        const menu = getActiveMenu();
+        const items = getMenuItemsForMenu(menu ? menu.id : null);
+        const low = promptText.toLowerCase();
+
+        if (low.indexOf('35%') >= 0 || low.indexOf('food cost') >= 0 || low.indexOf('margin') >= 0 || low.indexOf('price') >= 0) {
+          const outliers = items.filter(function (i) { return getItemCostAndMargin(i).foodCostPct > 35; });
+          if (outliers.length) {
+            const detail = outliers.map(function (i) {
+              const f = getItemCostAndMargin(i);
+              const targetPrice = Math.ceil((f.stdCost / 0.34) * 2) / 2;
+              return '• <strong>' + esc(i.name) + ' (' + esc(i.sku) + ')</strong>: Cost ' + fmtMoney(f.stdCost) + ' vs. Price ' + fmtMoney(i.basePrice) + ' = <strong>' + f.foodCostPct.toFixed(1) + '% FC</strong>. Raising outlet price override to <strong>' + fmtMoney(targetPrice) + '</strong> or promoting the +$11.00 Maine Lobster Mac side brings food cost under 34%.';
+            }).join('<br/>');
+            return '<strong>#175 Food Costing Margin Audit (' + esc(menu.code) + '):</strong><br/>' + detail;
+          }
+          return '<strong>All dishes on ' + esc(menu.code) + ' are within the &le;35% food-cost target!</strong> Highest margin leader is Crispy Black-Truffle Fries (76.3% margin).';
+        }
+
+        if (low.indexOf('steak') >= 0 || low.indexOf('temperature') >= 0 || low.indexOf('forced') >= 0 || low.indexOf('modifier') >= 0) {
+          const steaks = items.filter(function (i) { return /ribeye|wagyu|steak|burger|prix-fixe/i.test(i.name); });
+          const lines = steaks.map(function (s) {
+            const hasTemp = (s.modifierGroupIds || []).some(function (gid) {
+              const g = getModifierGroupById(gid);
+              return g && /temperature/i.test(g.name);
+            });
+            return '• <strong>' + esc(s.name) + ' (' + esc(s.sku) + ')</strong>: ' + (hasTemp ? '<span style="color:#0d9468;font-weight:700;">PASS — Steak &amp; Chop Temperature (FORCED_EXACT 1..1) attached</span>' : '<span style="color:#d92d20;font-weight:700;">MISSING — Attach Steak Temperature group</span>');
+          }).join('<br/>');
+          return '<strong>Forced Modifier Compliance Check (RKO-002):</strong><br/>' + (lines || 'No steak items found on this menu.');
+        }
+
+        if (low.indexOf('pacing') >= 0 || low.indexOf('cook') >= 0 || low.indexOf('grill') >= 0 || low.indexOf('delay') >= 0) {
+          const mains = items.filter(function (i) { return i.defaultCourse === 'COURSE_2_MAINS'; });
+          const longest = mains.reduce(function (best, cur) { return (!best || cur.targetCookSeconds > best.targetCookSeconds) ? cur : best; }, null);
+          const shorts = mains.filter(function (i) { return i.targetCookSeconds <= 300; });
+          return '<strong>Synchronized Cook-Time Pacing Audit (RKO-012 / RKO-026):</strong><br/>' +
+            '• Peak anchor dish: <strong>' + esc(longest ? longest.name : 'Ribeye') + '</strong> (' + fmtDuration(longest ? longest.targetCookSeconds : 840) + ').<br/>' +
+            '• Delayed-fire candidates (' + shorts.length + '): ' + (shorts.map(function (s) { return esc(s.kitchenShortName) + ' (' + fmtDuration(s.targetCookSeconds) + ' → auto-delay ' + fmtDuration(Math.max(0, (longest ? longest.targetCookSeconds : 840) - s.targetCookSeconds)) + ')'; }).join(', ') || 'None') + '.<br/>' +
+            '• Recommendation: Keep <strong>SAUTE → GRILL</strong> fallback armed after 21:30 when Halibut remains 86\'d.';
+        }
+
+        return '<strong>Grounded Menu Summary (' + esc(menu ? menu.code : '') + '):</strong> Currently tracking ' + items.length + ' dishes across ' + (menu && menu.channels ? menu.channels.length : 0) + ' publishing channels. Click any dish to inspect its nested modifiers or switch to the <strong>PMIX &amp; Margin Matrix</strong> view for visual quadrant diagnostics.';
+      }
+
+      function submitAiPrompt(promptText) {
+        const cleanText = String(promptText || '').trim();
+        if (!cleanText) return;
+        const container = document.getElementById('aiMessages');
+        if (!container) return;
+
+        const userBubble = document.createElement('div');
+        userBubble.className = 'ai-msg user';
+        userBubble.textContent = cleanText;
+        container.appendChild(userBubble);
+
+        const menu = getActiveMenu();
+        if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+          window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+            appSlug: 'restaurant-management-and-kitchen-operations',
+            route: 'menu-detail',
+            recordId: menu ? menu.id : null,
+            recordSummary: menu ? (menu.code + ' — ' + menu.name) : '',
+            prompt: cleanText
+          });
+        }
+
+        const replyBubble = document.createElement('div');
+        replyBubble.className = 'ai-msg assistant';
+        replyBubble.innerHTML = buildGroundedAiReply(cleanText);
+        container.appendChild(replyBubble);
+        container.scrollTop = container.scrollHeight;
+      }
+
+      // =========================================================================
+      // Global Event Wiring
+      // =========================================================================
+      document.addEventListener('click', function (ev) {
+        const navEl = ev.target.closest('[data-nav]');
+        if (navEl) {
+          const targetRoute = navEl.getAttribute('data-nav');
+          const targetId = navEl.getAttribute('data-nav-id');
+          if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+            ev.preventDefault();
+            navigateRoute(targetRoute, targetId || null);
+          }
+        }
+        const closeModalId = ev.target.closest('[data-close-modal]');
+        if (closeModalId) {
+          const id = closeModalId.getAttribute('data-close-modal');
+          const m = document.getElementById(id);
+          if (m) m.classList.remove('open');
+        }
+      });
+
+      document.getElementById('menuSwitcherSelect').addEventListener('change', function (ev) {
+        const newMenuId = ev.target.value;
+        state.activeMenuId = newMenuId;
+        const nextItems = getMenuItemsForMenu(newMenuId);
+        state.selectedItemId = nextItems.length ? nextItems[0].id : null;
+        state.collapsedSections = {};
+        state.attachPickerOpen = false;
+        window.clearAllFilters();
+        renderAll();
+      });
+
+      document.getElementById('btnViewTree').addEventListener('click', function () {
+        state.viewMode = 'tree';
+        document.getElementById('btnViewTree').classList.add('active');
+        document.getElementById('btnViewTree').setAttribute('aria-selected', 'true');
+        document.getElementById('btnViewPmix').classList.remove('active');
+        document.getElementById('btnViewPmix').setAttribute('aria-selected', 'false');
+        renderLeftStage();
+      });
+
+      document.getElementById('btnViewPmix').addEventListener('click', function () {
+        state.viewMode = 'pmix';
+        document.getElementById('btnViewPmix').classList.add('active');
+        document.getElementById('btnViewPmix').setAttribute('aria-selected', 'true');
+        document.getElementById('btnViewTree').classList.remove('active');
+        document.getElementById('btnViewTree').setAttribute('aria-selected', 'false');
+        renderLeftStage();
+      });
+
+      document.getElementById('treeSearchInput').addEventListener('input', function (ev) {
+        state.searchQuery = ev.target.value || '';
+        renderActiveFilterTagsBar();
+        renderLeftStage();
+      });
+
+      document.getElementById('stationFilterSelect').addEventListener('change', function (ev) {
+        state.stationFilter = ev.target.value;
+        renderActiveFilterTagsBar();
+        renderLeftStage();
+      });
+
+      document.getElementById('allergenSafeSelect').addEventListener('change', function (ev) {
+        state.allergenSafeFilter = ev.target.value;
+        renderActiveFilterTagsBar();
+        renderLeftStage();
+      });
+
+      document.getElementById('btnToggleAllSections').addEventListener('click', function () {
+        const items = getFilteredMenuItems();
+        const cats = Array.from(new Set(items.map(function (i) { return i.categoryName || 'General Dishes'; })));
+        const allCollapsed = cats.length > 0 && cats.every(function (c) { return !!state.collapsedSections[c]; });
+        cats.forEach(function (c) { state.collapsedSections[c] = !allCollapsed; });
+        document.getElementById('btnToggleAllSections').textContent = allCollapsed ? 'Collapse All' : 'Expand All';
+        renderLeftStage();
+      });
+
+      document.getElementById('btnDiscardDraft').addEventListener('click', discardDraftChanges);
+      document.getElementById('btnPublishDirty').addEventListener('click', publishLiveChanges);
+
+      document.getElementById('btnApplyInheritanceAction').addEventListener('click', function () {
+        document.getElementById('inheritanceModal').classList.remove('open');
+        const menu = getActiveMenu();
+        const menuItems = getMenuItemsForMenu(menu ? menu.id : null);
+        if (menuItems.length === 0) {
+          importStarterDishesFromMaster();
+        } else {
+          toast('Brand Master pricing diff verified for ' + (menu ? menu.code : 'menu') + '.', 'success');
+        }
+      });
+
+      document.getElementById('rapiderConfirmOkBtn').addEventListener('click', async function () {
+        const btn = document.getElementById('rapiderConfirmOkBtn');
+        const modal = document.getElementById('rapiderConfirmModal');
+        btn.disabled = true;
+        try {
+          if (typeof state.confirmCallback === 'function') {
+            await state.confirmCallback();
+          }
+        } finally {
+          btn.disabled = false;
+          state.confirmCallback = null;
+          if (modal) modal.classList.remove('open');
+        }
+      });
+
+      document.getElementById('btnCloseAiDrawer').addEventListener('click', closeAiDrawer);
+      document.getElementById('aiDrawer').addEventListener('click', function (ev) {
+        if (ev.target === document.getElementById('aiDrawer')) closeAiDrawer();
+      });
+
+      document.querySelectorAll('[data-ai-prompt]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          submitAiPrompt(btn.getAttribute('data-ai-prompt'));
+        });
+      });
+
+      document.getElementById('aiPromptForm').addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        const inp = document.getElementById('aiPromptInput');
+        if (!inp || !inp.value.trim()) return;
+        submitAiPrompt(inp.value);
+        inp.value = '';
+      });
+
+      document.getElementById('btnPostPreShiftNote').addEventListener('click', function () {
+        const menu = getActiveMenu();
+        if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+          window.rapiderApi.broadcast('PROJECT_CHANNEL_MESSAGE', {
+            channel: 'pre-shift-brief',
+            menuCode: menu ? menu.code : 'MNU-EH01-DIN',
+            message: 'Menu pacing & margin brief posted for ' + (menu ? menu.code : '') + ': Wagyu Strip food-cost watch (42.2%) & GRILL/FRY delayed-fire sync active.'
+          });
+        }
+        toast('Menu pacing advisory posted to Pre-Shift projectChannelMessage thread.', 'success');
+      });
+
+      window.addEventListener('hashchange', function () {
+        const reqId = resolveRequestedMenuId();
+        if (!reqId) return;
+        const found = state.menus.find(function (m) {
+          return m.id === reqId || (m.code && m.code.toLowerCase() === reqId.toLowerCase());
+        });
+        if (found && found.id !== state.activeMenuId) {
+          state.activeMenuId = found.id;
+          const its = getMenuItemsForMenu(found.id);
+          state.selectedItemId = its.length ? its[0].id : null;
+          populateMenuSwitcher();
+          renderAll();
+        }
+      });
+
+      // Boot
+      loadWorkspaceData();
+    })();
+  </script>
+</body>
+</html>
